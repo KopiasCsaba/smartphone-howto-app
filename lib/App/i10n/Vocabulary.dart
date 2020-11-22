@@ -9,15 +9,53 @@ abstract class Vocabulary {
     return k(this);
   }
 
-  String foobar(String klara);
+  /// Welcome screen
+  String get welcomeTitle;
 
-  String get appName;
+  String get welcomeContentTitle;
 
-  String get labelWelcome;
+  String get welcomeContent;
 
-  String get labelInfo;
+  String get exerciseButton;
 
-  String get labelSelectLanguage;
+  String get openCourse;
+
+  /// Exercise screen
+  String get exerciseTitle;
+
+  String get exerciseContentTitle;
+
+  String get exerciseContent;
+
+  String get excerciseOpen;
+
+  String get exercise1Heading;
+
+  String get exercise1p1;
+
+  String get exercise1p2;
+
+  String get exercise1p3;
+
+  String get exercise1p4;
+
+  String get exercise2Heading;
+
+  String get exercise3Heading;
+
+  String get exercise4Heading;
+
+  String get exercise5Heading;
+
+  String get exercise6Heading;
+
+  String get exercise7Heading;
+
+  String get exercise8Heading;
+
+  String get exercise9Heading;
+
+  String get exercise10Heading;
 }
 
 Vocabulary T(BuildContext ctx) {
