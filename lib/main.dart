@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:learn_android/App/i10n/Vocabulary.dart';
+
+import 'App/i10n/AppLocalizationsDelegate.dart';
 
 void main() {
   runApp(MyApp());
 }
+
+final TranslationKey proba = ((a) => a.foobar("ellóó"));
 
 class MyApp extends StatelessWidget {
   // This widget is the root of your application.
@@ -26,6 +32,23 @@ class MyApp extends StatelessWidget {
         // closer together (more dense) than on mobile platforms.
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
+      supportedLocales: [
+        Locale('en', ''),
+      ],
+      localizationsDelegates: [
+        AppLocalizationsDelegate(),
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      localeResolutionCallback: (locale, supportedLocales) {
+        for (var supportedLocale in supportedLocales) {
+          if (supportedLocale?.languageCode == locale?.languageCode && supportedLocale?.countryCode == locale?.countryCode) {
+            return supportedLocale;
+          }
+        }
+        return supportedLocales?.first;
+      },
       home: MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
@@ -97,6 +120,9 @@ class _MyHomePageState extends State<MyHomePage> {
           // horizontal).
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
+            Text(Vocabulary.of(context).appName),
+            Text(T(context).appName),
+            Text(T(context).key(proba)),
             Text(
               'You have pushed the button this many times:',
             ),
