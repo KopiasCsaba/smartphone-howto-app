@@ -16,6 +16,7 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
   @override
   Widget build(BuildContext ctx) {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_LONG_PRESS_EXERCISE_SCREEN));
+    bool isStateDone = (tapCount >= 5);
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -88,7 +89,7 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
                   textAlign: TextAlign.center,
                   style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
                 ),
-              if (isCompleted)
+              if (isStateDone)
                 Text(
                   "👏👏👏👏👏👏👏👏👏",
                   textAlign: TextAlign.center,

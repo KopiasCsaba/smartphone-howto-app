@@ -39,8 +39,6 @@ abstract class Vocabulary {
 
   String get exercise1Heading;
 
-  String get exercise1p1;
-
   /// == Tap exercise
 
   String get exercise1Tap;
@@ -87,6 +85,17 @@ abstract class Vocabulary {
   String get exercise1LongPress_TapWrongTap;
 
   String get exercise1LongPress_TapWrongDoubleTap;
+
+  /// == Drag exercise
+  String get exercise1Drag;
+
+  String get exercise1Drag_intro;
+
+  String get exercise1Drag_Instruction;
+
+  String get exercise1Drag_BoxText;
+
+  String exercise1Drag_good(int n);
 
   ///
 

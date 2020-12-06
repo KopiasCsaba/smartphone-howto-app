@@ -16,6 +16,7 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
   @override
   Widget build(BuildContext ctx) {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_DOUBLE_TAP_EXERCISE_SCREEN));
+    bool isStateDone = (tapCount >= 5);
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -38,7 +39,7 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                     onDoubleTap: () {
                       setState(() {
                         tapCount++;
-                        if (tapCount >= 5) {
+                        if (isStateDone) {
                           AppPrefs().setExerciseCompleted(Nav.EXC_DOUBLE_TAP_EXERCISE_SCREEN);
                         }
                         lastError = null;
@@ -88,7 +89,7 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                   textAlign: TextAlign.center,
                   style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
                 ),
-              if (isCompleted)
+              if (isStateDone)
                 Text(
                   "👏👏👏👏👏👏👏👏👏",
                   textAlign: TextAlign.center,

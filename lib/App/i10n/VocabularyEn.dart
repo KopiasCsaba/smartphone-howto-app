@@ -29,8 +29,6 @@ class VocabularyEn extends Vocabulary {
 
   String get exercise1Heading => "1. Gestures";
 
-  String get exercise1p1 => "1.1. Swipe";
-
   /// == Tap exercise
   String get exercise1Tap => "1.1. Tap";
 
@@ -79,8 +77,18 @@ Therefore a tap is a single, short touch of the display!
 
   String get exercise1LongPress_TapWrongDoubleTap => "Uh, that was a double tap!";
 
-  ///
+  /// == Drag exercise
+  String get exercise1Drag => "1.4. Drag";
 
+  String get exercise1Drag_intro => """Dragging is when you tap and hold, and then you pull with your finger.\n\nJust grab and pull then release!""";
+
+  String get exercise1Drag_Instruction => "Drag the box below 5 times!";
+
+  String get exercise1Drag_BoxText => "Drag this box!";
+
+  String exercise1Drag_good(int n) => "Very good!\nYou have dragged the box $n times!";
+
+  ///
   String get exercise1p3 => "1.3. Long tap";
 
   String get exercise1p4 => "1.4. Zoom";
