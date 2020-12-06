@@ -36,8 +36,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               Exercise(title: (v) => v.exercise1DoubleTap, screen: Nav.EXC_DOUBLE_TAP_EXERCISE_SCREEN),
               Exercise(title: (v) => v.exercise1LongPress, screen: Nav.EXC_LONG_PRESS_EXERCISE_SCREEN),
               Exercise(title: (v) => v.exercise1Drag, screen: Nav.EXC_DRAG_EXERCISE_SCREEN),
+              Exercise(title: (v) => v.exercise1p4, screen: Nav.EXC_ZOOM_EXERCISE_SCREEN),
 
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXC_ZOOM_EXERCISE_SCREEN), title: (v) => v.exercise1p4),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
