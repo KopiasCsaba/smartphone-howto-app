@@ -9,7 +9,11 @@ abstract class Vocabulary {
     return k(this);
   }
 
+  /// General
+  String get generalBack;
+
   /// Welcome screen
+
   String get welcomeTitle;
 
   String get welcomeContentTitle;
@@ -21,19 +25,38 @@ abstract class Vocabulary {
   String get openCourse;
 
   /// Exercise screen
+  String exerciseCompletedTitle(bool completed);
+
+  String get exerciseClearCompleted;
+
   String get exerciseTitle;
 
   String get exerciseContentTitle;
 
   String get exerciseContent;
 
-  String get excerciseOpen;
+  String get exerciseOpen;
 
   String get exercise1Heading;
 
   String get exercise1p1;
 
-  String get exercise1p2;
+  /// == Tap exercise
+  String get exercise1DoubleTap;
+
+  String get exercise1Tap;
+
+  String get exercise1Tap_intro;
+
+  String get exercise1Tap_Instruction;
+
+  String get exercise1Tap_BoxText;
+
+  String exercise1Tap_TapGood(int n);
+
+  String get exercise1Tap_TapWrongLongPress;
+
+  String get exercise1Tap_TapWrongDoubleTap;
 
   String get exercise1p3;
 

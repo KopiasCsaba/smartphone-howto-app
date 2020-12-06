@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:provider/provider.dart';
 import 'App/Constants.dart';
 import 'App/Theme.dart';
 import 'App/i10n/AppLocalizationsDelegate.dart';
@@ -24,7 +27,14 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await AppPrefs().init();
-  runApp(MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AppPrefs()),
+      ],
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
