@@ -31,10 +31,8 @@ class VocabularyEn extends Vocabulary {
 
   String get exercise1p1 => "1.1. Swipe";
 
-  String get exercise1DoubleTap => "1.3. Double tap";
-
   /// == Tap exercise
-  String get exercise1Tap => "1.2. Tap";
+  String get exercise1Tap => "1.1. Tap";
 
   String get exercise1Tap_intro => """The simplest gesture is called a tap. This is the same as a click while referring to your computer, but it happens with your finger instead of your mouse.
 
@@ -45,11 +43,43 @@ Therefore a tap is a single, short touch of the display!
 
   String get exercise1Tap_BoxText => "Tap here!";
 
-  String exercise1Tap_TapGood(int n) => "Very good!\nYou have tapped $n times!";
+  String exercise1Tap_good(int n) => "Very good!\nYou have tapped $n times!";
 
   String get exercise1Tap_TapWrongLongPress => "Oh, that was a long press!";
 
   String get exercise1Tap_TapWrongDoubleTap => "Uh, that was a double tap!";
+
+  /// == Double tap exercise
+  String get exercise1DoubleTap => "1.2. Dobule tap";
+
+  String get exercise1DoubleTap_intro => """This one is straightforward also, as its name implies this is two single taps right after each other.""";
+
+  String get exercise1DoubleTap_Instruction => "Double Tap 5 times on the square below!";
+
+  String get exercise1DoubleTap_BoxText => "Double tap here!";
+
+  String exercise1DoubleTap_good(int n) => "Very good!\nYou have double tapped $n times!";
+
+  String get exercise1DoubleTap_TapWrongLongPress => "Oh, that was a long press!";
+
+  String get exercise1DoubleTap_TapWrongSingleTap => "Uh, that was a single tap!";
+
+  /// == Long tap exercise
+  String get exercise1LongPress => "1.3. Long press";
+
+  String get exercise1LongPress_intro => """This one means a single touch of the screen for a more extended period. The touch should be at least a second long! Remember that a single tap was just about the length of an eye's blink, but this one is at least a second long!""";
+
+  String get exercise1LongPress_Instruction => "Long tap 5 times on the square below!";
+
+  String get exercise1LongPress_BoxText => "Long tap here!";
+
+  String exercise1LongPress_good(int n) => "Very good!\nYou have long pressed $n times!";
+
+  String get exercise1LongPress_TapWrongTap => "Oh, that was a single tap!";
+
+  String get exercise1LongPress_TapWrongDoubleTap => "Uh, that was a double tap!";
+
+  ///
 
   String get exercise1p3 => "1.3. Long tap";
 

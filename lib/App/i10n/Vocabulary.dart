@@ -42,7 +42,6 @@ abstract class Vocabulary {
   String get exercise1p1;
 
   /// == Tap exercise
-  String get exercise1DoubleTap;
 
   String get exercise1Tap;
 
@@ -52,13 +51,44 @@ abstract class Vocabulary {
 
   String get exercise1Tap_BoxText;
 
-  String exercise1Tap_TapGood(int n);
+  String exercise1Tap_good(int n);
 
   String get exercise1Tap_TapWrongLongPress;
 
   String get exercise1Tap_TapWrongDoubleTap;
 
-  String get exercise1p3;
+  /// == Double tap exercise
+
+  String get exercise1DoubleTap;
+
+  String get exercise1DoubleTap_intro;
+
+  String get exercise1DoubleTap_Instruction;
+
+  String get exercise1DoubleTap_BoxText;
+
+  String exercise1DoubleTap_good(int n);
+
+  String get exercise1DoubleTap_TapWrongLongPress;
+
+  String get exercise1DoubleTap_TapWrongSingleTap;
+
+  /// == Long tap exercise
+  String get exercise1LongPress;
+
+  String get exercise1LongPress_intro;
+
+  String get exercise1LongPress_Instruction;
+
+  String get exercise1LongPress_BoxText;
+
+  String exercise1LongPress_good(int n);
+
+  String get exercise1LongPress_TapWrongTap;
+
+  String get exercise1LongPress_TapWrongDoubleTap;
+
+  ///
 
   String get exercise1p4;
 

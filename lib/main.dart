@@ -11,9 +11,10 @@ import 'Screens/Exercise/ExerciseScreen.dart';
 import 'Screens/Exercises/ApplicationBarsExerciseScreen.dart';
 import 'Screens/Exercises/ButtonsAndLinksExerciseScreen.dart';
 import 'Screens/Exercises/DialogsExerciseScreen.dart';
+import 'Screens/Exercises/DoubleTapExerciseScreen.dart';
 import 'Screens/Exercises/FeedbackExerciseScreen.dart';
 import 'Screens/Exercises/KeyboardExerciseScreen.dart';
-import 'Screens/Exercises/LongTapExerciseScreen.dart';
+import 'Screens/Exercises/LongPressExerciseScreen.dart';
 import 'Screens/Exercises/NavigationDrawerExerciseScreen.dart';
 import 'Screens/Exercises/ScrollingExerciseScreen.dart';
 import 'Screens/Exercises/SwipeExerciseScreen.dart';
@@ -50,7 +51,8 @@ class MyApp extends StatelessWidget {
         Nav.EXCERCISE: (BuildContext ctx) => ExerciseScreen(),
         Nav.EXC_SWIPE_EXERCISE_SCREEN: (BuildContext ctx) => SwipeExerciseScreen(),
         Nav.EXC_TAP_EXERCISE_SCREEN: (BuildContext ctx) => TapExerciseScreen(),
-        Nav.EXC_LONGTAP_EXERCISE_SCREEN: (BuildContext ctx) => LongTapExerciseScreen(),
+        Nav.EXC_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => LongPressExerciseScreen(),
+        Nav.EXC_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => DoubleTapExerciseScreen(),
         Nav.EXC_ZOOM_EXERCISE_SCREEN: (BuildContext ctx) => ZoomExerciseScreen(),
         Nav.EXC_SCROLLING_EXERCISE_SCREEN: (BuildContext ctx) => ScrollingExerciseScreen(),
         Nav.EXC_NAVIGATIONDRAWER_EXERCISE_SCREEN: (BuildContext ctx) => NavigationDrawerExerciseScreen(),

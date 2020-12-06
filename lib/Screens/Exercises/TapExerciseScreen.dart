@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Exercises/BLExercises.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:provider/provider.dart';
 
@@ -16,7 +15,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_TAP_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_DOUBLE_TAP_EXERCISE_SCREEN));
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -75,7 +74,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
               Text("\n"),
               if (tapCount > 0 && lastError == null)
                 Text(
-                  T(ctx).exercise1Tap_TapGood(tapCount),
+                  T(ctx).exercise1Tap_good(tapCount),
                   textAlign: TextAlign.center,
                   style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
                 ),
