@@ -33,7 +33,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
   }
 
   void onController(PhotoViewControllerValue value) {
-    print("onController ${value}");
+    // print("onController ${value}");
     if (initialScale == null) {
       setState(() {
         initialScale = value.scale;
@@ -46,7 +46,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
     print("degree: $rDegree, dev: $rDev, initialScale: ${initialScale} scale: ${value.scale}");
 
     double sMaxDev = 0.2;
-    double sDev = (initialScale - value.scale).abs();
+    double sDev = (initialScale - (value?.scale ?? initialScale)).abs();
     setState(() {
       currentRotation = (rDev / rFullDev * 100).round();
       currentScale = min(100, sDev / sMaxDev * 100).toInt();
@@ -61,14 +61,14 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
   }
 
   void onScaleState(PhotoViewScaleState scaleState) {
-    print("onScaleState ${scaleState}");
+    // print("onScaleState ${scaleState}");
   }
 
-  @override
   @override
   Widget build(BuildContext ctx) {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_ZOOM_EXERCISE_SCREEN));
     bool isDone = successCount >= 5;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -104,12 +104,11 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                           ),
                           Expanded(
                             flex: 3,
-                            child:
-                                // if (successCount != resetCount)
-                                Column(
+                            child: Column(
                               children: [
                                 if (successCount != resetCount)
                                   RaisedButton(
+                                      color: Colors.lightGreen,
                                       onPressed: () {
                                         controller.reset();
                                         resetCount++;
@@ -137,10 +136,9 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
           ),
           GestureDetector(
             child: SizedBox(
-              height: 300,
+              height: MediaQuery.of(ctx).size.height * 0.4,
               child: Container(
                 margin: const EdgeInsets.symmetric(vertical: 0.0),
-                height: 200.0,
                 child: ClipRect(
                   child: PhotoView(
                     controller: controller,

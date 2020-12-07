@@ -66,46 +66,6 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
     );
   }
 }
-//
-// class MoveableStackItem extends StatefulWidget {
-//   @override
-//   State<StatefulWidget> createState() {
-//     return _MoveableStackItemState();
-//   }
-// }
-//
-// class _MoveableStackItemState extends State<MoveableStackItem> {
-//   double xPosition = 0;
-//   double yPosition = 0;
-//   Color color;
-//
-//   @override
-//   void initState() {
-//     color = Colors.green;
-//     super.initState();
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Positioned(
-//       top: yPosition,
-//       left: xPosition,
-//       child: GestureDetector(
-//         onPanUpdate: (tapInfo) {
-//           setState(() {
-//             xPosition += tapInfo.delta.dx;
-//             yPosition += tapInfo.delta.dy;
-//           });
-//         },
-//         child: Container(
-//           width: 150,
-//           height: 150,
-//           color: color,
-//         ),
-//       ),
-//     );
-//   }
-// }
 
 class DraggableBox extends StatelessWidget {
   final Function onDragEnd;
@@ -115,7 +75,7 @@ class DraggableBox extends StatelessWidget {
   @override
   Widget build(BuildContext ctx) {
     double width = MediaQuery.of(ctx).size.width * 0.8;
-    double height = MediaQuery.of(ctx).size.width * 0.4;
+    double height = MediaQuery.of(ctx).size.height * 0.3;
     Widget child = SizedBox(
       height: height,
       width: width,
