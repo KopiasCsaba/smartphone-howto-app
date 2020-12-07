@@ -101,8 +101,19 @@ Therefore a tap is a single, short touch of the display!
 
   String get exercise1Zoom_reset => "Restart";
 
+  /// == Scrolling exercise
+  String get exercise2Scrolling => "2.1. Scrolling";
+
+  String get exercise2Scrolling_intro => """When the content - like webpages or lists - is taller or wider than the available screen estate, there is no way to show the full content at once.""";
+
+  String get exercise2Scrolling_instruction1 => "Scroll the list below 5 times, horizontally!";
+
+  String get exercise2Scrolling_instruction2 => "Scroll the list below 5 times, vertically!";
+
+  String exercise2Scrolling_good1(int n) => "Very good! You have scrolled $n times!";
+  String exercise2Scrolling_good2(int n) => "Very good! You have scrolled $n times!";
+
   ///
-  String get exercise1p3 => "1.3. Long tap";
 
   String get exercise2Heading => "2. Scrolling";
 

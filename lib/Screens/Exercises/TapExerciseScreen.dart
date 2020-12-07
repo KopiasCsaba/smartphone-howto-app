@@ -38,7 +38,9 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                   child: InkWell(
                     onTap: () {
                       setState(() {
-                        tapCount++;
+                        setState(() {
+                          tapCount++;
+                        });
                         if (isStateDone) {
                           AppPrefs().setExerciseCompleted(Nav.EXE_TAP_EXERCISE_SCREEN);
                         }

@@ -45,7 +45,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: themeData,
-      initialRoute: Nav.EXERCISE,
+      initialRoute: Nav.EXE_SCROLLING_EXERCISE_SCREEN,
       routes: {
         Nav.MAIN: (BuildContext ctx) => WelcomeScreen(),
         Nav.EXERCISE: (BuildContext ctx) => ExerciseScreen(),
@@ -53,8 +53,8 @@ class MyApp extends StatelessWidget {
         Nav.EXE_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => LongPressExerciseScreen(),
         Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => DoubleTapExerciseScreen(),
         Nav.EXE_DRAG_EXERCISE_SCREEN: (BuildContext ctx) => DragExerciseScreen(),
-        Nav.EXE_SCROLLING_EXERCISE_SCREEN: (BuildContext ctx) => ScrollingExerciseScreen(),
         Nav.EXE_ZOOM_EXERCISE_SCREEN: (BuildContext ctx) => ZoomExerciseScreen(),
+        Nav.EXE_SCROLLING_EXERCISE_SCREEN: (BuildContext ctx) => ScrollingExerciseScreen(),
         Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN: (BuildContext ctx) => NavigationDrawerExerciseScreen(),
         Nav.EXE_THEMENU_EXERCISE_SCREEN: (BuildContext ctx) => TheMenuExerciseScreen(),
         Nav.EXE_DIALOGS_EXERCISE_SCREEN: (BuildContext ctx) => DialogsExerciseScreen(),

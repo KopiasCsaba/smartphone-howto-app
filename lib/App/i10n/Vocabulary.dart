@@ -110,6 +110,19 @@ abstract class Vocabulary {
 
   String get exercise1Zoom_reset;
 
+  /// == Scrolling exercise
+
+  String get exercise2Scrolling;
+
+  String get exercise2Scrolling_intro;
+
+  String get exercise2Scrolling_instruction1;
+
+  String get exercise2Scrolling_instruction2;
+
+  String exercise2Scrolling_good1(int n);
+  String exercise2Scrolling_good2(int n);
+
   ///
 
   String get exercise2Heading;

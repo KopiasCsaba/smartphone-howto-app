@@ -43,7 +43,10 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               /// ===
               Text(T(ctx).exercise2Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_SCROLLING_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(
+                title: (v) => v.exerciseOpen,
+                screen: Nav.EXE_SCROLLING_EXERCISE_SCREEN,
+              ),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
