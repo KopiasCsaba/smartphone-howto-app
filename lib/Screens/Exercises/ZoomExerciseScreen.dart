@@ -1,7 +1,10 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
 class ZoomExerciseScreen extends StatefulWidget {
@@ -10,136 +13,149 @@ class ZoomExerciseScreen extends StatefulWidget {
 }
 
 class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
-  int dragCount = 0;
+  int successCount = 0;
+  int resetCount = 0;
+  PhotoViewControllerBase controller;
+  PhotoViewScaleStateController scaleStateController;
+  int currentRotation = 0;
+  int currentScale = 0;
+  double initialScale;
 
   @override
+  void initState() {
+    controller = PhotoViewController()
+      ..scale = 0.5
+      ..outputStateStream.listen(onController);
+
+    scaleStateController = PhotoViewScaleStateController()..outputScaleStateStream.listen(onScaleState);
+
+    super.initState();
+  }
+
+  void onController(PhotoViewControllerValue value) {
+    print("onController ${value}");
+    if (initialScale == null) {
+      setState(() {
+        initialScale = value.scale;
+      });
+    }
+
+    double rDegree = ((value.rotation ?? 0) * 180 / pi) % 360;
+    double rFullDev = 45.0;
+    double rDev = min(rFullDev, rDegree > 360 - rFullDev ? 360 - rDegree : rDegree);
+    print("degree: $rDegree, dev: $rDev, initialScale: ${initialScale} scale: ${value.scale}");
+
+    double sMaxDev = 0.2;
+    double sDev = (initialScale - value.scale).abs();
+    setState(() {
+      currentRotation = (rDev / rFullDev * 100).round();
+      currentScale = min(100, sDev / sMaxDev * 100).toInt();
+    });
+
+    if (currentRotation == 100 && currentScale == 100 && resetCount >= successCount) {
+      successCount++;
+      if (successCount >= 5) {
+        AppPrefs().setExerciseCompleted(Nav.EXC_ZOOM_EXERCISE_SCREEN);
+      }
+    }
+  }
+
+  void onScaleState(PhotoViewScaleState scaleState) {
+    print("onScaleState ${scaleState}");
+  }
+
+  @override
+  @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_DRAG_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_ZOOM_EXERCISE_SCREEN));
+    bool isDone = successCount >= 5;
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          T(ctx).exercise1Drag + T(ctx).exerciseCompletedTitle(isCompleted),
+          T(ctx).exercise1Zoom + T(ctx).exerciseCompletedTitle(isCompleted),
         ),
       ),
-      body: Scrollbar(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              Text(T(ctx).exercise1Drag_intro, style: Theme.of(ctx).textTheme.bodyText1),
-              Text("\n\n"),
-              Text(T(ctx).exercise1Drag_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-              Text("\n"),
-              DraggableBox(() {
-                dragCount++;
-                setState(() {});
-                if (dragCount >= 5) {
-                  AppPrefs().setExerciseCompleted(Nav.EXC_DRAG_EXERCISE_SCREEN);
-                }
-              }),
-              Text("\n"),
-              if (dragCount > 0)
-                Text(
-                  T(ctx).exercise1Drag_good(dragCount),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
+      body: Column(
+        children: [
+          Expanded(
+            child: Scrollbar(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    Text(T(ctx).exercise1Zoom_intro, style: Theme.of(ctx).textTheme.bodyText1),
+                    Text(T(ctx).exercise1Zoom_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                    Text("\n"),
+                    Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),
+                    Text("\n"),
+                    if (successCount > 0)
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 7,
+                            child: Text(
+                              T(ctx).exercise1Zoom_good(successCount),
+                              style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isDone ? Colors.green : Colors.black),
+                            ),
+                          ),
+                          VerticalDivider(
+                            width: 2,
+                          ),
+                          Expanded(
+                            flex: 3,
+                            child:
+                                // if (successCount != resetCount)
+                                Column(
+                              children: [
+                                if (successCount != resetCount)
+                                  RaisedButton(
+                                      onPressed: () {
+                                        controller.reset();
+                                        resetCount++;
+                                      },
+                                      child: Text(T(ctx).exercise1Zoom_reset)),
+                                if (isDone)
+                                  Text(
+                                    "👏👏👏",
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
+                                  ),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    RaisedButton(
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      child: Text(T(ctx).generalBack),
+                    ),
+                  ],
                 ),
-              Divider(
-                height: 3,
-                color: Colors.transparent,
               ),
-              if (dragCount >= 5)
-                Text(
-                  "👏👏👏👏👏👏👏👏👏",
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                ),
-              Text("\n"),
-              RaisedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+            ),
           ),
-        ),
+          GestureDetector(
+            child: SizedBox(
+              height: 300,
+              child: Container(
+                margin: const EdgeInsets.symmetric(vertical: 0.0),
+                height: 200.0,
+                child: ClipRect(
+                  child: PhotoView(
+                    controller: controller,
+                    scaleStateController: scaleStateController,
+                    imageProvider: const AssetImage("assets/zoom.jpg"),
+                    maxScale: PhotoViewComputedScale.covered * 15,
+                    initialScale: PhotoViewComputedScale.contained * 0.8,
+                    enableRotation: true,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
-    );
-  }
-}
-//
-// class MoveableStackItem extends StatefulWidget {
-//   @override
-//   State<StatefulWidget> createState() {
-//     return _MoveableStackItemState();
-//   }
-// }
-//
-// class _MoveableStackItemState extends State<MoveableStackItem> {
-//   double xPosition = 0;
-//   double yPosition = 0;
-//   Color color;
-//
-//   @override
-//   void initState() {
-//     color = Colors.green;
-//     super.initState();
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Positioned(
-//       top: yPosition,
-//       left: xPosition,
-//       child: GestureDetector(
-//         onPanUpdate: (tapInfo) {
-//           setState(() {
-//             xPosition += tapInfo.delta.dx;
-//             yPosition += tapInfo.delta.dy;
-//           });
-//         },
-//         child: Container(
-//           width: 150,
-//           height: 150,
-//           color: color,
-//         ),
-//       ),
-//     );
-//   }
-// }
-
-class DraggableBox extends StatelessWidget {
-  final Function onDragEnd;
-
-  DraggableBox(this.onDragEnd);
-
-  @override
-  Widget build(BuildContext ctx) {
-    double width = MediaQuery.of(ctx).size.width * 0.8;
-    double height = MediaQuery.of(ctx).size.width * 0.4;
-    Widget child = SizedBox(
-      height: height,
-      width: width,
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.lightGreen[400], width: 2),
-          color: Colors.lightGreen,
-          borderRadius: BorderRadius.all(Radius.circular(7)),
-        ),
-        child: Align(
-          alignment: Alignment.center,
-          child: Text(T(ctx).exercise1Drag_BoxText, style: Theme.of(ctx).textTheme.headline4),
-        ),
-      ),
-    );
-
-    Widget child2 = Text("NA");
-    return Draggable<String>(
-      onDragEnd: (_) {
-        onDragEnd();
-      },
-      child: child,
-      feedback: child,
-      childWhenDragging: child,
     );
   }
 }

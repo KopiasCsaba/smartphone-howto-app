@@ -97,9 +97,20 @@ abstract class Vocabulary {
 
   String exercise1Drag_good(int n);
 
-  ///
+  /// == Zoom exercise
+  String get exercise1Zoom;
 
-  String get exercise1p4;
+  String get exercise1Zoom_intro;
+
+  String get exercise1Zoom_Instruction;
+
+  String exercise1Zoom_good(int n);
+
+  String exercise1Zoom_currentValues(int scalePercent, int rotationPercent);
+
+  String get exercise1Zoom_reset;
+
+  ///
 
   String get exercise2Heading;
 
