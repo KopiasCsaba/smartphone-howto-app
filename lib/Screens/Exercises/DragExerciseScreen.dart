@@ -14,7 +14,7 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_DRAG_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_DRAG_EXERCISE_SCREEN));
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -34,7 +34,7 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
                 dragCount++;
                 setState(() {});
                 if (dragCount >= 5) {
-                  AppPrefs().setExerciseCompleted(Nav.EXC_DRAG_EXERCISE_SCREEN);
+                  AppPrefs().setExerciseCompleted(Nav.EXE_DRAG_EXERCISE_SCREEN);
                 }
               }),
               Text("\n"),

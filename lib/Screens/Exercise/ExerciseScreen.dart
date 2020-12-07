@@ -32,66 +32,66 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               /// ===
               Text(T(ctx).exercise1Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(title: (v) => v.exercise1Tap, screen: Nav.EXC_TAP_EXERCISE_SCREEN),
-              Exercise(title: (v) => v.exercise1DoubleTap, screen: Nav.EXC_DOUBLE_TAP_EXERCISE_SCREEN),
-              Exercise(title: (v) => v.exercise1LongPress, screen: Nav.EXC_LONG_PRESS_EXERCISE_SCREEN),
-              Exercise(title: (v) => v.exercise1Drag, screen: Nav.EXC_DRAG_EXERCISE_SCREEN),
-              Exercise(title: (v) => v.exercise1Zoom, screen: Nav.EXC_ZOOM_EXERCISE_SCREEN),
+              Exercise(title: (v) => v.exercise1Tap, screen: Nav.EXE_TAP_EXERCISE_SCREEN),
+              Exercise(title: (v) => v.exercise1DoubleTap, screen: Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN),
+              Exercise(title: (v) => v.exercise1LongPress, screen: Nav.EXE_LONG_PRESS_EXERCISE_SCREEN),
+              Exercise(title: (v) => v.exercise1Drag, screen: Nav.EXE_DRAG_EXERCISE_SCREEN),
+              Exercise(title: (v) => v.exercise1Zoom, screen: Nav.EXE_ZOOM_EXERCISE_SCREEN),
 
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
               Text(T(ctx).exercise2Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXC_SCROLLING_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_SCROLLING_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
               Text(T(ctx).exercise3Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXC_NAVIGATIONDRAWER_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
               Text(T(ctx).exercise4Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXC_THEMENU_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_THEMENU_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
               Text(T(ctx).exercise5Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXC_DIALOGS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_DIALOGS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
               Text(T(ctx).exercise6Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXC_APPLICATIONBARS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
               Text(T(ctx).exercise7Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXC_TABS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_TABS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
               Text(T(ctx).exercise8Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXC_BUTTONSANDLINKS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
               Text(T(ctx).exercise9Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXC_FEEDBACK_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
               Text(T(ctx).exercise10Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXC_KEYBOARD_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_KEYBOARD_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
               Divider(height: 30, color: Colors.transparent),
 
               // /// ===

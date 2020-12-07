@@ -15,7 +15,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_DOUBLE_TAP_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN));
     bool isStateDone = (tapCount >= 5);
     return Scaffold(
       appBar: AppBar(
@@ -40,7 +40,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                       setState(() {
                         tapCount++;
                         if (isStateDone) {
-                          AppPrefs().setExerciseCompleted(Nav.EXC_TAP_EXERCISE_SCREEN);
+                          AppPrefs().setExerciseCompleted(Nav.EXE_TAP_EXERCISE_SCREEN);
                         }
                         lastError = null;
                       });

@@ -15,7 +15,7 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_LONG_PRESS_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_LONG_PRESS_EXERCISE_SCREEN));
     bool isStateDone = (tapCount >= 5);
     return Scaffold(
       appBar: AppBar(
@@ -40,7 +40,7 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
                       setState(() {
                         tapCount++;
                         if (tapCount >= 5) {
-                          AppPrefs().setExerciseCompleted(Nav.EXC_LONG_PRESS_EXERCISE_SCREEN);
+                          AppPrefs().setExerciseCompleted(Nav.EXE_LONG_PRESS_EXERCISE_SCREEN);
                         }
                         lastError = null;
                       });

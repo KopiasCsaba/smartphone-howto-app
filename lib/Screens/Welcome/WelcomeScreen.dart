@@ -16,7 +16,7 @@ class WelcomeScreen extends StatelessWidget {
               Divider(height: 10, color: Colors.transparent),
               Text(T(ctx).welcomeContent, style: Theme.of(ctx).textTheme.headline6),
               Divider(height: 20, color: Colors.transparent),
-              RaisedButton(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXCERCISE), child: Text(T(ctx).exerciseButton)),
+              RaisedButton(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXERCISE), child: Text(T(ctx).exerciseButton)),
               RaisedButton(onPressed: null, child: Text(T(ctx).openCourse)),
             ],
           ),

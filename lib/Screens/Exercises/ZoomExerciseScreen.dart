@@ -55,7 +55,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
     if (currentRotation == 100 && currentScale == 100 && resetCount >= successCount) {
       successCount++;
       if (successCount >= 5) {
-        AppPrefs().setExerciseCompleted(Nav.EXC_ZOOM_EXERCISE_SCREEN);
+        AppPrefs().setExerciseCompleted(Nav.EXE_ZOOM_EXERCISE_SCREEN);
       }
     }
   }
@@ -66,7 +66,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXC_ZOOM_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_ZOOM_EXERCISE_SCREEN));
     bool isDone = successCount >= 5;
 
     return Scaffold(
