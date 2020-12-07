@@ -121,9 +121,21 @@ abstract class Vocabulary {
   String get exercise2Scrolling_instruction2;
 
   String exercise2Scrolling_good1(int n);
+
   String exercise2Scrolling_good2(int n);
 
-  ///
+  /// == Navigation drawer exercise
+  String get exercise3NavDraw;
+
+  String get exercise3NavDraw_intro;
+
+  String get exercise3NavDraw_instruction1;
+
+  String exercise3NavDraw_good1(int n);
+
+  String get exercise4NavDraw_drawerHeader;
+
+  String exercise4NavDraw_drawerItem(int n);
 
   String get exercise2Heading;
 

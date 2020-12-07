@@ -111,7 +111,25 @@ Therefore a tap is a single, short touch of the display!
   String get exercise2Scrolling_instruction2 => "Scroll the list below 5 times, vertically!";
 
   String exercise2Scrolling_good1(int n) => "Very good! You have scrolled $n times!";
+
   String exercise2Scrolling_good2(int n) => "Very good! You have scrolled $n times!";
+
+  /// == Navigation drawer exercise
+  String get exercise3NavDraw => "3.1. Navigational drawer";
+
+  String get exercise3NavDraw_intro => """The purpose of the app drawer is to let you switch between separate top-level parts of an application.
+  
+You can open the drawer by clicking on the three horizontal lines!""";
+
+  String get exercise3NavDraw_instruction1 => "Open the drawer and select an element 5 times!";
+
+  String exercise3NavDraw_good1(int n) => "Very good! You did that $n times!";
+
+  String get exercise4NavDraw_drawerHeader => "Navigational Drawer Header";
+
+  List<String> exercise4NavDraw_drawerItems = ["Home", "Settings", "Profile", "Photos"];
+
+  String exercise4NavDraw_drawerItem(int n) => n < exercise4NavDraw_drawerItems.length ? exercise4NavDraw_drawerItems[n] : "Menu #$n";
 
   ///
 
