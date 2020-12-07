@@ -212,25 +212,27 @@ class _LongListState extends State<LongList> {
 
   @override
   Widget build(BuildContext ctx) {
-    return ListView.builder(
-      controller: _controller,
-      physics: ClampingScrollPhysics(),
-      shrinkWrap: true,
-      scrollDirection: widget.axis,
-      itemCount: 30,
-      itemBuilder: (BuildContext context, int index) => Card(
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: SizedBox(
-              width: widget.width,
-              height: widget.height,
-              child: Center(
-                  child: Text(
-                '# ${index + 1}',
-                style: Theme.of(ctx).textTheme.headline4.copyWith(fontWeight: FontWeight.bold),
-              ))),
+    return Scrollbar(
+      child: ListView.builder(
+        controller: _controller,
+        physics: ClampingScrollPhysics(),
+        shrinkWrap: true,
+        scrollDirection: widget.axis,
+        itemCount: 30,
+        itemBuilder: (BuildContext context, int index) => Card(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: SizedBox(
+                width: widget.width,
+                height: widget.height,
+                child: Center(
+                    child: Text(
+                  '# ${index + 1}',
+                  style: Theme.of(ctx).textTheme.headline4.copyWith(fontWeight: FontWeight.bold),
+                ))),
+          ),
+          color: colors[index % (colors.length - 1)],
         ),
-        color: colors[index % (colors.length - 1)],
       ),
     );
   }
