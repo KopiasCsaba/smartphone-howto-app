@@ -88,7 +88,7 @@ Drawer getDrawer(BuildContext ctx, List<int> disabledElements, Function onElemen
             bool disabled = disabledElements.contains(i);
             elements.add(
               ListTile(
-                title: Text(T(ctx).exercise4NavDraw_drawerItem(i), style: TextStyle(color: disabled ? Colors.grey : Colors.black)),
+                title: Text(T(ctx).exercise3NavDraw_drawerItem(i), style: TextStyle(color: disabled ? Colors.grey : Colors.black)),
                 onTap: disabled ? null : () => onElementSelect(i),
               ),
             );
@@ -98,7 +98,7 @@ Drawer getDrawer(BuildContext ctx, List<int> disabledElements, Function onElemen
             padding: EdgeInsets.zero,
             children: <Widget>[
               DrawerHeader(
-                child: Text(T(ctx).exercise4NavDraw_drawerHeader),
+                child: Text(T(ctx).exercise3NavDraw_drawerHeader),
                 decoration: BoxDecoration(
                   color: Colors.blue,
                 ),

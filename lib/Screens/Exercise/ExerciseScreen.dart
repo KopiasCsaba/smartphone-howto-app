@@ -29,7 +29,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               Text(T(ctx).exerciseContent, style: Theme.of(ctx).textTheme.headline6),
               Divider(height: 20, color: Colors.transparent),
 
-              /// ===
+              /// === GESTURES
               Text(T(ctx).exercise1Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
               Exercise(title: (v) => v.exercise1Tap, screen: Nav.EXE_TAP_EXERCISE_SCREEN),
@@ -40,28 +40,22 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
 
               Divider(height: 30, color: Colors.transparent),
 
-              /// ===
+              /// === SCROLLING
               Text(T(ctx).exercise2Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(
-                title: (v) => v.exerciseOpen,
-                screen: Nav.EXE_SCROLLING_EXERCISE_SCREEN,
-              ),
+              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_SCROLLING_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
-              /// ===
+              /// === NAV DRAWER
               Text(T(ctx).exercise3Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(
-                title: (v) => v.exerciseOpen,
-                screen: Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN,
-              ),
+              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
-              /// ===
+              /// === THE MENU
               Text(T(ctx).exercise4Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_THEMENU_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_THEMENU_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===

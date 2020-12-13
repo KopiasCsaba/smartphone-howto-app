@@ -26,141 +26,76 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
           T(ctx).exercise2Scrolling + T(ctx).exerciseCompletedTitle(isCompleted),
         ),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Text(T(ctx).exercise2Scrolling_intro, style: Theme.of(ctx).textTheme.bodyText1),
-              Text("\n"),
-              Divider(height: 10, color: Colors.transparent),
-              Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-              SizedBox(
-                height: 100.0,
-                child: LongList(
-                  axis: Axis.horizontal,
-                  width: 93,
-                  onScrolled: () {
-                    setState(() => horizScrollCount++);
-                    if (horizScrollCount >= 5 && vertScrollCount >= 5) {
-                      AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
-                    }
-                  },
+      body: Scrollbar(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(T(ctx).exercise2Scrolling_intro, style: Theme.of(ctx).textTheme.bodyText1),
+                Text("\n"),
+                Divider(height: 10, color: Colors.transparent),
+                Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
+                SizedBox(
+                  height: 100.0,
+                  child: LongList(
+                    axis: Axis.horizontal,
+                    width: 93,
+                    onScrolled: () {
+                      setState(() => horizScrollCount++);
+                      if (horizScrollCount >= 5 && vertScrollCount >= 5) {
+                        AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
+                      }
+                    },
+                  ),
                 ),
-              ),
-              if (horizScrollCount > 0)
-                Text(
-                  T(ctx).exercise2Scrolling_good1(horizScrollCount),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isHorizStateDone ? Colors.green : Colors.black),
+                if (horizScrollCount > 0)
+                  Text(
+                    T(ctx).exercise2Scrolling_good1(horizScrollCount),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isHorizStateDone ? Colors.green : Colors.black),
+                  ),
+                Divider(height: 10, color: Colors.transparent),
+                Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
+                SizedBox(
+                  height: 170,
+                  child: LongList(
+                    axis: Axis.vertical,
+                    height: 40,
+                    onScrolled: () {
+                      setState(() => vertScrollCount++);
+                      if (horizScrollCount >= 5 && vertScrollCount >= 5) {
+                        AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
+                      }
+                    },
+                  ),
                 ),
-              Divider(height: 10, color: Colors.transparent),
-              Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-              SizedBox(
-                height: 170,
-                child: LongList(
-                  axis: Axis.vertical,
-                  height: 40,
-                  onScrolled: () {
-                    setState(() => vertScrollCount++);
-                    if (horizScrollCount >= 5 && vertScrollCount >= 5) {
-                      AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
-                    }
-                  },
-                ),
-              ),
-              if (vertScrollCount > 0)
-                Text(
-                  T(ctx).exercise2Scrolling_good2(vertScrollCount),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isVertStateDone ? Colors.green : Colors.black),
-                ),
-              Text("\n"),
-              Divider(height: 3, color: Colors.transparent),
-              if (isHorizStateDone)
-                Text(
-                  "👏👏👏👏👏👏👏👏👏",
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                ),
-              Text("\n"),
-              RaisedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+                if (vertScrollCount > 0)
+                  Text(
+                    T(ctx).exercise2Scrolling_good2(vertScrollCount),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isVertStateDone ? Colors.green : Colors.black),
+                  ),
+                Text("\n"),
+                Divider(height: 3, color: Colors.transparent),
+                if (isHorizStateDone)
+                  Text(
+                    "👏👏👏👏👏👏👏👏👏",
+                    textAlign: TextAlign.center,
+                    style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
+                  ),
+                Text("\n"),
+                RaisedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),
-      // Scrollbar(
-      //   child: Padding(
-      //     padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-      //     child: ListView(
-      //       children: [
-      //         Text(T(ctx).exercise2Scrolling_intro, style: Theme.of(ctx).textTheme.bodyText1),
-      //         Text("\n\n"),
-      //         Text(T(ctx).exercise2Scrolling_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-      //         Text("\n"),
-      //         ListView(
-      //           scrollDirection: Axis.horizontal,
-      //           children: <Widget>[
-      //             Container(
-      //               width: 160.0,
-      //               color: Colors.red,
-      //             ),
-      //             Container(
-      //               width: 160.0,
-      //               color: Colors.blue,
-      //             ),
-      //             Container(
-      //               width: 160.0,
-      //               color: Colors.green,
-      //             ),
-      //             Container(
-      //               width: 160.0,
-      //               color: Colors.yellow,
-      //             ),
-      //             Container(
-      //               width: 160.0,
-      //               color: Colors.orange,
-      //             ),
-      //           ],
-      //         ),
-      //
-      //         Text("\n"),
-      //         if (tapCount > 0 && lastError == null)
-      //           Text(
-      //             T(ctx).exercise2Scrolling_good(tapCount),
-      //             textAlign: TextAlign.center,
-      //             style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-      //           ),
-      //         Divider(
-      //           height: 3,
-      //           color: Colors.transparent,
-      //         ),
-      //         if (lastError != null)
-      //           Text(
-      //             T(ctx).key(lastError),
-      //             textAlign: TextAlign.center,
-      //             style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
-      //           ),
-      //         if (isStateDone)
-      //           Text(
-      //             "👏👏👏👏👏👏👏👏👏",
-      //             textAlign: TextAlign.center,
-      //             style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-      //           ),
-      //         Text("\n"),
-      //         RaisedButton(
-      //           onPressed: () => Navigator.of(ctx).pop(),
-      //           child: Text(T(ctx).generalBack),
-      //         )
-      //       ],
-      //     ),
-      //   ),
-      // ),
     );
   }
 }

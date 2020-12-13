@@ -102,6 +102,8 @@ Therefore a tap is a single, short touch of the display!
   String get exercise1Zoom_reset => "Restart";
 
   /// == Scrolling exercise
+  String get exercise2Heading => "2. Scrolling";
+
   String get exercise2Scrolling => "2.1. Scrolling";
 
   String get exercise2Scrolling_intro => """When the content - like webpages or lists - is taller or wider than the available screen estate, there is no way to show the full content at once.""";
@@ -115,6 +117,8 @@ Therefore a tap is a single, short touch of the display!
   String exercise2Scrolling_good2(int n) => "Very good! You have scrolled $n times!";
 
   /// == Navigation drawer exercise
+  String get exercise3Heading => "3. Navigation drawer";
+
   String get exercise3NavDraw => "3.1. Navigational drawer";
 
   String get exercise3NavDraw_intro => """The purpose of the app drawer is to let you switch between separate top-level parts of an application.
@@ -125,19 +129,32 @@ You can open the drawer by clicking on the three horizontal lines!""";
 
   String exercise3NavDraw_good1(int n) => "Very good! You did that $n times!";
 
-  String get exercise4NavDraw_drawerHeader => "Navigational Drawer Header";
+  String get exercise3NavDraw_drawerHeader => "Navigational Drawer Header";
 
-  List<String> exercise4NavDraw_drawerItems = ["Home", "Settings", "Profile", "Photos"];
+  List<String> exercise3NavDraw_drawerItems = ["Home", "Settings", "Profile", "Photos"];
 
-  String exercise4NavDraw_drawerItem(int n) => n < exercise4NavDraw_drawerItems.length ? exercise4NavDraw_drawerItems[n] : "Menu #$n";
+  String exercise3NavDraw_drawerItem(int n) => n < exercise3NavDraw_drawerItems.length ? exercise3NavDraw_drawerItems[n] : "Menu #$n";
 
-  ///
-
-  String get exercise2Heading => "2. Scrolling";
-
-  String get exercise3Heading => "3. Navigation drawer";
+  /// == The Menu
 
   String get exercise4Heading => "4. The menu ";
+
+  String get exercise4TheMenu => "4.1. The Menu";
+
+  String get exercise4TheMenu_intro => """When you see an icon with three vertical dots, that usually means that you can open an overflow menu right there to do or change something!
+
+Overflow menus let you select from multiple options relating to the app or a part of an application. 
+""";
+
+  String get exercise4TheMenu_instruction1 => "Find all 3 menus, and use them!";
+
+  String exercise4TheMenu_good1(int n) => "Very good! You did that $n times!";
+
+  String get exercise4TheMenu_drawerHeader => "Navigational Drawer Header";
+
+  List<String> exercise4TheMenu_drawerItems = ["Home", "Settings", "Profile", "Photos"];
+
+  String exercise4TheMenu_drawerItem(int n) => n < exercise4TheMenu_drawerItems.length ? exercise4TheMenu_drawerItems[n] : "Menu #$n";
 
   String get exercise5Heading => "5. Dialogs";
 

@@ -133,15 +133,31 @@ abstract class Vocabulary {
 
   String exercise3NavDraw_good1(int n);
 
-  String get exercise4NavDraw_drawerHeader;
+  String get exercise3NavDraw_drawerHeader;
 
-  String exercise4NavDraw_drawerItem(int n);
+  String exercise3NavDraw_drawerItem(int n);
+
+  /// == The Menu
+
+  String get exercise4Heading;
+
+  String get exercise4TheMenu;
+
+  String get exercise4TheMenu_intro;
+
+  String get exercise4TheMenu_instruction1;
+
+  String exercise4TheMenu_good1(int n);
+
+  String get exercise4TheMenu_drawerHeader;
+
+  List<String> exercise4TheMenu_drawerItems;
+
+  String exercise4TheMenu_drawerItem(int n);
 
   String get exercise2Heading;
 
   String get exercise3Heading;
-
-  String get exercise4Heading;
 
   String get exercise5Heading;
 
