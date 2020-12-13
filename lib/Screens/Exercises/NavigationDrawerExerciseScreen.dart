@@ -17,13 +17,16 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
 
   bool isTask1Done() => (task1Count >= 5);
 
+  List<int> disabledElements = [];
+
   @override
   Widget build(BuildContext ctx) {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN));
     return Scaffold(
-      drawer: getDrawer(context, () {
+      drawer: getDrawer(context, disabledElements, (int index) {
         setState(() {
           task1Count++;
+          disabledElements.add(index);
         });
         if (isTask1Done()) {
           AppPrefs().setExerciseCompleted(Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN);
@@ -73,28 +76,36 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
   }
 }
 
-Drawer getDrawer(BuildContext ctx, Function onElementSelect) => Drawer(
+Drawer getDrawer(BuildContext ctx, List<int> disabledElements, Function onElementSelect) => Drawer(
       // Add a ListView to the drawer. This ensures the user can scroll
       // through the options in the drawer if there isn't enough vertical
       // space to fit everything.
-      child: ListView(
-        // Important: Remove any padding from the ListView.
-        padding: EdgeInsets.zero,
-        children: <Widget>[
-          DrawerHeader(
-            child: Text(T(ctx).exercise4NavDraw_drawerHeader),
-            decoration: BoxDecoration(
-              color: Colors.blue,
-            ),
-          ),
-          ListTile(title: Text(T(ctx).exercise4NavDraw_drawerItem(1)), onTap: onElementSelect),
-          ListTile(title: Text(T(ctx).exercise4NavDraw_drawerItem(2)), onTap: onElementSelect),
-          ListTile(title: Text(T(ctx).exercise4NavDraw_drawerItem(3)), onTap: onElementSelect),
-          ListTile(title: Text(T(ctx).exercise4NavDraw_drawerItem(4)), onTap: onElementSelect),
-          ListTile(title: Text(T(ctx).exercise4NavDraw_drawerItem(5)), onTap: onElementSelect),
-          ListTile(title: Text(T(ctx).exercise4NavDraw_drawerItem(6)), onTap: onElementSelect),
-          ListTile(title: Text(T(ctx).exercise4NavDraw_drawerItem(7)), onTap: onElementSelect),
-          ListTile(title: Text(T(ctx).exercise4NavDraw_drawerItem(8)), onTap: onElementSelect),
-        ],
+      child: Builder(
+        builder: (context) {
+          List<Widget> elements = [];
+
+          for (int i = 1; i <= 8; i++) {
+            bool disabled = disabledElements.contains(i);
+            elements.add(
+              ListTile(
+                title: Text(T(ctx).exercise4NavDraw_drawerItem(i), style: TextStyle(color: disabled ? Colors.grey : Colors.black)),
+                onTap: disabled ? null : () => onElementSelect(i),
+              ),
+            );
+          }
+          return ListView(
+            // Important: Remove any padding from the ListView.
+            padding: EdgeInsets.zero,
+            children: <Widget>[
+              DrawerHeader(
+                child: Text(T(ctx).exercise4NavDraw_drawerHeader),
+                decoration: BoxDecoration(
+                  color: Colors.blue,
+                ),
+              ),
+              ...elements
+            ],
+          );
+        },
       ),
     );
