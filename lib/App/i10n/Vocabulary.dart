@@ -149,11 +149,21 @@ abstract class Vocabulary {
 
   String exercise4TheMenu_good1(int n);
 
-  String get exercise4TheMenu_drawerHeader;
+  String get exercise4TheMenu_photoTitle;
 
-  List<String> exercise4TheMenu_drawerItems;
+  String getExercise4TheMenuPhotoCardTitle(int n);
 
-  String exercise4TheMenu_drawerItem(int n);
+  String get exercise4TheMenu_animalsTitle;
+
+  String getExercise4TheMenuAnimalName(int n);
+
+  String getExercise4TheMenu_resultsTitle(int all, int selected);
+
+  List<String> get exercise4TheMenu_appLabels;
+
+  String get exercise4TheMenu_appPopupTitle;
+
+  List<String> get exercise4TheMenu_groupLabels;
 
   String get exercise2Heading;
 

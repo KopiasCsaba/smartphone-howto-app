@@ -26,73 +26,71 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
           T(ctx).exercise2Scrolling + T(ctx).exerciseCompletedTitle(isCompleted),
         ),
       ),
-      body: Scrollbar(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Text(T(ctx).exercise2Scrolling_intro, style: Theme.of(ctx).textTheme.bodyText1),
-                Text("\n"),
-                Divider(height: 10, color: Colors.transparent),
-                Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-                SizedBox(
-                  height: 100.0,
-                  child: LongList(
-                    axis: Axis.horizontal,
-                    width: 93,
-                    onScrolled: () {
-                      setState(() => horizScrollCount++);
-                      if (horizScrollCount >= 5 && vertScrollCount >= 5) {
-                        AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
-                      }
-                    },
-                  ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(T(ctx).exercise2Scrolling_intro, style: Theme.of(ctx).textTheme.bodyText1),
+              Text("\n"),
+              Divider(height: 10, color: Colors.transparent),
+              Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
+              SizedBox(
+                height: 100.0,
+                child: LongList(
+                  axis: Axis.horizontal,
+                  width: 93,
+                  onScrolled: () {
+                    setState(() => horizScrollCount++);
+                    if (horizScrollCount >= 5 && vertScrollCount >= 5) {
+                      AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
+                    }
+                  },
                 ),
-                if (horizScrollCount > 0)
-                  Text(
-                    T(ctx).exercise2Scrolling_good1(horizScrollCount),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isHorizStateDone ? Colors.green : Colors.black),
-                  ),
-                Divider(height: 10, color: Colors.transparent),
-                Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-                SizedBox(
-                  height: 170,
-                  child: LongList(
-                    axis: Axis.vertical,
-                    height: 40,
-                    onScrolled: () {
-                      setState(() => vertScrollCount++);
-                      if (horizScrollCount >= 5 && vertScrollCount >= 5) {
-                        AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
-                      }
-                    },
-                  ),
+              ),
+              if (horizScrollCount > 0)
+                Text(
+                  T(ctx).exercise2Scrolling_good1(horizScrollCount),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isHorizStateDone ? Colors.green : Colors.black),
                 ),
-                if (vertScrollCount > 0)
-                  Text(
-                    T(ctx).exercise2Scrolling_good2(vertScrollCount),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isVertStateDone ? Colors.green : Colors.black),
-                  ),
-                Text("\n"),
-                Divider(height: 3, color: Colors.transparent),
-                if (isHorizStateDone)
-                  Text(
-                    "👏👏👏👏👏👏👏👏👏",
-                    textAlign: TextAlign.center,
-                    style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                  ),
-                Text("\n"),
-                RaisedButton(
-                  onPressed: () => Navigator.of(ctx).pop(),
-                  child: Text(T(ctx).generalBack),
-                )
-              ],
-            ),
+              Divider(height: 10, color: Colors.transparent),
+              Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
+              SizedBox(
+                height: 170,
+                child: LongList(
+                  axis: Axis.vertical,
+                  height: 40,
+                  onScrolled: () {
+                    setState(() => vertScrollCount++);
+                    if (horizScrollCount >= 5 && vertScrollCount >= 5) {
+                      AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
+                    }
+                  },
+                ),
+              ),
+              if (vertScrollCount > 0)
+                Text(
+                  T(ctx).exercise2Scrolling_good2(vertScrollCount),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isVertStateDone ? Colors.green : Colors.black),
+                ),
+              Text("\n"),
+              Divider(height: 3, color: Colors.transparent),
+              if (isHorizStateDone)
+                Text(
+                  "👏👏👏👏👏👏👏👏👏",
+                  textAlign: TextAlign.center,
+                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
+                ),
+              Text("\n"),
+              RaisedButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: Text(T(ctx).generalBack),
+              )
+            ],
           ),
         ),
       ),

@@ -150,11 +150,21 @@ Overflow menus let you select from multiple options relating to the app or a par
 
   String exercise4TheMenu_good1(int n) => "Very good! You did that $n times!";
 
-  String get exercise4TheMenu_drawerHeader => "Navigational Drawer Header";
+  String get exercise4TheMenu_photoTitle => "Seasons";
 
-  List<String> exercise4TheMenu_drawerItems = ["Home", "Settings", "Profile", "Photos"];
+  String getExercise4TheMenuPhotoCardTitle(int n) => ["☀️️ Summer", "❄️️ Winter"][n];
 
-  String exercise4TheMenu_drawerItem(int n) => n < exercise4TheMenu_drawerItems.length ? exercise4TheMenu_drawerItems[n] : "Menu #$n";
+  String get exercise4TheMenu_animalsTitle => "Animals";
+
+  String getExercise4TheMenuAnimalName(int n) => ["🐕 Dog", "🐈 Cat"][n];
+
+  List<String> get exercise4TheMenu_groupLabels => ["Like", "Dislike", "Uncertain", "It depends"];
+
+  List<String> get exercise4TheMenu_appLabels => ["Feeling good", "Feeling awesome", "Feeling marvelous", "Feeling okay"];
+
+  String get exercise4TheMenu_appPopupTitle => "😊 Mood";
+
+  String getExercise4TheMenu_resultsTitle(int all, int selected) => "Results ($all/$selected)";
 
   String get exercise5Heading => "5. Dialogs";
 
