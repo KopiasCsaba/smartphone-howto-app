@@ -204,7 +204,40 @@ abstract class Vocabulary {
 
   String get exercise5_Dialog2OkButtonMessage;
 
+  /// == APP BARS
   String get exercise6Heading;
+
+  String get exercise6AppBars_Title;
+
+  String get exercise6AppBars_Intro;
+
+  String get exercise6AppBars_Instruction;
+
+  String get exercise6AppBars_Step1ButtonTitle;
+
+  String get exercise6AppBars_Step2Heading;
+
+  String get exercise6AppBars_Step2Description;
+
+  String get exercise6AppBars_Step2Back;
+
+  String get exercise6AppBars_Step2Sandwitch;
+
+  String get exercise6AppBars_Step3Heading;
+
+  String get exercise6AppBars_Step3Description;
+
+  String get exercise6AppBars_Step3ButtonTitle;
+
+  String get exercise6AppBars_Step4Heading;
+
+  String get exercise6AppBars_Step4Description;
+
+  String get exercise6AppBars_Step4ButtonTitle1;
+
+  String get exercise6AppBars_Step4ButtonTitle2;
+
+  String get exercise6AppBars_Step4ButtonTitle3;
 
   String get exercise7Heading;
 

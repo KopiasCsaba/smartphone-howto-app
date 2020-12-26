@@ -203,11 +203,49 @@ Many times you can dismiss these by clicking on the darkened area but sometimes 
   """;
 
   String get exercise5_Dialog2OkButton => "OK";
+
   String get exercise5_Dialog2OkButtonMessage => "Close this dialog with clicking outside of it!";
 
   String exercise5_DialogGood(int n) => "You have opened $n dialogs!";
 
   String get exercise6Heading => "6. Application bars";
+
+  String get exercise6AppBars_Title => "<< This is the APP BAR >>";
+
+  String get exercise6AppBars_Intro => "The thick bar on the top of the application is the app bar.";
+
+  String get exercise6AppBars_Instruction => "Execute all of the following options!";
+
+  String get exercise6AppBars_Step1ButtonTitle => "Show me the app bar!";
+
+  String get exercise6AppBars_Step2Heading => "The left side";
+
+  String get exercise6AppBars_Step2Description => """The leftmost side of the app bar could have two functions:
+  1: If it is a back pointing arrow (←), it will navigate back to the previous screen.
+  2: If it is "sandwitch" (☰) then it will open the app drawer! """;
+
+  String get exercise6AppBars_Step2Back => "Show me the  ← version!";
+
+  String get exercise6AppBars_Step2Sandwitch => "Show me the  ☰ version!";
+
+  String get exercise6AppBars_Step3Heading => "Inbetween";
+
+  String get exercise6AppBars_Step3Description => """In the center of the app bar you can see a title. This title is usually
+  the title of the current screen, or even the title of the app.
+  This helps you to always know where you are inside the application.
+  """;
+
+  String get exercise6AppBars_Step3ButtonTitle => "Change the title!";
+
+  String get exercise6AppBars_Step4Heading => "On the right side";
+
+  String get exercise6AppBars_Step4Description => """The right side may be empty. But it may contain icons, or an overflow menu.""";
+
+  String get exercise6AppBars_Step4ButtonTitle1 => "Show me some icons!";
+
+  String get exercise6AppBars_Step4ButtonTitle2 => "Show me an overflow menu!";
+
+  String get exercise6AppBars_Step4ButtonTitle3 => "Show me both!";
 
   String get exercise7Heading => "7. Tabs";
 
