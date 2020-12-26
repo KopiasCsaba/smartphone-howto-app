@@ -115,11 +115,13 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                             child: LinearProgressIndicator(
                           value: currentScale / 100,
                           minHeight: 10,
+                          valueColor: AlwaysStoppedAnimation<Color>(currentScale < 100 ? Colors.orange : Colors.green),
                         )),
                         TableCell(child: VerticalDivider(width: 1)),
                         TableCell(
                             child: LinearProgressIndicator(
                           value: currentRotation / 100,
+                          valueColor: AlwaysStoppedAnimation<Color>(currentRotation < 90 ? Colors.orange : Colors.green),
                           minHeight: 10,
                         )),
                       ]),
