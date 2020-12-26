@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/InfoCard.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
@@ -33,7 +34,7 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Text(T(ctx).exercise2Scrolling_intro, style: Theme.of(ctx).textTheme.bodyText1),
+              InfoCard((Vocabulary v) => v.exercise2Scrolling_intro),
               Text("\n"),
               Divider(height: 10, color: Colors.transparent),
               Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),

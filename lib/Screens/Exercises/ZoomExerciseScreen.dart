@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/InfoCard.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
@@ -84,7 +85,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                 child: ListView(
                   shrinkWrap: true,
                   children: [
-                    Text(T(ctx).exercise1Zoom_intro, style: Theme.of(ctx).textTheme.bodyText1),
+                    InfoCard((Vocabulary v) => v.exercise1Zoom_intro),
                     Text(T(ctx).exercise1Zoom_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
                     Text("\n"),
                     Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),

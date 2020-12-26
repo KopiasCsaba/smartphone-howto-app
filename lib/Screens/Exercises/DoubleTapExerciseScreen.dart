@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/InfoCard.dart';
 import 'package:provider/provider.dart';
 
 class DoubleTapExerciseScreen extends StatefulWidget {
@@ -28,8 +29,8 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
           child: ListView(
             children: [
-              Text(T(ctx).exercise1DoubleTap_intro, style: Theme.of(ctx).textTheme.bodyText1),
-              Text("\n\n"),
+              InfoCard((Vocabulary v) => v.exercise1DoubleTap_intro),
+              Text("\n"),
               Text(T(ctx).exercise1DoubleTap_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
               Text("\n"),
               SizedBox(
