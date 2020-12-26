@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
@@ -14,6 +15,8 @@ class ZoomExerciseScreen extends StatefulWidget {
 }
 
 class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
+  final double DEFAULT_SCALE = 0.1;
+  final double DEFAULT_ROTATION = 45 * pi / 180;
   int successCount = 0;
   int resetCount = 0;
   PhotoViewControllerBase controller;
@@ -25,12 +28,18 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
   @override
   void initState() {
     controller = PhotoViewController()
-      ..scale = 0.5
+      ..rotation = 0.9
+      ..scale = DEFAULT_SCALE
       ..outputStateStream.listen(onController);
-
+    reset();
     scaleStateController = PhotoViewScaleStateController()..outputScaleStateStream.listen(onScaleState);
 
     super.initState();
+  }
+
+  void reset() {
+    controller.rotation = DEFAULT_ROTATION;
+    controller.scale = DEFAULT_SCALE;
   }
 
   void onController(PhotoViewControllerValue value) {
@@ -42,18 +51,17 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
     }
 
     double rDegree = ((value.rotation ?? 0) * 180 / pi) % 360;
-    double rFullDev = 45.0;
-    double rDev = min(rFullDev, rDegree > 360 - rFullDev ? 360 - rDegree : rDegree);
+    double rDev = rDegree > 180 ? 360 - rDegree : rDegree;
     print("degree: $rDegree, dev: $rDev, initialScale: ${initialScale} scale: ${value.scale}");
 
-    double sMaxDev = 0.2;
+    double sMaxDev = 0.15;
     double sDev = (initialScale - (value?.scale ?? initialScale)).abs();
     setState(() {
-      currentRotation = (rDev / rFullDev * 100).round();
+      currentRotation = 100 - (((rDev / 45) * 100).round());
       currentScale = min(100, sDev / sMaxDev * 100).toInt();
     });
 
-    if (currentRotation == 100 && currentScale == 100 && resetCount >= successCount) {
+    if (currentRotation > 90 && currentScale >= 100 && resetCount >= successCount) {
       successCount++;
       if (successCount >= 5) {
         AppPrefs().setExerciseCompleted(Nav.EXE_ZOOM_EXERCISE_SCREEN);
@@ -86,10 +94,37 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                   shrinkWrap: true,
                   children: [
                     InfoCard((Vocabulary v) => v.exercise1Zoom_intro),
+                    HorizontalDivider(height: 10),
                     Text(T(ctx).exercise1Zoom_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-                    Text("\n"),
-                    Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),
-                    Text("\n"),
+                    // Text("\n"),
+                    // Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),
+                    HorizontalDivider(height: 10),
+                    Table(columnWidths: {
+                      0: FlexColumnWidth(10),
+                      1: FlexColumnWidth(1),
+                      2: FlexColumnWidth(10),
+                    }, children: [
+                      TableRow(children: [
+                        TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_scale))),
+                        TableCell(child: VerticalDivider(width: 1)),
+                        TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_rotation))),
+                      ]),
+                      TableRow(children: [
+                        TableCell(
+                            child: LinearProgressIndicator(
+                          value: currentScale / 100,
+                          minHeight: 10,
+                        )),
+                        TableCell(child: VerticalDivider(width: 1)),
+                        TableCell(
+                            child: LinearProgressIndicator(
+                          value: currentRotation / 100,
+                          minHeight: 10,
+                        )),
+                      ]),
+                    ]),
+
+                    HorizontalDivider(height: 10),
                     if (successCount > 0)
                       Row(
                         children: [
@@ -109,12 +144,15 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                               children: [
                                 if (successCount != resetCount)
                                   RaisedButton(
-                                      color: Colors.lightGreen,
-                                      onPressed: () {
-                                        controller.reset();
+                                    color: Colors.lightGreen,
+                                    onPressed: () {
+                                      setState(() {
                                         resetCount++;
-                                      },
-                                      child: Text(T(ctx).exercise1Zoom_reset)),
+                                      });
+                                      reset();
+                                    },
+                                    child: Text(T(ctx).exercise1Zoom_reset),
+                                  ),
                                 if (isDone)
                                   Text(
                                     "👏👏👏",
@@ -146,7 +184,8 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                     scaleStateController: scaleStateController,
                     imageProvider: const AssetImage("assets/zoom.jpg"),
                     maxScale: PhotoViewComputedScale.covered * 15,
-                    initialScale: PhotoViewComputedScale.contained * 0.8,
+                    // initialScale: PhotoViewComputedScale.contained * 0.1,
+                    initialScale: DEFAULT_SCALE,
                     enableRotation: true,
                   ),
                 ),

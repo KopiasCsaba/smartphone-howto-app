@@ -106,7 +106,9 @@ abstract class Vocabulary {
 
   String exercise1Zoom_good(int n);
 
-  String exercise1Zoom_currentValues(int scalePercent, int rotationPercent);
+  String get exercise1Zoom_scale;
+
+  String get exercise1Zoom_rotation;
 
   String get exercise1Zoom_reset;
 
