@@ -64,34 +64,34 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_DIALOGS_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
-              /// ===
+              /// === Application bars
               Text(T(ctx).exercise6Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
-              /// ===
+              /// === TABS
               Text(T(ctx).exercise7Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_TABS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_TABS_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
-              /// ===
+              /// === Buttons and links
               Text(T(ctx).exercise8Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
-              /// ===
+              /// === Feedback indicators
               Text(T(ctx).exercise9Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_FEEDBACK_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
-              /// ===
+              /// === Keyboard
               Text(T(ctx).exercise10Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_KEYBOARD_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_KEYBOARD_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
               // /// ===
