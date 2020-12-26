@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
+import 'package:learn_android/Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class TapExerciseScreen extends StatefulWidget {
@@ -30,9 +32,9 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
           child: ListView(
             children: [
               InfoCard((Vocabulary v) => v.exercise1Tap_intro),
-              Text("\n"),
+              HorizontalDivider(height: 20),
               Text(T(ctx).exercise1Tap_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-              Text("\n"),
+              HorizontalDivider(height: 10),
               SizedBox(
                 height: MediaQuery.of(ctx).size.width * 0.5,
                 child: FractionallySizedBox(
@@ -42,7 +44,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                         setState(() {
                           tapCount++;
                         });
-                        if (isStateDone) {
+                        if (tapCount == 5) {
                           AppPrefs().setExerciseCompleted(Nav.EXE_TAP_EXERCISE_SCREEN);
                         }
                         lastError = null;
@@ -60,8 +62,8 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                     },
                     child: Ink(
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.lightGreen[400], width: 2),
-                        color: Colors.lightGreen,
+                        border: Border.all(color: Colors.teal[400], width: 2),
+                        color: Colors.teal,
                         borderRadius: BorderRadius.all(Radius.circular(7)),
                       ),
                       child: Align(
@@ -75,16 +77,12 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                   // heightFactor: 0.8,
                 ),
               ),
-              Text("\n"),
-              if (tapCount > 0 && lastError == null)
-                Text(
-                  T(ctx).exercise1Tap_good(tapCount),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                ),
-              Divider(
-                height: 3,
-                color: Colors.transparent,
+              HorizontalDivider(height: 10),
+              ResultCard(
+                visible: (tapCount > 0 && lastError == null),
+                success: isStateDone,
+                complete: isStateDone,
+                content: (Vocabulary v) => v.exercise1Tap_good(tapCount),
               ),
               if (lastError != null)
                 Text(
@@ -92,13 +90,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                   textAlign: TextAlign.center,
                   style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
                 ),
-              if (isStateDone)
-                Text(
-                  "👏👏👏👏👏👏👏👏👏",
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                ),
-              Text("\n"),
+              HorizontalDivider(height: 20),
               RaisedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),

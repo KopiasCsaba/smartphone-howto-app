@@ -9,13 +9,20 @@ class InfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext ctx) {
     return Card(
-      color: Colors.blue[100],
+      color: Color.fromRGBO(231, 241, 255, 1),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.all(16.0),
-            child: Text(T(ctx).key(content), style: Theme.of(ctx).textTheme.bodyText1),
+            // child: Text(T(ctx).key(content), style: Theme.of(ctx).textTheme.bodyText1),
+            child: RichText(
+              text: TextSpan(children: [
+                WidgetSpan(child: Icon(Icons.info, size: 20)),
+                TextSpan(text: " "),
+                TextSpan(text: T(ctx).key(content), style: Theme.of(ctx).textTheme.bodyText1),
+              ]),
+            ),
           ),
         ],
       ),

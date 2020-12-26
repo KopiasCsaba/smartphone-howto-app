@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
+import 'package:learn_android/Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class DragExerciseScreen extends StatefulWidget {
@@ -28,9 +30,9 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
           child: ListView(
             children: [
               InfoCard((Vocabulary v) => v.exercise1Drag_intro),
-              Text("\n"),
+              HorizontalDivider(height: 10),
               Text(T(ctx).exercise1Drag_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-              Text("\n"),
+              HorizontalDivider(height: 10),
               DraggableBox(() {
                 dragCount++;
                 setState(() {});
@@ -38,24 +40,14 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
                   AppPrefs().setExerciseCompleted(Nav.EXE_DRAG_EXERCISE_SCREEN);
                 }
               }),
-              Text("\n"),
-              if (dragCount > 0)
-                Text(
-                  T(ctx).exercise1Drag_good(dragCount),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                ),
-              Divider(
-                height: 3,
-                color: Colors.transparent,
+              HorizontalDivider(height: 10),
+              ResultCard(
+                visible: (dragCount > 0),
+                success: isCompleted,
+                complete: isCompleted,
+                content: (Vocabulary v) => v.exercise1Drag_good(dragCount),
               ),
-              if (dragCount >= 5)
-                Text(
-                  "👏👏👏👏👏👏👏👏👏",
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                ),
-              Text("\n"),
+              HorizontalDivider(height: 20),
               RaisedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
@@ -82,8 +74,8 @@ class DraggableBox extends StatelessWidget {
       width: width,
       child: Container(
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.lightGreen[400], width: 2),
-          color: Colors.lightGreen,
+          border: Border.all(color: Colors.teal[400], width: 2),
+          color: Colors.teal,
           borderRadius: BorderRadius.all(Radius.circular(7)),
         ),
         child: Align(

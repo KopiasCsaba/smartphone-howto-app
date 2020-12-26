@@ -34,8 +34,7 @@ class VocabularyEn extends Vocabulary {
 
   String get exercise1Tap_intro => """The simplest gesture is called a tap. This is the same as a click while referring to your computer, but it happens with your finger instead of your mouse.
 
-Therefore a tap is a single, short touch of the display!
-""";
+Therefore a tap is a single, short touch of the display!""";
 
   String get exercise1Tap_Instruction => "Tap 5 times on the square below!";
 
@@ -112,7 +111,11 @@ Therefore a tap is a single, short touch of the display!
 
   String get exercise2Scrolling_instruction1 => "Scroll & tap on the 30th tile 5 times!";
 
-  String get exercise2Scrolling_instruction2 => "Scroll the list below 5 times, vertically!";
+  String get exercise2Scrolling_title1 => "Horziontal scrolling";
+
+  String get exercise2Scrolling_instruction2 => "Scroll & tap on the 30th tile 5 times, but this time scroll vertically!";
+
+  String get exercise2Scrolling_title2 => "Vertical scrolling";
 
   String exercise2Scrolling_good1(int n) => "Very good! You have scrolled $n times!";
 

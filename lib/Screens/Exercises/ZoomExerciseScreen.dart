@@ -6,6 +6,7 @@ import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
+import 'package:learn_android/Components/ResultCard.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
@@ -125,45 +126,26 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                     ]),
 
                     HorizontalDivider(height: 10),
-                    if (successCount > 0)
-                      Row(
-                        children: [
-                          Expanded(
-                            flex: 7,
-                            child: Text(
-                              T(ctx).exercise1Zoom_good(successCount),
-                              style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isDone ? Colors.green : Colors.black),
-                            ),
-                          ),
-                          VerticalDivider(
-                            width: 2,
-                          ),
-                          Expanded(
-                            flex: 3,
-                            child: Column(
-                              children: [
-                                if (successCount != resetCount)
-                                  RaisedButton(
-                                    color: Colors.lightGreen,
-                                    onPressed: () {
-                                      setState(() {
-                                        resetCount++;
-                                      });
-                                      reset();
-                                    },
-                                    child: Text(T(ctx).exercise1Zoom_reset),
-                                  ),
-                                if (isDone)
-                                  Text(
-                                    "👏👏👏",
-                                    textAlign: TextAlign.center,
-                                    style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                                  ),
-                              ],
-                            ),
-                          )
-                        ],
+                    ResultCard(
+                      visible: (successCount > 0),
+                      success: isDone,
+                      complete: isDone,
+                      content: (Vocabulary v) => v.exercise1Zoom_good(successCount),
+                    ),
+
+                    if (successCount != resetCount)
+                      RaisedButton(
+                        color: Colors.lightGreen,
+                        onPressed: () {
+                          setState(() {
+                            resetCount++;
+                          });
+                          reset();
+                        },
+                        child: Text(T(ctx).exercise1Zoom_reset),
                       ),
+
+                    HorizontalDivider(height: 20),
                     RaisedButton(
                       onPressed: () => Navigator.of(ctx).pop(),
                       child: Text(T(ctx).generalBack),

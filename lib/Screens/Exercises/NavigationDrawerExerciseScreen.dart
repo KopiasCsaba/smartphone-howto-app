@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
+import 'package:learn_android/Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class NavigationDrawerExerciseScreen extends StatefulWidget {
@@ -45,26 +47,17 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
           child: ListView(
             children: [
               InfoCard((Vocabulary v) => v.exercise3NavDraw_intro),
-              Text("\n"),
+              HorizontalDivider(height: 10),
               Text(T(ctx).exercise3NavDraw_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-              Text("\n"),
-              if (task1Count > 0)
-                Text(
-                  T(ctx).exercise3NavDraw_good1(task1Count),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isTask1Done() ? Colors.green : Colors.black),
-                ),
-              Divider(
-                height: 3,
-                color: Colors.transparent,
+              HorizontalDivider(height: 10),
+              HorizontalDivider(height: 10),
+              ResultCard(
+                visible: (task1Count > 0),
+                success: isTask1Done(),
+                complete: isTask1Done(),
+                content: (Vocabulary v) => v.exercise3NavDraw_good1(task1Count),
               ),
-              if (isTask1Done())
-                Text(
-                  "👏👏👏👏👏👏👏👏👏",
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                ),
-              Text("\n"),
+              HorizontalDivider(height: 20),
               RaisedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),

@@ -38,7 +38,10 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
             children: <Widget>[
               InfoCard((Vocabulary v) => v.exercise2Scrolling_intro),
               HorizontalDivider(height: 10),
+              Text(T(ctx).exercise2Scrolling_title1, style: Theme.of(ctx).textTheme.headline4),
+              HorizontalDivider(height: 10),
               Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
+              HorizontalDivider(height: 10),
               SizedBox(
                 height: 100.0,
                 child: LongList(
@@ -60,10 +63,13 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
               ResultCard(
                 visible: horizScrollCount > 0,
                 success: isHorizStateDone,
+                complete: isVertStateDone && isHorizStateDone,
                 content: (Vocabulary v) => v.exercise2Scrolling_good1(horizScrollCount),
               ),
               HorizontalDivider(height: 30),
-              Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
+              Text(T(ctx).exercise2Scrolling_title2, style: Theme.of(ctx).textTheme.headline4),
+              HorizontalDivider(height: 10),
+              Text(T(ctx).exercise2Scrolling_instruction2, style: Theme.of(ctx).textTheme.bodyText1),
               SizedBox(
                 height: 170,
                 child: LongList(
@@ -79,15 +85,10 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
               ResultCard(
                 visible: vertScrollCount > 0,
                 success: isVertStateDone,
+                complete: isVertStateDone && isHorizStateDone,
                 content: (Vocabulary v) => v.exercise2Scrolling_good2(vertScrollCount),
               ),
-              if (isHorizStateDone && isVertStateDone)
-                Text(
-                  "👏👏👏👏👏👏👏👏👏",
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                ),
-              Text("\n"),
+              HorizontalDivider(height: 20),
               RaisedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
@@ -114,7 +115,7 @@ class LongList extends StatefulWidget {
 }
 
 class _LongListState extends State<LongList> {
-  final List<Color> colors = [Colors.red, Colors.teal, Colors.purpleAccent, Colors.orange, Colors.purple, Colors.amber, Colors.blueAccent];
+  final List<Color> colors = [Colors.grey[400], Colors.grey[200], Colors.grey[500], Colors.grey[300], Colors.grey[600]];
   ScrollController _controller;
 
   bool lastAtBeginning = true;

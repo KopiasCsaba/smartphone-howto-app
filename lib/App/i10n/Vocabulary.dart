@@ -120,7 +120,11 @@ abstract class Vocabulary {
 
   String get exercise2Scrolling_instruction1;
 
+  String get exercise2Scrolling_title1;
+
   String get exercise2Scrolling_instruction2;
+
+  String get exercise2Scrolling_title2;
 
   String exercise2Scrolling_good1(int n);
 
