@@ -11,6 +11,7 @@ abstract class Vocabulary {
 
   /// General
   String get generalBack;
+  String get generalCompleted;
 
   /// Welcome screen
 

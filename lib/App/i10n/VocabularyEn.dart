@@ -2,6 +2,7 @@ import 'Vocabulary.dart';
 
 class VocabularyEn extends Vocabulary {
   String get generalBack => "Back";
+  String get generalCompleted => "Completed";
 
   /// Welcome screen
   String get welcomeTitle => "Learn Android";
@@ -151,7 +152,7 @@ You can open the drawer by clicking on the three horizontal lines!""";
 Overflow menus let you select from multiple options relating to the app or a part of an application. 
 """;
 
-  String get exercise4TheMenu_instruction1 => "Find all 3 menus, and use them!";
+  String get exercise4TheMenu_instruction1 => "Find all 5 menus, and use them!";
 
   String exercise4TheMenu_good1(int n) => "Very good! You did that $n times!";
 

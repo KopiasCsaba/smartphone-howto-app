@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
+import 'package:learn_android/Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class TheMenuExerciseScreen extends StatefulWidget {
@@ -71,15 +73,15 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
           child: ListView(
             children: [
               InfoCard((Vocabulary v) => v.exercise4TheMenu_intro),
-              Text("\n"),
+              HorizontalDivider(height: 10),
               Text(T(ctx).exercise4TheMenu_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-              Text("\n"),
+              HorizontalDivider(height: 10),
               Text(T(ctx).exercise4TheMenu_photoTitle, style: Theme.of(ctx).textTheme.headline4),
               SizedBox(height: 200, child: SeasonList(onSelect: this.selectElement)),
-              Text("\n"),
+              HorizontalDivider(height: 10),
               Text(T(ctx).exercise4TheMenu_animalsTitle, style: Theme.of(ctx).textTheme.headline4),
               AnimalList(onSelect: this.selectElement),
-              Text("\n"),
+              HorizontalDivider(height: 10),
               Text(T(ctx).getExercise4TheMenu_resultsTitle(selections.entries.length, selected), style: Theme.of(ctx).textTheme.headline4),
               ListView(
                 physics: NeverScrollableScrollPhysics(),
@@ -95,13 +97,13 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
                         ))
                     .toList(),
               ),
-              if (taskDone)
-                Text(
-                  "👏👏👏👏👏👏👏👏👏",
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isCompleted ? Colors.green : Colors.black),
-                ),
-              Text("\n"),
+              ResultCard(
+                visible: taskDone,
+                success: taskDone,
+                complete: taskDone,
+                content: (Vocabulary v) => v.generalCompleted,
+              ),
+              HorizontalDivider(height: 20),
               RaisedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
