@@ -11,6 +11,7 @@ abstract class Vocabulary {
 
   /// General
   String get generalBack;
+
   String get generalCompleted;
 
   /// Welcome screen
@@ -176,7 +177,32 @@ abstract class Vocabulary {
 
   String get exercise3Heading;
 
+  /// == The Dialogs
   String get exercise5Heading;
+
+  String get exercise5Intro;
+
+  String get exercise5_Instruction;
+
+  String exercise5_DialogOpener(int n);
+
+  String get exercise5_Dialog1Title;
+
+  String get exercise5_Dialog1Content;
+
+  String get exercise5_Dialog1OkButton;
+
+  String get exercise5_Dialog1OkCancel;
+
+  String get exercise5_Dialog2Title;
+
+  String get exercise5_Dialog2Content;
+
+  String get exercise5_Dialog2OkButton;
+
+  String exercise5_DialogGood(int n);
+
+  String get exercise5_Dialog2OkButtonMessage;
 
   String get exercise6Heading;
 

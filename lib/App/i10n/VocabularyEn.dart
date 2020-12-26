@@ -2,6 +2,7 @@ import 'Vocabulary.dart';
 
 class VocabularyEn extends Vocabulary {
   String get generalBack => "Back";
+
   String get generalCompleted => "Completed";
 
   /// Welcome screen
@@ -173,6 +174,38 @@ Overflow menus let you select from multiple options relating to the app or a par
   String getExercise4TheMenu_resultsTitle(int all, int selected) => "Results ($all/$selected)";
 
   String get exercise5Heading => "5. Dialogs";
+
+  String get exercise5Intro => """A dialog is a window that appears in front of an app’s content to provide important information or require you to do something.
+
+When a dialog opens, it blocks the interaction with everything else in the app, therefore interrupting the usage of the app.
+
+Many times you can dismiss these by clicking on the darkened area but sometimes you are required to press one of the options provided to you.
+""";
+
+  String get exercise5_Instruction => "Open the following dialogs, and read them!";
+
+  String exercise5_DialogOpener(int n) => "Open dialog #$n";
+
+  String get exercise5_Dialog1Title => "Basic dialog";
+
+  String get exercise5_Dialog1Content => "This is now above everything, you should do something with it. In this case, you can press two buttons, to get out of here, feel free to do that!";
+
+  String get exercise5_Dialog1OkButton => "OK";
+
+  String get exercise5_Dialog1OkCancel => "CANCEL";
+
+  String get exercise5_Dialog2Title => "Information dialog";
+
+  String get exercise5_Dialog2Content => """This dialog has one button, but try to close it without pushing that button! 
+  Do you see the darkened area around this dialog?
+  
+  Tap on it to close this dialog!
+  """;
+
+  String get exercise5_Dialog2OkButton => "OK";
+  String get exercise5_Dialog2OkButtonMessage => "Close this dialog with clicking outside of it!";
+
+  String exercise5_DialogGood(int n) => "You have opened $n dialogs!";
 
   String get exercise6Heading => "6. Application bars";
 

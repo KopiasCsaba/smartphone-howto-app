@@ -58,10 +58,10 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_THEMENU_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
-              /// ===
+              /// === DIALOGS
               Text(T(ctx).exercise5Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXE_DIALOGS_EXERCISE_SCREEN), title: (v) => v.exerciseOpen),
+              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_DIALOGS_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
               /// ===
