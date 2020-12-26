@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
+import 'package:learn_android/Components/ResultCard.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
@@ -35,52 +37,51 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               InfoCard((Vocabulary v) => v.exercise2Scrolling_intro),
-              Text("\n"),
-              Divider(height: 10, color: Colors.transparent),
+              HorizontalDivider(height: 10),
               Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
               SizedBox(
                 height: 100.0,
                 child: LongList(
-                  axis: Axis.horizontal,
-                  width: 93,
-                  onScrolled: () {
-                    setState(() => horizScrollCount++);
-                    if (horizScrollCount >= 5 && vertScrollCount >= 5) {
-                      AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
-                    }
-                  },
-                ),
+                    axis: Axis.horizontal,
+                    width: 93,
+                    // onScrolled: () {
+                    //   setState(() => horizScrollCount++);
+                    //   if (horizScrollCount >= 5 && vertScrollCount >= 5) {
+                    //     AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
+                    //   }
+                    // },
+                    onLastTileTap: () {
+                      setState(() => horizScrollCount++);
+                      if (horizScrollCount >= 5 && vertScrollCount >= 5) {
+                        AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
+                      }
+                    }),
               ),
-              if (horizScrollCount > 0)
-                Text(
-                  T(ctx).exercise2Scrolling_good1(horizScrollCount),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isHorizStateDone ? Colors.green : Colors.black),
-                ),
-              Divider(height: 10, color: Colors.transparent),
+              ResultCard(
+                visible: horizScrollCount > 0,
+                success: isHorizStateDone,
+                content: (Vocabulary v) => v.exercise2Scrolling_good1(horizScrollCount),
+              ),
+              HorizontalDivider(height: 30),
               Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
               SizedBox(
                 height: 170,
                 child: LongList(
-                  axis: Axis.vertical,
-                  height: 40,
-                  onScrolled: () {
-                    setState(() => vertScrollCount++);
-                    if (horizScrollCount >= 5 && vertScrollCount >= 5) {
-                      AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
-                    }
-                  },
-                ),
+                    axis: Axis.vertical,
+                    height: 40,
+                    onLastTileTap: () {
+                      setState(() => vertScrollCount++);
+                      if (horizScrollCount >= 5 && vertScrollCount >= 5) {
+                        AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
+                      }
+                    }),
               ),
-              if (vertScrollCount > 0)
-                Text(
-                  T(ctx).exercise2Scrolling_good2(vertScrollCount),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: isVertStateDone ? Colors.green : Colors.black),
-                ),
-              Text("\n"),
-              Divider(height: 3, color: Colors.transparent),
-              if (isHorizStateDone)
+              ResultCard(
+                visible: vertScrollCount > 0,
+                success: isVertStateDone,
+                content: (Vocabulary v) => v.exercise2Scrolling_good2(vertScrollCount),
+              ),
+              if (isHorizStateDone && isVertStateDone)
                 Text(
                   "👏👏👏👏👏👏👏👏👏",
                   textAlign: TextAlign.center,
@@ -104,8 +105,9 @@ class LongList extends StatefulWidget {
   final double width;
   final double height;
   final Function onScrolled;
+  final Function onLastTileTap;
 
-  LongList({Key key, this.axis, this.width, this.height, this.onScrolled}) : super(key: key);
+  LongList({Key key, this.axis, this.width, this.height, this.onScrolled, this.onLastTileTap}) : super(key: key);
 
   @override
   _LongListState createState() => _LongListState();
@@ -131,7 +133,7 @@ class _LongListState extends State<LongList> {
         setState(() {
           lastAtBeginning = false;
         });
-        widget.onScrolled();
+        if (widget.onScrolled != null) widget.onScrolled();
       }
     }
     if (_controller.offset <= _controller.position.minScrollExtent && !_controller.position.outOfRange) {
@@ -139,9 +141,14 @@ class _LongListState extends State<LongList> {
         setState(() {
           lastAtBeginning = true;
         });
-        widget.onScrolled();
+        if (widget.onScrolled != null) widget.onScrolled();
       }
     }
+  }
+
+  void onLastTileTap() {
+    _controller.animateTo(0, duration: Duration(milliseconds: 500), curve: Curves.ease);
+    if (widget.onLastTileTap != null) widget.onLastTileTap();
   }
 
   @override
@@ -153,19 +160,22 @@ class _LongListState extends State<LongList> {
         shrinkWrap: true,
         scrollDirection: widget.axis,
         itemCount: 30,
-        itemBuilder: (BuildContext context, int index) => Card(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: SizedBox(
-                width: widget.width,
-                height: widget.height,
-                child: Center(
-                    child: Text(
-                  '# ${index + 1}',
-                  style: Theme.of(ctx).textTheme.headline4.copyWith(fontWeight: FontWeight.bold),
-                ))),
+        itemBuilder: (BuildContext context, int index) => GestureDetector(
+          onTap: index == 29 ? () => onLastTileTap() : null,
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: SizedBox(
+                  width: widget.width,
+                  height: widget.height,
+                  child: Center(
+                      child: Text(
+                    '# ${index + 1}',
+                    style: Theme.of(ctx).textTheme.headline4.copyWith(fontWeight: FontWeight.bold),
+                  ))),
+            ),
+            color: colors[index % (colors.length - 1)],
           ),
-          color: colors[index % (colors.length - 1)],
         ),
       ),
     );

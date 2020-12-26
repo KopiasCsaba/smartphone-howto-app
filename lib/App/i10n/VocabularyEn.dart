@@ -110,7 +110,7 @@ Therefore a tap is a single, short touch of the display!
 
   String get exercise2Scrolling_intro => """When the content - like webpages or lists - is taller or wider than the available screen estate, there is no way to show the full content at once.""";
 
-  String get exercise2Scrolling_instruction1 => "Scroll the list below 5 times, horizontally!";
+  String get exercise2Scrolling_instruction1 => "Scroll & tap on the 30th tile 5 times!";
 
   String get exercise2Scrolling_instruction2 => "Scroll the list below 5 times, vertically!";
 
