@@ -207,7 +207,8 @@ abstract class Vocabulary {
   /// == APP BARS
   String get exercise6Heading;
 
-  String get exercise6AppBars_Title;
+  List<String> get exercise6AppBars_Title;
+  List<String> get exercise6AppBars_OverflowMenuOptions;
 
   String get exercise6AppBars_Intro;
 
@@ -220,6 +221,8 @@ abstract class Vocabulary {
   String get exercise6AppBars_Step2Description;
 
   String get exercise6AppBars_Step2Back;
+
+  String get exercise6AppBars_Step2BackSnackbar;
 
   String get exercise6AppBars_Step2Sandwitch;
 

@@ -210,7 +210,9 @@ Many times you can dismiss these by clicking on the darkened area but sometimes 
 
   String get exercise6Heading => "6. Application bars";
 
-  String get exercise6AppBars_Title => "<< This is the APP BAR >>";
+  List<String> get exercise6AppBars_Title => ["<< This is the APP BAR >>", ">>>> This is the APP BAR <<<<", "This is awesome!"];
+
+  List<String> get exercise6AppBars_OverflowMenuOptions => ["Like", "About", "Share"];
 
   String get exercise6AppBars_Intro => "The thick bar on the top of the application is the app bar.";
 
@@ -221,12 +223,17 @@ Many times you can dismiss these by clicking on the darkened area but sometimes 
   String get exercise6AppBars_Step2Heading => "The left side";
 
   String get exercise6AppBars_Step2Description => """The leftmost side of the app bar could have two functions:
-  1: If it is a back pointing arrow (←), it will navigate back to the previous screen.
-  2: If it is "sandwitch" (☰) then it will open the app drawer! """;
+  1: If it is a back pointing arrow (<-), it will navigate back to the previous screen.
+  2: If it is "sandwitch" (☰) then it will open the app drawer!
+  
+  Press the following buttons, and tap on the left side of the app bar in both cases!
+   """;
 
-  String get exercise6AppBars_Step2Back => "Show me the  ← version!";
+  String get exercise6AppBars_Step2Back => "Show me the \"Navigate back\" (<-) version!";
 
-  String get exercise6AppBars_Step2Sandwitch => "Show me the  ☰ version!";
+  String get exercise6AppBars_Step2BackSnackbar => "If this wouldn't be a demo, the previous page would have popped back!";
+
+  String get exercise6AppBars_Step2Sandwitch => "Show me the \"App drawer\" (☰) version!";
 
   String get exercise6AppBars_Step3Heading => "Inbetween";
 
@@ -239,7 +246,9 @@ Many times you can dismiss these by clicking on the darkened area but sometimes 
 
   String get exercise6AppBars_Step4Heading => "On the right side";
 
-  String get exercise6AppBars_Step4Description => """The right side may be empty. But it may contain icons, or an overflow menu.""";
+  String get exercise6AppBars_Step4Description => """The right side may be empty. But it may contain icons, or an overflow menu.
+  
+  Press the following buttons, and tap on the right side icons and menus! (No real action is going to be executed)""";
 
   String get exercise6AppBars_Step4ButtonTitle1 => "Show me some icons!";
 
