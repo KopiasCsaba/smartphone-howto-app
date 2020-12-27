@@ -9,6 +9,8 @@ abstract class Vocabulary {
     return k(this);
   }
 
+  String get generalLanguageShort;
+
   /// General
   String get generalBack;
 
@@ -208,6 +210,7 @@ abstract class Vocabulary {
   String get exercise6Heading;
 
   List<String> get exercise6AppBars_Title;
+
   List<String> get exercise6AppBars_OverflowMenuOptions;
 
   String get exercise6AppBars_Intro;
@@ -242,7 +245,24 @@ abstract class Vocabulary {
 
   String get exercise6AppBars_Step4ButtonTitle3;
 
+  /// == TABS
   String get exercise7Heading;
+
+  String exercise7Tabs_intro(bool bottom);
+
+  String exercise7Tabs_Instruction1(bool bottom);
+
+  String get exercise7Tabs_Intro2;
+
+  String get exercise7Tabs_Instruction2;
+
+  String get exercise7Tabs_Intro3;
+
+  String get exercise7Tabs_Instruction3;
+
+  String get exercise7Tabs_intro4;
+
+  String exercise7Tabs_DialogGood(int n, bool stateDone);
 
   String get exercise8Heading;
 

@@ -20,7 +20,7 @@ class InfoCard extends StatelessWidget {
               text: TextSpan(children: [
                 WidgetSpan(child: Icon(Icons.info, size: 20)),
                 TextSpan(text: " "),
-                TextSpan(text: T(ctx).key(content), style: Theme.of(ctx).textTheme.bodyText1),
+                TextSpan(text: T(ctx).key(content).trim(), style: Theme.of(ctx).textTheme.bodyText1),
               ]),
             ),
           ),

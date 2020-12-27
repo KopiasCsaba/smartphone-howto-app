@@ -1,6 +1,8 @@
 import 'Vocabulary.dart';
 
 class VocabularyEn extends Vocabulary {
+  String get generalLanguageShort => "en";
+
   String get generalBack => "Back";
 
   String get generalCompleted => "Completed";
@@ -256,7 +258,29 @@ Many times you can dismiss these by clicking on the darkened area but sometimes 
 
   String get exercise6AppBars_Step4ButtonTitle3 => "Show me both!";
 
+  /// === TABS
   String get exercise7Heading => "7. Tabs";
+
+  String exercise7Tabs_intro(bool bottom) => """What you see now on the ${bottom ? "bottom" : "top"} is a classic navigation element that is called tabs.
+
+This element is similar to the real paper based posting tray. There are multiple pages marked with their own label.
+
+It works very easily, just tap on any of the titles ${bottom ? "at the bottom" : "at the top"} and the corresponding view will appear!
+""";
+
+  String exercise7Tabs_Instruction1(bool bottom) => "Click through all the tabs ${bottom ? "below" : "above"} and read the instructions in them to complete this exercise!";
+
+  String get exercise7Tabs_Intro2 => "Now, the tab bar can be under or above the content that is changing.";
+
+  String get exercise7Tabs_Instruction2 => "Change tab bar position";
+
+  String get exercise7Tabs_Intro3 => "You can switch between tabs by swiping to the left or right!";
+
+  String get exercise7Tabs_Instruction3 => "Swipe left or right here, or anywhere inside this view!";
+
+  String get exercise7Tabs_intro4 => """ Very good! """;
+
+  String exercise7Tabs_DialogGood(int n, bool stateDone) => "You have visited ${stateDone ? "all " : ""}$n tabs!";
 
   String get exercise8Heading => "8. Buttons and links";
 
