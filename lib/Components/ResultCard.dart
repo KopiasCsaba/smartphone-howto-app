@@ -23,6 +23,7 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
       vsync: this,
     );
     _controller.addStatusListener((status) {
+      print(status);
       if (status == AnimationStatus.completed) {
         _controller.reverse();
       } else if (status == AnimationStatus.dismissed) {
@@ -36,6 +37,10 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  bool isCompleted() {
+    return widget.success && widget.complete;
   }
 
   @override
@@ -54,10 +59,10 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
       return Container();
     }
     return Card(
-      color: widget.success ? Colors.lightGreen[300] : Colors.blue[50],
+      color: isCompleted() ? Colors.lightGreen[300] : Colors.blue[50],
       clipBehavior: Clip.antiAlias,
       child: ListTile(
-        trailing: !widget.complete
+        trailing: !isCompleted()
             ? null
             : RotationTransition(
                 turns: Tween(begin: 0.9, end: 1.1).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOutCubic)),
@@ -71,23 +76,6 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
           textAlign: TextAlign.center,
         ),
       ),
-      // child: Column(
-      //   children: [
-      //     Row(
-      //       children: [
-      //         Icon(Icons.build),
-      //         Padding(
-      //           padding: const EdgeInsets.all(8.0),
-      //           child: Text(
-      //             T(ctx).key(content),
-      //             style: Theme.of(ctx).textTheme.bodyText1,
-      //             textAlign: TextAlign.center,
-      //           ),
-      //         ),
-      //       ],
-      //     )
-      //   ],
-      // ),
     );
   }
 }

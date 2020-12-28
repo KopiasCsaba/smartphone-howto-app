@@ -45,7 +45,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: themeData,
-      initialRoute: Nav.EXE_TABS_EXERCISE_SCREEN,
+      initialRoute: Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN,
       routes: {
         Nav.MAIN: (BuildContext ctx) => WelcomeScreen(),
         Nav.EXERCISE: (BuildContext ctx) => ExerciseScreen(),

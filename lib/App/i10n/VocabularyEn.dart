@@ -282,7 +282,38 @@ It works very easily, just tap on any of the titles ${bottom ? "at the bottom" :
 
   String exercise7Tabs_DialogGood(int n, bool stateDone) => "You have visited ${stateDone ? "all " : ""}$n tabs!";
 
+  /// == BUTTONS
+
   String get exercise8Heading => "8. Buttons and links";
+
+  String get exercise8Tap_intro => """Buttons are part of almost everything that is digital. You can press them to execute some action, like switching to a different part of an app, sending in some comments and so on.
+
+You probably already met them, but still, let's spend some time on understanding how they can look like.
+
+""";
+
+  String get exercise8Tap_Instruction => "Read the description of every button that you will see below, and press every one of them!";
+
+  String get exercise8Tap_Intro2 => """Buttons can have a wide range of designs, but there is three main outlook that they might have.
+  
+The reason for all this is the question of emphasis. The design of a button reveals how important the executed function is.
+  """;
+
+  String get exercise8Tap_Step2Contained => "Contained button";
+
+  String get exercise8Tap_Step2Outlined => "Outlined button";
+
+  String get exercise8Tap_Step2Text => "Text button";
+
+  String get exercise8Tap_Intro3 => "Buttons can be disabled, this means, that for some reason you can not press the button.";
+
+  String get exercise8Tap_Step3Contained => "Contained disabled button";
+
+  String get exercise8Tap_Step3Outlined => "Outlined disabled button";
+
+  String get exercise8Tap_Step3Text => "Text disabled button";
+
+  String exercise8Tap_DialogGood(int n, bool stateDone) => "You have pushed ${stateDone ? "all " : ""}$n buttons!";
 
   String get exercise9Heading => "9. Feedback indicators";
 

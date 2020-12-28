@@ -264,7 +264,29 @@ abstract class Vocabulary {
 
   String exercise7Tabs_DialogGood(int n, bool stateDone);
 
+  /// == BUTTONS
   String get exercise8Heading;
+
+  String get exercise8Tap_intro;
+
+  String get exercise8Tap_Instruction;
+
+  String get exercise8Tap_Intro2;
+
+  String get exercise8Tap_Step2Contained;
+
+  String get exercise8Tap_Step2Outlined;
+
+  String get exercise8Tap_Step2Text;
+
+  String get exercise8Tap_Intro3;
+
+  String get exercise8Tap_Step3Contained;
+
+  String get exercise8Tap_Step3Outlined;
+
+  String get exercise8Tap_Step3Text;
+  String exercise8Tap_DialogGood(int n, bool stateDone);
 
   String get exercise9Heading;
 
