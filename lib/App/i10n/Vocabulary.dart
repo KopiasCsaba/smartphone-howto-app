@@ -334,6 +334,24 @@ abstract class Vocabulary {
   String get exercise9Feedback_Step4Sn2Btn;
 
   String get exercise10Heading;
+
+  String get exercise10Heading1;
+
+  String get exercise10p1_Intro;
+
+  String get exercise10p1_Instruction;
+
+  String get exercise10p1_FieldName;
+
+  String get exercise10p1_FieldPlaceholder;
+
+  String exercise10p1_Good(int n);
+
+  String get exercise10Heading2;
+
+  String get exercise10Heading3;
+
+  String get exercise10Heading4;
 }
 
 Vocabulary T(BuildContext ctx) {

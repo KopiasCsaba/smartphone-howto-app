@@ -12,7 +12,10 @@ class Nav {
   static const String EXE_DIALOGS_EXERCISE_SCREEN = "/exc/DialogsExerciseScreen";
   static const String EXE_FEEDBACK_EXERCISE_SCREEN = "/exc/FeedbackExerciseScreen";
   static const String EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS = "/exc/FeedbackExerciseScreen/demo";
-  static const String EXE_KEYBOARD_EXERCISE_SCREEN = "/exc/KeyboardExerciseScreen";
+  static const String EXE_KEYBOARD_EXERCISE_SCREEN_1 = "/exc/KeyboardExerciseScreen.1";
+  static const String EXE_KEYBOARD_EXERCISE_SCREEN_2 = "/exc/KeyboardExerciseScreen.2";
+  static const String EXE_KEYBOARD_EXERCISE_SCREEN_3 = "/exc/KeyboardExerciseScreen.3";
+  static const String EXE_KEYBOARD_EXERCISE_SCREEN_4 = "/exc/KeyboardExerciseScreen.4";
   static const String EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN = "/exc/NavigationDrawerExerciseScreen";
   static const String EXE_TABS_EXERCISE_SCREEN = "/exc/TabsExerciseScreen";
   static const String EXE_THEMENU_EXERCISE_SCREEN = "/exc/TheMenuExerciseScreen";

@@ -91,7 +91,14 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               /// === Keyboard
               Text(T(ctx).exercise10Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
-              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_KEYBOARD_EXERCISE_SCREEN),
+              // Open
+              Exercise(title: (v) => v.exercise10Heading1, screen: Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1),
+              // Basic typing
+              Exercise(title: (v) => v.exercise10Heading2, screen: Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2),
+              // Delete, Capital letters, enter
+              Exercise(title: (v) => v.exercise10Heading3, screen: Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3),
+              // Special characters
+              Exercise(title: (v) => v.exercise10Heading4, screen: Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4),
               Divider(height: 30, color: Colors.transparent),
 
               // /// ===

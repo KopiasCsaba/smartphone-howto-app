@@ -46,7 +46,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: themeData,
-      initialRoute: Nav.EXE_FEEDBACK_EXERCISE_SCREEN,
+      initialRoute: Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1,
       onGenerateRoute: (RouteSettings rs) {
         print('build route for ${rs.name}');
         var routes = {
@@ -66,7 +66,10 @@ class MyApp extends StatelessWidget {
           Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN: (BuildContext ctx) => ButtonsAndLinksExerciseScreen(),
           Nav.EXE_FEEDBACK_EXERCISE_SCREEN: (BuildContext ctx) => FeedbackExerciseScreen(),
           Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS: (BuildContext ctx) => LoadingIndicators(rs.arguments),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN: (BuildContext ctx) => KeyboardExerciseScreen(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1: (BuildContext ctx) => KeyboardExerciseScreen(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2: (BuildContext ctx) => KeyboardExerciseScreen(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3: (BuildContext ctx) => KeyboardExerciseScreen(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4: (BuildContext ctx) => KeyboardExerciseScreen(),
         };
 
         if (!routes.containsKey(rs.name)) {

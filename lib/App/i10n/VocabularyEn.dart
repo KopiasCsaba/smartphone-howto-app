@@ -390,4 +390,30 @@ Snack bars usually contain low priority but useful information.
   String get exercise9Feedback_Step4Sn2Btn => "CLOSE";
 
   String get exercise10Heading => "10. Keyboard";
+
+  String get exercise10Heading1 => "10.1. Opening and closing the keyboard";
+
+  String get exercise10p1_Intro => """The keyboard is the main way of input on your device.  
+There is no special button or command to open it,
+but the keyboard will open automatically, when you need it!
+
+The system knows, that you'll need the keyboard, whenever
+you tap into any text field!
+
+To close the keyboard, tap on the BACK button on your device!
+""";
+
+  String get exercise10p1_Instruction => """Tap into the text field below, and open the keyboard! Then close it! Repeat 5 times!""";
+
+  String get exercise10p1_FieldName => """Message""";
+
+  String get exercise10p1_FieldPlaceholder => """Tap here, to show your intent: you want to type!""";
+
+  String exercise10p1_Good(int n) => "You have seen opened/closed the keyboard $n times!";
+
+  String get exercise10Heading2 => "10.2. Basic typing";
+
+  String get exercise10Heading3 => "10.3. Delete, Capital letters, Enter";
+
+  String get exercise10Heading4 => "10.4. Special characters";
 }
