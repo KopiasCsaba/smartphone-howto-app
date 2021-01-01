@@ -309,12 +309,6 @@ abstract class Vocabulary {
 
   String get exercise9Feedback_Intro3;
 
-  String get exercise9Feedback_Step3Contained;
-
-  String get exercise9Feedback_Step3Outlined;
-
-  String get exercise9Feedback_Step3Text;
-
   String exercise9Feedback_DialogGood(int n, bool stateDone);
 
   String get exercise9Feedback_Step2Linear;
@@ -326,6 +320,18 @@ abstract class Vocabulary {
   String get exercise9Feedback_Step3Linear;
 
   String get exercise9Feedback_Step3Circular;
+
+  String get exercise9Feedback_Step4SnackBarHeading;
+
+  String get exercise9Feedback_Step4SnackBarIntro;
+
+  String exercise9Feedback_Step4ShowSn(int n);
+
+  String get exercise9Feedback_Step4Sn1Text;
+
+  String get exercise9Feedback_Step4Sn2Text;
+
+  String get exercise9Feedback_Step4Sn2Btn;
 
   String get exercise10Heading;
 }

@@ -16,19 +16,8 @@ class FeedbackExerciseScreen extends StatefulWidget {
 
 class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
   List<int> finishedTasks = [];
-  bool appBarLoading = false;
-  bool inlineLoading1 = false;
-  bool inlineCircle1 = false;
 
-  void disableAll() {
-    setState(() {
-      appBarLoading = false;
-      inlineLoading1 = false;
-      inlineCircle1 = false;
-    });
-  }
-
-  bool isStateDone() => (finishedTasks.length == 7);
+  bool isStateDone() => (finishedTasks.length == 8);
 
   void finishTask(int i) {
     setState(() {
@@ -54,7 +43,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
         ),
       ),
       body: Builder(
-        builder: (context) => Scrollbar(
+        builder: (ctx) => Scrollbar(
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
             child: ListView(
@@ -114,6 +103,40 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                       finishTask(5);
                     },
                     done: isFinished(5)),
+
+                Text(T(ctx).exercise9Feedback_Step4SnackBarHeading, style: Theme.of(ctx).textTheme.headline4),
+                InfoCard((Vocabulary v) => v.exercise9Feedback_Step4SnackBarIntro),
+                HorizontalDivider(height: 10),
+                DoneableButton(
+                    child: Text(T(ctx).exercise9Feedback_Step4ShowSn(1)),
+                    onPressed: () {
+                      Scaffold.of(ctx).showSnackBar(SnackBar(
+                        content: Text(T(ctx).exercise9Feedback_Step4Sn1Text),
+                        duration: Duration(seconds: 10),
+                      ));
+                      finishTask(6);
+                    },
+                    done: isFinished(6)),
+                DoneableButton(
+                    child: Text(T(ctx).exercise9Feedback_Step4ShowSn(2)),
+                    onPressed: () {
+                      Scaffold.of(ctx).showSnackBar(SnackBar(
+                        content: Text(T(ctx).exercise9Feedback_Step4Sn2Text),
+                        duration: Duration(seconds: 20),
+                        action: SnackBarAction(
+                          label: T(ctx).exercise9Feedback_Step4Sn2Btn,
+                          onPressed: () => Scaffold.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss),
+                        ),
+                      ));
+                      finishTask(7);
+                    },
+                    done: isFinished(7)),
+
+                //
+                //
+                //
+                //
+
                 HorizontalDivider(height: 40),
                 ResultCard(
                   visible: finishedTasks.length > 0,
@@ -121,6 +144,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                   complete: isCompleted,
                   content: (Vocabulary v) => v.exercise9Feedback_DialogGood(finishedTasks.length, isStateDone()),
                 ),
+
                 HorizontalDivider(height: 20),
                 RaisedButton(
                   onPressed: () => Navigator.of(ctx).pop(),

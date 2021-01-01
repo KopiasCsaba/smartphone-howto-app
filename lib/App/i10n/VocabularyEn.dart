@@ -371,15 +371,23 @@ Here is a few examples of this!
 
   String get exercise9Feedback_LoadingTextIndefinite => "Please wait while processing fruits...";
 
-  // String get exercise9Feedback_Intro3 => "Buttons can be disabled, this means, that for some reason you can not press the button.";
-
-  String get exercise9Feedback_Step3Contained => "Contained disabled button";
-
-  String get exercise9Feedback_Step3Outlined => "Outlined disabled button";
-
-  String get exercise9Feedback_Step3Text => "Text disabled button";
-
   String exercise9Feedback_DialogGood(int n, bool stateDone) => "You have seen ${stateDone ? "all " : ""}$n indicators!";
+
+  String get exercise9Feedback_Step4SnackBarHeading => "Snackbars";
+
+  String get exercise9Feedback_Step4SnackBarIntro => """Snackbars are little, non-interruptive notifications.
+They appear near the bottom of the screen, above everything else.
+
+Snack bars usually contain low priority but useful information.
+""";
+
+  String exercise9Feedback_Step4ShowSn(int n) => "Show Snackbar #$n";
+
+  String get exercise9Feedback_Step4Sn1Text => "This is a snackbar. This will disappear in 10 seconds!";
+
+  String get exercise9Feedback_Step4Sn2Text => "Sometimes snackbars provide an action button, just like this one!";
+
+  String get exercise9Feedback_Step4Sn2Btn => "CLOSE";
 
   String get exercise10Heading => "10. Keyboard";
 }
