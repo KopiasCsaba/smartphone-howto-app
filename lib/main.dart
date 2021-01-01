@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Screens/Exercises/LoadingIndicators.dart';
 import 'package:provider/provider.dart';
 import 'App/Constants.dart';
 import 'App/Theme.dart';
@@ -45,25 +46,55 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: themeData,
-      initialRoute: Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN,
-      routes: {
-        Nav.MAIN: (BuildContext ctx) => WelcomeScreen(),
-        Nav.EXERCISE: (BuildContext ctx) => ExerciseScreen(),
-        Nav.EXE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => TapExerciseScreen(),
-        Nav.EXE_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => LongPressExerciseScreen(),
-        Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => DoubleTapExerciseScreen(),
-        Nav.EXE_DRAG_EXERCISE_SCREEN: (BuildContext ctx) => DragExerciseScreen(),
-        Nav.EXE_ZOOM_EXERCISE_SCREEN: (BuildContext ctx) => ZoomExerciseScreen(),
-        Nav.EXE_SCROLLING_EXERCISE_SCREEN: (BuildContext ctx) => ScrollingExerciseScreen(),
-        Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN: (BuildContext ctx) => NavigationDrawerExerciseScreen(),
-        Nav.EXE_THEMENU_EXERCISE_SCREEN: (BuildContext ctx) => TheMenuExerciseScreen(),
-        Nav.EXE_DIALOGS_EXERCISE_SCREEN: (BuildContext ctx) => DialogsExerciseScreen(),
-        Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN: (BuildContext ctx) => ApplicationBarsExerciseScreen(),
-        Nav.EXE_TABS_EXERCISE_SCREEN: (BuildContext ctx) => TabsExerciseScreen(),
-        Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN: (BuildContext ctx) => ButtonsAndLinksExerciseScreen(),
-        Nav.EXE_FEEDBACK_EXERCISE_SCREEN: (BuildContext ctx) => FeedbackExerciseScreen(),
-        Nav.EXE_KEYBOARD_EXERCISE_SCREEN: (BuildContext ctx) => KeyboardExerciseScreen(),
+      initialRoute: Nav.EXE_FEEDBACK_EXERCISE_SCREEN,
+      onGenerateRoute: (RouteSettings rs) {
+        print('build route for ${rs.name}');
+        var routes = {
+          Nav.MAIN: (BuildContext ctx) => WelcomeScreen(),
+          Nav.EXERCISE: (BuildContext ctx) => ExerciseScreen(),
+          Nav.EXE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => TapExerciseScreen(),
+          Nav.EXE_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => LongPressExerciseScreen(),
+          Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => DoubleTapExerciseScreen(),
+          Nav.EXE_DRAG_EXERCISE_SCREEN: (BuildContext ctx) => DragExerciseScreen(),
+          Nav.EXE_ZOOM_EXERCISE_SCREEN: (BuildContext ctx) => ZoomExerciseScreen(),
+          Nav.EXE_SCROLLING_EXERCISE_SCREEN: (BuildContext ctx) => ScrollingExerciseScreen(),
+          Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN: (BuildContext ctx) => NavigationDrawerExerciseScreen(),
+          Nav.EXE_THEMENU_EXERCISE_SCREEN: (BuildContext ctx) => TheMenuExerciseScreen(),
+          Nav.EXE_DIALOGS_EXERCISE_SCREEN: (BuildContext ctx) => DialogsExerciseScreen(),
+          Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN: (BuildContext ctx) => ApplicationBarsExerciseScreen(),
+          Nav.EXE_TABS_EXERCISE_SCREEN: (BuildContext ctx) => TabsExerciseScreen(),
+          Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN: (BuildContext ctx) => ButtonsAndLinksExerciseScreen(),
+          Nav.EXE_FEEDBACK_EXERCISE_SCREEN: (BuildContext ctx) => FeedbackExerciseScreen(),
+          Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS: (BuildContext ctx) => LoadingIndicators(rs.arguments),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN: (BuildContext ctx) => KeyboardExerciseScreen(),
+        };
+
+        if (!routes.containsKey(rs.name)) {
+          return null;
+        }
+        WidgetBuilder builder = routes[rs.name];
+        return MaterialPageRoute(builder: (ctx) => builder(ctx));
       },
+
+      // routes: {
+      //   Nav.MAIN: (BuildContext ctx) => WelcomeScreen(),
+      //   Nav.EXERCISE: (BuildContext ctx) => ExerciseScreen(),
+      //   Nav.EXE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => TapExerciseScreen(),
+      //   Nav.EXE_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => LongPressExerciseScreen(),
+      //   Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => DoubleTapExerciseScreen(),
+      //   Nav.EXE_DRAG_EXERCISE_SCREEN: (BuildContext ctx) => DragExerciseScreen(),
+      //   Nav.EXE_ZOOM_EXERCISE_SCREEN: (BuildContext ctx) => ZoomExerciseScreen(),
+      //   Nav.EXE_SCROLLING_EXERCISE_SCREEN: (BuildContext ctx) => ScrollingExerciseScreen(),
+      //   Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN: (BuildContext ctx) => NavigationDrawerExerciseScreen(),
+      //   Nav.EXE_THEMENU_EXERCISE_SCREEN: (BuildContext ctx) => TheMenuExerciseScreen(),
+      //   Nav.EXE_DIALOGS_EXERCISE_SCREEN: (BuildContext ctx) => DialogsExerciseScreen(),
+      //   Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN: (BuildContext ctx) => ApplicationBarsExerciseScreen(),
+      //   Nav.EXE_TABS_EXERCISE_SCREEN: (BuildContext ctx) => TabsExerciseScreen(),
+      //   Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN: (BuildContext ctx) => ButtonsAndLinksExerciseScreen(),
+      //   Nav.EXE_FEEDBACK_EXERCISE_SCREEN: (BuildContext ctx) => FeedbackExerciseScreen(),
+      //   Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS: (BuildContext ctx) => LoadingIndicators(),
+      //   Nav.EXE_KEYBOARD_EXERCISE_SCREEN: (BuildContext ctx) => KeyboardExerciseScreen(),
+      // },
       supportedLocales: [
         Locale('en', ''),
       ],

@@ -286,9 +286,46 @@ abstract class Vocabulary {
   String get exercise8Tap_Step3Outlined;
 
   String get exercise8Tap_Step3Text;
+
   String exercise8Tap_DialogGood(int n, bool stateDone);
 
   String get exercise9Heading;
+
+  String get exercise9Feedback_intro;
+
+  String get exercise9Feedback_Instruction;
+
+  String get exercise9Feedback_Intro2;
+
+  String get exercise9Feedback_Step1ProgressIndicatorHeading;
+
+  String exercise9Feedback_LoadingTitle(int n);
+
+  String exercise9Feedback_LoadingTextDefinite(int $elements, int $currentElement);
+
+  String get exercise9Feedback_LoadingTextIndefinite;
+
+  String get exercise9Feedback_Step2AppBar;
+
+  String get exercise9Feedback_Intro3;
+
+  String get exercise9Feedback_Step3Contained;
+
+  String get exercise9Feedback_Step3Outlined;
+
+  String get exercise9Feedback_Step3Text;
+
+  String exercise9Feedback_DialogGood(int n, bool stateDone);
+
+  String get exercise9Feedback_Step2Linear;
+
+  String get exercise9Feedback_Step2Circular;
+
+  String get exercise9Feedback_Step3AppBar;
+
+  String get exercise9Feedback_Step3Linear;
+
+  String get exercise9Feedback_Step3Circular;
 
   String get exercise10Heading;
 }

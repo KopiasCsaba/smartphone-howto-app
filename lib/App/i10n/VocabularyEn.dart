@@ -1,3 +1,5 @@
+import 'package:flutter/cupertino.dart';
+
 import 'Vocabulary.dart';
 
 class VocabularyEn extends Vocabulary {
@@ -316,6 +318,68 @@ The reason for all this is the question of emphasis. The design of a button reve
   String exercise8Tap_DialogGood(int n, bool stateDone) => "You have pushed ${stateDone ? "all " : ""}$n buttons!";
 
   String get exercise9Heading => "9. Feedback indicators";
+
+  String get exercise9Feedback_intro => """Let's see the different ways applications use to provide feedback to you!
+
+Feedback might be given to inform you that something is loading or processing some information is in progress.
+
+""";
+
+  String get exercise9Feedback_Instruction => "Read the description of every section that you see below this, and check out every feedback indicator!";
+
+  String get exercise9Feedback_Step1ProgressIndicatorHeading => "Progress Indicator";
+
+  String get exercise9Feedback_Intro2 => """Some apps might show some animation which will indicate that something is in progress!
+  
+Let's see a few examples!
+
+""";
+
+  String get exercise9Feedback_Step2AppBar => "Show the appbar loading indicator!";
+
+  String get exercise9Feedback_Step2Linear => "Show a linear loading indicator!";
+
+  String get exercise9Feedback_Step2Circular => "Show a circular loading indicator!";
+
+  String get exercise9Feedback_Intro3 => """
+The previous examples provided enough information to roughly guess how long the process will last.
+This was because they contained some steadily increasing animation and an informative label.  
+
+But sometimes it is not possible to know, how long a process will last.
+In this situations these animations are "indefinite", and you only can hope, that they will finish soon.
+
+Here is a few examples of this!
+""";
+
+  String get exercise9Feedback_Step3AppBar => "Show the indefinite appbar loading indicator!";
+
+  String get exercise9Feedback_Step3Linear => "Show the indefinite linear loading indicator!";
+
+  String get exercise9Feedback_Step3Circular => "Show the indefinite circular loading indicator!";
+
+  /// The order should be equal to LoadingIndicators.dart:LoadingIndicatorType
+  String exercise9Feedback_LoadingTitle(int n) => [
+        "Indef. circular indicator",
+        "Indef. linear indicator",
+        "Indef. appbar indicator",
+        "Circular indicator",
+        "Linear indicator",
+        "Appbar indicator",
+      ][n];
+
+  String exercise9Feedback_LoadingTextDefinite(int elements, int currentElement) => "Processing strawberries...\n— $elements / $currentElement —";
+
+  String get exercise9Feedback_LoadingTextIndefinite => "Please wait while processing fruits...";
+
+  // String get exercise9Feedback_Intro3 => "Buttons can be disabled, this means, that for some reason you can not press the button.";
+
+  String get exercise9Feedback_Step3Contained => "Contained disabled button";
+
+  String get exercise9Feedback_Step3Outlined => "Outlined disabled button";
+
+  String get exercise9Feedback_Step3Text => "Text disabled button";
+
+  String exercise9Feedback_DialogGood(int n, bool stateDone) => "You have seen ${stateDone ? "all " : ""}$n indicators!";
 
   String get exercise10Heading => "10. Keyboard";
 }

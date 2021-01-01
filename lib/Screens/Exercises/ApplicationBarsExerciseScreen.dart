@@ -3,6 +3,7 @@ import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:learn_android/Components/Common.dart';
+import 'package:learn_android/Components/DoneableButton.dart';
 import 'package:learn_android/Components/InfoCard.dart';
 import 'package:learn_android/Components/ResultCard.dart';
 import 'package:provider/provider.dart';
@@ -311,31 +312,3 @@ Drawer getDrawer(BuildContext ctx, Function onElementSelect) => Drawer(
         },
       ),
     );
-
-class DoneableButton extends StatelessWidget {
-  final Function onPressed;
-  final Widget child;
-  final bool done;
-
-  DoneableButton({this.onPressed, this.child, this.done = false});
-
-  @override
-  Widget build(BuildContext ctx) {
-    return RaisedButton(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          done
-              ? Icon(
-                  Icons.check,
-                  color: Colors.green,
-                )
-              : Container(),
-          child,
-        ],
-      ),
-      onPressed: onPressed,
-    );
-  }
-}
