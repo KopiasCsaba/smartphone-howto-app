@@ -33,7 +33,7 @@ dependencies:
   photo_view: ^0.10.3
   shimmer: ^1.1.2
   flutter_keyboard_visibility: ^4.0.0
-
+  flutter_markdown: ^0.5.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -54,8 +54,7 @@ flutter:
      - zoom.jpg
      - assets/menu/
      - assets/tabs/
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+     - assets/keyboard/longpress/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

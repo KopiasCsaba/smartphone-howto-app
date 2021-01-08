@@ -66,7 +66,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1));
 
     return Scaffold(
-      appBar: AppBar(title: Text(T(ctx).exercise10Heading + T(ctx).exerciseCompletedTitle(isCompleted))),
+      appBar: AppBar(title: Text(T(ctx).exercise10p1Title + T(ctx).exerciseCompletedTitle(isCompleted))),
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),

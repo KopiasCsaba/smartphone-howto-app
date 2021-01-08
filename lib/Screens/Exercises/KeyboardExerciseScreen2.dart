@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
@@ -23,31 +24,45 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2));
 
     return Scaffold(
-      appBar: AppBar(title: Text(T(ctx).exercise10Heading)),
+      appBar: AppBar(title: Text(T(ctx).exercise10p2Title + T(ctx).exerciseCompletedTitle(isCompleted))),
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
           child: ListView(
             children: [
-              InfoCard((Vocabulary v) => v.exercise10p1_Intro),
+              InfoCard((Vocabulary v) => v.exercise10p2step1_Intro),
               HorizontalDivider(height: 20),
-              Text(T(ctx).exercise10p1_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+              MarkdownBody(
+                data: T(ctx).exercise10p2step1_Instruction,
+                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+              ),
               HorizontalDivider(height: 20),
 
-              new TextFormField(
-                decoration: new InputDecoration(
-                  labelText: T(ctx).exercise10p1_FieldName,
-                  fillColor: Colors.white,
-                  border: new OutlineInputBorder(
-                    borderRadius: new BorderRadius.circular(25.0),
-                    borderSide: new BorderSide(),
-                  ),
-                  //fillColor: Colors.green
-                ),
-                style: new TextStyle(
-                  fontFamily: "Poppins",
-                ),
+              VerifierFormField(
+                label: T(ctx).exercise10p1_FieldName,
+                desiredInput: T(ctx).exercise10p2step1_desiredText,
+                onDesiredInput: () {},
+                caseSensitive: false,
               ),
+
+              /// ====================
+              HorizontalDivider(height: 40),
+              InfoCard((Vocabulary v) => v.exercise10p2step2_Intro),
+              HorizontalDivider(height: 10),
+              MarkdownBody(
+                data: T(ctx).exercise10p2step2_Instruction,
+                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+              ),
+              HorizontalDivider(height: 20),
+
+              VerifierFormField(
+                label: T(ctx).exercise10p1_FieldName,
+                desiredInput: T(ctx).exercise10p2step2_desiredText,
+                onDesiredInput: () {},
+                caseSensitive: false,
+              ),
+
+              /// ====================
 
               //
               //
@@ -65,6 +80,62 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
               )
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class VerifierFormField extends StatefulWidget {
+  final String label;
+  final String desiredInput;
+  final bool caseSensitive;
+  final Function onDesiredInput;
+
+  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.caseSensitive = true});
+
+  @override
+  _VerifierFormFieldState createState() => _VerifierFormFieldState();
+}
+
+class _VerifierFormFieldState extends State<VerifierFormField> {
+  bool completed = false;
+
+  @override
+  Widget build(BuildContext ctx) {
+    return ListTile(
+      selected: completed,
+      selectedTileColor: Colors.lightGreen,
+      contentPadding: EdgeInsets.all(completed ? 4 : 0),
+      trailing: completed
+          ? Icon(
+              Icons.check,
+              color: Colors.black,
+              size: 40,
+            )
+          : null,
+      title: TextFormField(
+        onChanged: (value) {
+          if (value == widget.desiredInput || (!widget.caseSensitive && value.toLowerCase() == widget.desiredInput.toLowerCase())) {
+            if (completed != true) {
+              widget.onDesiredInput();
+              setState(() {
+                completed = true;
+              });
+            }
+          }
+        },
+        decoration: new InputDecoration(
+          labelText: widget.label,
+          fillColor: Colors.white,
+          border: new OutlineInputBorder(
+            borderRadius: new BorderRadius.circular(25.0),
+            borderSide: new BorderSide(),
+          ),
+          //fillColor: Colors.green
+        ),
+        style: new TextStyle(
+          fontFamily: "Poppins",
         ),
       ),
     );

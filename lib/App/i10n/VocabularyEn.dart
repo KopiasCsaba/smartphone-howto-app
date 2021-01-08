@@ -393,14 +393,16 @@ Snack bars usually contain low priority but useful information.
 
   String get exercise10Heading1 => "10.1. Opening and closing the keyboard";
 
+  String get exercise10p1Title => "Keyboard open/close";
+
   String get exercise10p1_Intro => """The keyboard is the main way of input on your device.  
 There is no special button or command to open it,
-but the keyboard will open automatically, when you need it!
+but the keyboard will **open** automatically, when you need it!
 
 The system knows, that you'll need the keyboard, whenever
 you tap into any text field!
 
-To close the keyboard, tap on the BACK button on your device!
+To **close** the keyboard, tap on the BACK button on your device!
 """;
 
   String get exercise10p1_Instruction => """Tap into the text field below, to open the keyboard! Then close it! Repeat 5 times!""";
@@ -410,6 +412,34 @@ To close the keyboard, tap on the BACK button on your device!
   String exercise10p1_Good(int open, int close) => "Keyboard opened $open times and closed $close times!";
 
   String get exercise10Heading2 => "10.2. Basic typing";
+
+  String get exercise10p2Title => "Keyboard basics";
+
+  String get exercise10p2step1_Intro => """# Exercise 1
+Now you know, how to open the keyboard.
+  
+By simply pressing on the keyboard's buttons, you can insert characters!
+
+Let's exercise some typing!
+""";
+
+  String get exercise10p2step1_Instruction => """
+Open the keyboard by tapping into the field, and type in: "**hello world**"! """;
+
+  String get exercise10p2step1_desiredText => "hello world";
+
+  String get exercise10p2step2_Intro => """# Exercise 2
+  Many characters
+  have an alternate character in their corner.
+  
+  ![](resource:assets/keyboard/longpress/longpress_hl_en.png#100x100)
+  
+If you need to type that character, **long press** on that letter instead of just simply tapping on it!
+""";
+
+  String get exercise10p2step2_Instruction => """Type a full smiley, this: "**:-)**" into the following text field! """;
+
+  String get exercise10p2step2_desiredText => ":-)";
 
   String get exercise10Heading3 => "10.3. Delete, Capital letters, Enter";
 
