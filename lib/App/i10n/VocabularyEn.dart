@@ -415,7 +415,7 @@ To **close** the keyboard, tap on the BACK button on your device!
 
   String get exercise10p2Title => "Keyboard basics";
 
-  String get exercise10p2step1_Intro => """# 1) Typing
+  String get exercise10p2step1_1_Intro => """# 1) Typing
 Now you know, how to open the keyboard.
   
 By simply pressing on the keyboard's buttons, you can insert characters!
@@ -438,7 +438,28 @@ Type "**interdisciplinary**" to the field below! """;
 
   String get exercise10p2step1_3_desiredText => "interdisciplinary";
 
-  String get exercise10p2step2_1_Intro => """# 2) Alternate characters
+  String get exercise10p2step2_1_Intro => """# 2) Deleting
+Often times you might want to delete characters,
+for example when you made a typo!
+
+To delete back characters, you need to use the backspace button, that looks like this:
+
+   ![](resource:assets/keyboard/longpress/output_delete_en.png#100x100)
+  
+You can press it once, to delete a single character, or you can long press it,
+to keep deleting the characters!
+""";
+
+  String get exercise10p2step2_1_Instruction => """Now let's delete the text from the field below!""";
+
+  String get exercise10p2step2_1_desiredText => "";
+
+  String get exercise10p2step2_1_baseText => "This is the text, that you should delete all together!";
+
+  String get exercise10p2step2_2_Instruction => """
+Type "**interdisciplinary**" to the field below! """;
+
+  String get exercise10p2step3_1_Intro => """# 3) Alternative characters
 Many characters
 have an alternate character in their corner.
   
@@ -447,15 +468,15 @@ have an alternate character in their corner.
 If you need to type that character, **long press** on that letter instead of just simply tapping on it!
 """;
 
-  String get exercise10p2step2_1_Instruction => """Type a full smiley, this: "**:-)**" into the following text field! """;
+  String get exercise10p2step3_1_Instruction => """Type a full smiley, this: "**:-)**" into the following text field! """;
 
-  String get exercise10p2step2_1_desiredText => ":-)";
+  String get exercise10p2step3_1_desiredText => ":-)";
 
-  String get exercise10p2step2_2_Instruction => """Type in "**1001*2002+30?**" to the field below! """;
+  String get exercise10p2step3_2_Instruction => """Type in "**1001*2002+30?**" to the field below! """;
 
-  String get exercise10p2step2_2_desiredText => "1001*2002+30?";
+  String get exercise10p2step3_2_desiredText => "1001*2002+30?";
 
-  String get exercise10p2step3_1_Intro => """# 3) Even more alternate characters
+  String get exercise10p2step4_1_Intro => """# 3) Even more alternative characters
 
 Sometimes there is more than one alternate character available!
 
@@ -483,13 +504,15 @@ or:
 
 """;
 
-  String get exercise10p2step3_1_Instruction => """Type "**johndoe@example.com**" into the following text field! """;
+  String get exercise10p2step4_1_Instruction => """Type "**johndoe@example.com**" into the following text field! """;
 
-  String get exercise10p2step3_1_desiredText => "johndoe@example.com";
+  String get exercise10p2step4_1_desiredText => "johndoe@example.com";
 
-  String get exercise10p2step3_2_Instruction => """Type in "**a/b#c**" to the field below! """;
+  String get exercise10p2step4_2_Instruction => """Type in "**a/b#c**" to the field below! """;
 
-  String get exercise10p2step3_2_desiredText => "a/b#c";
+  String get exercise10p2step4_2_desiredText => "a/b#c";
+
+  String exercise10p2_Good(int tasksDone, int taskCount) => tasksDone == taskCount ? "You have completed all $tasksDone tasks!" : "You have completed $tasksDone/$taskCount tasks!";
 
   String get exercise10Heading3 => "10.3. Delete, Capital letters, Enter";
 

@@ -14,10 +14,22 @@ class KeyboardExerciseScreen2 extends StatefulWidget {
 }
 
 class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
-  int eventCount = 0;
+  List<int> finishedTasks = [];
 
-// https://pub.dev/packages/flutter_keyboard_visibility
-  bool isStateDone() => (eventCount >= 5);
+  bool isStateDone() => (finishedTasks.length >= 7);
+
+  void finishTask(int i) {
+    setState(() {
+      if (!isFinished(i)) {
+        finishedTasks.add(i);
+      }
+      if (isStateDone()) {
+        AppPrefs().setExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2);
+      }
+    });
+  }
+
+  bool isFinished(int i) => finishedTasks.contains(i);
 
   @override
   Widget build(BuildContext ctx) {
@@ -30,7 +42,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
           child: ListView(
             children: [
-              InfoCard((Vocabulary v) => v.exercise10p2step1_Intro),
+              InfoCard((Vocabulary v) => v.exercise10p2step1_1_Intro),
               HorizontalDivider(height: 20),
               MarkdownBody(
                 data: T(ctx).exercise10p2step1_1_Instruction,
@@ -41,7 +53,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
               VerifierFormField(
                 label: T(ctx).exercise10_FieldName,
                 desiredInput: T(ctx).exercise10p2step1_1_desiredText,
-                onDesiredInput: () {},
+                onDesiredInput: () => finishTask(0),
                 caseSensitive: false,
               ),
               HorizontalDivider(height: 20),
@@ -54,7 +66,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
               VerifierFormField(
                 label: T(ctx).exercise10_FieldName,
                 desiredInput: T(ctx).exercise10p2step1_2_desiredText,
-                onDesiredInput: () {},
+                onDesiredInput: () => finishTask(1),
                 caseSensitive: false,
               ),
 
@@ -71,22 +83,11 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
               VerifierFormField(
                 label: T(ctx).exercise10_FieldName,
                 desiredInput: T(ctx).exercise10p2step2_1_desiredText,
-                onDesiredInput: () {},
+                initialValue: T(ctx).exercise10p2step2_1_baseText,
+                onDesiredInput: () => finishTask(2),
                 caseSensitive: false,
               ),
               HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise10p2step2_2_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p2step2_2_desiredText,
-                onDesiredInput: () {},
-                caseSensitive: false,
-              ),
 
               /// ====================
               HorizontalDivider(height: 40),
@@ -101,7 +102,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
               VerifierFormField(
                 label: T(ctx).exercise10_FieldName,
                 desiredInput: T(ctx).exercise10p2step3_1_desiredText,
-                onDesiredInput: () {},
+                onDesiredInput: () => finishTask(3),
                 caseSensitive: false,
               ),
               HorizontalDivider(height: 20),
@@ -114,7 +115,37 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
               VerifierFormField(
                 label: T(ctx).exercise10_FieldName,
                 desiredInput: T(ctx).exercise10p2step3_2_desiredText,
-                onDesiredInput: () {},
+                onDesiredInput: () => finishTask(4),
+                caseSensitive: false,
+              ),
+
+              /// ====================
+              HorizontalDivider(height: 40),
+              InfoCard((Vocabulary v) => v.exercise10p2step4_1_Intro),
+              HorizontalDivider(height: 10),
+              MarkdownBody(
+                data: T(ctx).exercise10p2step4_1_Instruction,
+                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+              ),
+              HorizontalDivider(height: 20),
+
+              VerifierFormField(
+                label: T(ctx).exercise10_FieldName,
+                desiredInput: T(ctx).exercise10p2step4_1_desiredText,
+                onDesiredInput: () => finishTask(5),
+                caseSensitive: false,
+              ),
+              HorizontalDivider(height: 20),
+              MarkdownBody(
+                data: T(ctx).exercise10p2step4_2_Instruction,
+                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+              ),
+              HorizontalDivider(height: 20),
+
+              VerifierFormField(
+                label: T(ctx).exercise10_FieldName,
+                desiredInput: T(ctx).exercise10p2step4_2_desiredText,
+                onDesiredInput: () => finishTask(6),
                 caseSensitive: false,
               ),
 
@@ -123,11 +154,12 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
               //
               //
               //
+              HorizontalDivider(height: 20),
               ResultCard(
-                visible: eventCount > 0,
+                visible: finishedTasks.length > 0,
                 success: isStateDone(),
                 complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p1_Good(eventCount, eventCount),
+                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, 7),
               ),
               HorizontalDivider(height: 20),
               RaisedButton(
@@ -148,7 +180,9 @@ class VerifierFormField extends StatefulWidget {
   final bool caseSensitive;
   final Function onDesiredInput;
 
-  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.caseSensitive = true});
+  final String initialValue;
+
+  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.initialValue, this.caseSensitive = true});
 
   @override
   _VerifierFormFieldState createState() => _VerifierFormFieldState();
@@ -171,6 +205,7 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
             )
           : null,
       title: TextFormField(
+        initialValue: widget.initialValue,
         onChanged: (value) {
           if (value == widget.desiredInput || (!widget.caseSensitive && value.toLowerCase() == widget.desiredInput.toLowerCase())) {
             if (completed != true) {

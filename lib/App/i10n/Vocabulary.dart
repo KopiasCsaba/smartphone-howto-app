@@ -351,35 +351,47 @@ abstract class Vocabulary {
 
   String get exercise10p2Title;
 
-  String get exercise10p2step1_Intro;
+  String get exercise10p2step1_1_Intro;
 
   String get exercise10p2step1_1_Instruction;
 
   String get exercise10p2step1_1_desiredText;
 
-  String get exercise10p2step2_1_Intro;
-
-  String get exercise10p2step2_2_Instruction;
-
-  String get exercise10p2step2_2_desiredText;
-
-  String get exercise10p2step2_1_Instruction;
-
-  String get exercise10p2step2_1_desiredText;
-
-  String get exercise10p2step1_2_Instruction;
-
-  String get exercise10p2step1_2_desiredText;
-
   String get exercise10p2step3_1_Intro;
+
+  String get exercise10p2step3_2_Instruction;
+
+  String get exercise10p2step3_2_desiredText;
 
   String get exercise10p2step3_1_Instruction;
 
   String get exercise10p2step3_1_desiredText;
 
-  String get exercise10p2step3_2_Instruction;
+  String get exercise10p2step1_2_Instruction;
 
-  String get exercise10p2step3_2_desiredText;
+  String get exercise10p2step1_2_desiredText;
+
+  String get exercise10p2step2_1_Intro;
+
+  String get exercise10p2step2_1_Instruction;
+
+  String get exercise10p2step2_1_desiredText;
+
+  String get exercise10p2step2_1_baseText;
+
+  String get exercise10p2step2_2_Instruction;
+
+  String get exercise10p2step4_1_Intro;
+
+  String exercise10p2_Good(int tasksDone, int taskCount);
+
+  String get exercise10p2step4_1_Instruction;
+
+  String get exercise10p2step4_1_desiredText;
+
+  String get exercise10p2step4_2_Instruction;
+
+  String get exercise10p2step4_2_desiredText;
 
   String get exercise10Heading3;
 
