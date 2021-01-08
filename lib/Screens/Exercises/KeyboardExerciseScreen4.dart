@@ -36,7 +36,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
 
               new TextFormField(
                 decoration: new InputDecoration(
-                  labelText: T(ctx).exercise10p1_FieldName,
+                  labelText: T(ctx).exercise10_FieldName,
                   fillColor: Colors.white,
                   border: new OutlineInputBorder(
                     borderRadius: new BorderRadius.circular(25.0),

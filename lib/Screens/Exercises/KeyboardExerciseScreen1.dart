@@ -80,7 +80,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
 
               new TextFormField(
                 decoration: new InputDecoration(
-                  labelText: T(ctx).exercise10p1_FieldName,
+                  labelText: T(ctx).exercise10_FieldName,
                   fillColor: Colors.white,
                   border: new OutlineInputBorder(
                     borderRadius: new BorderRadius.circular(25.0),

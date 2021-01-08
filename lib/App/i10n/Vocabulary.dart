@@ -343,7 +343,7 @@ abstract class Vocabulary {
 
   String get exercise10p1_Instruction;
 
-  String get exercise10p1_FieldName;
+  String get exercise10_FieldName;
 
   String exercise10p1_Good(int open, int close);
 
@@ -353,15 +353,33 @@ abstract class Vocabulary {
 
   String get exercise10p2step1_Intro;
 
-  String get exercise10p2step1_Instruction;
+  String get exercise10p2step1_1_Instruction;
 
-  String get exercise10p2step1_desiredText;
+  String get exercise10p2step1_1_desiredText;
 
-  String get exercise10p2step2_Intro;
+  String get exercise10p2step2_1_Intro;
 
-  String get exercise10p2step2_Instruction;
+  String get exercise10p2step2_2_Instruction;
 
-  String get exercise10p2step2_desiredText;
+  String get exercise10p2step2_2_desiredText;
+
+  String get exercise10p2step2_1_Instruction;
+
+  String get exercise10p2step2_1_desiredText;
+
+  String get exercise10p2step1_2_Instruction;
+
+  String get exercise10p2step1_2_desiredText;
+
+  String get exercise10p2step3_1_Intro;
+
+  String get exercise10p2step3_1_Instruction;
+
+  String get exercise10p2step3_1_desiredText;
+
+  String get exercise10p2step3_2_Instruction;
+
+  String get exercise10p2step3_2_desiredText;
 
   String get exercise10Heading3;
 

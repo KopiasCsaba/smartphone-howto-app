@@ -407,7 +407,7 @@ To **close** the keyboard, tap on the BACK button on your device!
 
   String get exercise10p1_Instruction => """Tap into the text field below, to open the keyboard! Then close it! Repeat 5 times!""";
 
-  String get exercise10p1_FieldName => """Message""";
+  String get exercise10_FieldName => """Message""";
 
   String exercise10p1_Good(int open, int close) => "Keyboard opened $open times and closed $close times!";
 
@@ -415,7 +415,7 @@ To **close** the keyboard, tap on the BACK button on your device!
 
   String get exercise10p2Title => "Keyboard basics";
 
-  String get exercise10p2step1_Intro => """# Exercise 1
+  String get exercise10p2step1_Intro => """# 1) Typing
 Now you know, how to open the keyboard.
   
 By simply pressing on the keyboard's buttons, you can insert characters!
@@ -423,23 +423,73 @@ By simply pressing on the keyboard's buttons, you can insert characters!
 Let's exercise some typing!
 """;
 
-  String get exercise10p2step1_Instruction => """
-Open the keyboard by tapping into the field, and type in: "**hello world**"! """;
+  String get exercise10p2step1_1_Instruction => """
+Open the keyboard by tapping into the field, and type in: "**hello**"! """;
 
-  String get exercise10p2step1_desiredText => "hello world";
+  String get exercise10p2step1_1_desiredText => "hello";
 
-  String get exercise10p2step2_Intro => """# Exercise 2
-  Many characters
-  have an alternate character in their corner.
+  String get exercise10p2step1_2_Instruction => """
+Type "**interdisciplinary**" to the field below! """;
+
+  String get exercise10p2step1_2_desiredText => "interdisciplinary";
+
+  String get exercise10p2step1_3_Instruction => """
+Type "**interdisciplinary**" to the field below! """;
+
+  String get exercise10p2step1_3_desiredText => "interdisciplinary";
+
+  String get exercise10p2step2_1_Intro => """# 2) Alternate characters
+Many characters
+have an alternate character in their corner.
   
-  ![](resource:assets/keyboard/longpress/longpress_hl_en.png#100x100)
+   ![](resource:assets/keyboard/longpress/longpress_hl_en.png#100x100)
   
 If you need to type that character, **long press** on that letter instead of just simply tapping on it!
 """;
 
-  String get exercise10p2step2_Instruction => """Type a full smiley, this: "**:-)**" into the following text field! """;
+  String get exercise10p2step2_1_Instruction => """Type a full smiley, this: "**:-)**" into the following text field! """;
 
-  String get exercise10p2step2_desiredText => ":-)";
+  String get exercise10p2step2_1_desiredText => ":-)";
+
+  String get exercise10p2step2_2_Instruction => """Type in "**1001*2002+30?**" to the field below! """;
+
+  String get exercise10p2step2_2_desiredText => "1001*2002+30?";
+
+  String get exercise10p2step3_1_Intro => """# 3) Even more alternate characters
+
+Sometimes there is more than one alternate character available!
+
+In this situation, you need to keep your finger down, and drag it above the one that you want to insert, and release when your finger is above that character!
+
+Just like this:
+
+![](resource:assets/keyboard/longpress/output_spec_vid.gif#200x100)
+
+
+As you see, you can find a lot of punctuation marks under the dot (.) button!
+
+
+Depending on your language, you might want to type some accented version of a character,
+such as a -> á, or o -> ó/ö/ő. 
+
+In this case, you need to long press the appropriate "base" letter:
+
+![](resource:assets/keyboard/longpress/output_char9_en.png#300x100)
+   
+or:
+
+![](resource:assets/keyboard/longpress/output_chara_en.png#300x100)
+  
+
+""";
+
+  String get exercise10p2step3_1_Instruction => """Type "**johndoe@example.com**" into the following text field! """;
+
+  String get exercise10p2step3_1_desiredText => "johndoe@example.com";
+
+  String get exercise10p2step3_2_Instruction => """Type in "**a/b#c**" to the field below! """;
+
+  String get exercise10p2step3_2_desiredText => "a/b#c";
 
   String get exercise10Heading3 => "10.3. Delete, Capital letters, Enter";
 
