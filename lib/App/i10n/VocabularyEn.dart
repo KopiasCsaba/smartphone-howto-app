@@ -514,7 +514,39 @@ or:
 
   String exercise10p2_Good(int tasksDone, int taskCount) => tasksDone == taskCount ? "You have completed all $tasksDone tasks!" : "You have completed $tasksDone/$taskCount tasks!";
 
-  String get exercise10Heading3 => "10.3. Delete, Capital letters, Enter";
+  String get exercise10p3Title => "Keyboard Special buttons on the keyboard";
+
+  String get exercise10p3step1_1_Intro => """# 1) Space
+The first special button we'll check out here now is the space bar!
+  
+This is very simple, usually it is in the middle in the bottom row!
+
+![](resource:assets/keyboard/specials/output_spacebar_en.png)
+
+With this you can insert a space between words!
+  
+""";
+
+  String get exercise10p3step1_1_Instruction => """Type "**what a wonderful world**" to the field below! """;
+
+  String get exercise10p3step1_1_desiredText => "what a wonderful world";
+
+  String get exercise10p3step2_1_Intro => """# 2) Capital letters
+On the left hand side, there is an upwards pointing arrow, that is the shift key.
+
+If you press it once, the next letter you type will be CAPITAL.
+
+See it in action here:
+
+![](resource:assets/keyboard/specials/shift.gif)
+ 
+""";
+
+  String get exercise10p3step2_1_Instruction => """Type "**Parrots are BEAUTIFUL!**" to the field below! """;
+
+  String get exercise10p3step2_1_desiredText => "Parrots are BEAUTIFUL!";
+
+  String get exercise10Heading3 => "10.3. Special buttons";
 
   String get exercise10Heading4 => "10.4. Special characters";
 }

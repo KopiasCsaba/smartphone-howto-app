@@ -393,6 +393,20 @@ abstract class Vocabulary {
 
   String get exercise10p2step4_2_desiredText;
 
+  String get exercise10p3Title;
+
+  String get exercise10p3step1_1_Intro;
+
+  String get exercise10p3step1_1_Instruction;
+
+  String get exercise10p3step1_1_desiredText;
+
+  String get exercise10p3step2_1_Intro;
+
+  String get exercise10p3step2_1_Instruction;
+
+  String get exercise10p3step2_1_desiredText;
+
   String get exercise10Heading3;
 
   String get exercise10Heading4;

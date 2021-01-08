@@ -25,7 +25,7 @@ class InfoCard extends StatelessWidget {
                 WidgetSpan(
                     child: MarkdownBody(
                   data: T(ctx).key(content).trim(),
-                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.4),
                 )),
               ]),
             ),

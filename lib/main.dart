@@ -49,7 +49,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: themeData,
-      initialRoute: Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2,
+      initialRoute: Nav.MAIN,
       onGenerateRoute: (RouteSettings rs) {
         print('build route for ${rs.name}');
         var routes = {

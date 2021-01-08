@@ -5,6 +5,7 @@ const blackText = TextStyle(
   fontSize: null,
   fontWeight: FontWeight.w400,
   fontStyle: FontStyle.normal,
+  textBaseline: TextBaseline.alphabetic,
 );
 
 var themeData = ThemeData(

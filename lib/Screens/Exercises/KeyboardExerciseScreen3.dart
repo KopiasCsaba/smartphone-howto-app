@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
@@ -13,50 +14,137 @@ class KeyboardExerciseScreen3 extends StatefulWidget {
 }
 
 class _KeyboardExerciseScreen3State extends State<KeyboardExerciseScreen3> {
-  int eventCount = 0;
+  List<int> finishedTasks = [];
 
-// https://pub.dev/packages/flutter_keyboard_visibility
-  bool isStateDone() => (eventCount >= 5);
+  bool isStateDone() => (finishedTasks.length >= 2);
+
+  void finishTask(int i) {
+    setState(() {
+      if (!isFinished(i)) {
+        finishedTasks.add(i);
+      }
+      if (isStateDone()) {
+        AppPrefs().setExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3);
+      }
+    });
+  }
+
+  bool isFinished(int i) => finishedTasks.contains(i);
 
   @override
   Widget build(BuildContext ctx) {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3));
 
     return Scaffold(
-      appBar: AppBar(title: Text(T(ctx).exercise10Heading)),
+      appBar: AppBar(title: Text(T(ctx).exercise10p3Title + T(ctx).exerciseCompletedTitle(isCompleted))),
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
           child: ListView(
             children: [
-              InfoCard((Vocabulary v) => v.exercise10p1_Intro),
+              InfoCard((Vocabulary v) => v.exercise10p3step1_1_Intro),
               HorizontalDivider(height: 20),
-              Text(T(ctx).exercise10p1_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+              MarkdownBody(
+                data: T(ctx).exercise10p3step1_1_Instruction,
+                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+              ),
               HorizontalDivider(height: 20),
 
-              new TextFormField(
-                decoration: new InputDecoration(
-                  labelText: T(ctx).exercise10_FieldName,
-                  fillColor: Colors.white,
-                  border: new OutlineInputBorder(
-                    borderRadius: new BorderRadius.circular(25.0),
-                    borderSide: new BorderSide(),
-                  ),
-                  //fillColor: Colors.green
-                ),
-                style: new TextStyle(
-                  fontFamily: "Poppins",
-                ),
+              VerifierFormField(
+                label: T(ctx).exercise10_FieldName,
+                desiredInput: T(ctx).exercise10p3step1_1_desiredText,
+                onDesiredInput: () => finishTask(0),
+                caseSensitive: false,
               ),
 
+              /// ====================
+              HorizontalDivider(height: 40),
+              InfoCard((Vocabulary v) => v.exercise10p3step2_1_Intro),
+              HorizontalDivider(height: 10),
+              MarkdownBody(
+                data: T(ctx).exercise10p3step2_1_Instruction,
+                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+              ),
+              HorizontalDivider(height: 20),
+
+              VerifierFormField(
+                label: T(ctx).exercise10_FieldName,
+                desiredInput: T(ctx).exercise10p3step2_1_desiredText,
+                onDesiredInput: () => finishTask(1),
+              ),
+              HorizontalDivider(height: 20),
+              //
+              // /// ====================
+              // HorizontalDivider(height: 40),
+              // InfoCard((Vocabulary v) => v.exercise10p2step3_1_Intro),
+              // HorizontalDivider(height: 10),
+              // MarkdownBody(
+              //   data: T(ctx).exercise10p2step3_1_Instruction,
+              //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+              // ),
+              // HorizontalDivider(height: 20),
+              //
+              // VerifierFormField(
+              //   label: T(ctx).exercise10_FieldName,
+              //   desiredInput: T(ctx).exercise10p2step3_1_desiredText,
+              //   onDesiredInput: () => finishTask(3),
+              //   caseSensitive: false,
+              // ),
+              // HorizontalDivider(height: 20),
+              // MarkdownBody(
+              //   data: T(ctx).exercise10p2step3_2_Instruction,
+              //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+              // ),
+              // HorizontalDivider(height: 20),
+              //
+              // VerifierFormField(
+              //   label: T(ctx).exercise10_FieldName,
+              //   desiredInput: T(ctx).exercise10p2step3_2_desiredText,
+              //   onDesiredInput: () => finishTask(4),
+              //   caseSensitive: false,
+              // ),
+              //
+              // /// ====================
+              // HorizontalDivider(height: 40),
+              // InfoCard((Vocabulary v) => v.exercise10p2step4_1_Intro),
+              // HorizontalDivider(height: 10),
+              // MarkdownBody(
+              //   data: T(ctx).exercise10p2step4_1_Instruction,
+              //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+              // ),
+              // HorizontalDivider(height: 20),
+              //
+              // VerifierFormField(
+              //   label: T(ctx).exercise10_FieldName,
+              //   desiredInput: T(ctx).exercise10p2step4_1_desiredText,
+              //   onDesiredInput: () => finishTask(5),
+              //   caseSensitive: false,
+              // ),
+              // HorizontalDivider(height: 20),
+              // MarkdownBody(
+              //   data: T(ctx).exercise10p2step4_2_Instruction,
+              //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+              // ),
+              // HorizontalDivider(height: 20),
+              //
+              // VerifierFormField(
+              //   label: T(ctx).exercise10_FieldName,
+              //   desiredInput: T(ctx).exercise10p2step4_2_desiredText,
+              //   onDesiredInput: () => finishTask(6),
+              //   caseSensitive: false,
+              // ),
+              //
+              // /// ====================
+
               //
               //
               //
+              HorizontalDivider(height: 20),
               ResultCard(
-                visible: eventCount > 0,
+                visible: finishedTasks.length > 0,
                 success: isStateDone(),
                 complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p1_Good(eventCount, eventCount),
+                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, 7),
               ),
               HorizontalDivider(height: 20),
               RaisedButton(
@@ -65,6 +153,65 @@ class _KeyboardExerciseScreen3State extends State<KeyboardExerciseScreen3> {
               )
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class VerifierFormField extends StatefulWidget {
+  final String label;
+  final String desiredInput;
+  final bool caseSensitive;
+  final Function onDesiredInput;
+
+  final String initialValue;
+
+  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.initialValue, this.caseSensitive = true});
+
+  @override
+  _VerifierFormFieldState createState() => _VerifierFormFieldState();
+}
+
+class _VerifierFormFieldState extends State<VerifierFormField> {
+  bool completed = false;
+
+  @override
+  Widget build(BuildContext ctx) {
+    return ListTile(
+      selected: completed,
+      selectedTileColor: Colors.lightGreen,
+      contentPadding: EdgeInsets.all(completed ? 4 : 0),
+      trailing: completed
+          ? Icon(
+              Icons.check,
+              color: Colors.black,
+              size: 40,
+            )
+          : null,
+      title: TextFormField(
+        initialValue: widget.initialValue,
+        onChanged: (value) {
+          if (value == widget.desiredInput || (!widget.caseSensitive && value.toLowerCase() == widget.desiredInput.toLowerCase())) {
+            if (completed != true) {
+              widget.onDesiredInput();
+              setState(() {
+                completed = true;
+              });
+            }
+          }
+        },
+        decoration: new InputDecoration(
+          labelText: widget.label,
+          fillColor: Colors.white,
+          border: new OutlineInputBorder(
+            borderRadius: new BorderRadius.circular(25.0),
+            borderSide: new BorderSide(),
+          ),
+          //fillColor: Colors.green
+        ),
+        style: new TextStyle(
+          fontFamily: "Poppins",
         ),
       ),
     );
