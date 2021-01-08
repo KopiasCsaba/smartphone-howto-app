@@ -23,7 +23,7 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
       vsync: this,
     );
     _controller.addStatusListener((status) {
-      print(status);
+      // print(status);
       if (status == AnimationStatus.completed) {
         _controller.reverse();
       } else if (status == AnimationStatus.dismissed) {

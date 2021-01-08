@@ -403,13 +403,11 @@ you tap into any text field!
 To close the keyboard, tap on the BACK button on your device!
 """;
 
-  String get exercise10p1_Instruction => """Tap into the text field below, and open the keyboard! Then close it! Repeat 5 times!""";
+  String get exercise10p1_Instruction => """Tap into the text field below, to open the keyboard! Then close it! Repeat 5 times!""";
 
   String get exercise10p1_FieldName => """Message""";
 
-  String get exercise10p1_FieldPlaceholder => """Tap here, to show your intent: you want to type!""";
-
-  String exercise10p1_Good(int n) => "You have seen opened/closed the keyboard $n times!";
+  String exercise10p1_Good(int open, int close) => "Keyboard opened $open times and closed $close times!";
 
   String get exercise10Heading2 => "10.2. Basic typing";
 

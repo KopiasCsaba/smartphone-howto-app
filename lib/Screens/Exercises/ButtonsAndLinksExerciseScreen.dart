@@ -17,7 +17,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
 
   List<int> finishedTasks = [];
 
-  bool isStateDone() => (finishedTasks.length == 3);
+  bool isStateDone() => (finishedTasks.length >= 3);
 
   void finishTask(int i) {
     setState(() {

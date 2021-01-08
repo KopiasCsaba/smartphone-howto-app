@@ -30,7 +30,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
 
   List<int> finishedTasks = [];
 
-  bool isStateDone() => (finishedTasks.length == 7);
+  bool isStateDone() => (finishedTasks.length >= 7);
 
   void finishTask(int i) {
     setState(() {

@@ -15,7 +15,10 @@ import 'Screens/Exercises/DialogsExerciseScreen.dart';
 import 'Screens/Exercises/DoubleTapExerciseScreen.dart';
 import 'Screens/Exercises/DragExerciseScreen.dart';
 import 'Screens/Exercises/FeedbackExerciseScreen.dart';
-import 'Screens/Exercises/KeyboardExerciseScreen.dart';
+import 'Screens/Exercises/KeyboardExerciseScreen1.dart';
+import 'Screens/Exercises/KeyboardExerciseScreen2.dart';
+import 'Screens/Exercises/KeyboardExerciseScreen3.dart';
+import 'Screens/Exercises/KeyboardExerciseScreen4.dart';
 import 'Screens/Exercises/LongPressExerciseScreen.dart';
 import 'Screens/Exercises/NavigationDrawerExerciseScreen.dart';
 import 'Screens/Exercises/ScrollingExerciseScreen.dart';
@@ -66,10 +69,10 @@ class MyApp extends StatelessWidget {
           Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN: (BuildContext ctx) => ButtonsAndLinksExerciseScreen(),
           Nav.EXE_FEEDBACK_EXERCISE_SCREEN: (BuildContext ctx) => FeedbackExerciseScreen(),
           Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS: (BuildContext ctx) => LoadingIndicators(rs.arguments),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1: (BuildContext ctx) => KeyboardExerciseScreen(),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2: (BuildContext ctx) => KeyboardExerciseScreen(),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3: (BuildContext ctx) => KeyboardExerciseScreen(),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4: (BuildContext ctx) => KeyboardExerciseScreen(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1: (BuildContext ctx) => KeyboardExerciseScreen1(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2: (BuildContext ctx) => KeyboardExerciseScreen2(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3: (BuildContext ctx) => KeyboardExerciseScreen3(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4: (BuildContext ctx) => KeyboardExerciseScreen4(),
         };
 
         if (!routes.containsKey(rs.name)) {

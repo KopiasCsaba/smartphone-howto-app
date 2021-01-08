@@ -7,19 +7,20 @@ import 'package:learn_android/Components/InfoCard.dart';
 import 'package:learn_android/Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
-class KeyboardExerciseScreen extends StatefulWidget {
+class KeyboardExerciseScreen2 extends StatefulWidget {
   @override
-  _KeyboardExerciseScreenState createState() => _KeyboardExerciseScreenState();
+  _KeyboardExerciseScreen2State createState() => _KeyboardExerciseScreen2State();
 }
 
-class _KeyboardExerciseScreenState extends State<KeyboardExerciseScreen> {
+class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
   int eventCount = 0;
+
 // https://pub.dev/packages/flutter_keyboard_visibility
-  bool isStateDone() => (eventCount == 5);
+  bool isStateDone() => (eventCount >= 5);
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_FEEDBACK_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2));
 
     return Scaffold(
       appBar: AppBar(title: Text(T(ctx).exercise10Heading)),
@@ -35,7 +36,7 @@ class _KeyboardExerciseScreenState extends State<KeyboardExerciseScreen> {
 
               new TextFormField(
                 decoration: new InputDecoration(
-                  labelText: "Enter Email",
+                  labelText: T(ctx).exercise10p1_FieldName,
                   fillColor: Colors.white,
                   border: new OutlineInputBorder(
                     borderRadius: new BorderRadius.circular(25.0),
@@ -43,14 +44,6 @@ class _KeyboardExerciseScreenState extends State<KeyboardExerciseScreen> {
                   ),
                   //fillColor: Colors.green
                 ),
-                validator: (val) {
-                  if (val.length == 0) {
-                    return "Email cannot be empty";
-                  } else {
-                    return null;
-                  }
-                },
-                keyboardType: TextInputType.emailAddress,
                 style: new TextStyle(
                   fontFamily: "Poppins",
                 ),
@@ -63,7 +56,7 @@ class _KeyboardExerciseScreenState extends State<KeyboardExerciseScreen> {
                 visible: eventCount > 0,
                 success: isStateDone(),
                 complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p1_Good(eventCount),
+                content: (Vocabulary v) => v.exercise10p1_Good(eventCount, eventCount),
               ),
               HorizontalDivider(height: 20),
               RaisedButton(

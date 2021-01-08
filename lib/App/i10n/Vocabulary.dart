@@ -343,9 +343,7 @@ abstract class Vocabulary {
 
   String get exercise10p1_FieldName;
 
-  String get exercise10p1_FieldPlaceholder;
-
-  String exercise10p1_Good(int n);
+  String exercise10p1_Good(int open, int close);
 
   String get exercise10Heading2;
 

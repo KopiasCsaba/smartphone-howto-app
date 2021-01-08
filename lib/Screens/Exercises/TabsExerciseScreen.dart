@@ -18,7 +18,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
 
   List<int> finishedTasks = [0];
 
-  bool isStateDone() => (finishedTasks.length == 4);
+  bool isStateDone() => (finishedTasks.length >= 4);
 
   void finishTask(int i) {
     setState(() {

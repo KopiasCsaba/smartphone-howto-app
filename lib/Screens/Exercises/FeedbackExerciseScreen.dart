@@ -17,7 +17,7 @@ class FeedbackExerciseScreen extends StatefulWidget {
 class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
   List<int> finishedTasks = [];
 
-  bool isStateDone() => (finishedTasks.length == 8);
+  bool isStateDone() => (finishedTasks.length >= 8);
 
   void finishTask(int i) {
     setState(() {
