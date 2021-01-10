@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import 'App/Constants.dart';
 import 'App/Theme.dart';
 import 'App/i10n/AppLocalizationsDelegate.dart';
+import 'App/i10n/Vocabulary.dart';
 import 'Screens/Exercise/ExerciseScreen.dart';
 import 'Screens/Exercises/ApplicationBarsExerciseScreen.dart';
 import 'Screens/Exercises/ButtonsAndLinksExerciseScreen.dart';
@@ -47,9 +48,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      onGenerateTitle: (context) => T(context).generalAppTitle,
       theme: themeData,
-      initialRoute: Nav.MAIN,
+      initialRoute: Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4,
       onGenerateRoute: (RouteSettings rs) {
         print('build route for ${rs.name}');
         var routes = {

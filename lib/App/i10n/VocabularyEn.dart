@@ -4,6 +4,7 @@ import 'Vocabulary.dart';
 
 class VocabularyEn extends Vocabulary {
   String get generalLanguageShort => "en";
+  String get generalAppTitle => "Learn Android";
 
   String get generalBack => "Back";
 

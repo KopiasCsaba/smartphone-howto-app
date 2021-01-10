@@ -11,6 +11,8 @@ abstract class Vocabulary {
 
   String get generalLanguageShort;
 
+  String get generalAppTitle;
+
   /// General
   String get generalBack;
 
