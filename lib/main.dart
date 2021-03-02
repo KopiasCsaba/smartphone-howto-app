@@ -50,7 +50,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       onGenerateTitle: (context) => T(context).generalAppTitle,
       theme: themeData,
-      initialRoute: Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4,
+      initialRoute: Nav.EXE_ZOOM_EXERCISE_SCREEN,
       onGenerateRoute: (RouteSettings rs) {
         print('build route for ${rs.name}');
         var routes = {

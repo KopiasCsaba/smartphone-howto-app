@@ -4,6 +4,7 @@ import 'Vocabulary.dart';
 
 class VocabularyEn extends Vocabulary {
   String get generalLanguageShort => "en";
+
   String get generalAppTitle => "Learn Android";
 
   String get generalBack => "Back";
@@ -95,7 +96,7 @@ Therefore a tap is a single, short touch of the display!""";
   String exercise1Drag_good(int n) => "Very good!\nYou have dragged the box $n times!";
 
   /// == Zoom exercise
-  String get exercise1Zoom => "1.4. Zoom";
+  String get exercise1Zoom => "1.4. Zoom & rotate";
 
   String get exercise1Zoom_intro => """You do this with two fingers touching the display simultaneously while changing the distance between your fingers as well as the rotation of your fingers in respect to each other!""";
 
@@ -170,7 +171,7 @@ Overflow menus let you select from multiple options relating to the app or a par
 
   String getExercise4TheMenuAnimalName(int n) => ["🐕 Dog", "🐈 Cat"][n];
 
-  List<String> get exercise4TheMenu_groupLabels => ["Like", "Dislike", "Uncertain", "It depends"];
+  List<String> get exercise4TheMenu_groupLabels => ["Like", "Dislike", "~Uncertain", "It depends"];
 
   List<String> get exercise4TheMenu_appLabels => ["Feeling good", "Feeling awesome", "Feeling marvelous", "Feeling okay"];
 
@@ -515,7 +516,7 @@ or:
 
   String exercise10p2_Good(int tasksDone, int taskCount) => tasksDone == taskCount ? "You have completed all $tasksDone tasks!" : "You have completed $tasksDone/$taskCount tasks!";
 
-  String get exercise10p3Title => "Keyboard Special buttons on the keyboard";
+  String get exercise10p3Title => "Special buttons on the keyboard";
 
   String get exercise10p3step1_1_Intro => """# 1) Space
 The first special button we'll check out here now is the space bar!
@@ -549,5 +550,5 @@ See it in action here:
 
   String get exercise10Heading3 => "10.3. Special buttons";
 
-  String get exercise10Heading4 => "10.4. Special characters";
+  String get exercise10Heading4 => "10.4. Pages of the keyboard";
 }

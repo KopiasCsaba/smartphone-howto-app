@@ -6,6 +6,7 @@ import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
 import 'package:learn_android/Components/ResultCard.dart';
+import 'package:learn_android/Components/VerifiableFormField.dart';
 import 'package:provider/provider.dart';
 
 class KeyboardExerciseScreen2 extends StatefulWidget {
@@ -168,65 +169,6 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
               )
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class VerifierFormField extends StatefulWidget {
-  final String label;
-  final String desiredInput;
-  final bool caseSensitive;
-  final Function onDesiredInput;
-
-  final String initialValue;
-
-  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.initialValue, this.caseSensitive = true});
-
-  @override
-  _VerifierFormFieldState createState() => _VerifierFormFieldState();
-}
-
-class _VerifierFormFieldState extends State<VerifierFormField> {
-  bool completed = false;
-
-  @override
-  Widget build(BuildContext ctx) {
-    return ListTile(
-      selected: completed,
-      selectedTileColor: Colors.lightGreen,
-      contentPadding: EdgeInsets.all(completed ? 4 : 0),
-      trailing: completed
-          ? Icon(
-              Icons.check,
-              color: Colors.black,
-              size: 40,
-            )
-          : null,
-      title: TextFormField(
-        initialValue: widget.initialValue,
-        onChanged: (value) {
-          if (value == widget.desiredInput || (!widget.caseSensitive && value.toLowerCase() == widget.desiredInput.toLowerCase())) {
-            if (completed != true) {
-              widget.onDesiredInput();
-              setState(() {
-                completed = true;
-              });
-            }
-          }
-        },
-        decoration: new InputDecoration(
-          labelText: widget.label,
-          fillColor: Colors.white,
-          border: new OutlineInputBorder(
-            borderRadius: new BorderRadius.circular(25.0),
-            borderSide: new BorderSide(),
-          ),
-          //fillColor: Colors.green
-        ),
-        style: new TextStyle(
-          fontFamily: "Poppins",
         ),
       ),
     );

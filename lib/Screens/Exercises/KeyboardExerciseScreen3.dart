@@ -6,7 +6,10 @@ import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
 import 'package:learn_android/Components/ResultCard.dart';
+import 'package:learn_android/Components/VerifiableFormField.dart';
 import 'package:provider/provider.dart';
+
+import 'KeyboardExerciseScreen2.dart';
 
 class KeyboardExerciseScreen3 extends StatefulWidget {
   @override
@@ -73,68 +76,6 @@ class _KeyboardExerciseScreen3State extends State<KeyboardExerciseScreen3> {
                 onDesiredInput: () => finishTask(1),
               ),
               HorizontalDivider(height: 20),
-              //
-              // /// ====================
-              // HorizontalDivider(height: 40),
-              // InfoCard((Vocabulary v) => v.exercise10p2step3_1_Intro),
-              // HorizontalDivider(height: 10),
-              // MarkdownBody(
-              //   data: T(ctx).exercise10p2step3_1_Instruction,
-              //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              // ),
-              // HorizontalDivider(height: 20),
-              //
-              // VerifierFormField(
-              //   label: T(ctx).exercise10_FieldName,
-              //   desiredInput: T(ctx).exercise10p2step3_1_desiredText,
-              //   onDesiredInput: () => finishTask(3),
-              //   caseSensitive: false,
-              // ),
-              // HorizontalDivider(height: 20),
-              // MarkdownBody(
-              //   data: T(ctx).exercise10p2step3_2_Instruction,
-              //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              // ),
-              // HorizontalDivider(height: 20),
-              //
-              // VerifierFormField(
-              //   label: T(ctx).exercise10_FieldName,
-              //   desiredInput: T(ctx).exercise10p2step3_2_desiredText,
-              //   onDesiredInput: () => finishTask(4),
-              //   caseSensitive: false,
-              // ),
-              //
-              // /// ====================
-              // HorizontalDivider(height: 40),
-              // InfoCard((Vocabulary v) => v.exercise10p2step4_1_Intro),
-              // HorizontalDivider(height: 10),
-              // MarkdownBody(
-              //   data: T(ctx).exercise10p2step4_1_Instruction,
-              //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              // ),
-              // HorizontalDivider(height: 20),
-              //
-              // VerifierFormField(
-              //   label: T(ctx).exercise10_FieldName,
-              //   desiredInput: T(ctx).exercise10p2step4_1_desiredText,
-              //   onDesiredInput: () => finishTask(5),
-              //   caseSensitive: false,
-              // ),
-              // HorizontalDivider(height: 20),
-              // MarkdownBody(
-              //   data: T(ctx).exercise10p2step4_2_Instruction,
-              //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              // ),
-              // HorizontalDivider(height: 20),
-              //
-              // VerifierFormField(
-              //   label: T(ctx).exercise10_FieldName,
-              //   desiredInput: T(ctx).exercise10p2step4_2_desiredText,
-              //   onDesiredInput: () => finishTask(6),
-              //   caseSensitive: false,
-              // ),
-              //
-              // /// ====================
 
               //
               //
@@ -153,65 +94,6 @@ class _KeyboardExerciseScreen3State extends State<KeyboardExerciseScreen3> {
               )
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class VerifierFormField extends StatefulWidget {
-  final String label;
-  final String desiredInput;
-  final bool caseSensitive;
-  final Function onDesiredInput;
-
-  final String initialValue;
-
-  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.initialValue, this.caseSensitive = true});
-
-  @override
-  _VerifierFormFieldState createState() => _VerifierFormFieldState();
-}
-
-class _VerifierFormFieldState extends State<VerifierFormField> {
-  bool completed = false;
-
-  @override
-  Widget build(BuildContext ctx) {
-    return ListTile(
-      selected: completed,
-      selectedTileColor: Colors.lightGreen,
-      contentPadding: EdgeInsets.all(completed ? 4 : 0),
-      trailing: completed
-          ? Icon(
-              Icons.check,
-              color: Colors.black,
-              size: 40,
-            )
-          : null,
-      title: TextFormField(
-        initialValue: widget.initialValue,
-        onChanged: (value) {
-          if (value == widget.desiredInput || (!widget.caseSensitive && value.toLowerCase() == widget.desiredInput.toLowerCase())) {
-            if (completed != true) {
-              widget.onDesiredInput();
-              setState(() {
-                completed = true;
-              });
-            }
-          }
-        },
-        decoration: new InputDecoration(
-          labelText: widget.label,
-          fillColor: Colors.white,
-          border: new OutlineInputBorder(
-            borderRadius: new BorderRadius.circular(25.0),
-            borderSide: new BorderSide(),
-          ),
-          //fillColor: Colors.green
-        ),
-        style: new TextStyle(
-          fontFamily: "Poppins",
         ),
       ),
     );

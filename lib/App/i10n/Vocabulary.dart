@@ -412,6 +412,65 @@ abstract class Vocabulary {
   String get exercise10Heading3;
 
   String get exercise10Heading4;
+
+  String get exercise10p4Title => "Pages of the keyboard";
+
+  String get exercise10p4step1_1_Intro => """# Pages
+Your keyboard contains quite a few more characters that you have used already!
+
+We are talking about the ones that did not fit on a single button,
+and not even in the alternative sections shown before.
+
+Where is the =, the ^ the { or } characters you might wonder!
+Wonder no more, we are going to find them all!
+
+You can switch back and forth between this three pages with three buttons:
+
+ * ?123
+ * =\<
+ * ABC
+
+
+
+Please take your time to understand the following image that visualizes which button leads to which page!
+
+The **green** lines will lead you down the list of pages, while
+the **red** ones will lead you back!
+""";
+
+  String get exercise10p4step1_1_Intro2 => """## Numbers & signs page
+Let's exercise the use of the second page, the numbers & signs page!
+  """;
+
+  String get exercise10p4step1_1_Instruction => """Type "res_ons_ble" (with the underscores) to the field below!""";
+
+  String get exercise10p4step1_1_desiredText => "res_ons_ble";
+
+  String get exercise10p4step1_2_Instruction => """Type "10€*20€ is 200€!" (with the use of the second page of the kbd.) to the field below!""";
+
+  String get exercise10p4step1_2_desiredText => "10€*20€ is 200€!";
+
+  String get exercise10p4step2_1_Intro2 => """## Symbols
+Now let's see whats on the third page!
+  """;
+
+  String get exercise10p4step2_1_Instruction => """Type "2*2=4" to the field below!""";
+
+  String get exercise10p4step2_1_desiredText => "2*2=4";
+
+  String get exercise10p4step2_2_Instruction => """Type "20°C = 68°F" to the field below!""";
+
+  String get exercise10p4step2_2_desiredText => "20°C = 68°F";
+
+  String get exercise10p4step2_3_Instruction => """Type "I like apple π!" to the field below!""";
+
+  String get exercise10p4step2_3_desiredText => "I like apple π!";
+
+  String verifiableFormField(bool soFarSoGood) => soFarSoGood == null
+      ? ""
+      : soFarSoGood == true
+          ? "(So far so good!)"
+          : "(There is a mismatch already!)";
 }
 
 Vocabulary T(BuildContext ctx) {

@@ -237,8 +237,9 @@ class _PMB extends StatelessWidget {
       itemBuilder: (BuildContext context) {
         return options.map((String choice) {
           return PopupMenuItem<String>(
-            value: choice,
-            child: Text(choice),
+            enabled: !choice.startsWith('~'),
+            value: choice.replaceAll('~', ''),
+            child: Text(choice.replaceAll('~', '')),
           );
         }).toList();
       },
