@@ -148,7 +148,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
               Text(T(ctx).exercise6AppBars_Step2Description, style: Theme.of(ctx).textTheme.bodyText1),
               HorizontalDivider(height: 20),
               DoneableButton(
-                  child: Text(T(ctx).exercise6AppBars_Step2Sandwitch),
+                  child: Text(T(ctx).exercise6AppBars_Step2Sandwich),
                   onPressed: () {
                     setState(() {
                       drawerEnabled = true;
@@ -250,7 +250,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
             if (overflowEnabled)
               PopupMenuButton<String>(
                 itemBuilder: (BuildContext context) {
-                  return T(context).exercise6AppBars_OverflowMenuOptions.map((String choice) {
+                  return T(context).exercise6AppBars_MenuOptions.map((String choice) {
                     return PopupMenuItem<String>(
                       value: choice,
                       child: Text(choice),

@@ -213,7 +213,7 @@ abstract class Vocabulary {
 
   List<String> get exercise6AppBars_Title;
 
-  List<String> get exercise6AppBars_OverflowMenuOptions;
+  List<String> get exercise6AppBars_MenuOptions;
 
   String get exercise6AppBars_Intro;
 
@@ -229,7 +229,7 @@ abstract class Vocabulary {
 
   String get exercise6AppBars_Step2BackSnackbar;
 
-  String get exercise6AppBars_Step2Sandwitch;
+  String get exercise6AppBars_Step2Sandwich;
 
   String get exercise6AppBars_Step3Heading;
 
@@ -421,10 +421,10 @@ Your keyboard contains quite a few more characters that you have used already!
 We are talking about the ones that did not fit on a single button,
 and not even in the alternative sections shown before.
 
-Where is the =, the ^ the { or } characters you might wonder!
+Where are the =, the ^ the { or } characters you might wonder!
 Wonder no more, we are going to find them all!
 
-You can switch back and forth between this three pages with three buttons:
+You can switch back and forth between these three pages with three buttons:
 
  * ?123
  * =\<
@@ -434,7 +434,7 @@ You can switch back and forth between this three pages with three buttons:
 
 Please take your time to understand the following image that visualizes which button leads to which page!
 
-The **green** lines will lead you down the list of pages, while
+The **green** lines will lead you down the list of pages while
 the **red** ones will lead you back!
 """;
 
@@ -451,7 +451,7 @@ Let's exercise the use of the second page, the numbers & signs page!
   String get exercise10p4step1_2_desiredText => "10€*20€ is 200€!";
 
   String get exercise10p4step2_1_Intro2 => """## Symbols
-Now let's see whats on the third page!
+Now let's see what's on the third page!
   """;
 
   String get exercise10p4step2_1_Instruction => """Type "2*2=4" to the field below!""";

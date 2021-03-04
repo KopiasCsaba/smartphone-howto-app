@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
@@ -39,7 +40,7 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
               InfoCard((Vocabulary v) => v.exercise2Scrolling_intro),
               HorizontalDivider(height: 10),
               Text(T(ctx).exercise2Scrolling_title1, style: Theme.of(ctx).textTheme.headline4),
-              HorizontalDivider(height: 10),
+              HorizontalDivider(height: 20),
               Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
               HorizontalDivider(height: 10),
               SizedBox(
@@ -68,8 +69,9 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
               ),
               HorizontalDivider(height: 30),
               Text(T(ctx).exercise2Scrolling_title2, style: Theme.of(ctx).textTheme.headline4),
-              HorizontalDivider(height: 10),
+              HorizontalDivider(height: 20),
               Text(T(ctx).exercise2Scrolling_instruction2, style: Theme.of(ctx).textTheme.bodyText1),
+              HorizontalDivider(height: 10),
               SizedBox(
                 height: 170,
                 child: LongList(
@@ -88,7 +90,7 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                 complete: isVertStateDone && isHorizStateDone,
                 content: (Vocabulary v) => v.exercise2Scrolling_good2(vertScrollCount),
               ),
-              HorizontalDivider(height: 20),
+              HorizontalDivider(height: 80),
               RaisedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
@@ -158,7 +160,8 @@ class _LongListState extends State<LongList> {
       child: ListView.builder(
         controller: _controller,
         physics: ClampingScrollPhysics(),
-        shrinkWrap: true,
+        shrinkWrap: true, 
+          padding: EdgeInsets.all(8),
         scrollDirection: widget.axis,
         itemCount: 30,
         itemBuilder: (BuildContext context, int index) => GestureDetector(

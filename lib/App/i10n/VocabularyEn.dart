@@ -16,7 +16,7 @@ class VocabularyEn extends Vocabulary {
 
   String get welcomeContentTitle => "Welcome";
 
-  String get welcomeContent => "I'm glad that you installed this application! You could choose from the following options:";
+  String get welcomeContent => "I'm glad that you installed this application! You can choose from the following options:";
 
   String get exerciseButton => "Excercise";
 
@@ -31,7 +31,7 @@ class VocabularyEn extends Vocabulary {
 
   String get exerciseContentTitle => "Let's exercise!";
 
-  String get exerciseContent => "The following list of exercises will help you understand the fundamental concepts in android's user interface.";
+  String get exerciseContent => "The following list of exercises will help you understand the fundamental concepts in Android's user interface.";
 
   String get exerciseOpen => "Open exercise";
 
@@ -50,7 +50,7 @@ Therefore a tap is a single, short touch of the display!""";
 
   String exercise1Tap_good(int n) => "Very good!\nYou have tapped $n times!";
 
-  String get exercise1Tap_TapWrongLongPress => "Oh, that was a long press!";
+  String get exercise1Tap_TapWrongLongPress => "Oh, that was a long-press!";
 
   String get exercise1Tap_TapWrongDoubleTap => "Uh, that was a double tap!";
 
@@ -65,12 +65,12 @@ Therefore a tap is a single, short touch of the display!""";
 
   String exercise1DoubleTap_good(int n) => "Very good!\nYou have double tapped $n times!";
 
-  String get exercise1DoubleTap_TapWrongLongPress => "Oh, that was a long press!";
+  String get exercise1DoubleTap_TapWrongLongPress => "Oh, that was a long-press!";
 
   String get exercise1DoubleTap_TapWrongSingleTap => "Uh, that was a single tap!";
 
   /// == Long tap exercise
-  String get exercise1LongPress => "1.3. Long press";
+  String get exercise1LongPress => "1.3. Long-press";
 
   String get exercise1LongPress_intro => """This one means a single touch of the screen for a more extended period. The touch should be at least a second long! Remember that a single tap was just about the length of an eye's blink, but this one is at least a second long!""";
 
@@ -78,7 +78,7 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise1LongPress_BoxText => "Long tap here!";
 
-  String exercise1LongPress_good(int n) => "Very good!\nYou have long pressed $n times!";
+  String exercise1LongPress_good(int n) => "Very good!\nYou have long-pressed $n times!";
 
   String get exercise1LongPress_TapWrongTap => "Oh, that was a single tap!";
 
@@ -96,7 +96,7 @@ Therefore a tap is a single, short touch of the display!""";
   String exercise1Drag_good(int n) => "Very good!\nYou have dragged the box $n times!";
 
   /// == Zoom exercise
-  String get exercise1Zoom => "1.4. Zoom & rotate";
+  String get exercise1Zoom => "1.5. Zoom & rotate";
 
   String get exercise1Zoom_intro => """You do this with two fingers touching the display simultaneously while changing the distance between your fingers as well as the rotation of your fingers in respect to each other!""";
 
@@ -111,15 +111,15 @@ Therefore a tap is a single, short touch of the display!""";
   String get exercise1Zoom_reset => "Restart";
 
   /// == Scrolling exercise
-  String get exercise2Heading => "2. Scrolling";
+  String get exercise2Heading => "1.6. Scrolling";
 
-  String get exercise2Scrolling => "2.1. Scrolling";
+  String get exercise2Scrolling => "1.6. Scrolling";
 
   String get exercise2Scrolling_intro => """When the content - like webpages or lists - is taller or wider than the available screen estate, there is no way to show the full content at once.""";
 
   String get exercise2Scrolling_instruction1 => "Scroll & tap on the 30th tile 5 times!";
 
-  String get exercise2Scrolling_title1 => "Horziontal scrolling";
+  String get exercise2Scrolling_title1 => "Horizontal scrolling";
 
   String get exercise2Scrolling_instruction2 => "Scroll & tap on the 30th tile 5 times, but this time scroll vertically!";
 
@@ -130,9 +130,9 @@ Therefore a tap is a single, short touch of the display!""";
   String exercise2Scrolling_good2(int n) => "Very good! You have scrolled $n times!";
 
   /// == Navigation drawer exercise
-  String get exercise3Heading => "3. Navigation drawer";
+  String get exercise3Heading => "2. Navigation drawer";
 
-  String get exercise3NavDraw => "3.1. Navigational drawer";
+  String get exercise3NavDraw => "2.1. Navigational drawer";
 
   String get exercise3NavDraw_intro => """The purpose of the app drawer is to let you switch between separate top-level parts of an application.
   
@@ -150,13 +150,13 @@ You can open the drawer by clicking on the three horizontal lines!""";
 
   /// == The Menu
 
-  String get exercise4Heading => "4. The menu ";
+  String get exercise4Heading => "3. The menu ";
 
-  String get exercise4TheMenu => "4.1. The Menu";
+  String get exercise4TheMenu => "3.1. The Menu";
 
-  String get exercise4TheMenu_intro => """When you see an icon with three vertical dots, that usually means that you can open an overflow menu right there to do or change something!
+  String get exercise4TheMenu_intro => """When you see an icon with three vertical dots, that usually means that you can open a menu right there to do or change something!
 
-Overflow menus let you select from multiple options relating to the app or a part of an application. 
+These menus let you select from multiple options relating to the app or a part of an application. 
 """;
 
   String get exercise4TheMenu_instruction1 => "Find all 5 menus, and use them!";
@@ -179,13 +179,13 @@ Overflow menus let you select from multiple options relating to the app or a par
 
   String getExercise4TheMenu_resultsTitle(int all, int selected) => "Results ($all/$selected)";
 
-  String get exercise5Heading => "5. Dialogs";
+  String get exercise5Heading => "4. Dialogs";
 
   String get exercise5Intro => """A dialog is a window that appears in front of an app’s content to provide important information or require you to do something.
 
 When a dialog opens, it blocks the interaction with everything else in the app, therefore interrupting the usage of the app.
 
-Many times you can dismiss these by clicking on the darkened area but sometimes you are required to press one of the options provided to you.
+You can often dismiss these by clicking on the darkened area, but sometimes, you are required to press one of the options provided to you.
 """;
 
   String get exercise5_Instruction => "Open the following dialogs, and read them!";
@@ -194,7 +194,7 @@ Many times you can dismiss these by clicking on the darkened area but sometimes 
 
   String get exercise5_Dialog1Title => "Basic dialog";
 
-  String get exercise5_Dialog1Content => "This is now above everything, you should do something with it. In this case, you can press two buttons, to get out of here, feel free to do that!";
+  String get exercise5_Dialog1Content => "This is now above everything. You should do something with it. In this case, you can press two buttons to get out of here. Feel free to do that!";
 
   String get exercise5_Dialog1OkButton => "OK";
 
@@ -214,11 +214,11 @@ Many times you can dismiss these by clicking on the darkened area but sometimes 
 
   String exercise5_DialogGood(int n) => "You have opened $n dialogs!";
 
-  String get exercise6Heading => "6. Application bars";
+  String get exercise6Heading => "5. Application bars";
 
   List<String> get exercise6AppBars_Title => ["<< This is the APP BAR >>", ">>>> This is the APP BAR <<<<", "This is awesome!"];
 
-  List<String> get exercise6AppBars_OverflowMenuOptions => ["Like", "About", "Share"];
+  List<String> get exercise6AppBars_MenuOptions => ["Like", "About", "Share"];
 
   String get exercise6AppBars_Intro => "The thick bar on the top of the application is the app bar.";
 
@@ -230,7 +230,7 @@ Many times you can dismiss these by clicking on the darkened area but sometimes 
 
   String get exercise6AppBars_Step2Description => """The leftmost side of the app bar could have two functions:
   1: If it is a back pointing arrow (<-), it will navigate back to the previous screen.
-  2: If it is "sandwitch" (☰) then it will open the app drawer!
+  2: If it is "sandwich" (☰) then it will open the app drawer!
   
   Press the following buttons, and tap on the left side of the app bar in both cases!
    """;
@@ -239,37 +239,37 @@ Many times you can dismiss these by clicking on the darkened area but sometimes 
 
   String get exercise6AppBars_Step2BackSnackbar => "If this wouldn't be a demo, the previous page would have popped back!";
 
-  String get exercise6AppBars_Step2Sandwitch => "Show me the \"App drawer\" (☰) version!";
+  String get exercise6AppBars_Step2Sandwich => "Show me the \"App drawer\" (☰) version!";
 
   String get exercise6AppBars_Step3Heading => "Inbetween";
 
-  String get exercise6AppBars_Step3Description => """In the center of the app bar you can see a title. This title is usually
+  String get exercise6AppBars_Step3Description => """In the center of the app bar, you can see a title. This title is usually
   the title of the current screen, or even the title of the app.
-  This helps you to always know where you are inside the application.
+  This helps you always to know where you are inside the application.
   """;
 
   String get exercise6AppBars_Step3ButtonTitle => "Change the title!";
 
-  String get exercise6AppBars_Step4Heading => "On the right side";
+  String get exercise6AppBars_Step4Heading => "On the right-side";
 
-  String get exercise6AppBars_Step4Description => """The right side may be empty. But it may contain icons, or an overflow menu.
+  String get exercise6AppBars_Step4Description => """The right side may be empty. But it may contain icons or a menu.
   
   Press the following buttons, and tap on the right side icons and menus! (No real action is going to be executed)""";
 
   String get exercise6AppBars_Step4ButtonTitle1 => "Show me some icons!";
 
-  String get exercise6AppBars_Step4ButtonTitle2 => "Show me an overflow menu!";
+  String get exercise6AppBars_Step4ButtonTitle2 => "Show me a menu!";
 
   String get exercise6AppBars_Step4ButtonTitle3 => "Show me both!";
 
   /// === TABS
-  String get exercise7Heading => "7. Tabs";
+  String get exercise7Heading => "6. Tabs";
 
   String exercise7Tabs_intro(bool bottom) => """What you see now on the ${bottom ? "bottom" : "top"} is a classic navigation element that is called tabs.
 
-This element is similar to the real paper based posting tray. There are multiple pages marked with their own label.
+This element is similar to the real paper-based posting tray. There are multiple pages marked with their own label.
 
-It works very easily, just tap on any of the titles ${bottom ? "at the bottom" : "at the top"} and the corresponding view will appear!
+It works very easily. Just tap on any of the titles ${bottom ? "at the bottom" : "at the top"} and the corresponding view will appear!
 """;
 
   String exercise7Tabs_Instruction1(bool bottom) => "Click through all the tabs ${bottom ? "below" : "above"} and read the instructions in them to complete this exercise!";
@@ -288,9 +288,9 @@ It works very easily, just tap on any of the titles ${bottom ? "at the bottom" :
 
   /// == BUTTONS
 
-  String get exercise8Heading => "8. Buttons and links";
+  String get exercise8Heading => "7. Buttons and links";
 
-  String get exercise8Tap_intro => """Buttons are part of almost everything that is digital. You can press them to execute some action, like switching to a different part of an app, sending in some comments and so on.
+  String get exercise8Tap_intro => """Buttons are part of almost everything digital. You can press them to execute some action, like switching to a different part of an app, sending in some comments, and so on.
 
 You probably already met them, but still, let's spend some time on understanding how they can look like.
 
@@ -298,7 +298,7 @@ You probably already met them, but still, let's spend some time on understanding
 
   String get exercise8Tap_Instruction => "Read the description of every button that you will see below, and press every one of them!";
 
-  String get exercise8Tap_Intro2 => """Buttons can have a wide range of designs, but there is three main outlook that they might have.
+  String get exercise8Tap_Intro2 => """Buttons can have a wide range of designs, but there is three main outlooks that they might have.
   
 The reason for all this is the question of emphasis. The design of a button reveals how important the executed function is.
   """;
@@ -309,7 +309,7 @@ The reason for all this is the question of emphasis. The design of a button reve
 
   String get exercise8Tap_Step2Text => "Text button";
 
-  String get exercise8Tap_Intro3 => "Buttons can be disabled, this means, that for some reason you can not press the button.";
+  String get exercise8Tap_Intro3 => "Buttons can be disabled, this means that for some reason you can not press the button.";
 
   String get exercise8Tap_Step3Contained => "Contained disabled button";
 
@@ -319,7 +319,7 @@ The reason for all this is the question of emphasis. The design of a button reve
 
   String exercise8Tap_DialogGood(int n, bool stateDone) => "You have pushed ${stateDone ? "all " : ""}$n buttons!";
 
-  String get exercise9Heading => "9. Feedback indicators";
+  String get exercise9Heading => "8. Feedback indicators";
 
   String get exercise9Feedback_intro => """Let's see the different ways applications use to provide feedback to you!
 
@@ -337,23 +337,23 @@ Let's see a few examples!
 
 """;
 
-  String get exercise9Feedback_Step2AppBar => "Show the appbar loading indicator!";
+  String get exercise9Feedback_Step2AppBar => "Show the app bar loading indicator!";
 
   String get exercise9Feedback_Step2Linear => "Show a linear loading indicator!";
 
   String get exercise9Feedback_Step2Circular => "Show a circular loading indicator!";
 
   String get exercise9Feedback_Intro3 => """
-The previous examples provided enough information to roughly guess how long the process will last.
+The previous examples provided enough information to guess how long the process will last roughly.
 This was because they contained some steadily increasing animation and an informative label.  
 
-But sometimes it is not possible to know, how long a process will last.
-In this situations these animations are "indefinite", and you only can hope, that they will finish soon.
+But sometimes, it is not possible to know how long a process will last.
+In this situation, these animations are "indefinite", and you only can hope that they will finish soon.
 
 Here is a few examples of this!
 """;
 
-  String get exercise9Feedback_Step3AppBar => "Show the indefinite appbar loading indicator!";
+  String get exercise9Feedback_Step3AppBar => "Show the indefinite app bar loading indicator!";
 
   String get exercise9Feedback_Step3Linear => "Show the indefinite linear loading indicator!";
 
@@ -363,10 +363,10 @@ Here is a few examples of this!
   String exercise9Feedback_LoadingTitle(int n) => [
         "Indef. circular indicator",
         "Indef. linear indicator",
-        "Indef. appbar indicator",
+        "Indef. app bar indicator",
         "Circular indicator",
         "Linear indicator",
-        "Appbar indicator",
+        "App bar indicator",
       ][n];
 
   String exercise9Feedback_LoadingTextDefinite(int elements, int currentElement) => "Processing strawberries...\n— $elements / $currentElement —";
@@ -391,34 +391,34 @@ Snack bars usually contain low priority but useful information.
 
   String get exercise9Feedback_Step4Sn2Btn => "CLOSE";
 
-  String get exercise10Heading => "10. Keyboard";
+  String get exercise10Heading => "9. Keyboard";
 
-  String get exercise10Heading1 => "10.1. Opening and closing the keyboard";
+  String get exercise10Heading1 => "9.1. Opening and closing the keyboard";
 
   String get exercise10p1Title => "Keyboard open/close";
 
-  String get exercise10p1_Intro => """The keyboard is the main way of input on your device.  
-There is no special button or command to open it,
-but the keyboard will **open** automatically, when you need it!
+  String get exercise10p1_Intro => """The keyboard is the primary way of input on your device.  
+There is no select button or command to open it,
+but the keyboard will **open** automatically when you need it!
 
-The system knows, that you'll need the keyboard, whenever
+The system knows that you'll need the keyboard, whenever
 you tap into any text field!
 
 To **close** the keyboard, tap on the BACK button on your device!
 """;
 
-  String get exercise10p1_Instruction => """Tap into the text field below, to open the keyboard! Then close it! Repeat 5 times!""";
+  String get exercise10p1_Instruction => """Tap into the text field below, to open the keyboard! Then close it! Repeat five times!""";
 
   String get exercise10_FieldName => """Message""";
 
   String exercise10p1_Good(int open, int close) => "Keyboard opened $open times and closed $close times!";
 
-  String get exercise10Heading2 => "10.2. Basic typing";
+  String get exercise10Heading2 => "9.2. Basic typing";
 
   String get exercise10p2Title => "Keyboard basics";
 
   String get exercise10p2step1_1_Intro => """# 1) Typing
-Now you know, how to open the keyboard.
+Now you know how to open the keyboard.
   
 By simply pressing on the keyboard's buttons, you can insert characters!
 
@@ -448,7 +448,7 @@ To delete back characters, you need to use the backspace button, that looks like
 
    ![](resource:assets/keyboard/longpress/output_delete_en.png#100x100)
   
-You can press it once, to delete a single character, or you can long press it,
+You can press it once, to delete a single character, or you can long-press it,
 to keep deleting the characters!
 """;
 
@@ -467,7 +467,7 @@ have an alternate character in their corner.
   
    ![](resource:assets/keyboard/longpress/longpress_hl_en.png#100x100)
   
-If you need to type that character, **long press** on that letter instead of just simply tapping on it!
+If you need to type that character, **long-press** on that letter instead of just simply tapping on it!
 """;
 
   String get exercise10p2step3_1_Instruction => """Type a full smiley, this: "**:-)**" into the following text field! """;
@@ -495,7 +495,7 @@ As you see, you can find a lot of punctuation marks under the dot (.) button!
 Depending on your language, you might want to type some accented version of a character,
 such as a -> á, or o -> ó/ö/ő. 
 
-In this case, you need to long press the appropriate "base" letter:
+In this case, you need to long-press the appropriate "base" letter:
 
 ![](resource:assets/keyboard/longpress/output_char9_en.png#300x100)
    
@@ -534,7 +534,7 @@ With this you can insert a space between words!
   String get exercise10p3step1_1_desiredText => "what a wonderful world";
 
   String get exercise10p3step2_1_Intro => """# 2) Capital letters
-On the left hand side, there is an upwards pointing arrow, that is the shift key.
+On the left-hand side, there is an upwards pointing arrow, that is the shift key.
 
 If you press it once, the next letter you type will be CAPITAL.
 
@@ -548,7 +548,7 @@ See it in action here:
 
   String get exercise10p3step2_1_desiredText => "Parrots are BEAUTIFUL!";
 
-  String get exercise10Heading3 => "10.3. Special buttons";
+  String get exercise10Heading3 => "9.3. Special buttons";
 
-  String get exercise10Heading4 => "10.4. Pages of the keyboard";
+  String get exercise10Heading4 => "9.4. Pages of the keyboard";
 }

@@ -37,14 +37,9 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               Exercise(title: (v) => v.exercise1LongPress, screen: Nav.EXE_LONG_PRESS_EXERCISE_SCREEN),
               Exercise(title: (v) => v.exercise1Drag, screen: Nav.EXE_DRAG_EXERCISE_SCREEN),
               Exercise(title: (v) => v.exercise1Zoom, screen: Nav.EXE_ZOOM_EXERCISE_SCREEN),
-
+              Exercise(title: (v) => v.exercise2Scrolling, screen: Nav.EXE_SCROLLING_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
-              /// === SCROLLING
-              Text(T(ctx).exercise2Heading, style: Theme.of(ctx).textTheme.headline4),
-              Divider(height: 10, color: Colors.transparent),
-              Exercise(title: (v) => v.exerciseOpen, screen: Nav.EXE_SCROLLING_EXERCISE_SCREEN),
-              Divider(height: 30, color: Colors.transparent),
 
               /// === NAV DRAWER
               Text(T(ctx).exercise3Heading, style: Theme.of(ctx).textTheme.headline4),
