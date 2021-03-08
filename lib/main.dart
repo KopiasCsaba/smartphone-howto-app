@@ -12,6 +12,9 @@ import 'App/i10n/Vocabulary.dart';
 import 'Screens/Exercise/ExerciseScreen.dart';
 import 'Screens/Exercises/ApplicationBarsExerciseScreen.dart';
 import 'Screens/Exercises/ButtonsAndLinksExerciseScreen.dart';
+import 'Screens/Exercises/CursorExerciseScreen1.dart';
+import 'Screens/Exercises/CursorExerciseScreen2.dart';
+import 'Screens/Exercises/CursorExerciseScreen3.dart';
 import 'Screens/Exercises/DialogsExerciseScreen.dart';
 import 'Screens/Exercises/DoubleTapExerciseScreen.dart';
 import 'Screens/Exercises/DragExerciseScreen.dart';
@@ -73,6 +76,9 @@ class MyApp extends StatelessWidget {
           Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1: (BuildContext ctx) => KeyboardExerciseScreen1(),
           Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2: (BuildContext ctx) => KeyboardExerciseScreen2(),
           Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3: (BuildContext ctx) => KeyboardExerciseScreen3(),
+          Nav.EXE_CURSOR_EXERCISE_SCREEN_1: (BuildContext ctx) => CursorExerciseScreen1(),
+          Nav.EXE_CURSOR_EXERCISE_SCREEN_2: (BuildContext ctx) => CursorExerciseScreen2(),
+          Nav.EXE_CURSOR_EXERCISE_SCREEN_3: (BuildContext ctx) => CursorExerciseScreen3(),
           Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4: (BuildContext ctx) => KeyboardExerciseScreen4(),
         };
 

@@ -16,6 +16,9 @@ class Nav {
   static const String EXE_KEYBOARD_EXERCISE_SCREEN_2 = "/exc/KeyboardExerciseScreen.2";
   static const String EXE_KEYBOARD_EXERCISE_SCREEN_3 = "/exc/KeyboardExerciseScreen.3";
   static const String EXE_KEYBOARD_EXERCISE_SCREEN_4 = "/exc/KeyboardExerciseScreen.4";
+  static const String EXE_CURSOR_EXERCISE_SCREEN_1 = "/exc/CursorExerciseScreen.1";
+  static const String EXE_CURSOR_EXERCISE_SCREEN_2 = "/exc/CursorExerciseScreen.2";
+  static const String EXE_CURSOR_EXERCISE_SCREEN_3 = "/exc/CursorExerciseScreen.3";
   static const String EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN = "/exc/NavigationDrawerExerciseScreen";
   static const String EXE_TABS_EXERCISE_SCREEN = "/exc/TabsExerciseScreen";
   static const String EXE_THEMENU_EXERCISE_SCREEN = "/exc/TheMenuExerciseScreen";

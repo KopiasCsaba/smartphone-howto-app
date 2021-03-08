@@ -40,7 +40,6 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               Exercise(title: (v) => v.exercise2Scrolling, screen: Nav.EXE_SCROLLING_EXERCISE_SCREEN),
               Divider(height: 30, color: Colors.transparent),
 
-
               /// === NAV DRAWER
               Text(T(ctx).exercise3Heading, style: Theme.of(ctx).textTheme.headline4),
               Divider(height: 10, color: Colors.transparent),
@@ -96,10 +95,14 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               Exercise(title: (v) => v.exercise10Heading4, screen: Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4),
               Divider(height: 30, color: Colors.transparent),
 
-              // /// ===
-              // Text(T(ctx).exercise9Heading, style: Theme.of(ctx).textTheme.headline4),
-              // Divider(height: 10, color: Colors.transparent),
-              // Exercise(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXCERCISE), title: (v) => v.exercise9p1),
+              /// === Cursor
+              Text(T(ctx).exercise11Heading, style: Theme.of(ctx).textTheme.headline4),
+              Divider(height: 10, color: Colors.transparent),
+              // Open
+              Exercise(title: (v) => v.exercise11Heading1, screen: Nav.EXE_CURSOR_EXERCISE_SCREEN_1),
+              Exercise(title: (v) => v.exercise11Heading2, screen: Nav.EXE_CURSOR_EXERCISE_SCREEN_2),
+              Exercise(title: (v) => v.exercise11Heading3, screen: Nav.EXE_CURSOR_EXERCISE_SCREEN_3),
+              Divider(height: 30, color: Colors.transparent),
 
               RaisedButton(
                 onPressed: () => AppPrefs().clearCompletedExercises(),
