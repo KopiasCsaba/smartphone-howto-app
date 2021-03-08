@@ -466,6 +466,9 @@ Many characters
 have an alternate character in their corner.
   
    ![](resource:assets/keyboard/longpress/longpress_hl_en.png#100x100)
+   
+   
+   ![](resource:assets/keyboard/longpress/longpress_hl2_en.png#300x100)
   
 If you need to type that character, **long-press** on that letter instead of just simply tapping on it!
 """;
@@ -477,6 +480,12 @@ If you need to type that character, **long-press** on that letter instead of jus
   String get exercise10p2step3_2_Instruction => """Type in "**1001*2002+30?**" to the field below! """;
 
   String get exercise10p2step3_2_desiredText => "1001*2002+30?";
+
+  String get exercise10p2step3_3_Instruction => """Type in "**123456**" to the field below! """;
+
+  String get exercise10p2step3_3_desiredText => "123456";
+
+  String get exercise10p2Step3_notAvailable => "I don't have those!";
 
   String get exercise10p2step4_1_Intro => """# 3) Even more alternative characters
 
@@ -493,7 +502,10 @@ As you see, you can find a lot of punctuation marks under the dot (.) button!
 
 
 Depending on your language, you might want to type some accented version of a character,
-such as a -> á, or o -> ó/ö/ő. 
+such as 
+ * a -> á
+ * o -> ó/ö/ő 
+
 
 In this case, you need to long-press the appropriate "base" letter:
 
@@ -510,9 +522,9 @@ or:
 
   String get exercise10p2step4_1_desiredText => "johndoe@example.com";
 
-  String get exercise10p2step4_2_Instruction => """Type in "**a/b#c**" to the field below! """;
+  String get exercise10p2step4_2_Instruction => """Type in "**a/b/c**" to the field below! """;
 
-  String get exercise10p2step4_2_desiredText => "a/b#c";
+  String get exercise10p2step4_2_desiredText => "a/b/c";
 
   String exercise10p2_Good(int tasksDone, int taskCount) => tasksDone == taskCount ? "You have completed all $tasksDone tasks!" : "You have completed $tasksDone/$taskCount tasks!";
 

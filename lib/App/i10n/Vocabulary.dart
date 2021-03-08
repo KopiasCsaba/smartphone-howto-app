@@ -416,7 +416,7 @@ abstract class Vocabulary {
   String get exercise10p4Title => "Pages of the keyboard";
 
   String get exercise10p4step1_1_Intro => """# Pages
-Your keyboard contains quite a few more characters that you have used already!
+Your keyboard contains quite a few more characters than that you have used already!
 
 We are talking about the ones that did not fit on a single button,
 and not even in the alternative sections shown before.
@@ -465,6 +465,12 @@ Now let's see what's on the third page!
   String get exercise10p4step2_3_Instruction => """Type "I like apple π!" to the field below!""";
 
   String get exercise10p4step2_3_desiredText => "I like apple π!";
+
+  String get exercise10p2step3_3_Instruction;
+
+  String get exercise10p2step3_3_desiredText;
+
+  String get exercise10p2Step3_notAvailable;
 
   String verifiableFormField(bool soFarSoGood) => soFarSoGood == null
       ? ""

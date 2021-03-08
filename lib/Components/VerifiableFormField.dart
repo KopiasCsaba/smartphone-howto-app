@@ -5,11 +5,12 @@ class VerifierFormField extends StatefulWidget {
   final String label;
   final String desiredInput;
   final bool caseSensitive;
+  final bool isFinished;
   final Function onDesiredInput;
 
   final String initialValue;
 
-  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.initialValue, this.caseSensitive = true});
+  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.initialValue, this.caseSensitive = true, this.isFinished = false});
 
   @override
   _VerifierFormFieldState createState() => _VerifierFormFieldState();
@@ -21,6 +22,8 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
 
   @override
   Widget build(BuildContext ctx) {
+    completed = widget.isFinished || completed;
+
     return Column(
       children: [
         ListTile(
