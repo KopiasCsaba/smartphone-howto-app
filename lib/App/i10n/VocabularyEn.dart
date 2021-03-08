@@ -288,7 +288,7 @@ It works very easily. Just tap on any of the titles ${bottom ? "at the bottom" :
 
   /// == BUTTONS
 
-  String get exercise8Heading => "7. Buttons and links";
+  String get exercise8Heading => "7. Buttons";
 
   String get exercise8Tap_intro => """Buttons are part of almost everything digital. You can press them to execute some action, like switching to a different part of an app, sending in some comments, and so on.
 

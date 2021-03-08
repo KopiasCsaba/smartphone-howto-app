@@ -19,9 +19,19 @@ enum LoadingIndicatorType {
   definiteAppBar,
 }
 
-List<LoadingIndicatorType> _circular = [LoadingIndicatorType.definiteCircular, LoadingIndicatorType.indefiniteCircular];
-List<LoadingIndicatorType> _linear = [LoadingIndicatorType.definiteLinear, LoadingIndicatorType.indefiniteLinear];
-List<LoadingIndicatorType> _definite = [LoadingIndicatorType.definiteCircular, LoadingIndicatorType.definiteLinear, LoadingIndicatorType.definiteAppBar];
+List<LoadingIndicatorType> _circular = [
+  LoadingIndicatorType.definiteCircular,
+  LoadingIndicatorType.indefiniteCircular
+];
+List<LoadingIndicatorType> _linear = [
+  LoadingIndicatorType.definiteLinear,
+  LoadingIndicatorType.indefiniteLinear
+];
+List<LoadingIndicatorType> _definite = [
+  LoadingIndicatorType.definiteCircular,
+  LoadingIndicatorType.definiteLinear,
+  LoadingIndicatorType.definiteAppBar
+];
 
 class LoadingIndicators extends StatefulWidget {
   final LoadingIndicatorsArguments args;
@@ -43,19 +53,37 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
   Widget build(BuildContext ctx) {
     Widget bottomIndicator;
     Widget mainIndicator;
+    double value = definite ? ( (currentElement / elements)) : null;
+
     if (_circular.contains(widget.args.type)) {
-      mainIndicator = Align(alignment: Alignment(0, -0.1), child: SizedBox(width: 100, height: 100, child: CircularProgressIndicator()));
+      mainIndicator = Align(
+          alignment: Alignment(0, -0.1),
+          child: SizedBox(
+              width: 100,
+              height: 100,
+              child: CircularProgressIndicator(
+                value: value,
+              )));
     } else if (_linear.contains(widget.args.type)) {
-      mainIndicator = Align(alignment: Alignment(0, -0.1), child: SizedBox(width: MediaQuery.of(context).size.width * 0.8, height: 10, child: LinearProgressIndicator()));
+      mainIndicator = Align(
+          alignment: Alignment(0, -0.1),
+          child: SizedBox(
+              width: MediaQuery.of(context).size.width * 0.8,
+              height: 10,
+              child: LinearProgressIndicator(
+                value: value,
+              )));
     } else {
       mainIndicator = Container();
       bottomIndicator = MyLinearProgressIndicator(
-        backgroundColor: Colors.deepOrange,
+        value: value,
       );
     }
 
-    String loadingText = definite ? T(ctx).exercise9Feedback_LoadingTextDefinite(elements, currentElement) : T(ctx).exercise9Feedback_LoadingTextIndefinite;
-    print(widget.args.type);
+    String loadingText = definite
+        ? T(ctx).exercise9Feedback_LoadingTextDefinite(elements, currentElement)
+        : T(ctx).exercise9Feedback_LoadingTextIndefinite;
+
     return Scaffold(
         appBar: AppBar(
           title: Text(
@@ -109,7 +137,8 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
 
 const double _kMyLinearProgressIndicatorHeight = 6.0;
 
-class MyLinearProgressIndicator extends LinearProgressIndicator implements PreferredSizeWidget {
+class MyLinearProgressIndicator extends LinearProgressIndicator
+    implements PreferredSizeWidget {
   MyLinearProgressIndicator({
     Key key,
     double value,
