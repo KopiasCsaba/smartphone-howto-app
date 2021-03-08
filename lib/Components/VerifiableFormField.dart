@@ -10,7 +10,9 @@ class VerifierFormField extends StatefulWidget {
 
   final String initialValue;
 
-  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.initialValue, this.caseSensitive = true, this.isFinished = false});
+  final bool useStillError;
+
+  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.initialValue, this.caseSensitive = true, this.isFinished = false, this.useStillError = false});
 
   @override
   _VerifierFormFieldState createState() => _VerifierFormFieldState();
@@ -40,6 +42,7 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
           title: TextFormField(
             initialValue: widget.initialValue,
             onChanged: (value) {
+              print(value);
               setState(() {
                 soFarSoGood = value == widget.desiredInput.substring(0, value.length);
               });
@@ -69,7 +72,7 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
         ),
         if (!completed && soFarSoGood != null)
           Text(
-            T(ctx).verifiableFormField(soFarSoGood),
+            T(ctx).verifiableFormField(soFarSoGood, widget.useStillError),
             style: TextStyle(color: soFarSoGood ? Colors.green : Colors.red),
           )
       ],

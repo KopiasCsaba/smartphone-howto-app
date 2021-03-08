@@ -611,11 +611,13 @@ Let's exercise the use of the second page, the numbers & signs page!
 Now let's see what's on the third page!
   """;
 
-  String verifiableFormField(bool soFarSoGood) => soFarSoGood == null
+  String verifiableFormField(bool soFarSoGood, bool useStillError) => soFarSoGood == null
       ? ""
       : soFarSoGood == true
           ? "(So far so good!)"
-          : "(There is a mismatch already!)";
+          : useStillError
+              ? "(Still it's not quite matching)"
+              : "(There is a mismatch already!)";
 
   String get exercise10p4step2_1_Instruction => """Type "2*2=4" to the field below!""";
 
@@ -636,6 +638,28 @@ Now let's see what's on the third page!
   String get exercise11Heading2 => "10.2. Selecting text";
 
   String get exercise11Heading3 => "10.3. Copy & Paste";
+
+  String get exercise11p1step1_1_Intro => """## Cursor position
+  
+When you tap inside of a text field, a small horizontal line will appear in it. That is the cursor.
+  
+The cursor signifies where your keyboard actions (insert or delete) will take place!
+  
+It will be placed wherever you tap inside a given text. If you want to put the cursor between two letters, just tap there, and check where the cursor appears!
+If it appeared on the wrong spot, tap again, and again until you get it right!
+  """;
+
+  String get exercise11p1step1_1_Instruction => "The following sentence has 4 missing characters! Insert them to the correct position!";
+
+  String get exercise11p1step1_1_initialValue => "Te sky is bue! Te grass is gren!";
+
+  String get exercise11p1step1_1_desiredText => "The sky is blue! The grass is green!";
+
+  String get exercise11p1step1_2_Instruction => "Delete the word \"**FOOBAR**\" from the following sentence! Leave just a single space after them!";
+
+  String get exercise11p1step1_2_initialValue => "There is a FOOBAR table with a red FOOBAR cloth on it!";
+
+  String get exercise11p1step1_2_desiredText => "There is a table with a red cloth on it!";
 }
 
 Vocabulary T(BuildContext ctx) {
