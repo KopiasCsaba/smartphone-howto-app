@@ -189,7 +189,7 @@ These menus let you select from multiple options relating to the app or a part o
 
   String get exercise5Intro => """A dialog is a window that appears in front of an app’s content to provide important information or require you to do something.
 
-When a dialog opens, it blocks the interaction with everything else in the app, therefore interrupting the usage of the app.
+When a dialog opens, it blocks the interaction with everything else in the app, therefore interrupting the app's usage.
 
 You can often dismiss these by clicking on the darkened area, but sometimes, you are required to press one of the options provided to you.
 """;
@@ -243,7 +243,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String get exercise6AppBars_Step2Back => "Show me the \"Navigate back\" (<-) version!";
 
-  String get exercise6AppBars_Step2BackSnackbar => "If this wouldn't be a demo, the previous page would have popped back!";
+  String get exercise6AppBars_Step2BackSnackbar => "If this weren't a demo, the previous page would have popped back!";
 
   String get exercise6AppBars_Step2Sandwich => "Show me the \"App drawer\" (☰) version!";
 
@@ -260,7 +260,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String get exercise6AppBars_Step4Description => """The right side may be empty. But it may contain icons or a menu.
   
-  Press the following buttons, and tap on the right side icons and menus! (No real action is going to be executed)""";
+  Press the following buttons, and tap on the right-side icons and menus! (No real action is going to be executed)""";
 
   String get exercise6AppBars_Step4ButtonTitle1 => "Show me some icons!";
 
@@ -275,7 +275,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
 This element is similar to the real paper-based posting tray. There are multiple pages marked with their own label.
 
-It works very easily. Just tap on any of the titles ${bottom ? "at the bottom" : "at the top"} and the corresponding view will appear!
+It works very quickly. Just tap on any of the titles ${bottom ? "at the bottom" : "at the top"} and the corresponding view will appear!
 """;
 
   String exercise7Tabs_Instruction1(bool bottom) => "Click through all the tabs ${bottom ? "below" : "above"} and read the instructions in them to complete this exercise!";
@@ -298,13 +298,13 @@ It works very easily. Just tap on any of the titles ${bottom ? "at the bottom" :
 
   String get exercise8Tap_intro => """Buttons are part of almost everything digital. You can press them to execute some action, like switching to a different part of an app, sending in some comments, and so on.
 
-You probably already met them, but still, let's spend some time on understanding how they can look like.
+You probably already met them, but still, let's spend some time understanding how they can look like.
 
 """;
 
   String get exercise8Tap_Instruction => "Read the description of every button that you will see below, and press every one of them!";
 
-  String get exercise8Tap_Intro2 => """Buttons can have a wide range of designs, but there is three main outlooks that they might have.
+  String get exercise8Tap_Intro2 => """Buttons can have a wide range of designs, but there are three main outlooks that they might have.
   
 The reason for all this is the question of emphasis. The design of a button reveals how important the executed function is.
   """;
@@ -448,7 +448,7 @@ Type "**interdisciplinary**" to the field below! """;
 
   String get exercise10p2step2_1_Intro => """# 2) Deleting
 Often times you might want to delete characters,
-for example when you made a typo!
+for example, when you made a typo!
 
 To delete back characters, you need to use the backspace button, that looks like this:
 
@@ -539,11 +539,11 @@ or:
   String get exercise10p3step1_1_Intro => """# 1) Space
 The first special button we'll check out here now is the space bar!
   
-This is very simple, usually it is in the middle in the bottom row!
+This is very simple. Usually, it is in the middle in the bottom row!
 
 ![](resource:assets/keyboard/specials/output_spacebar_en.png)
 
-With this you can insert a space between words!
+With this, you can insert a space between words!
   
 """;
 
@@ -552,7 +552,7 @@ With this you can insert a space between words!
   String get exercise10p3step1_1_desiredText => "what a wonderful world";
 
   String get exercise10p3step2_1_Intro => """# 2) Capital letters
-On the left-hand side, there is an upwards pointing arrow, that is the shift key.
+On the left-hand side, there is an upwards pointing arrow, which is the shift key.
 
 If you press it once, the next letter you type will be CAPITAL.
 
@@ -641,12 +641,12 @@ Now let's see what's on the third page!
 
   String get exercise11p1step1_1_Intro => """# Cursor position
   
-When you tap inside of a text field, a small horizontal line will appear in it. That is the cursor.
+When you tap inside a text field, a small horizontal line will appear in it. That is the cursor.
   
 The cursor signifies where your keyboard actions (insert or delete) will take place!
   
 It will be placed wherever you tap inside a given text. If you want to put the cursor between two letters, just tap there, and check where the cursor appears!
-If it appeared on the wrong spot, tap again, and again until you get it right!
+If it appeared on the wrong spot, tap again and again until you get it right!
   """;
 
   String get exercise11p1step1_1_Instruction => "The following sentence has 4 missing characters! Insert them to the correct position!";
@@ -663,7 +663,7 @@ If it appeared on the wrong spot, tap again, and again until you get it right!
 
   String get exercise11p2step1_1_Intro => """# 1) Initiating a selection
     
-In the previous exercise we've seen how to put the cursor anywhere inside of an existing text.
+In the previous exercise, we've seen how to put the cursor anywhere inside of an existing text.
 Now, to select a word, you need to double-tap on it! Or if you prefer, you can long-press on it too!
 
 When you select a word, it will look like this!
@@ -689,7 +689,7 @@ When you select a word, it will look like this!
     
 When you started the selection mode, two blobs appear at the beginning and at the end of the selection.
 
-You can drag those around, to modify the selection!
+You can drag those around to modify the selection!
 
 ![](resource:assets/keyboard/selection/selection_2_mod.png#300x100)
 
