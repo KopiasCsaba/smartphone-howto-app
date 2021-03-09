@@ -58,6 +58,7 @@ flutter:
      - assets/keyboard/specials/
      - assets/keyboard/pages/
      - assets/keyboard/selection/
+     - assets/keyboard/copypaste/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

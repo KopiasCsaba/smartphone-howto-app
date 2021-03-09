@@ -53,7 +53,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       onGenerateTitle: (context) => T(context).generalAppTitle,
       theme: themeData,
-      initialRoute: Nav.EXE_CURSOR_EXERCISE_SCREEN_2,
+      initialRoute: Nav.EXE_CURSOR_EXERCISE_SCREEN_3,
       onGenerateRoute: (RouteSettings rs) {
         print('build route for ${rs.name}');
         var routes = {

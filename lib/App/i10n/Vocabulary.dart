@@ -694,6 +694,7 @@ You can drag those around to modify the selection!
 ![](resource:assets/keyboard/selection/selection_2_mod.png#300x100)
 
   """;
+
   String get exercise11p2step2_1_Instruction => "Select the section \"**beautiful creatures**\" in the following sentence!";
 
   String get exercise11p2step2_1_initialValue => "Butterflies are beautiful creatures";
@@ -705,6 +706,39 @@ You can drag those around to modify the selection!
   String get exercise11p2step2_2_initialValue => "Winter sports: skiing, snowboarding, sledding.";
 
   String get exercise11p2step2_2_desiredSelection => "ing, snow";
+
+  String get exercise11p3step1_1_Intro => """# Copy & Paste
+   
+It happens often, that you want to copy one piece of text from one place to another.
+
+Typing it agan and again would be tedious, so there is a different solution!
+
+You can copy the selected text into an "invisible pocket", and you can paste from there into anywhere else!
+
+ 1. Select the section that you need:
+![](resource:assets/keyboard/copypaste/copy.png#300x100)
+ 1. Press the "**COPY**" button in the tooltip above the selection!
+ 1. Long-press into the field where you want to paste
+ 1. Select "**PASTE**" from the appearing menu
+![](resource:assets/keyboard/copypaste/paste.png#300x100)
+    
+  """;
+
+  String get exercise11p3step1_1_Instruction => "**SELECT & COPY** the word \"**melon**\" in the following sentence!";
+
+  String get exercise11p3step1_1_initialValue => "My favourite fruits are: banana, melon, apple, orange!";
+
+  String get exercise11p3step1_1_Instruction2 => "**PASTE** into the field below:";
+
+  String get exercise11p3step1_1_desiredSelection => "melon";
+
+  String get exercise11p3step2_1_Instruction => "**SELECT & COPY** the section \"**breezes through**\" in the following sentence!";
+
+  String get exercise11p3step2_1_initialValue => "Fresh air breezes through the park.";
+
+  String get exercise11p3step2_1_Instruction2 => "**PASTE** into the field below:";
+
+  String get exercise11p3step2_1_desiredSelection => "breezes through";
 }
 
 Vocabulary T(BuildContext ctx) {
