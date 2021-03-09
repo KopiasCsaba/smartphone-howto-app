@@ -639,7 +639,7 @@ Now let's see what's on the third page!
 
   String get exercise11Heading3 => "10.3. Copy & Paste";
 
-  String get exercise11p1step1_1_Intro => """## Cursor position
+  String get exercise11p1step1_1_Intro => """# Cursor position
   
 When you tap inside of a text field, a small horizontal line will appear in it. That is the cursor.
   
@@ -660,6 +660,51 @@ If it appeared on the wrong spot, tap again, and again until you get it right!
   String get exercise11p1step1_2_initialValue => "There is a FOOBAR table with a red FOOBAR cloth on it!";
 
   String get exercise11p1step1_2_desiredText => "There is a table with a red cloth on it!";
+
+  String get exercise11p2step1_1_Intro => """# 1) Initiating a selection
+    
+In the previous exercise we've seen how to put the cursor anywhere inside of an existing text.
+Now, to select a word, you need to double-tap on it! Or if you prefer, you can long-press on it too!
+
+When you select a word, it will look like this!
+![](resource:assets/keyboard/selection/selection.png#300x100)
+  
+  """;
+
+  String get exercise11p2step1_1_Instruction => "Select the word \"**melon**\" in the following sentence!";
+
+  String get exercise11p2step1_1_initialValue => "My favourite fruits are: banana, melon, apple, orange!";
+
+  String get exercise11p2step1_1_desiredSelection => "melon";
+
+  String get exercise11p2step1_2_Instruction => "Select the word \"**Android**\" in the following sentence!";
+
+  String get exercise11p2step1_2_initialValue => "I'm learning the Android operating system!";
+
+  String get exercise11p2step1_2_desiredSelection => "Android";
+
+  String selectionCheckingInputSelectedText(String text) => text == null ? "" : "Current selection: '$text'";
+
+  String get exercise11p2step2_1_Intro => """# 2) Changing the selection
+    
+When you started the selection mode, two blobs appear at the beginning and at the end of the selection.
+
+You can drag those around, to modify the selection!
+
+![](resource:assets/keyboard/selection/selection_2_mod.png#300x100)
+
+  """;
+  String get exercise11p2step2_1_Instruction => "Select the section \"**beautiful creatures**\" in the following sentence!";
+
+  String get exercise11p2step2_1_initialValue => "Butterflies are beautiful creatures";
+
+  String get exercise11p2step2_1_desiredSelection => "beautiful creatures";
+
+  String get exercise11p2step2_2_Instruction => "Select the section \"**ing, snow**\" in the following sentence!";
+
+  String get exercise11p2step2_2_initialValue => "Winter sports: skiing, snowboarding, sledding.";
+
+  String get exercise11p2step2_2_desiredSelection => "ing, snow";
 }
 
 Vocabulary T(BuildContext ctx) {

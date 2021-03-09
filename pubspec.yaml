@@ -57,6 +57,7 @@ flutter:
      - assets/keyboard/longpress/
      - assets/keyboard/specials/
      - assets/keyboard/pages/
+     - assets/keyboard/selection/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

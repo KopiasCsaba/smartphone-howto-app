@@ -37,7 +37,7 @@ class _CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
   @override
   Widget build(BuildContext ctx) {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2));
-
+    return Text("Under construction");
     return Scaffold(
       appBar: AppBar(title: Text(T(ctx).exercise10p2Title + T(ctx).exerciseCompletedTitle(isCompleted))),
       body: Scrollbar(
@@ -52,140 +52,11 @@ class _CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
                 styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
               ),
               HorizontalDivider(height: 20),
-
               VerifierFormField(
                 label: T(ctx).exercise10_FieldName,
                 desiredInput: T(ctx).exercise10p2step1_1_desiredText,
                 onDesiredInput: () => finishTask(0),
                 caseSensitive: false,
-              ),
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise10p2step1_2_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p2step1_2_desiredText,
-                onDesiredInput: () => finishTask(1),
-                caseSensitive: false,
-              ),
-
-              /// ====================
-              HorizontalDivider(height: 40),
-              InfoCard((Vocabulary v) => v.exercise10p2step2_1_Intro),
-              HorizontalDivider(height: 10),
-              MarkdownBody(
-                data: T(ctx).exercise10p2step2_1_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p2step2_1_desiredText,
-                initialValue: T(ctx).exercise10p2step2_1_baseText,
-                onDesiredInput: () => finishTask(2),
-                caseSensitive: false,
-              ),
-              HorizontalDivider(height: 20),
-
-              /// ====================
-              HorizontalDivider(height: 40),
-              InfoCard((Vocabulary v) => v.exercise10p2step3_1_Intro),
-              HorizontalDivider(height: 10),
-              MarkdownBody(
-                data: T(ctx).exercise10p2step3_1_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p2step3_1_desiredText,
-                onDesiredInput: () => finishTask(3),
-                isFinished: isFinished(3),
-                caseSensitive: false,
-              ),
-              Align(alignment: Alignment.centerRight, child: OutlineButton(onPressed: () => finishTask(3), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
-
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise10p2step3_2_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p2step3_2_desiredText,
-                onDesiredInput: () => finishTask(4),
-                caseSensitive: false,
-                isFinished: isFinished(4),
-              ),
-
-              Align(alignment: Alignment.centerRight, child: OutlineButton(onPressed: () => finishTask(4), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
-
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise10p2step3_3_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p2step3_3_desiredText,
-                onDesiredInput: () => finishTask(7),
-                isFinished: isFinished(7),
-                caseSensitive: false,
-              ),
-
-              Align(alignment: Alignment.centerRight, child: OutlineButton(onPressed: () => finishTask(7), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
-
-              /// ====================
-              HorizontalDivider(height: 40),
-              InfoCard((Vocabulary v) => v.exercise10p2step4_1_Intro),
-              HorizontalDivider(height: 10),
-              MarkdownBody(
-                data: T(ctx).exercise10p2step4_1_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p2step4_1_desiredText,
-                onDesiredInput: () => finishTask(5),
-                caseSensitive: false,
-              ),
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise10p2step4_2_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p2step4_2_desiredText,
-                onDesiredInput: () => finishTask(6),
-                caseSensitive: false,
-              ),
-
-              /// ====================
-
-              //
-              //
-              //
-              HorizontalDivider(height: 20),
-              ResultCard(
-                visible: finishedTasks.length > 0,
-                success: isStateDone(),
-                complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
               ),
               HorizontalDivider(height: 20),
               RaisedButton(

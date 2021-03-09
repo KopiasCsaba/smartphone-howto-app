@@ -49,10 +49,10 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
 
               if (value == widget.desiredInput || (!widget.caseSensitive && value.toLowerCase() == widget.desiredInput.toLowerCase())) {
                 if (completed != true) {
-                  widget.onDesiredInput();
                   setState(() {
                     completed = true;
                   });
+                  widget.onDesiredInput();
                 }
               }
             },
