@@ -18,8 +18,9 @@ class KeyboardExerciseScreen4 extends StatefulWidget {
 
 class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
   List<int> finishedTasks = [];
+  final int taskCount = 5;
 
-  bool isStateDone() => (finishedTasks.length >= 2);
+  bool isStateDone() => (finishedTasks.length >= taskCount);
 
   void finishTask(int i) {
     setState(() {
@@ -73,7 +74,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
               VerifierFormField(
                 label: T(ctx).exercise10_FieldName,
                 desiredInput: T(ctx).exercise10p4step1_2_desiredText,
-                onDesiredInput: () => finishTask(0),
+                onDesiredInput: () => finishTask(1),
                 caseSensitive: false,
               ),
 
@@ -91,7 +92,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
               VerifierFormField(
                 label: T(ctx).exercise10_FieldName,
                 desiredInput: T(ctx).exercise10p4step2_1_desiredText,
-                onDesiredInput: () => finishTask(0),
+                onDesiredInput: () => finishTask(2),
                 caseSensitive: false,
               ),
               HorizontalDivider(height: 20),
@@ -104,7 +105,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
               VerifierFormField(
                 label: T(ctx).exercise10_FieldName,
                 desiredInput: T(ctx).exercise10p4step2_2_desiredText,
-                onDesiredInput: () => finishTask(0),
+                onDesiredInput: () => finishTask(3),
                 caseSensitive: false,
               ),
               HorizontalDivider(height: 20),
@@ -117,7 +118,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
               VerifierFormField(
                 label: T(ctx).exercise10_FieldName,
                 desiredInput: T(ctx).exercise10p4step2_3_desiredText,
-                onDesiredInput: () => finishTask(0),
+                onDesiredInput: () => finishTask(4),
                 caseSensitive: false,
               ),
 
@@ -129,7 +130,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                 visible: finishedTasks.length > 0,
                 success: isStateDone(),
                 complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, 7),
+                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
               ),
               HorizontalDivider(height: 20),
               RaisedButton(

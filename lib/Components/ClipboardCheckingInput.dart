@@ -10,7 +10,7 @@ class ClipboardCheckingInput extends StatefulWidget {
 
   final Function onDesiredInput;
 
-  ClipboardCheckingInput({this.label, this.initialValue, this.desiredSelection, this.onDesiredInput, this.maxLines = 2});
+  ClipboardCheckingInput({this.label, this.initialValue, this.desiredSelection, this.onDesiredInput, this.maxLines = 1});
 
   @override
   _ClipboardCheckingInputState createState() => _ClipboardCheckingInputState();

@@ -107,8 +107,14 @@ class _CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
                 isFinished: isFinished(3),
                 caseSensitive: false,
               ),
-              HorizontalDivider(height: 40),
-
+              HorizontalDivider(height: 20),
+              ResultCard(
+                visible: finishedTasks.length > 0,
+                success: isStateDone(),
+                complete: isCompleted,
+                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
+              ),
+              HorizontalDivider(height: 20),
               RaisedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),

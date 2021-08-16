@@ -9,7 +9,7 @@ class SelectionCheckingInput extends StatefulWidget {
 
   final Function onDesiredInput;
 
-  SelectionCheckingInput({this.label, this.initialValue, this.desiredSelection, this.onDesiredInput, this.maxLines = 2});
+  SelectionCheckingInput({this.label, this.initialValue, this.desiredSelection, this.onDesiredInput, this.maxLines = 1});
 
   @override
   _SelectionCheckingInputState createState() => _SelectionCheckingInputState();

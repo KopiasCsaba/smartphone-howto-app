@@ -18,8 +18,9 @@ class KeyboardExerciseScreen3 extends StatefulWidget {
 
 class _KeyboardExerciseScreen3State extends State<KeyboardExerciseScreen3> {
   List<int> finishedTasks = [];
+  final int taskCount = 2;
 
-  bool isStateDone() => (finishedTasks.length >= 2);
+  bool isStateDone() => (finishedTasks.length >= taskCount);
 
   void finishTask(int i) {
     setState(() {
@@ -85,7 +86,7 @@ class _KeyboardExerciseScreen3State extends State<KeyboardExerciseScreen3> {
                 visible: finishedTasks.length > 0,
                 success: isStateDone(),
                 complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, 7),
+                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
               ),
               HorizontalDivider(height: 20),
               RaisedButton(

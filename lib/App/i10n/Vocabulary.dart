@@ -61,7 +61,7 @@ Therefore a tap is a single, short touch of the display!""";
   String get exercise1Tap_TapWrongDoubleTap => "Uh, that was a double tap!";
 
   /// == Double tap exercise
-  String get exercise1DoubleTap => "1.2. Dobule tap";
+  String get exercise1DoubleTap => "1.2. Double tap";
 
   String get exercise1DoubleTap_intro => """This one is straightforward also, as its name implies this is two single taps right after each other.""";
 
@@ -462,7 +462,7 @@ to keep deleting the characters!
 
   String get exercise10p2step2_1_desiredText => "";
 
-  String get exercise10p2step2_1_baseText => "This is the text, that you should delete all together!";
+  String get exercise10p2step2_1_baseText => "Delete this sentence! Tap here ->";
 
   String get exercise10p2step2_2_Instruction => """
 Type "**interdisciplinary**" to the field below! """;
@@ -673,7 +673,7 @@ When you select a word, it will look like this!
 
   String get exercise11p2step1_1_Instruction => "Select the word \"**melon**\" in the following sentence!";
 
-  String get exercise11p2step1_1_initialValue => "My favourite fruits are: banana, melon, apple, orange!";
+  String get exercise11p2step1_1_initialValue => "My favorite fruits are: banana, melon, apple, orange!";
 
   String get exercise11p2step1_1_desiredSelection => "melon";
 
@@ -709,9 +709,9 @@ You can drag those around to modify the selection!
 
   String get exercise11p3step1_1_Intro => """# Copy & Paste
    
-It happens often, that you want to copy one piece of text from one place to another.
+It often happens, that you want to copy one piece of text from one place to another.
 
-Typing it agan and again would be tedious, so there is a different solution!
+Typing it again and again would be tedious, so there is a different solution!
 
 You can copy the selected text into an "invisible pocket", and you can paste from there into anywhere else!
 
@@ -720,13 +720,13 @@ You can copy the selected text into an "invisible pocket", and you can paste fro
  1. Press the "**COPY**" button in the tooltip above the selection!
  1. Long-press into the field where you want to paste
  1. Select "**PASTE**" from the appearing menu
-![](resource:assets/keyboard/copypaste/paste.png#300x100)
+![](resource:assets/keyboard/copypaste/paste.png#200x200)
     
   """;
 
   String get exercise11p3step1_1_Instruction => "**SELECT & COPY** the word \"**melon**\" in the following sentence!";
 
-  String get exercise11p3step1_1_initialValue => "My favourite fruits are: banana, melon, apple, orange!";
+  String get exercise11p3step1_1_initialValue => "My favorite fruits are: banana, melon, apple, orange!";
 
   String get exercise11p3step1_1_Instruction2 => "**PASTE** into the field below:";
 

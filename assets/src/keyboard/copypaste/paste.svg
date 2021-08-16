@@ -25,12 +25,40 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
   <defs
-     id="defs6" />
+     id="defs6">
+    <marker
+       inkscape:stockid="Arrow2Mend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow2Mend-3"
+       style="overflow:visible"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         inkscape:connector-curvature="0"
+         id="path848-6"
+         style="fill:#ff0000;fill-opacity:1;fill-rule:evenodd;stroke:#ff0000;stroke-width:0.625;stroke-linejoin:round;stroke-opacity:1"
+         d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z"
+         transform="scale(-0.6)" />
+    </marker>
+    <mask
+       maskUnits="userSpaceOnUse"
+       id="mask1120">
+      <rect
+         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:6.19999981;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:7.12000418;stroke-opacity:1;paint-order:fill markers stroke"
+         id="rect1122"
+         width="345.50848"
+         height="311.18643"
+         x="9.1525421"
+         y="1004.4915" />
+    </mask>
+  </defs>
   <sodipodi:namedview
      pagecolor="#ffffff"
      bordercolor="#666666"
@@ -40,25 +68,48 @@
      guidetolerance="10"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:window-width="640"
-     inkscape:window-height="480"
+     inkscape:window-width="1920"
+     inkscape:window-height="1048"
      id="namedview4"
      showgrid="false"
-     inkscape:zoom="0.10925926"
-     inkscape:cx="540"
-     inkscape:cy="1080"
+     inkscape:zoom="1.7481481"
+     inkscape:cx="132.13152"
+     inkscape:cy="1052.5501"
      inkscape:window-x="0"
      inkscape:window-y="0"
-     inkscape:window-maximized="0"
+     inkscape:window-maximized="1"
      inkscape:current-layer="svg2" />
+  <rect
+     style="opacity:1;fill:#fafafa;fill-opacity:1;stroke:none;stroke-width:6.19999981;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:7.12000418;stroke-opacity:1;paint-order:fill markers stroke"
+     id="rect1424"
+     width="444.12897"
+     height="351.0965"
+     x="-48.538685"
+     y="993.45355"
+     inkscape:export-filename="./paste.png"
+     inkscape:export-xdpi="89"
+     inkscape:export-ydpi="89" />
   <image
      sodipodi:absref="Screenshot_20210309-104507_learn_android.png"
      xlink:href="Screenshot_20210309-104507_learn_android.png"
-     y="0"
-     x="0"
-     id="image10"
-     style="image-rendering:optimizeQuality"
-     preserveAspectRatio="none"
+     mask="url(#mask1120)"
+     width="1080"
      height="2160"
-     width="1080" />
+     preserveAspectRatio="none"
+     style="image-rendering:optimizeQuality"
+     id="image10"
+     x="0"
+     y="0" />
+  <path
+     style="fill:none;stroke:#ff0000;stroke-width:6.19999981;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow2Mend-3)"
+     d="m -26.729777,1055.1547 66.59947,38.4445"
+     id="path819-7"
+     inkscape:connector-curvature="0" />
+  <rect
+     y="993.45355"
+     x="192.53679"
+     height="168.26744"
+     width="203.0535"
+     id="rect1426"
+     style="opacity:1;fill:#fafafa;fill-opacity:1;stroke:none;stroke-width:6.19999981;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:7.12000418;stroke-opacity:1;paint-order:fill markers stroke" />
 </svg>
