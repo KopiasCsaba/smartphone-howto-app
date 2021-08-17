@@ -771,9 +771,27 @@ When you see this icon, that means that the related content can be shared!
 
   String get exercise12Text => "Over the mountains and the sea,\nYour river runs with the love for me.";
 
+  String get exercise12Text2 => "Well everyone needs compassion,\nA love that's never failing.";
+
+  String get exercise12Text3 => "http://mozilla.org";
+
   String get exercise12SharingImage => "Sharing photos";
 
   String getExercise12TheMenuPhotoCardTitle(int n) => ["☀️️ Summer", "❄️️ Winter"][n];
+
+  String get exercise12ImgShare1Text => "Winter is awesome!";
+
+  String get exercise12shareLabels1share => "Share";
+
+  List<String> get exercise12shareLabels1 => ["~Delete~", "~Rename~", this.exercise12shareLabels1share];
+
+  String get exercise12ImgShare2Text => "Summer is marvelous";
+
+  String get exercise12ShareFile => "Share files";
+
+  String get exercise12PdfShareBtnText => "Share a PDF file";
+
+  String get exercise12PdfShareText => "This is a pdf file!";
 }
 
 Vocabulary T(BuildContext ctx) {

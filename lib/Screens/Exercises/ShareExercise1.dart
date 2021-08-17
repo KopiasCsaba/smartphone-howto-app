@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
@@ -10,6 +13,7 @@ import 'package:learn_android/Components/ResultCard.dart';
 import 'package:learn_android/Components/SimplePopupMenuButton.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:path_provider/path_provider.dart';
 
 class ShareExerciseScreen1 extends StatefulWidget {
   @override
@@ -19,7 +23,7 @@ class ShareExerciseScreen1 extends StatefulWidget {
 class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
   List<int> finishedTasks = [];
 
-  final int taskCount = 2;
+  final int taskCount = 6;
 
   bool isStateDone() => (finishedTasks.length >= taskCount);
 
@@ -62,7 +66,10 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                   readOnly: true,
                   maxLines: 3,
                   decoration: InputDecoration(
-                      contentPadding: EdgeInsets.only(top: 20), // add padding to adjust text
+                      filled: true,
+                      fillColor: isFinished(0) ? Colors.green : null,
+                      contentPadding: EdgeInsets.only(top: 20),
+                      // add padding to adjust text
                       isDense: true,
                       hintText: T(ctx).exercise12Text,
                       suffixIcon: Padding(
@@ -71,57 +78,116 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                             child: Icon(Icons.share),
                             onPressed: () {
                               Share.share(T(ctx).exercise12Text);
+                              finishTask(0);
                             },
                           )))),
               Text("\n"),
+              TextField(
+                  readOnly: true,
+                  maxLines: 3,
+                  decoration: InputDecoration(
+                      filled: true,
+                      fillColor: isFinished(1) ? Colors.green : null,
+                      contentPadding: EdgeInsets.only(top: 20),
+                      // add padding to adjust text
+                      isDense: true,
+                      hintText: T(ctx).exercise12Text2,
+                      suffixIcon: Padding(
+                          padding: EdgeInsets.only(top: 15), // add padding to adjust icon
+                          child: TextButton(
+                            child: Icon(Icons.share),
+                            onPressed: () {
+                              Share.share(T(ctx).exercise12Text2);
+                              finishTask(1);
+                            },
+                          )))),
+              Text("\n"),
+              TextField(
+                  readOnly: true,
+                  maxLines: 3,
+                  decoration: InputDecoration(
+                      filled: true,
+                      fillColor: isFinished(4) ? Colors.green : null,
+                      contentPadding: EdgeInsets.only(top: 20),
+                      // add padding to adjust text
+                      isDense: true,
+                      hintText: T(ctx).exercise12Text3,
+                      suffixIcon: Padding(
+                          padding: EdgeInsets.only(top: 15), // add padding to adjust icon
+                          child: TextButton(
+                            child: Icon(Icons.share),
+                            onPressed: () {
+                              Share.share(T(ctx).exercise12Text3);
+                              finishTask(4);
+                            },
+                          )))),
+              Text("\n\n"),
               Text(T(ctx).exercise12SharingImage, style: Theme.of(ctx).textTheme.headline4),
-
-              SizedBox(
-                width: 200,
-                height: 200,
-                child: ActionableImageCard(
-                    title: T(ctx).getExercise4TheMenuPhotoCardTitle(0),
-                    imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg',
-                    action: SimplePopupMenuButton(
-                      options: T(ctx).exercise4TheMenu_groupLabels,
-                      groupName: T(ctx).getExercise4TheMenuPhotoCardTitle(0),
-                      onSelect: (a, b) {},
-                    )),
-              ),
-
-              Card(
-                color: Colors.orange,
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  children: [
-                    ListTile(
-                      title: Text(T(ctx).getExercise12TheMenuPhotoCardTitle(0)),
-                    ),
-                    Stack(
-                      alignment: Alignment.bottomRight,
-                      fit: StackFit.loose,
-                      children: [
-                        Image.asset('assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg'),
-                        Align(
-                          alignment: Alignment.bottomRight,
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Container(
-                              decoration: BoxDecoration(
-                                // border: Border.all(color: Colors.white, width: 2),
-                                color: Colors.white,
-                                borderRadius: BorderRadius.all(Radius.circular(7)),
-                              ),
-                              // child: _PMB(options: T(ctx).exercise4TheMenu_groupLabels, groupName: T(ctx).getExercise4TheMenuPhotoCardTitle(index), onSelect: widget.onSelect),
-                            ),
-                          ),
+              Text("\n"),
+              Column(
+                children: [
+                  SizedBox(
+                    width: 200,
+                    height: 200,
+                    child: ActionableImageCard(
+                      color: isFinished(2) ? Colors.green : null,
+                      title: T(ctx).getExercise4TheMenuPhotoCardTitle(1),
+                      imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][1]}.jpg',
+                      action: TextButton(
+                        style: ButtonStyle(
+                          foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.black),
                         ),
-                      ],
+                        child: Icon(Icons.share),
+                        onPressed: () async {
+                          String path = 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][1]}.jpg';
+                          await shareFile(path, T(ctx).exercise12ImgShare1Text);
+                          finishTask(2);
+                        },
+                      ),
                     ),
-                  ],
+                  ),
+                  SizedBox(
+                    width: 200,
+                    height: 200,
+                    child: ActionableImageCard(
+                        color: isFinished(3) ? Colors.green : null,
+                        title: T(ctx).getExercise4TheMenuPhotoCardTitle(0),
+                        imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg',
+                        action: SimplePopupMenuButton(
+                          options: T(ctx).exercise12shareLabels1,
+                          groupName: T(ctx).getExercise12TheMenuPhotoCardTitle(0),
+                          onSelect: (a, b) async {
+                            if (b == T(ctx).exercise12shareLabels1share) {
+                              String path = 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg';
+                              await shareFile(path, T(ctx).exercise12ImgShare2Text);
+                              finishTask(3);
+                            }
+                          },
+                        )),
+                  ),
+                ],
+              ),
+              Text("\n"),
+              Text(T(ctx).exercise12ShareFile, style: Theme.of(ctx).textTheme.headline4),
+              Text("\n"),
+              ListTile(
+                tileColor: isFinished(5) ? Colors.green : null,
+                leading: Icon(
+                  Icons.file_copy,
+                  color: Colors.black,
+                ),
+                title: Text("shared_pdf_file.pdf"),
+                trailing: TextButton(
+                  style: ButtonStyle(
+                    foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.black),
+                  ),
+                  child: Icon(Icons.share),
+                  onPressed: () async {
+                    await shareFile('assets/share/shared_pdf_file.pdf', T(ctx).exercise12PdfShareText);
+                    finishTask(5);
+                  },
                 ),
               ),
-
               //
               // VerifierFormField(
               //   label: T(ctx).exercise10_FieldName,
@@ -168,5 +234,16 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
         ),
       ),
     );
+  }
+
+  Future<void> shareFile(String path, String text) async {
+    final Directory docDir = await getApplicationDocumentsDirectory();
+    final String localPath = docDir.path;
+    File file = File('$localPath/${path.split('/').last}');
+    final imageBytes = await rootBundle.load(path);
+    final buffer = imageBytes.buffer;
+    await file.writeAsBytes(buffer.asUint8List(imageBytes.offsetInBytes, imageBytes.lengthInBytes));
+
+    Share.shareFiles([file.path], text: text);
   }
 }
