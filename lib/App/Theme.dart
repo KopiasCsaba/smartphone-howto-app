@@ -9,6 +9,10 @@ const blackText = TextStyle(
 );
 
 var themeData = ThemeData(
+  textButtonTheme: TextButtonThemeData(
+      style: ButtonStyle(
+    foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.deepOrange),
+  )),
   primarySwatch: Colors.orange,
   brightness: Brightness.light,
   primaryColor: Color(0xffff9800),
@@ -30,9 +34,13 @@ var themeData = ThemeData(
   buttonColor: Color(0xffe0e0e0),
   toggleableActiveColor: Color(0xfffb8c00),
   secondaryHeaderColor: Color(0xfffff3e0),
-  textSelectionColor: Color(0xffffcc80),
-  cursorColor: Color(0xff4285f4),
-  textSelectionHandleColor: Color(0xffffb74d),
+  textSelectionTheme: TextSelectionThemeData(
+    selectionColor: Color(0xffffcc80),
+    cursorColor: Color(0xff4285f4),
+    selectionHandleColor: Color(0xffffb74d),
+  ),
+  // textSelectionColor: Color(0xffffcc80),
+  // textSelectionHandleColor: Color(0xffffb74d),
   backgroundColor: Color(0xffffcc80),
   dialogBackgroundColor: Color(0xffffffff),
   indicatorColor: Color(0xffff9800),
@@ -145,7 +153,7 @@ var themeData = ThemeData(
       fontStyle: FontStyle.normal,
     ),
     errorMaxLines: null,
-    hasFloatingPlaceholder: true,
+    floatingLabelBehavior: FloatingLabelBehavior.auto,
     isDense: false,
     contentPadding: EdgeInsets.only(top: 12, bottom: 12, left: 0, right: 0),
     isCollapsed: false,

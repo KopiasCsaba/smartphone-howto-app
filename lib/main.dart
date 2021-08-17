@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
@@ -54,7 +52,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       onGenerateTitle: (context) => T(context).generalAppTitle,
       theme: themeData,
-      initialRoute: Nav.MAIN,
+      initialRoute: Nav.EXE_SHARE_EXERCISE_SCREEN_1,
       onGenerateRoute: (RouteSettings rs) {
         print('build route for ${rs.name}');
         var routes = {

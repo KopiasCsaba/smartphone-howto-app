@@ -58,13 +58,13 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    RaisedButton(
+                    ElevatedButton(
                       onPressed: () {
                         finishTask(0);
                       },
                       child: DoneableContent(child: Text(T(ctx).exercise8Tap_Step2Contained), done: isFinished(0)),
                     ),
-                    OutlineButton(
+                    OutlinedButton(
                       onPressed: () {
                         finishTask(1);
                       },
@@ -85,10 +85,10 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    RaisedButton(
+                    ElevatedButton(
                       child: Text(T(ctx).exercise8Tap_Step3Contained),
                     ),
-                    OutlineButton(
+                    OutlinedButton(
                       child: Text(T(ctx).exercise8Tap_Step3Outlined),
                     ),
                     TextButton(
@@ -105,7 +105,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                 content: (Vocabulary v) => v.exercise8Tap_DialogGood(finishedTasks.length, isStateDone()),
               ),
               HorizontalDivider(height: 40),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )

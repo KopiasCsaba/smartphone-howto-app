@@ -6,7 +6,6 @@ import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
 import 'package:learn_android/Components/ResultCard.dart';
-import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
 class ScrollingExerciseScreen extends StatefulWidget {
@@ -91,7 +90,7 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                 content: (Vocabulary v) => v.exercise2Scrolling_good2(vertScrollCount),
               ),
               HorizontalDivider(height: 80),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )
@@ -160,8 +159,8 @@ class _LongListState extends State<LongList> {
       child: ListView.builder(
         controller: _controller,
         physics: ClampingScrollPhysics(),
-        shrinkWrap: true, 
-          padding: EdgeInsets.all(8),
+        shrinkWrap: true,
+        padding: EdgeInsets.all(8),
         scrollDirection: widget.axis,
         itemCount: 30,
         itemBuilder: (BuildContext context, int index) => GestureDetector(

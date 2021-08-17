@@ -112,7 +112,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               Exercise(title: (v) => v.exercise12Heading2, screen: Nav.EXE_SHARE_EXERCISE_SCREEN_2),
               Divider(height: 30, color: Colors.transparent),
 
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => AppPrefs().clearCompletedExercises(),
                 child: Text(T(ctx).exerciseClearCompleted),
               )

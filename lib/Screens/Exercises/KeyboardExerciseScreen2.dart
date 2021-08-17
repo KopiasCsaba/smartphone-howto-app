@@ -109,7 +109,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                 isFinished: isFinished(3),
                 caseSensitive: false,
               ),
-              Align(alignment: Alignment.centerRight, child: OutlineButton(onPressed: () => finishTask(3), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
+              Align(alignment: Alignment.centerRight, child: OutlinedButton(onPressed: () => finishTask(3), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
 
               HorizontalDivider(height: 20),
               MarkdownBody(
@@ -126,7 +126,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                 isFinished: isFinished(4),
               ),
 
-              Align(alignment: Alignment.centerRight, child: OutlineButton(onPressed: () => finishTask(4), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
+              Align(alignment: Alignment.centerRight, child: OutlinedButton(onPressed: () => finishTask(4), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
 
               HorizontalDivider(height: 20),
               MarkdownBody(
@@ -143,7 +143,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                 caseSensitive: false,
               ),
 
-              Align(alignment: Alignment.centerRight, child: OutlineButton(onPressed: () => finishTask(7), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
+              Align(alignment: Alignment.centerRight, child: OutlinedButton(onPressed: () => finishTask(7), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
 
               /// ====================
               HorizontalDivider(height: 40),
@@ -188,7 +188,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                 content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
               ),
               HorizontalDivider(height: 20),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )

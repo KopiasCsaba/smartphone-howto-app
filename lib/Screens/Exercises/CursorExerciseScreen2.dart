@@ -7,7 +7,6 @@ import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
 import 'package:learn_android/Components/ResultCard.dart';
 import 'package:learn_android/Components/SelectionCheckingInput.dart';
-import 'package:learn_android/Components/VerifiableFormField.dart';
 import 'package:provider/provider.dart';
 
 class CursorExerciseScreen2 extends StatefulWidget {
@@ -115,7 +114,7 @@ class _CursorExerciseScreen2State extends State<CursorExerciseScreen2> {
                 content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
               ),
               HorizontalDivider(height: 20),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )

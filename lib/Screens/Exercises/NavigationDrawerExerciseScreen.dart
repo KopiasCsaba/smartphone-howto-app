@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 
-import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
@@ -58,7 +56,7 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
                 content: (Vocabulary v) => v.exercise3NavDraw_good1(task1Count),
               ),
               HorizontalDivider(height: 20),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )

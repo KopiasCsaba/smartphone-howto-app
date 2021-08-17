@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
 
 class ClipboardCheckingInput extends StatefulWidget {
   final String label;
@@ -32,17 +31,16 @@ class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
 
   String clipboardText;
 
-  void _getClipboard() async {
-    ClipboardData data = await Clipboard.getData(Clipboard.kTextPlain);
-
-    setState(() {
-      clipboardText = data.text;
-    });
-  }
+  // void _getClipboard() async {
+  //   ClipboardData data = await Clipboard.getData(Clipboard.kTextPlain);
+  //
+  //   setState(() {
+  //     clipboardText = data.text;
+  //   });
+  // }
 
   _printLatestValue() async {
     print("SELECTION: ${myController.selection.start} - ${myController.selection.end}  ");
-    String w;
 
     ClipboardData data = await Clipboard.getData(Clipboard.kTextPlain);
 

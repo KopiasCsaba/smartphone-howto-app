@@ -31,7 +31,7 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
 
   _printLatestValue() {
     print("SELECTION: ${myController.selection.start} - ${myController.selection.end}  ");
-    String w = null;
+    String w;
     if (myController.selection.start != -1 && myController.selection.end != -1) {
       w = myController.value.text.substring(myController.selection.start, myController.selection.end);
       print('Selected: $w');

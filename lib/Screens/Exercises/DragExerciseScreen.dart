@@ -48,7 +48,7 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
                 content: (Vocabulary v) => v.exercise1Drag_good(dragCount),
               ),
               HorizontalDivider(height: 20),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )
@@ -85,7 +85,6 @@ class DraggableBox extends StatelessWidget {
       ),
     );
 
-    Widget child2 = Text("NA");
     return Draggable<String>(
       onDragEnd: (_) {
         onDragEnd();

@@ -16,8 +16,8 @@ class ZoomExerciseScreen extends StatefulWidget {
 }
 
 class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
-  final double DEFAULT_SCALE = 0.1;
-  final double DEFAULT_ROTATION = 45 * pi / 180;
+  static const double DEFAULT_SCALE = 0.1;
+  static const DEFAULT_ROTATION = 45 * pi / 180;
   int successCount = 0;
   int resetCount = 0;
   PhotoViewControllerBase controller;
@@ -53,7 +53,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
 
     double rDegree = ((value.rotation ?? 0) * 180 / pi) % 360;
     double rDev = rDegree > 180 ? 360 - rDegree : rDegree;
-    print("degree: $rDegree, dev: $rDev, initialScale: ${initialScale} scale: ${value.scale}");
+    print("degree: $rDegree, dev: $rDev, initialScale: $initialScale scale: ${value.scale}");
 
     double sMaxDev = 0.15;
     double sDev = (initialScale - (value?.scale ?? initialScale)).abs();
@@ -136,8 +136,13 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                     ),
 
                     if (successCount != resetCount)
-                      RaisedButton(
-                        color: Colors.lightGreen,
+                      ElevatedButton(
+                        style: ButtonStyle(
+                          backgroundColor: MaterialStateProperty.all<Color>(
+                            Colors.lightGreen,
+                          ),
+                        ),
+                        // color: Colors.lightGreen,
                         onPressed: () {
                           setState(() {
                             resetCount++;
@@ -148,7 +153,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                       ),
 
                     HorizontalDivider(height: 20),
-                    RaisedButton(
+                    ElevatedButton(
                       onPressed: () => Navigator.of(ctx).pop(),
                       child: Text(T(ctx).generalBack),
                     ),

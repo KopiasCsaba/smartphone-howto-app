@@ -3,11 +3,13 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/ActionableImageCard.dart';
 import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
 import 'package:learn_android/Components/ResultCard.dart';
-import 'package:learn_android/Components/VerifiableFormField.dart';
+import 'package:learn_android/Components/SimplePopupMenuButton.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ShareExerciseScreen1 extends StatefulWidget {
   @override
@@ -62,15 +64,30 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                   decoration: InputDecoration(
                       contentPadding: EdgeInsets.only(top: 20), // add padding to adjust text
                       isDense: true,
-                      hintText: "Over the mountains and the sea,\nYour river runs with the love for me.",
+                      hintText: T(ctx).exercise12Text,
                       suffixIcon: Padding(
                           padding: EdgeInsets.only(top: 15), // add padding to adjust icon
-                          child: FlatButton(
+                          child: TextButton(
                             child: Icon(Icons.share),
-                            onPressed: () {},
+                            onPressed: () {
+                              Share.share(T(ctx).exercise12Text);
+                            },
                           )))),
               Text("\n"),
               Text(T(ctx).exercise12SharingImage, style: Theme.of(ctx).textTheme.headline4),
+
+              SizedBox(
+                width: 200,
+                height: 200,
+                child: ActionableImageCard(
+                    title: T(ctx).getExercise4TheMenuPhotoCardTitle(0),
+                    imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg',
+                    action: SimplePopupMenuButton(
+                      options: T(ctx).exercise4TheMenu_groupLabels,
+                      groupName: T(ctx).getExercise4TheMenuPhotoCardTitle(0),
+                      onSelect: (a, b) {},
+                    )),
+              ),
 
               Card(
                 color: Colors.orange,
@@ -78,7 +95,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                 child: Column(
                   children: [
                     ListTile(
-                      title: Text(T(ctx).getExercise4TheMenuPhotoCardTitle(0)),
+                      title: Text(T(ctx).getExercise12TheMenuPhotoCardTitle(0)),
                     ),
                     Stack(
                       alignment: Alignment.bottomRight,
@@ -142,7 +159,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                 content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
               ),
               HorizontalDivider(height: 20),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )

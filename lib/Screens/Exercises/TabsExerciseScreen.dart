@@ -35,7 +35,6 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
 
   @override
   Widget build(BuildContext ctx) {
-    int eventCount = 0;
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_TABS_EXERCISE_SCREEN));
 
     return Scaffold(
@@ -119,7 +118,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
             HorizontalDivider(height: 10),
             Text(T(ctx).exercise7Tabs_Instruction1(bottom), style: Theme.of(ctx).textTheme.bodyText1),
             HorizontalDivider(height: 10),
-            RaisedButton(
+            ElevatedButton(
               onPressed: () => Navigator.of(ctx).pop(),
               child: Text(T(ctx).generalBack),
             )
@@ -138,7 +137,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
             InfoCard((Vocabulary v) => v.exercise7Tabs_Intro2),
             HorizontalDivider(height: 20),
             HorizontalDivider(height: 20),
-            RaisedButton(
+            ElevatedButton(
               onPressed: () {
                 setState(() {
                   bottom = !bottom;
@@ -214,7 +213,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
             ),
             HorizontalDivider(height: 10),
             HorizontalDivider(height: 30),
-            RaisedButton(
+            ElevatedButton(
               onPressed: () => Navigator.of(ctx).pop(),
               child: Text(T(ctx).generalBack),
             )

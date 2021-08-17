@@ -102,7 +102,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
                 content: (Vocabulary v) => v.exercise10p1_Good(openCount, closeCount),
               ),
               HorizontalDivider(height: 20),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )

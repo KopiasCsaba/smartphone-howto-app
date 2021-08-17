@@ -3,13 +3,13 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 
-import 'package:flutter/material.dart';
 import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Components/ActionableImageCard.dart';
 import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
 import 'package:learn_android/Components/ResultCard.dart';
+import 'package:learn_android/Components/SimplePopupMenuButton.dart';
 import 'package:provider/provider.dart';
 
 class TheMenuExerciseScreen extends StatefulWidget {
@@ -60,7 +60,7 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
           T(ctx).exercise4TheMenu + T(ctx).exerciseCompletedTitle(isCompleted),
         ),
         actions: <Widget>[
-          _PMB(
+          SimplePopupMenuButton(
             options: T(ctx).exercise4TheMenu_appLabels,
             groupName: T(ctx).exercise4TheMenu_appPopupTitle,
             onSelect: this.selectElement,
@@ -104,7 +104,7 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
                 content: (Vocabulary v) => v.generalCompleted,
               ),
               HorizontalDivider(height: 20),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )
@@ -117,7 +117,7 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
 }
 
 class SeasonList extends StatefulWidget {
-  final _PMBSelection onSelect;
+  final SimplePopupMenuButtonSelection onSelect;
 
   SeasonList({Key key, this.onSelect}) : super(key: key);
 
@@ -141,38 +141,10 @@ class _SeasonListState extends State<SeasonList> {
           child: SizedBox(
             height: 200,
             width: 200,
-            child: Card(
-              color: Colors.orange,
-              clipBehavior: Clip.antiAlias,
-              child: Column(
-                children: [
-                  ListTile(
-                    title: Text(T(ctx).getExercise4TheMenuPhotoCardTitle(index)),
-                  ),
-                  Stack(
-                    alignment: Alignment.bottomRight,
-                    fit: StackFit.loose,
-                    children: [
-                      Image.asset('assets/menu/${['summer', 'winter', 'autumn', 'spring'][index]}.jpg'),
-                      Align(
-                        alignment: Alignment.bottomRight,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              // border: Border.all(color: Colors.white, width: 2),
-                              color: Colors.white,
-                              borderRadius: BorderRadius.all(Radius.circular(7)),
-                            ),
-                            child: _PMB(options: T(ctx).exercise4TheMenu_groupLabels, groupName: T(ctx).getExercise4TheMenuPhotoCardTitle(index), onSelect: widget.onSelect),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+            child: ActionableImageCard(
+                title: T(ctx).getExercise4TheMenuPhotoCardTitle(index),
+                imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][index]}.jpg',
+                action: SimplePopupMenuButton(options: T(ctx).exercise4TheMenu_groupLabels, groupName: T(ctx).getExercise4TheMenuPhotoCardTitle(index), onSelect: widget.onSelect)),
           ),
         ),
       ),
@@ -181,7 +153,7 @@ class _SeasonListState extends State<SeasonList> {
 }
 
 class AnimalList extends StatefulWidget {
-  final _PMBSelection onSelect;
+  final SimplePopupMenuButtonSelection onSelect;
 
   AnimalList({Key key, this.onSelect}) : super(key: key);
 
@@ -211,38 +183,10 @@ class _AnimalListState extends State<AnimalList> {
           String title = T(ctx).getExercise4TheMenuAnimalName(index - 1);
           return ListTile(
             title: Text(title),
-            trailing: _PMB(options: T(ctx).exercise4TheMenu_groupLabels, groupName: title, onSelect: widget.onSelect),
+            trailing: SimplePopupMenuButton(options: T(ctx).exercise4TheMenu_groupLabels, groupName: title, onSelect: widget.onSelect),
           );
         },
       ),
-    );
-  }
-}
-
-typedef void _PMBSelection(String key, String selectedItem);
-
-class _PMB extends StatelessWidget {
-  final List<String> options;
-  final String groupName;
-  final _PMBSelection onSelect;
-
-  _PMB({this.options, this.groupName, this.onSelect});
-
-  @override
-  Widget build(BuildContext ctx) {
-    return PopupMenuButton<String>(
-      onSelected: (value) {
-        this.onSelect(groupName, value);
-      },
-      itemBuilder: (BuildContext context) {
-        return options.map((String choice) {
-          return PopupMenuItem<String>(
-            enabled: !choice.startsWith('~'),
-            value: choice.replaceAll('~', ''),
-            child: Text(choice.replaceAll('~', '')),
-          );
-        }).toList();
-      },
     );
   }
 }

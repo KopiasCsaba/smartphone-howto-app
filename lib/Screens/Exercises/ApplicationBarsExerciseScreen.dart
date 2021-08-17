@@ -228,7 +228,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                 content: (Vocabulary v) => v.generalCompleted,
               ),
               HorizontalDivider(height: 20),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )

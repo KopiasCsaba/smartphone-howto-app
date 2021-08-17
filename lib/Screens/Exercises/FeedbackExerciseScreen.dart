@@ -146,7 +146,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                 ),
 
                 HorizontalDivider(height: 20),
-                RaisedButton(
+                ElevatedButton(
                   onPressed: () => Navigator.of(ctx).pop(),
                   child: Text(T(ctx).generalBack),
                 )

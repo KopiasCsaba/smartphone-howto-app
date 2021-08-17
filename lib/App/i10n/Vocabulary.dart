@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+// ignore_for_file: non_constant_identifier_names
+
 abstract class Vocabulary {
   static Vocabulary of(BuildContext context) {
     return Localizations.of<Vocabulary>(context, Vocabulary);
@@ -764,8 +766,14 @@ When you see this icon, that means that the related content can be shared!
   """;
 
   String get exercise12p1step1_1_Instruction => "The following list contains different types of contents, let's share them all!";
+
   String get exercise12SharingText => "Sharing text";
+
+  String get exercise12Text => "Over the mountains and the sea,\nYour river runs with the love for me.";
+
   String get exercise12SharingImage => "Sharing photos";
+
+  String getExercise12TheMenuPhotoCardTitle(int n) => ["☀️️ Summer", "❄️️ Winter"][n];
 }
 
 Vocabulary T(BuildContext ctx) {

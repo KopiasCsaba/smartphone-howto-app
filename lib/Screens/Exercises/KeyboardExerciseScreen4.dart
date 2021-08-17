@@ -9,8 +9,6 @@ import 'package:learn_android/Components/ResultCard.dart';
 import 'package:learn_android/Components/VerifiableFormField.dart';
 import 'package:provider/provider.dart';
 
-import 'KeyboardExerciseScreen2.dart';
-
 class KeyboardExerciseScreen4 extends StatefulWidget {
   @override
   _KeyboardExerciseScreen4State createState() => _KeyboardExerciseScreen4State();
@@ -133,7 +131,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                 content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
               ),
               HorizontalDivider(height: 20),
-              RaisedButton(
+              ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: Text(T(ctx).generalBack),
               )

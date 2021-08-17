@@ -35,7 +35,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                 HorizontalDivider(height: 20),
                 Text(T(ctx).exercise5_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
                 HorizontalDivider(height: 10),
-                RaisedButton(
+                ElevatedButton(
                   child: Text(T(ctx).exercise5_DialogOpener(1)),
                   onPressed: () {
                     showDialog(
@@ -45,15 +45,14 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                               title: Text(T(ctx).exercise5_Dialog1Title),
                               content: Text(T(ctx).exercise5_Dialog1Content),
                               actions: [
-                                FlatButton(
-                                  textColor: Color(0xFF6200EE),
+                                TextButton(
                                   onPressed: () {
                                     dialogDismiss(ctx);
                                   },
                                   child: Text(T(ctx).exercise5_Dialog1OkCancel),
                                 ),
-                                FlatButton(
-                                  textColor: Color(0xFF6200EE),
+                                TextButton(
+                                  // textColor: Color(0xFF6200EE),
                                   onPressed: () {
                                     dialogDismiss(ctx);
                                   },
@@ -64,7 +63,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                   },
                 ),
                 HorizontalDivider(height: 10),
-                RaisedButton(
+                ElevatedButton(
                   child: Text(T(ctx).exercise5_DialogOpener(2)),
                   onPressed: () {
                     Future<AlertDialog> x = showDialog(
@@ -79,8 +78,8 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                               title: Text(T(ctx).exercise5_Dialog2Title),
                               content: Text(T(ctx).exercise5_Dialog2Content),
                               actions: [
-                                FlatButton(
-                                  textColor: Color(0xFF6200EE),
+                                TextButton(
+                                  // textColor: Color(0xFF6200EE),
                                   onPressed: () {
                                     final snackBar = SnackBar(
                                       content: Text(T(ctx).exercise5_Dialog2OkButtonMessage),
@@ -104,7 +103,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                   content: (Vocabulary v) => v.exercise5_DialogGood(eventCount),
                 ),
                 HorizontalDivider(height: 30),
-                RaisedButton(
+                ElevatedButton(
                   onPressed: () => Navigator.of(ctx).pop(),
                   child: Text(T(ctx).generalBack),
                 )
