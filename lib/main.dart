@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:learn_android/Screens/Exercises/LoadingIndicators.dart';
 import 'package:learn_android/Screens/Exercises/ShareExercise1.dart';
 import 'package:provider/provider.dart';
+import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'App/Constants.dart';
 import 'App/Theme.dart';
 import 'App/i10n/AppLocalizationsDelegate.dart';
@@ -25,6 +28,7 @@ import 'Screens/Exercises/KeyboardExerciseScreen4.dart';
 import 'Screens/Exercises/LongPressExerciseScreen.dart';
 import 'Screens/Exercises/NavigationDrawerExerciseScreen.dart';
 import 'Screens/Exercises/ScrollingExerciseScreen.dart';
+import 'Screens/Exercises/ShareExercise2.dart';
 import 'Screens/Exercises/TabsExerciseScreen.dart';
 import 'Screens/Exercises/TapExerciseScreen.dart';
 import 'Screens/Exercises/TheMenuExerciseScreen.dart';
@@ -45,16 +49,90 @@ Future<void> main() async {
   );
 }
 
-class MyApp extends StatelessWidget {
-  // This widget is the root of your application.
+class NavigationService {
+  // https://medium.com/flutter-community/navigate-without-context-in-flutter-with-a-navigation-service-e6d76e880c1c
+  final GlobalKey<NavigatorState> navigatorKey = new GlobalKey<NavigatorState>();
+
+  Future<dynamic> navigateTo(String routeName, ShareExerciseScreen2Arguments args) {
+    print("Navigating..");
+    print(args);
+    return navigatorKey.currentState.pushNamed(routeName, arguments: args);
+  }
+}
+
+NavigationService navigationService = NavigationService();
+
+class MyApp extends StatefulWidget {
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  StreamSubscription _intentDataStreamSubscription;
+  List<SharedMediaFile> _sharedFiles;
+  String _sharedText;
+  String initialRoute = Nav.MAIN;
+
+  void initState() {
+    super.initState();
+
+    _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream().listen((List<SharedMediaFile> value) {
+      if (value == null || value.length == 0) {
+        return;
+      }
+      print("XXXX Shared 1:" + (_sharedFiles?.map((f) => f.path)?.join(",") ?? ""));
+      openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
+    }, onError: (err) {
+      print("XXXX getIntentDataStream error: $err");
+    });
+
+    // For sharing images coming from outside the app while the app is closed
+    ReceiveSharingIntent.getInitialMedia().then((List<SharedMediaFile> value) {
+      if (value == null || value.length == 0) {
+        return;
+      }
+
+      print("XXXX Shared 2:" + (value?.map((f) => f.path)?.join(",") ?? ""));
+      openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
+    });
+
+    // For sharing or opening urls/text coming from outside the app while the app is in the memory
+    _intentDataStreamSubscription = ReceiveSharingIntent.getTextStream().listen((String value) {
+      if (value == null || value == "") {
+        return;
+      }
+      print("XXXX Shared 3:" + value);
+      openShareScreen(ShareExerciseScreen2Arguments(sharedText: value));
+    }, onError: (err) {
+      print("XXXX getLinkStream error: $err");
+    });
+
+    // For sharing or opening urls/text coming from outside the app while the app is closed
+    ReceiveSharingIntent.getInitialText().then((String value) {
+      if (value == null || value == "") {
+        return;
+      }
+      print("XXXX Shared 4:" + value ?? "");
+      openShareScreen(ShareExerciseScreen2Arguments(sharedText: value));
+    });
+  }
+
+  void openShareScreen(ShareExerciseScreen2Arguments args) {
+    print("openShareScreen!");
+    navigationService.navigateTo(Nav.EXE_SHARE_EXERCISE_SCREEN_2, args);
+    AppPrefs().incrementShareCount();
+  }
+
   @override
   Widget build(BuildContext context) {
+    print("build");
     return MaterialApp(
+      navigatorKey: navigationService.navigatorKey,
       onGenerateTitle: (context) => T(context).generalAppTitle,
       theme: themeData,
-      initialRoute: Nav.EXE_SHARE_EXERCISE_SCREEN_1,
+      initialRoute: initialRoute,
       onGenerateRoute: (RouteSettings rs) {
-        print('build route for ${rs.name}');
+        print('build route for ${rs.name} (initial route is: $initialRoute) (arguments: ${rs.arguments}) )');
         var routes = {
           Nav.MAIN: (BuildContext ctx) => WelcomeScreen(),
           Nav.EXERCISE: (BuildContext ctx) => ExerciseScreen(),
@@ -80,7 +158,7 @@ class MyApp extends StatelessWidget {
           Nav.EXE_CURSOR_EXERCISE_SCREEN_3: (BuildContext ctx) => CursorExerciseScreen3(),
           Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4: (BuildContext ctx) => KeyboardExerciseScreen4(),
           Nav.EXE_SHARE_EXERCISE_SCREEN_1: (BuildContext ctx) => ShareExerciseScreen1(),
-          Nav.EXE_SHARE_EXERCISE_SCREEN_2: (BuildContext ctx) => ShareExerciseScreen1(),
+          Nav.EXE_SHARE_EXERCISE_SCREEN_2: (BuildContext ctx) => ShareExerciseScreen2(rs.arguments),
         };
 
         if (!routes.containsKey(rs.name)) {

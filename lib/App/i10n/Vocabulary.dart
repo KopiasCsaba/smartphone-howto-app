@@ -746,7 +746,7 @@ You can copy the selected text into an "invisible pocket", and you can paste fro
 
   String get exercise12Heading1 => "11.1. Sharing into applications";
 
-  String get exercise12Heading2 => "11.2. Share example";
+  String get exercise12Heading2 => "11.2. Receiving shared data";
 
   String get exercise12p1step1_1_Intro => """# Sharing content
  
@@ -757,19 +757,19 @@ Any application might offer to share data with other applications.
 
 and so on.
 
-This exercise will show you how the system and different apps will react, if you share different kind of informations with them!
+This exercise will show you how the system and different apps will react, if you share different kinds of information with them!
 
 The universal sign for sharing on android is this:
 ![](resource:assets/share/share.png)
 
-When you see this icon, that means that the related content can be shared!
+When you see this icon, that means that you can share the related content!
   """;
 
   String get exercise12p1step1_1_Instruction => "The following list contains different types of contents, let's share them all!";
 
   String get exercise12SharingText => "Sharing text";
 
-  String get exercise12Text => "Over the mountains and the sea,\nYour river runs with the love for me.";
+  String get exercise12Text => "Over the mountains and the sea,\nYour river runs with love for me.";
 
   String get exercise12Text2 => "Well everyone needs compassion,\nA love that's never failing.";
 
@@ -792,6 +792,42 @@ When you see this icon, that means that the related content can be shared!
   String get exercise12PdfShareBtnText => "Share a PDF file";
 
   String get exercise12PdfShareText => "This is a pdf file!";
+
+  String get exercise12p2step1_1_Intro => """# Receiving shared content
+  
+This lesson is the opposite of the previous one. Now this application is
+awaiting for you to share some content with it!
+ 
+When you share something, choose this application, and you'll be redirected here again!
+
+
+  """;
+
+  String get exercise12p2step1_1_Instruction => """Open other applications, and share content from them with this application!  
+  
+Examples:
+ * Open a website and share its address. 
+ * Highlight something on a website, and share it!
+ * Open an image, and share it!
+ * Select a file in the Files app and share it!
+ * Open a message, and share it!
+  
+Do this five times!
+
+(If you run out of ideas, you can repeat the same share action.)
+  """;
+
+  String get exercise12p2_nothingShared => "Nothing is shared with this app right now.";
+
+  String get exercise12p2_sharedFilesHeadline => "Shared file(s)\n";
+
+  String get exercise12p2_sharedTextHeadline => "Shared text/URL\n";
+
+  String exercise12formatIncomingUnknownFile(String fileName, String type) => "* $type: $fileName";
+
+  String exercise12p2__Good(int tasksDone, int taskCount) => "You have shared content with this app $tasksDone times! ${taskCount - tasksDone > 0 ? "${taskCount - tasksDone} remains!" : ""}";
+
+  String get exercise12p2_incomingData => "Incoming content";
 }
 
 Vocabulary T(BuildContext ctx) {

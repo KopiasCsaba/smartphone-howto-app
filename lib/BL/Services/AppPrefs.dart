@@ -11,6 +11,7 @@ class AppPrefs extends ChangeNotifier {
   AppPrefs._internal();
 
   static const _COMPLETED_EXERCISES = "completed_exercises";
+  static const _SHARE_COUNT = "share_count";
   SharedPreferences _prefs;
 
   Future<void> init() async {
@@ -35,7 +36,17 @@ class AppPrefs extends ChangeNotifier {
     return getCompletedExercises().contains(name);
   }
 
+  void incrementShareCount() {
+    int newValue = this.getShareCount() + 1;
+    _prefs.setInt(_SHARE_COUNT, newValue);
+  }
+
+  int getShareCount() {
+    return _prefs.getInt(_SHARE_COUNT) ?? 0;
+  }
+
   void clearCompletedExercises() {
+    _prefs.setInt(_SHARE_COUNT, 0);
     _prefs.setStringList(_COMPLETED_EXERCISES, []);
     notifyListeners();
   }
