@@ -739,6 +739,33 @@ You can copy the selected text into an "invisible pocket", and you can paste fro
   String get exercise11p3step2_1_Instruction2 => "**PASTE** into the field below:";
 
   String get exercise11p3step2_1_desiredSelection => "breezes through";
+
+  String get exercise12Heading => "11. Share";
+
+  String get exercise12Heading1 => "11.1. Sharing into applications";
+
+  String get exercise12Heading2 => "11.2. Share example";
+
+  String get exercise12p1step1_1_Intro => """# Sharing content
+ 
+Any application might offer to share data with other applications.
+* A messaging app might share text or images
+* A gallery application might share photos
+* A browser might share internet addresses
+
+and so on.
+
+This exercise will show you how the system and different apps will react, if you share different kind of informations with them!
+
+The universal sign for sharing on android is this:
+![](resource:assets/share/share.png)
+
+When you see this icon, that means that the related content can be shared!
+  """;
+
+  String get exercise12p1step1_1_Instruction => "The following list contains different types of contents, let's share them all!";
+  String get exercise12SharingText => "Sharing text";
+  String get exercise12SharingImage => "Sharing photos";
 }
 
 Vocabulary T(BuildContext ctx) {

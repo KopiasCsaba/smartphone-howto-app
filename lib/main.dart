@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:learn_android/Screens/Exercises/LoadingIndicators.dart';
+import 'package:learn_android/Screens/Exercises/ShareExercise1.dart';
 import 'package:provider/provider.dart';
 import 'App/Constants.dart';
 import 'App/Theme.dart';
@@ -80,6 +81,8 @@ class MyApp extends StatelessWidget {
           Nav.EXE_CURSOR_EXERCISE_SCREEN_2: (BuildContext ctx) => CursorExerciseScreen2(),
           Nav.EXE_CURSOR_EXERCISE_SCREEN_3: (BuildContext ctx) => CursorExerciseScreen3(),
           Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4: (BuildContext ctx) => KeyboardExerciseScreen4(),
+          Nav.EXE_SHARE_EXERCISE_SCREEN_1: (BuildContext ctx) => ShareExerciseScreen1(),
+          Nav.EXE_SHARE_EXERCISE_SCREEN_2: (BuildContext ctx) => ShareExerciseScreen1(),
         };
 
         if (!routes.containsKey(rs.name)) {
