@@ -123,7 +123,17 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                         ],
                       )),
                 ),
-              if (sharedFiles.length == 0 && sharedText.length == 0) Text(T(ctx).exercise12p2_nothingShared),
+              if (sharedFiles.length == 0 && sharedText.length == 0)
+                Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: Container(
+                    color: Colors.red,
+                    child: Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: Text(T(ctx).exercise12p2_nothingShared, style: Theme.of(ctx).textTheme.headline6),
+                    ),
+                  ),
+                ),
               Text("\n"),
               ResultCard(
                 visible: AppPrefs().getShareCount() > 0,
