@@ -35,9 +35,13 @@ import 'Screens/Exercises/TheMenuExerciseScreen.dart';
 import 'Screens/Exercises/ZoomExerciseScreen.dart';
 import 'Screens/Welcome/WelcomeScreen.dart';
 
+NavigationService navigationService;
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  navigationService = NavigationService();
+  print("XXXX NAV KEY: ${navigationService.navigatorKey}");
   await AppPrefs().init();
   runApp(
     MultiProvider(
@@ -55,12 +59,11 @@ class NavigationService {
 
   Future<dynamic> navigateTo(String routeName, ShareExerciseScreen2Arguments args) {
     print("Navigating..");
+    print(navigatorKey);
     print(args);
     return navigatorKey.currentState.pushNamed(routeName, arguments: args);
   }
 }
-
-NavigationService navigationService = NavigationService();
 
 class MyApp extends StatefulWidget {
   @override
@@ -75,11 +78,15 @@ class _MyAppState extends State<MyApp> {
 
   void initState() {
     super.initState();
+    checkShareState();
+  }
 
+  void checkShareState() {
     _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream().listen((List<SharedMediaFile> value) {
       if (value == null || value.length == 0) {
         return;
       }
+      print(navigationService);
       print("XXXX Shared 1:" + (_sharedFiles?.map((f) => f.path)?.join(",") ?? ""));
       openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
     }, onError: (err) {
@@ -91,7 +98,7 @@ class _MyAppState extends State<MyApp> {
       if (value == null || value.length == 0) {
         return;
       }
-
+      print(navigationService);
       print("XXXX Shared 2:" + (value?.map((f) => f.path)?.join(",") ?? ""));
       openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
     });
@@ -101,6 +108,7 @@ class _MyAppState extends State<MyApp> {
       if (value == null || value == "") {
         return;
       }
+      print(navigationService);
       print("XXXX Shared 3:" + value);
       openShareScreen(ShareExerciseScreen2Arguments(sharedText: value));
     }, onError: (err) {
@@ -112,6 +120,7 @@ class _MyAppState extends State<MyApp> {
       if (value == null || value == "") {
         return;
       }
+      print(navigationService);
       print("XXXX Shared 4:" + value ?? "");
       openShareScreen(ShareExerciseScreen2Arguments(sharedText: value));
     });
@@ -119,8 +128,14 @@ class _MyAppState extends State<MyApp> {
 
   void openShareScreen(ShareExerciseScreen2Arguments args) {
     print("openShareScreen!");
-    navigationService.navigateTo(Nav.EXE_SHARE_EXERCISE_SCREEN_2, args);
+
+    initialRoute = Nav.EXE_SHARE_EXERCISE_SCREEN_2;
+    // Because it is called from the initState, we should not be doing that
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      navigationService.navigateTo(Nav.EXE_SHARE_EXERCISE_SCREEN_2, args);
+    });
     AppPrefs().incrementShareCount();
+    // });
   }
 
   @override
