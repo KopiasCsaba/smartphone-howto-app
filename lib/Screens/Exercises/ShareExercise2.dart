@@ -26,6 +26,10 @@ class ShareExerciseScreen2Arguments {
   String toString() {
     return 'ShareExerciseScreen2Arguments{sharedFiles: $sharedFiles (${sharedFiles?.length ?? -1}), sharedText: $sharedText  (${sharedText?.length ?? -1})}';
   }
+
+  bool isEmpty() {
+    return (this.sharedFiles == null || this.sharedFiles.length == 0) && (this.sharedText == null || this.sharedText.length == 0);
+  }
 }
 
 class ShareExerciseScreen2 extends StatefulWidget {
@@ -38,6 +42,8 @@ class ShareExerciseScreen2 extends StatefulWidget {
 }
 
 class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
+  ScrollController _scrollController = new ScrollController();
+
   List<int> finishedTasks = [];
 
   final int taskCount = 5;
@@ -57,6 +63,17 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
 
   bool isFinished(int i) => finishedTasks.contains(i);
 
+  // @override
+  // void didUpdateWidget(ShareExerciseScreen2 oldWidget) {
+  //   super.didUpdateWidget(oldWidget);
+  //
+  //   print("didUpdateWidget");
+  //   if (!(this.widget?.args?.isEmpty() ?? true)) {
+  //     print("XXXXXXXXXXXXXXXIGEN");
+  //     _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+  //   }
+  // }
+
   @override
   Widget build(BuildContext ctx) {
     final ShareExerciseScreen2Arguments args = ModalRoute.of(ctx)?.settings?.arguments;
@@ -72,6 +89,7 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
           child: ListView(
+            controller: _scrollController,
             children: [
               InfoCard((Vocabulary v) => v.exercise12p2step1_1_Intro),
               HorizontalDivider(height: 20),
@@ -131,6 +149,14 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
 
     if (AppPrefs().getShareCount() >= taskCount) {
       AppPrefs().setExerciseCompleted(Nav.EXE_SHARE_EXERCISE_SCREEN_2);
+    }
+
+    print("didUpdateWidget");
+    if (!(this.widget?.args?.isEmpty() ?? true)) {
+      print("XXXXXXXXXXXXXXXIGEN");
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+      });
     }
   }
 }
