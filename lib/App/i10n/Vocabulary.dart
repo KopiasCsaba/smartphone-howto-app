@@ -70,7 +70,7 @@ abstract class Vocabulary {
 
 Therefore a tap is a single, short touch of the display!""";
 
-  String get exercise1Tap_Instruction => "Tap 5 times on the square below!";
+  String get exercise1Tap_Instruction => "Tap five times on the square below!";
 
   String get exercise1Tap_BoxText => "Tap here!";
 
@@ -78,18 +78,18 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise1Tap_TapWrongLongPress => "Oh, that was a long-press!";
 
-  String get exercise1Tap_TapWrongDoubleTap => "Uh, that was a double tap!";
+  String get exercise1Tap_TapWrongDoubleTap => "Uh, that was a double-tap!";
 
-  /// == Double tap exercise
-  String get exercise1DoubleTap => "1.2. Double tap";
+  /// == Double-tap exercise
+  String get exercise1DoubleTap => "1.2. Double-tap";
 
   String get exercise1DoubleTap_intro => """This one is straightforward also, as its name implies this is two single taps right after each other.""";
 
-  String get exercise1DoubleTap_Instruction => "Double Tap 5 times on the square below!";
+  String get exercise1DoubleTap_Instruction => "Double-tap five times on the square below!";
 
-  String get exercise1DoubleTap_BoxText => "Double tap here!";
+  String get exercise1DoubleTap_BoxText => "Double-tap here!";
 
-  String exercise1DoubleTap_good(int n) => "Very good!\nYou have double tapped $n times!";
+  String exercise1DoubleTap_good(int n) => "Very good!\nYou have double-tapped $n times!";
 
   String get exercise1DoubleTap_TapWrongLongPress => "Oh, that was a long-press!";
 
@@ -100,7 +100,7 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise1LongPress_intro => """This one means a single touch of the screen for a more extended period. The touch should be at least a second long! Remember that a single tap was just about the length of an eye's blink, but this one is at least a second long!""";
 
-  String get exercise1LongPress_Instruction => "Long tap 5 times on the square below!";
+  String get exercise1LongPress_Instruction => "Long tap five times on the square below!";
 
   String get exercise1LongPress_BoxText => "Long tap here!";
 
@@ -108,14 +108,14 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise1LongPress_TapWrongTap => "Oh, that was a single tap!";
 
-  String get exercise1LongPress_TapWrongDoubleTap => "Uh, that was a double tap!";
+  String get exercise1LongPress_TapWrongDoubleTap => "Uh, that was a double-tap!";
 
   /// == Drag exercise
   String get exercise1Drag => "1.4. Drag";
 
   String get exercise1Drag_intro => """Dragging is when you tap and hold, and then you pull with your finger.\n\nJust grab and pull then release!""";
 
-  String get exercise1Drag_Instruction => "Drag the box below 5 times!";
+  String get exercise1Drag_Instruction => "Drag the box below five times!";
 
   String get exercise1Drag_BoxText => "Drag this box!";
 
@@ -124,7 +124,7 @@ Therefore a tap is a single, short touch of the display!""";
   /// == Zoom exercise
   String get exercise1Zoom => "1.5. Zoom & rotate";
 
-  String get exercise1Zoom_intro => """You do this with two fingers touching the display simultaneously while changing the distance between your fingers as well as the rotation of your fingers in respect to each other!""";
+  String get exercise1Zoom_intro => """Do this with two fingers touching the display simultaneously while changing the distance between your fingers as well as the rotation of your fingers in respect to each other!""";
 
   String get exercise1Zoom_Instruction => "Rotate the image to be horizontal, and scale it up!";
 
@@ -143,11 +143,11 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise2Scrolling_intro => """When the content - like webpages or lists - is taller or wider than the available screen estate, there is no way to show the full content at once.""";
 
-  String get exercise2Scrolling_instruction1 => "Scroll & tap on the 30th tile 5 times!";
+  String get exercise2Scrolling_instruction1 => "Scroll & tap on the 30th tile five times!";
 
   String get exercise2Scrolling_title1 => "Horizontal scrolling";
 
-  String get exercise2Scrolling_instruction2 => "Scroll & tap on the 30th tile 5 times, but this time scroll vertically!";
+  String get exercise2Scrolling_instruction2 => "Scroll & tap on the 30th tile five times, but this time scroll vertically!";
 
   String get exercise2Scrolling_title2 => "Vertical scrolling";
 
@@ -164,7 +164,7 @@ Therefore a tap is a single, short touch of the display!""";
   
 You can open the drawer by clicking on the three horizontal lines!""";
 
-  String get exercise3NavDraw_instruction1 => "Open the drawer and select an element 5 times!";
+  String get exercise3NavDraw_instruction1 => "Open the drawer and select an element five times!";
 
   String exercise3NavDraw_good1(int n) => "Very good! You did that $n times!";
 
@@ -209,7 +209,7 @@ These menus let you select from multiple options relating to the app or a part o
 
   String get exercise5Intro => """A dialog is a window that appears in front of an app’s content to provide important information or require you to do something.
 
-When a dialog opens, it blocks the interaction with everything else in the app, therefore interrupting the app's usage.
+When a dialog opens, it blocks the interaction with everything else in the app, interrupting its usage.
 
 You can often dismiss these by clicking on the darkened area, but sometimes, you are required to press one of the options provided to you.
 """;
@@ -236,7 +236,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String get exercise5_Dialog2OkButton => "OK";
 
-  String get exercise5_Dialog2OkButtonMessage => "Close this dialog with clicking outside of it!";
+  String get exercise5_Dialog2OkButtonMessage => "Close this dialog by clicking outside of it!";
 
   String exercise5_DialogGood(int n) => "You have opened $n dialogs!";
 
@@ -293,7 +293,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String exercise7Tabs_intro(bool bottom) => """What you see now on the ${bottom ? "bottom" : "top"} is a classic navigation element that is called tabs.
 
-This element is similar to the real paper-based posting tray. There are multiple pages marked with their own label.
+This element is similar to the actual paper-based posting tray. There are multiple pages marked with their own label.
 
 It works very quickly. Just tap on any of the titles ${bottom ? "at the bottom" : "at the top"} and the corresponding view will appear!
 """;
@@ -322,7 +322,7 @@ You probably already met them, but still, let's spend some time understanding ho
 
 """;
 
-  String get exercise8Tap_Instruction => "Read the description of every button that you will see below, and press every one of them!";
+  String get exercise8Tap_Instruction => "Read the description of every button that you will see below and press every one of them!";
 
   String get exercise8Tap_Intro2 => """Buttons can have a wide range of designs, but there are three main outlooks that they might have.
   
@@ -335,7 +335,7 @@ The reason for all this is the question of emphasis. The design of a button reve
 
   String get exercise8Tap_Step2Text => "Text button";
 
-  String get exercise8Tap_Intro3 => "Buttons can be disabled, this means that for some reason you can not press the button.";
+  String get exercise8Tap_Intro3 => "Buttons can be disabled. This means that for some reason, you can not press the button.";
 
   String get exercise8Tap_Step3Contained => "Contained disabled button";
 
@@ -406,7 +406,7 @@ Here is a few examples of this!
   String get exercise9Feedback_Step4SnackBarIntro => """Snackbars are little, non-interruptive notifications.
 They appear near the bottom of the screen, above everything else.
 
-Snack bars usually contain low priority but useful information.
+Snackbars usually contain low priority but useful information.
 """;
 
   String exercise9Feedback_Step4ShowSn(int n) => "Show Snackbar #$n";
@@ -433,7 +433,7 @@ you tap into any text field!
 To **close** the keyboard, tap on the BACK button on your device!
 """;
 
-  String get exercise10p1_Instruction => """Tap into the text field below, to open the keyboard! Then close it! Repeat five times!""";
+  String get exercise10p1_Instruction => """Tap into the text field below to open the keyboard! Then close it! Repeat five times!""";
 
   String get exercise10_FieldName => """Message""";
 
@@ -470,7 +470,7 @@ Type "**interdisciplinary**" to the field below! """;
 Often times you might want to delete characters,
 for example, when you made a typo!
 
-To delete back characters, you need to use the backspace button, that looks like this:
+To delete back characters, you need to use the backspace button, which looks like this:
 
    ![](resource:assets/keyboard/longpress/output_delete_en.png#100x100)
   
@@ -517,7 +517,7 @@ If you need to type that character, **long-press** on that letter instead of jus
 
 Sometimes there is more than one alternate character available!
 
-In this situation, you need to keep your finger down, and drag it above the one that you want to insert, and release when your finger is above that character!
+In this situation, you need to keep your finger down, and drag it above the one that you want to insert, and release it when your finger is above that character!
 
 Just like this:
 
@@ -707,7 +707,7 @@ When you select a word, it will look like this!
 
   String get exercise11p2step2_1_Intro => """# 2) Changing the selection
     
-When you started the selection mode, two blobs appear at the beginning and at the end of the selection.
+When you start the selection mode, two blobs appear at the beginning and the end of the selection.
 
 You can drag those around to modify the selection!
 
@@ -729,7 +729,7 @@ You can drag those around to modify the selection!
 
   String get exercise11p3step1_1_Intro => """# Copy & Paste
    
-It often happens, that you want to copy one piece of text from one place to another.
+It often happens that you want to copy one piece of text from one place to another.
 
 Typing it again and again would be tedious, so there is a different solution!
 
@@ -775,9 +775,9 @@ Any application might offer to share data with other applications.
 
 and so on.
 
-This exercise will show you how the system and different apps will react, if you share different kinds of information with them!
+This exercise will show you how the system and different apps will react if you share different kinds of information with them!
 
-The universal sign for sharing on android is this:
+The universal sign for sharing on Android is this:
 ![](resource:assets/share/share.png)
 
 When you see this icon, that means that you can share the related content!
@@ -993,6 +993,17 @@ Tap on the \"Get it on...\" badges to install them.""";
         IconDescription("Contacts", "Contacts list.", Icons.contacts),
         IconDescription("Search", "Find what you are looking for.", Icons.search),
         IconDescription("Back", "Go back to the previous app or page.", Icons.arrow_back_rounded),
+        IconDescription("WiFi", "WiFi internet connection.", Icons.wifi),
+        IconDescription("GSM", "Cellular connection.", Icons.signal_cellular_4_bar),
+        IconDescription("Message", "A text message.", Icons.message),
+        IconDescription("Missed call", "You have missed a call.", Icons.phone_missed),
+        IconDescription("Bluetooth", "Bluetooth.", Icons.bluetooth),
+        IconDescription("Calendar", "Calendar.", Icons.calendar_today),
+        IconDescription("Alarm", "An alarm is set, or the symbol for setting an alarm.", Icons.alarm),
+        IconDescription("Airplane mode", "Indicates or enables the airplane mode, where all radio communications are turned off.", Icons.airplanemode_active),
+        IconDescription("Microphone", "Symbolizes a microphone, usually this is the mute button.", Icons.mic),
+        IconDescription("Edit", "Enables you to edit the selected piece of content.", Icons.edit),
+        IconDescription("Close", "Close the current view.", Icons.close),
       ];
 }
 
