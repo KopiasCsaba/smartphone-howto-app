@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:learn_android/App/Common.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
+import 'package:learn_android/Components/InfoCard.dart';
 
 class FeaturedApps extends StatelessWidget {
   @override
@@ -18,7 +19,7 @@ class FeaturedApps extends StatelessWidget {
             children: [
               Text(T(ctx).featuredAppsTitle, style: Theme.of(ctx).textTheme.headline3),
               Divider(height: 10, color: Colors.transparent),
-              Text(T(ctx).featuredAppsContent, style: Theme.of(ctx).textTheme.headline6),
+              InfoCard((Vocabulary v) => v.featuredAppsContent),
               Divider(height: 20, color: Colors.transparent),
               ListView.builder(
                 physics: ScrollPhysics(),
@@ -55,16 +56,35 @@ class FeaturedAppLE extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(app.label),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            mainAxisSize: MainAxisSize.max,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              ElevatedButton(onPressed: app.links.containsKey(FeaturedAppLinkType.FDroid) ? () => launchURL(app.links[FeaturedAppLinkType.FDroid]) : null, child: Text("F-Droid")),
-              SizedBox(width: 5),
-              ElevatedButton(onPressed: app.links.containsKey(FeaturedAppLinkType.GooglePlay) ? () => launchURL(app.links[FeaturedAppLinkType.GooglePlay]) : null, child: Text("Google Play")),
-            ],
+          SizedBox(height: 5),
+          Align(
+            alignment: Alignment.topRight,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                if (app.links.containsKey(FeaturedAppLinkType.FDroid))
+                  SizedBox(
+                    height: 38.3,
+                    child: GestureDetector(
+                      onTap: () => launchURL(app.links[FeaturedAppLinkType.FDroid]),
+                      child: Image.asset('assets/featured/get-it-on-fdroid.png'),
+                    ),
+                  ),
+                SizedBox(height: 8),
+                if (app.links.containsKey(FeaturedAppLinkType.GooglePlay))
+                  SizedBox(
+                    height: 38,
+                    child: GestureDetector(
+                      onTap: () => launchURL(app.links[FeaturedAppLinkType.GooglePlay]),
+                      child: Image.asset('assets/featured/google-play-badge.png'),
+                    ),
+                  ),
+              ],
+            ),
           ),
+          SizedBox(height: 15),
         ],
       ),
     );

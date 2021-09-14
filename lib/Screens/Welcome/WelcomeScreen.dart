@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:learn_android/App/Common.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 
@@ -16,12 +17,49 @@ class WelcomeScreen extends StatelessWidget {
               Divider(height: 10, color: Colors.transparent),
               Text(T(ctx).welcomeContent, style: Theme.of(ctx).textTheme.headline6),
               Divider(height: 20, color: Colors.transparent),
-              ElevatedButton(onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXERCISE), child: Text(T(ctx).exerciseButton)),
               Divider(height: 20, color: Colors.transparent),
-              ElevatedButton(onPressed: () => Navigator.of(ctx).pushNamed(Nav.FEATURED_APPS), child: Text(T(ctx).featuredAppsButton)),
-              ElevatedButton(onPressed: null, child: Text(T(ctx).openCourse)),
+              MainButton(
+                title: T(ctx).exerciseButton,
+                onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXERCISE),
+              ),
+              Divider(height: 20, color: Colors.transparent),
+              MainButton(
+                title: T(ctx).featuredAppsButton,
+                onPressed: () => Navigator.of(ctx).pushNamed(Nav.FEATURED_APPS),
+              ),
+              Divider(height: 20, color: Colors.transparent),
+              MainButton(
+                title: T(ctx).openCourse,
+                onPressed: () => launchURL("http://kopias.net"),
+              ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class MainButton extends StatelessWidget {
+  final String title;
+  final Function onPressed;
+
+  const MainButton({
+    Key key,
+    this.title,
+    this.onPressed,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext ctx) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Text(
+          title,
+          style: Theme.of(ctx).textTheme.headline5,
+          textAlign: TextAlign.center,
         ),
       ),
     );

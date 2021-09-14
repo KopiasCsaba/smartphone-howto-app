@@ -34,9 +34,9 @@ abstract class Vocabulary {
 
   String get welcomeContentTitle => "Welcome";
 
-  String get welcomeContent => "I'm glad that you installed this application! You can choose from the following options:";
+  String get welcomeContent => "I'm glad that you've installed this application!";
 
-  String get exerciseButton => "Excercise";
+  String get exerciseButton => "Exercises";
 
   String get openCourse => "Open course";
 
@@ -843,7 +843,10 @@ Do this five times!
 
   String get featuredAppsTitle => "Featured applications";
 
-  String get featuredAppsContent => "These applications are featured in the course";
+  String get featuredAppsContent => """These applications are featured in the course, each has a lesson on how to use them. 
+  
+
+Tap on the \"Get it on...\" badges to install them.""";
 
   List<FeaturedAppDescription> get featuredApps => [
         FeaturedAppDescription(
