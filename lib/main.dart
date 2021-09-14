@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
+import 'package:learn_android/Screens/CommonIcons/CommonIcons.dart';
 import 'package:learn_android/Screens/Exercises/LoadingIndicators.dart';
 import 'package:learn_android/Screens/Exercises/ShareExercise1.dart';
 import 'package:learn_android/Screens/FeaturedApps/FeaturedApps.dart';
@@ -153,6 +154,7 @@ class _MyAppState extends State<MyApp> {
           Nav.MAIN: (BuildContext ctx) => WelcomeScreen(),
           Nav.EXERCISE: (BuildContext ctx) => ExerciseScreen(),
           Nav.FEATURED_APPS: (BuildContext ctx) => FeaturedApps(),
+          Nav.COMMON_ICONS: (BuildContext ctx) => CommonIcons(),
           Nav.EXE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => TapExerciseScreen(),
           Nav.EXE_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => LongPressExerciseScreen(),
           Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => DoubleTapExerciseScreen(),

@@ -29,6 +29,12 @@ class WelcomeScreen extends StatelessWidget {
               ),
               Divider(height: 20, color: Colors.transparent),
               MainButton(
+                title: T(ctx).iconsListButton,
+                onPressed: () => Navigator.of(ctx).pushNamed(Nav.COMMON_ICONS),
+              ),
+              Divider(height: 40, color: Colors.transparent),
+              Divider(height: 30, color: Colors.black),
+              MainButton(
                 title: T(ctx).openCourse,
                 onPressed: () => launchURL("http://kopias.net"),
               ),

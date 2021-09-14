@@ -58,7 +58,7 @@ class FeaturedAppLE extends StatelessWidget {
           Text(app.label),
           SizedBox(height: 5),
           Align(
-            alignment: Alignment.topRight,
+            alignment: Alignment.centerRight,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               mainAxisSize: MainAxisSize.max,

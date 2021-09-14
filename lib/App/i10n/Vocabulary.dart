@@ -12,6 +12,14 @@ class FeaturedAppDescription {
   FeaturedAppDescription(this.name, this.label, this.links);
 }
 
+class IconDescription {
+  final String name;
+  final String description;
+  final IconData icon;
+
+  IconDescription(this.name, this.description, this.icon);
+}
+
 abstract class Vocabulary {
   static Vocabulary of(BuildContext context) {
     return Localizations.of<Vocabulary>(context, Vocabulary);
@@ -961,6 +969,30 @@ Tap on the \"Get it on...\" badges to install them.""";
             FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.artifex.mupdf.viewer.app",
           },
         ),
+      ];
+
+  String get iconsListButton => "Common icons";
+
+  String get commonIconsTitle => "Common icons";
+
+  String get commonIconsContent => """This is a reference for commonly used icons.""";
+
+  List<IconDescription> get commonIconDescriptions => [
+        IconDescription("More options", "Three vertical dots. This usually opens a small menu containing more options.", Icons.more_vert),
+        IconDescription("Menu", "Three horizontal bars. This opens the navigation drawer on the left.", Icons.menu),
+        IconDescription("Trash", "Pressing this will delete or remove the current element or the selected elements.", Icons.delete),
+        IconDescription("Refresh", "Reload or refresh. E.g. a webpage.", Icons.refresh),
+        IconDescription("Checkmark", "Finish or apply something. Also it might mean that something is selected.", Icons.done),
+        IconDescription("Download", "Download something. E.g. a file.", Icons.get_app),
+        IconDescription("Help", "Opens up the manual or let's you contact support.", Icons.help),
+        IconDescription("Settings", "Open the settings of the application or the system.", Icons.settings),
+        IconDescription("Favourite", "Mark something as favourite. E.g. a contact of yours.", Icons.star_rate),
+        IconDescription("Send", "Send or publish something. E.g. a text message or a post.", Icons.send),
+        IconDescription("Cloud", "Connection to an online service.", Icons.cloud),
+        IconDescription("Share", "Share something with other applications.", Icons.share),
+        IconDescription("Contacts", "Contacts list.", Icons.contacts),
+        IconDescription("Search", "Find what you are looking for.", Icons.search),
+        IconDescription("Back", "Go back to the previous app or page.", Icons.arrow_back_rounded),
       ];
 }
 
