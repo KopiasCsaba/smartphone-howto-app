@@ -2,6 +2,16 @@ import 'package:flutter/material.dart';
 
 // ignore_for_file: non_constant_identifier_names
 
+enum FeaturedAppLinkType { FDroid, GooglePlay, Course }
+
+class FeaturedAppDescription {
+  final String name;
+  final String label;
+  final Map<FeaturedAppLinkType, String> links;
+
+  FeaturedAppDescription(this.name, this.label, this.links);
+}
+
 abstract class Vocabulary {
   static Vocabulary of(BuildContext context) {
     return Localizations.of<Vocabulary>(context, Vocabulary);
@@ -828,6 +838,127 @@ Do this five times!
   String exercise12p2__Good(int tasksDone, int taskCount) => "You have shared content with this app $tasksDone times! ${taskCount - tasksDone > 0 ? "${taskCount - tasksDone} remains!" : ""}";
 
   String get exercise12p2_incomingData => "Incoming content";
+
+  String get featuredAppsButton => "Featured applications";
+
+  String get featuredAppsTitle => "Featured applications";
+
+  String get featuredAppsContent => "These applications are featured in the course";
+
+  List<FeaturedAppDescription> get featuredApps => [
+        FeaturedAppDescription(
+          "Firefox",
+          "Internet browser",
+          {
+            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/org.mozilla.fennec_fdroid",
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=org.mozilla.firefox",
+          },
+        ),
+        FeaturedAppDescription(
+          "Google Maps",
+          "Map & Navigation",
+          {
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.google.android.apps.map",
+          },
+        ),
+        FeaturedAppDescription(
+          "Google Mail",
+          "E-Mail",
+          {
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.google.android.gm",
+          },
+        ),
+        FeaturedAppDescription(
+          "YouTube",
+          "Video sharing platform",
+          {
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/search?q=youtube",
+          },
+        ),
+        FeaturedAppDescription(
+          "Telegram",
+          "Instant messaging & video calls",
+          {
+            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/org.telegram.messenger/",
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=org.telegram.messenger",
+          },
+        ),
+        FeaturedAppDescription(
+          "Messenger",
+          "Text and Video Chat for Free",
+          {
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.facebook.orca",
+          },
+        ),
+        FeaturedAppDescription(
+          "Viber Messenger",
+          "Free Video Calls & Group Chats",
+          {
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.viber.voip",
+          },
+        ),
+        FeaturedAppDescription(
+          "Skype",
+          "free IM & video calls",
+          {
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.skype.raider",
+          },
+        ),
+        FeaturedAppDescription(
+          "NewPipe",
+          "Lightweight YouTube frontend ",
+          {
+            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/org.schabi.newpipe/",
+          },
+        ),
+        FeaturedAppDescription(
+          "Simple Gallery Pro",
+          "Video & Photo Manager & Editor",
+          {
+            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/com.simplemobiletools.gallery.pro/",
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.simplemobiletools.gallery.pro",
+          },
+        ),
+        FeaturedAppDescription(
+          "Send Reduced",
+          "Resize images easily",
+          {
+            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/mobi.omegacentauri.SendReduced/",
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=mobi.omegacentauri.SendReduced",
+          },
+        ),
+        FeaturedAppDescription(
+          "Material flashlight",
+          "Easy to  use flash light",
+          {
+            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/co.garmax.materialflashlight/",
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=co.garmax.materialflashlight",
+          },
+        ),
+        FeaturedAppDescription(
+          "AdAway",
+          "Advertisement blocker",
+          {
+            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/org.adaway/",
+          },
+        ),
+        FeaturedAppDescription(
+          "DiskUsage",
+          "Visual storage space usage inspector",
+          {
+            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/com.google.android.diskusage/",
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.google.android.diskusage",
+          },
+        ),
+        FeaturedAppDescription(
+          "MuPDF",
+          "Lightweight PDF & E-Book reader",
+          {
+            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/com.artifex.mupdf.viewer.app/",
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.artifex.mupdf.viewer.app",
+          },
+        ),
+      ];
 }
 
 Vocabulary T(BuildContext ctx) {

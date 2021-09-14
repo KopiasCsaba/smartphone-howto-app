@@ -7,7 +7,14 @@
          FlutterApplication and put your custom class here. -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 
-
+    <queries>
+        <!-- If your app opens https URLs -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+   
+    </queries>
     <application
         android:name="io.flutter.app.FlutterApplication"
         android:icon="@mipmap/ic_launcher"

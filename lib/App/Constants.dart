@@ -1,6 +1,7 @@
 class Nav {
   static const String MAIN = "/";
   static const String EXERCISE = "/exc/";
+  static const String FEATURED_APPS = "/featured_apps/";
   static const String EXE_TAP_EXERCISE_SCREEN = "/exc/TapExerciseScreen";
   static const String EXE_DOUBLE_TAP_EXERCISE_SCREEN = "/exc/DoubleTapExerciseScreen";
   static const String EXE_LONG_PRESS_EXERCISE_SCREEN = "/exc/LongPressExerciseScreen";

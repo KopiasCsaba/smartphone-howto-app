@@ -37,6 +37,7 @@ dependencies:
   share_plus: ^2.0.0
   path_provider: ^2.0.2
   receive_sharing_intent: ^1.4.5
+  url_launcher: ^6.0.10
 dev_dependencies:
   flutter_test:
     sdk: flutter

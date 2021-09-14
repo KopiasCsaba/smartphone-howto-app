@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:learn_android/Screens/Exercises/LoadingIndicators.dart';
 import 'package:learn_android/Screens/Exercises/ShareExercise1.dart';
+import 'package:learn_android/Screens/FeaturedApps/FeaturedApps.dart';
 import 'package:provider/provider.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'App/Constants.dart';
@@ -151,6 +152,7 @@ class _MyAppState extends State<MyApp> {
         var routes = {
           Nav.MAIN: (BuildContext ctx) => WelcomeScreen(),
           Nav.EXERCISE: (BuildContext ctx) => ExerciseScreen(),
+          Nav.FEATURED_APPS: (BuildContext ctx) => FeaturedApps(),
           Nav.EXE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => TapExerciseScreen(),
           Nav.EXE_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => LongPressExerciseScreen(),
           Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => DoubleTapExerciseScreen(),
