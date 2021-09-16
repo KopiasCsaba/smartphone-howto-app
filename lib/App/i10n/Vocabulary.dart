@@ -42,11 +42,12 @@ abstract class Vocabulary {
 
   String get welcomeContentTitle => "Welcome";
 
-  String get welcomeContent => "I'm glad that you've installed this application!";
+  String get welcomeContent => "I'm glad you are here! What would you like to do?";
 
-  String get exerciseButton => "Exercises";
+  String get exerciseButton => "Exercise";
 
   String get openCourse => "Open course";
+  String get openWebsite => "Visit website";
 
   /// Exercise screen
   String exerciseCompletedTitle(bool completed) => completed == true ? " (completed)" : "";
@@ -847,7 +848,7 @@ Do this five times!
 
   String get exercise12p2_incomingData => "Incoming content";
 
-  String get featuredAppsButton => "Featured applications";
+  String get featuredAppsButton => "Study featured apps";
 
   String get featuredAppsTitle => "Featured applications";
 
@@ -971,7 +972,7 @@ Tap on the \"Get it on...\" badges to install them.""";
         ),
       ];
 
-  String get iconsListButton => "Common icons";
+  String get iconsListButton => "Study common icons";
 
   String get commonIconsTitle => "Common icons";
 
@@ -1005,6 +1006,8 @@ Tap on the \"Get it on...\" badges to install them.""";
         IconDescription("Edit", "Enables you to edit the selected piece of content.", Icons.edit),
         IconDescription("Close", "Close the current view.", Icons.close),
       ];
+
+  String get rssHeader => "Latest news from\nandroidfromzero.com:";
 }
 
 Vocabulary T(BuildContext ctx) {
