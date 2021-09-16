@@ -1,4 +1,4 @@
-package net.kopias.learn_android;
+package com.androidfromzero.app;
 
 import io.flutter.embedding.android.FlutterActivity;
 

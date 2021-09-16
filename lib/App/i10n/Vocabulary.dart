@@ -31,14 +31,14 @@ abstract class Vocabulary {
 
   String get generalLanguageShort => "en";
 
-  String get generalAppTitle => "Learn Android";
+  String get generalAppTitle => "Android From Zero";
 
   String get generalBack => "Back";
 
   String get generalCompleted => "Completed";
 
   /// Welcome screen
-  String get welcomeTitle => "Learn Android";
+  String get welcomeTitle => "Android From Zero";
 
   String get welcomeContentTitle => "Welcome";
 
