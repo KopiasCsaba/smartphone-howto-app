@@ -247,6 +247,16 @@
        y1="-132.92059"
        x2="-448.2774"
        y2="-379.06885" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient900"
+       id="linearGradient1363"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(2.1249999,0,0,2.0976561,-590.04698,-1228.1874)"
+       x1="11.932202"
+       y1="11.932203"
+       x2="496.27118"
+       y2="490.30508" />
   </defs>
   <sodipodi:namedview
      id="base"
@@ -256,9 +266,9 @@
      showguides="false"
      inkscape:guide-bbox="true"
      inkscape:document-units="px"
-     inkscape:cx="676.35722"
-     inkscape:cy="707.21284"
-     inkscape:zoom="1"
+     inkscape:cx="1362.8156"
+     inkscape:cy="1348.0815"
+     inkscape:zoom="0.70710678"
      inkscape:window-width="3440"
      inkscape:window-height="1408"
      inkscape:window-x="1920"
@@ -327,8 +337,7 @@
      inkscape:groupmode="layer"
      id="layer1"
      style="display:inline"
-     transform="translate(0,-80)"
-     sodipodi:insensitive="true">
+     transform="translate(0,-80)">
     <rect
        style="opacity:1;fill:url(#linearGradient1281);fill-opacity:1;stroke:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:7.12000418;stroke-opacity:1;paint-order:fill markers stroke"
        id="rect1279"
@@ -391,7 +400,7 @@
        style="fill:#ffffff;stroke-width:0.39768535">
       <polygon
          id="polygon881"
-         points="50,56.668 66.692,46.927 46.693,35.263 53.308,31.402 73.308,43.069 90,33.333 50,9.999 10,33.333 "
+         points="66.692,46.927 46.693,35.263 53.308,31.402 73.308,43.069 90,33.333 50,9.999 10,33.333 50,56.668 "
          style="fill:#ffffff;stroke-width:0.39768535" />
       <path
          id="path883"
@@ -464,7 +473,7 @@
            style="stroke-width:0.26791349">
           <polygon
              id="polygon950"
-             points="61.47,94.807 37.375,128 33.28,125.028 64.095,82.574 92.26,125.117 88.04,127.911 66.53,95.419 66.53,121.454 61.47,121.454 "
+             points="37.375,128 33.28,125.028 64.095,82.574 92.26,125.117 88.04,127.911 66.53,95.419 66.53,121.454 61.47,121.454 61.47,94.807 "
              style="fill:#232323;stroke-width:0.26791349" />
         </g>
         <rect
@@ -836,6 +845,13 @@
          x="0"
          y="0" />
     </g>
+    <rect
+       style="opacity:1;fill:url(#linearGradient1363);fill-opacity:1;stroke:none;stroke-width:3.16692567;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:7.12000418;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect1361"
+       width="1088"
+       height="1074"
+       x="-590.047"
+       y="-1396" />
   </g>
   <g
      inkscape:groupmode="layer"
@@ -1061,14 +1077,48 @@
          d="M 209.26301,189.7561 H 222.8345"
          style="display:inline;opacity:0.49000005;fill:none;stroke:#000000;stroke-width:3.70000005;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
     </g>
-    <g
-       id="launch">
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1195"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       transform="translate(-204.17366,-757.4285)"><flowRegion
+         id="flowRegion1197"><rect
+           id="rect1200"
+           width="655"
+           height="101"
+           x="-488"
+           y="-787" /></flowRegion><flowPara
+         id="flowPara1202">Launch theme: (group: launch)</flowPara></flowRoot>    <flowRoot
+       transform="translate(0,804)"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       id="flowRoot1210"
+       xml:space="preserve"><flowRegion
+         id="flowRegion1206"><rect
+           y="-787"
+           x="-488"
+           height="116"
+           width="463"
+           id="rect1204" /></flowRegion><flowPara
+         id="flowPara1208">ic_launcher:</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1212"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       transform="translate(103,20)"><flowRegion
+         id="flowRegion1214"><rect
+           id="rect1216"
+           width="310"
+           height="143"
+           x="-539"
+           y="52" /></flowRegion><flowPara
+         id="flowPara1218">groups: fg, bg</flowPara></flowRoot>    <g
+       id="launch"
+       transform="translate(32,-556)">
       <circle
          r="167.5"
          cy="-362.5"
          cx="-102.5"
          id="path1156"
-         style="opacity:0.26600001;fill:#b2b2b2;fill-opacity:1;stroke:none;stroke-width:3.70000005;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:7.12000418;stroke-opacity:1;paint-order:fill markers stroke" />
+         style="opacity:1;fill:#ffffff;fill-opacity:0.21686748;stroke:#ffffff;stroke-width:3.70000005;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:7.12000418;stroke-opacity:1;paint-order:fill markers stroke" />
       <g
          transform="translate(-879.54871,-467.40685)"
          id="g1193">
@@ -1282,41 +1332,38 @@
            d="M 770.26301,-1.2439 H 783.8345"
            style="display:inline;opacity:0.49000005;fill:none;stroke:#000000;stroke-width:3.70000005;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
       </g>
+      <flowRoot
+         transform="translate(-120.24002,107)"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:1.25;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
+         id="flowRoot1259"
+         xml:space="preserve"><flowRegion
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle"
+           id="flowRegion1261"><rect
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle"
+             y="-265"
+             x="-295"
+             height="180"
+             width="626"
+             id="rect1263" /></flowRegion><flowPara
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme"
+           id="flowPara1265">Learn </flowPara><flowPara
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme"
+           id="flowPara1267">Android From Zero</flowPara></flowRoot>      <g
+         transform="translate(-2,27)"
+         id="g1312">
+        <path
+           style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           d="M -43,-162 H 148"
+           id="path1306"
+           inkscape:connector-curvature="0" />
+        <path
+           inkscape:connector-curvature="0"
+           id="path1308"
+           d="m -349,-162 h 191"
+           style="fill:none;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+      </g>
     </g>
-    <flowRoot
-       xml:space="preserve"
-       id="flowRoot1195"
-       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
-       transform="translate(0,80)"><flowRegion
-         id="flowRegion1197"><rect
-           id="rect1200"
-           width="655"
-           height="101"
-           x="-488"
-           y="-787" /></flowRegion><flowPara
-         id="flowPara1202">Launch theme: (group: launch)</flowPara></flowRoot>    <flowRoot
-       transform="translate(0,804)"
-       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
-       id="flowRoot1210"
-       xml:space="preserve"><flowRegion
-         id="flowRegion1206"><rect
-           y="-787"
-           x="-488"
-           height="116"
-           width="463"
-           id="rect1204" /></flowRegion><flowPara
-         id="flowPara1208">ic_launcher:</flowPara></flowRoot>    <flowRoot
-       xml:space="preserve"
-       id="flowRoot1212"
-       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
-       transform="translate(103,20)"><flowRegion
-         id="flowRegion1214"><rect
-           id="rect1216"
-           width="310"
-           height="143"
-           x="-539"
-           y="52" /></flowRegion><flowPara
-         id="flowPara1218">groups: fg, bg</flowPara></flowRoot>  </g>
+  </g>
   <g
      inkscape:label="Keylines"
      inkscape:groupmode="layer"

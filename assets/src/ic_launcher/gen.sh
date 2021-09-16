@@ -15,38 +15,44 @@ mkdir -p ../../../android/app/src/main/res/mipmap-ldpi/
 
 
  
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png --export-area-page --export-width=192
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png --export-area-page --export-width=144
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xhdpi/ic_launcher.png --export-area-page --export-width=96
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-hdpi/ic_launcher.png --export-area-page --export-width=72
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-mdpi/ic_launcher.png --export-area-page --export-width=48
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-ldpi/ic_launcher.png --export-area-page --export-width=36
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png --export-area-page --export-width=192 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png --export-area-page --export-width=144 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xhdpi/ic_launcher.png --export-area-page --export-width=96 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-hdpi/ic_launcher.png --export-area-page --export-width=72 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-mdpi/ic_launcher.png --export-area-page --export-width=48 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-ldpi/ic_launcher.png --export-area-page --export-width=36 &
+wait;
 
 
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=432 #192
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=324
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=216
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=162
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=108
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-ldpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=81
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=432 & 
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=324 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=216 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=162 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=108 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-ldpi/ic_launcher_foreground.png --export-id=fg --export-id-only --export-area-page --export-width=81 &
 
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png --export-id=bg --export-width=432
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxhdpi/ic_launcher_background.png --export-id=bg --export-width=324
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xhdpi/ic_launcher_background.png --export-id=bg --export-width=216
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-hdpi/ic_launcher_background.png --export-id=bg --export-width=162
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-mdpi/ic_launcher_background.png --export-id=bg --export-width=108
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-ldpi/ic_launcher_background.png --export-id=bg --export-width=81
+wait;
 
+
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png --export-id=bg --export-width=432 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxhdpi/ic_launcher_background.png --export-id=bg --export-width=324 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xhdpi/ic_launcher_background.png --export-id=bg --export-width=216 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-hdpi/ic_launcher_background.png --export-id=bg --export-width=162 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-mdpi/ic_launcher_background.png --export-id=bg --export-width=108 &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-ldpi/ic_launcher_background.png --export-id=bg --export-width=81 &
+
+wait;
 
 MLT=3
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxxhdpi/launch_image.png --export-id=launch --export-width=$(php -r "echo round(432*$MLT);")
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxhdpi/launch_image.png --export-id=launch --export-width=$(php -r "echo round(324*$MLT);")
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xhdpi/launch_image.png --export-id=launch --export-width=$(php -r "echo round(216*$MLT);")
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-hdpi/launch_image.png --export-id=launch --export-width=$(php -r "echo round(162*$MLT);")
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-mdpi/launch_image.png --export-id=launch --export-width=$(php -r "echo round(108*$MLT);")
-inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-ldpi/launch_image.png --export-id=launch --export-width=$(php -r "echo round(81*$MLT);")
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxxhdpi/launch_image.png --export-id=launch --export-id-only --export-width=$(php -r "echo round(432*$MLT);") &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xxhdpi/launch_image.png --export-id=launch --export-id-only --export-width=$(php -r "echo round(324*$MLT);")  &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-xhdpi/launch_image.png --export-id=launch --export-id-only --export-width=$(php -r "echo round(216*$MLT);") &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-hdpi/launch_image.png --export-id=launch --export-id-only --export-width=$(php -r "echo round(162*$MLT);") &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-mdpi/launch_image.png --export-id=launch --export-id-only --export-width=$(php -r "echo round(108*$MLT);") &
+inkscape icon.svg --export-png ../../../android/app/src/main/res/mipmap-ldpi/launch_image.png --export-id=launch --export-id-only --export-width=$(php -r "echo round(81*$MLT);") &
 
 
+wait;
 
 # ../../../android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png PNG 144x144 144x144+0+0 8-bit sRGB 1031B 0.000u 0:00.000
 # ../../../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png PNG 192x192 192x192+0+0 8-bit sRGB 1443B 0.000u 0:00.000
