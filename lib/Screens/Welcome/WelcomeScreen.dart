@@ -36,7 +36,7 @@ class WelcomeScreen extends StatelessWidget {
               Divider(height: 30, color: Colors.black),
               MainButton(
                 title: T(ctx).openCourse,
-                onPressed: () => launchURL("http://kopias.net"),
+                onPressed: () => launchURL("https://androidfromzero.com"),
               ),
             ],
           ),
