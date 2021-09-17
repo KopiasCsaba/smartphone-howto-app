@@ -1,20 +1,13 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/ActionableImageCard.dart';
 import 'package:learn_android/Components/Common.dart';
 import 'package:learn_android/Components/InfoCard.dart';
 import 'package:learn_android/Components/ResultCard.dart';
-import 'package:learn_android/Components/SimplePopupMenuButton.dart';
 import 'package:provider/provider.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
-import 'package:share_plus/share_plus.dart';
-import 'package:path_provider/path_provider.dart';
 
 class ShareExerciseScreen2Arguments {
   List<SharedMediaFile> sharedFiles;

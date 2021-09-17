@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:learn_android/App/Common.dart';
-import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/Components/InfoCard.dart';
 

@@ -85,12 +85,15 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    // ignore: missing_required_param
                     ElevatedButton(
                       child: Text(T(ctx).exercise8Tap_Step3Contained),
                     ),
+                    // ignore: missing_required_param
                     OutlinedButton(
                       child: Text(T(ctx).exercise8Tap_Step3Outlined),
                     ),
+                    // ignore: missing_required_param
                     TextButton(
                       child: Text(T(ctx).exercise8Tap_Step3Text),
                     ),

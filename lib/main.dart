@@ -184,28 +184,19 @@ class _MyAppState extends State<MyApp> {
           return null;
         }
         WidgetBuilder builder = routes[rs.name];
-        return MaterialPageRoute(builder: (ctx) => builder(ctx));
-      },
 
-      // routes: {
-      //   Nav.MAIN: (BuildContext ctx) => WelcomeScreen(),
-      //   Nav.EXERCISE: (BuildContext ctx) => ExerciseScreen(),
-      //   Nav.EXE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => TapExerciseScreen(),
-      //   Nav.EXE_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => LongPressExerciseScreen(),
-      //   Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => DoubleTapExerciseScreen(),
-      //   Nav.EXE_DRAG_EXERCISE_SCREEN: (BuildContext ctx) => DragExerciseScreen(),
-      //   Nav.EXE_ZOOM_EXERCISE_SCREEN: (BuildContext ctx) => ZoomExerciseScreen(),
-      //   Nav.EXE_SCROLLING_EXERCISE_SCREEN: (BuildContext ctx) => ScrollingExerciseScreen(),
-      //   Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN: (BuildContext ctx) => NavigationDrawerExerciseScreen(),
-      //   Nav.EXE_THEMENU_EXERCISE_SCREEN: (BuildContext ctx) => TheMenuExerciseScreen(),
-      //   Nav.EXE_DIALOGS_EXERCISE_SCREEN: (BuildContext ctx) => DialogsExerciseScreen(),
-      //   Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN: (BuildContext ctx) => ApplicationBarsExerciseScreen(),
-      //   Nav.EXE_TABS_EXERCISE_SCREEN: (BuildContext ctx) => TabsExerciseScreen(),
-      //   Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN: (BuildContext ctx) => ButtonsAndLinksExerciseScreen(),
-      //   Nav.EXE_FEEDBACK_EXERCISE_SCREEN: (BuildContext ctx) => FeedbackExerciseScreen(),
-      //   Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS: (BuildContext ctx) => LoadingIndicators(),
-      //   Nav.EXE_KEYBOARD_EXERCISE_SCREEN: (BuildContext ctx) => KeyboardExerciseScreen(),
-      // },
+        return PageRouteBuilder(
+            settings: rs, // Pass this to make popUntil(), pushNamedAndRemoveUntil(), works
+            pageBuilder: (context, animation, secondaryAnimation) => builder(context),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              final tween = Tween(begin: const Offset(1, 0), end: Offset.zero).chain(CurveTween(curve: Curves.easeInOutCirc));
+
+              return SlideTransition(
+                position: animation.drive(tween),
+                child: child,
+              );
+            });
+      },
       supportedLocales: [
         Locale('en', ''),
       ],
