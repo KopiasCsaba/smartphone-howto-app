@@ -1012,17 +1012,18 @@ Tap on the \"Get it on...\" badges to install them.""";
 
   String get rssHeader2 => "by [androidfromzero.com](https://androidfromzero.com)"; // Markdown!
 
-  static const int welcomeMenuLabelAboutIndex = 0;
-  static const int welcomeMenuLabelFeedbackIndex = 1;
+  static const int welcomeMenuLabelFeedbackIndex = 0;
+  static const int welcomeMenuLabelAboutIndex = 1;
 
   List<String> get welcomeMenuLabels {
-    List<String> l = [];
-    l.insert(welcomeMenuLabelAboutIndex, "About");
-    l.insert(welcomeMenuLabelFeedbackIndex, "Send feedback");
+    List<String> l = List.filled(2, "");
+    l[welcomeMenuLabelAboutIndex] = "About";
+    l[welcomeMenuLabelFeedbackIndex] = "Send feedback";
     return l;
   }
 
   String get welcomeLicenseText => "All rights reserved. The names and logos of third party products and companies shown in the applicaton are the property of their respective owners and may also be trademarks.";
+
   String get welcomeLicenseWebsite => "https://androidfromzero.com";
 }
 
