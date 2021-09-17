@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:learn_android/App/Common.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/BL/Services/AppPrefs.dart';
@@ -35,7 +36,9 @@ class _RSSReaderState extends State<RSSReader> {
     try {
       final client = http.Client();
       final response = await client.get(Uri.parse(FEED_URL));
-      AppPrefs().setRssContent(response.body);
+      if (response?.body != null && response.body.trim() != "") {
+        AppPrefs().setRssContent(response.body);
+      }
       // return RssFeed.parse(response.body);
     } catch (e) {
       // handle any exceptions here
@@ -64,14 +67,24 @@ class _RSSReaderState extends State<RSSReader> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Row(
-          children: [
-            // Divider(height: 30, color: Colors.black),
-            // Text("news"),
-            // Divider(height: 30, color: Colors.black),
-          ],
+        Text(T(ctx).rssHeader1, style: Theme.of(ctx).textTheme.headline3),
+        Divider(height: 10, color: Colors.transparent),
+        RichText(
+          text: TextSpan(children: [
+            // WidgetSpan(child: Icon(Icons.info, size: 20)),
+            // TextSpan(text: " "),
+            // TextSpan(text: T(ctx).key(content).trim(), style: Theme.of(ctx).textTheme.bodyText1),
+            WidgetSpan(
+                child: MarkdownBody(
+              onTapLink: (text, url, title) {
+                launchURL(url);
+              },
+              data: T(ctx).rssHeader2.trim(),
+              styleSheet: MarkdownStyleSheet(textScaleFactor: 1.4),
+            )),
+          ]),
         ),
-        Text(T(ctx).rssHeader, style: Theme.of(ctx).textTheme.headline4),
+        Divider(height: 10, color: Colors.transparent),
         Container(
           child: ListView.builder(
             physics: ScrollPhysics(),
