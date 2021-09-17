@@ -12,6 +12,7 @@ mkdir -p ../../../android/app/src/main/res/mipmap-ldpi/
 
 
 
+inkscape icon.svg --export-png ../../../assets/app/ic_launcher.png --export-area-page --export-width=192 &
 
 
  

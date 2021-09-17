@@ -40,6 +40,7 @@ dependencies:
   url_launcher: ^6.0.10
   http: ^0.13.3
   webfeed: ^0.7.0
+  package_info_plus: ^1.0.6
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -59,6 +60,7 @@ flutter:
   assets:
      - zoom.jpg
      - assets/featured/
+     - assets/app/
      - assets/menu/
      - assets/tabs/
      - assets/keyboard/longpress/

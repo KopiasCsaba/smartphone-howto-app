@@ -47,6 +47,7 @@ abstract class Vocabulary {
   String get exerciseButton => "Exercise";
 
   String get openCourse => "Open course";
+
   String get openWebsite => "Visit website";
 
   /// Exercise screen
@@ -1008,7 +1009,21 @@ Tap on the \"Get it on...\" badges to install them.""";
       ];
 
   String get rssHeader1 => "News";
-  String get rssHeader2 => "of [androidfromzero.com](https://androidfromzero.com)";
+
+  String get rssHeader2 => "by [androidfromzero.com](https://androidfromzero.com)"; // Markdown!
+
+  static const int welcomeMenuLabelAboutIndex = 0;
+  static const int welcomeMenuLabelFeedbackIndex = 1;
+
+  List<String> get welcomeMenuLabels {
+    List<String> l = [];
+    l.insert(welcomeMenuLabelAboutIndex, "About");
+    l.insert(welcomeMenuLabelFeedbackIndex, "Send feedback");
+    return l;
+  }
+
+  String get welcomeLicenseText => "All rights reserved. The names and logos of third party products and companies shown in the applicaton are the property of their respective owners and may also be trademarks.";
+  String get welcomeLicenseWebsite => "https://androidfromzero.com";
 }
 
 Vocabulary T(BuildContext ctx) {

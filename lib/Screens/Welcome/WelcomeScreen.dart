@@ -3,12 +3,23 @@ import 'package:learn_android/App/Common.dart';
 import 'package:learn_android/App/Constants.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 import 'package:learn_android/Components/RSSReader.dart';
+import 'package:learn_android/Components/SimplePopupMenuButton.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext ctx) {
     return Scaffold(
-      appBar: AppBar(title: Text(T(ctx).welcomeTitle)),
+      appBar: AppBar(
+        title: Text(T(ctx).welcomeTitle),
+        actions: [
+          SimplePopupMenuButton(
+            options: T(ctx).welcomeMenuLabels,
+            groupName: "",
+            onSelect: (String k, String selectedItem) => this.selectElement(ctx, k, selectedItem),
+          )
+        ],
+      ),
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
@@ -36,6 +47,28 @@ class WelcomeScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> selectElement(BuildContext ctx, String key, String selectedItem) async {
+    int selection = T(ctx).welcomeMenuLabels.indexOf(selectedItem);
+    switch (selection) {
+      case Vocabulary.welcomeMenuLabelAboutIndex:
+        PackageInfo packageInfo = await PackageInfo.fromPlatform();
+
+        showAboutDialog(
+          context: ctx,
+          applicationVersion: "${packageInfo.version}-${packageInfo.buildNumber}",
+          applicationLegalese: T(ctx).welcomeLicenseText,
+          applicationIcon: SizedBox(width: 100, child: Image.asset('assets/app/ic_launcher.png')),
+          children: [
+            TextButton(child: Text(T(ctx).welcomeLicenseWebsite), onPressed: () => launchURL("https://androidfromzero.com")),
+          ],
+        );
+        break;
+      case Vocabulary.welcomeMenuLabelFeedbackIndex:
+        launchURL("https://androidfromzero.com/contact/");
+        break;
+    }
   }
 }
 
