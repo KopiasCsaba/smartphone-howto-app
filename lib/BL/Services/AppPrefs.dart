@@ -12,6 +12,7 @@ class AppPrefs extends ChangeNotifier {
 
   static const _COMPLETED_EXERCISES = "completed_exercises";
   static const _SHARE_COUNT = "share_count";
+  static const _RSS_CONTENT = "rss_content";
   SharedPreferences _prefs;
 
   Future<void> init() async {
@@ -49,5 +50,14 @@ class AppPrefs extends ChangeNotifier {
     _prefs.setInt(_SHARE_COUNT, 0);
     _prefs.setStringList(_COMPLETED_EXERCISES, []);
     notifyListeners();
+  }
+
+  void setRssContent(String body) {
+    _prefs.setString(_RSS_CONTENT, body);
+    notifyListeners();
+  }
+
+  String getRssContent() {
+    return _prefs.getString(_RSS_CONTENT) ?? "";
   }
 }

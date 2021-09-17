@@ -1007,7 +1007,7 @@ Tap on the \"Get it on...\" badges to install them.""";
         IconDescription("Close", "Close the current view.", Icons.close),
       ];
 
-  String get rssHeader => "News from\nandroidfromzero.com:";
+  String get rssHeader => "Androidfromzero.com news:";
 }
 
 Vocabulary T(BuildContext ctx) {

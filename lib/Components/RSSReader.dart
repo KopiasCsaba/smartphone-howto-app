@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:learn_android/App/Common.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
+import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:webfeed/webfeed.dart';
 import 'package:http/http.dart' as http;
+import 'package:provider/provider.dart';
 
 class RSSReader extends StatefulWidget {
   @override
@@ -14,6 +16,7 @@ class _RSSReaderState extends State<RSSReader> {
   static const String FEED_URL = 'https://androidfromzero.com/feed/';
 
   RssFeed _feed; // RSS Feed Object
+  String _rssContent;
 
   load() async {
     loadFeed().then((result) {
@@ -32,7 +35,8 @@ class _RSSReaderState extends State<RSSReader> {
     try {
       final client = http.Client();
       final response = await client.get(Uri.parse(FEED_URL));
-      return RssFeed.parse(response.body);
+      AppPrefs().setRssContent(response.body);
+      // return RssFeed.parse(response.body);
     } catch (e) {
       // handle any exceptions here
     }
@@ -48,6 +52,11 @@ class _RSSReaderState extends State<RSSReader> {
 
   @override
   Widget build(BuildContext ctx) {
+    _rssContent = ctx.select((AppPrefs s) => s.getRssContent());
+    try {
+      _feed = RssFeed.parse(_rssContent);
+    } catch (e) {}
+
     if (null == _feed || null == _feed.items) {
       return Container();
     }
@@ -55,6 +64,13 @@ class _RSSReaderState extends State<RSSReader> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        Row(
+          children: [
+            // Divider(height: 30, color: Colors.black),
+            // Text("news"),
+            // Divider(height: 30, color: Colors.black),
+          ],
+        ),
         Text(T(ctx).rssHeader, style: Theme.of(ctx).textTheme.headline4),
         Container(
           child: ListView.builder(
