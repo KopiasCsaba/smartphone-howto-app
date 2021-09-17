@@ -10,9 +10,23 @@ mkdir -p ../../../android/app/src/main/res/mipmap-hdpi/
 mkdir -p ../../../android/app/src/main/res/mipmap-mdpi/
 mkdir -p ../../../android/app/src/main/res/mipmap-ldpi/
 
-
-
 inkscape icon.svg --export-png ../../../assets/app/ic_launcher.png --export-area-page --export-width=192 &
+
+
+
+
+inkscape icon.svg --export-png ./playstore/app_icon.png --export-area-page --export-width=512 &
+inkscape icon.svg --export-png ./playstore/play_feature_graphic.png --export-id=play_feature_graphic --export-width=1024 &
+inkscape icon.svg --export-png ./playstore/screenshots/bg.png --export-id=screenshot_phone --export-width=1250 &
+
+rm /playstore/screenshots/generated/*;
+for i in {1..6}
+do
+   inkscape ./playstore/screenshots/screenshots.svg --export-png ./playstore/screenshots/generated/$i.png --export-id=p$i --export-width=1250 &
+
+done
+
+wait;
 
 
  

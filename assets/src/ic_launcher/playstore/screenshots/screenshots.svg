@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1133"
+   inkscape:version="0.92.5 (2060ec1f9f, 2020-04-08)"
+   sodipodi:docname="screenshots.svg">
+  <defs
+     id="defs1127">
+    <inkscape:path-effect
+       oposite_fuse="false"
+       fuse_paths="false"
+       discard_orig_path="false"
+       mode="X"
+       is_visible="true"
+       id="path-effect1358"
+       center_point="46.386802,-162"
+       end_point="46.386802,432"
+       start_point="46.386802,-162"
+       effect="mirror_symmetry" />
+    <clipPath
+       id="clipHatching"
+       clipPathUnits="userSpaceOnUse">
+      <rect
+         id="rect4"
+         y="0"
+         x="0"
+         height="8"
+         width="8" />
+    </clipPath>
+    <pattern
+       id="hatching"
+       height="8"
+       width="8"
+       patternUnits="userSpaceOnUse">
+      <path
+         id="path7"
+         clip-path="url(#clipHatching)"
+         d="M 1,-1 -1,1 M 9,7 7,9 M 9,-1 -1,9" />
+    </pattern>
+    <style
+       id="style951">.cls-1{fill:#3ddc84;}</style>
+    <style
+       id="style1112">.cls-1{fill:#302d2a;}.cls-2{fill:#211e1c;}.cls-3{fill:#f7f7f7;}.cls-4{fill:#fff;}.cls-5{fill:#ff21c2;}.cls-6{fill:#dcdbdd;}</style>
+    <filter
+       id="filter1542"
+       inkscape:label="Drop Shadow"
+       style="color-interpolation-filters:sRGB">
+      <feFlood
+         id="feFlood1532"
+         result="flood"
+         flood-color="rgb(0,0,0)"
+         flood-opacity="0.498039" />
+      <feComposite
+         id="feComposite1534"
+         result="composite1"
+         operator="in"
+         in2="SourceGraphic"
+         in="flood" />
+      <feGaussianBlur
+         id="feGaussianBlur1536"
+         result="blur"
+         stdDeviation="15.8"
+         in="composite1" />
+      <feOffset
+         id="feOffset1538"
+         result="offset"
+         dy="28.1"
+         dx="-1.4" />
+      <feComposite
+         id="feComposite1540"
+         result="composite2"
+         operator="over"
+         in2="offset"
+         in="SourceGraphic" />
+    </filter>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.63004875"
+     inkscape:cx="472.47939"
+     inkscape:cy="2350.9594"
+     inkscape:document-units="mm"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1920"
+     inkscape:window-height="1019"
+     inkscape:window-x="0"
+     inkscape:window-y="29"
+     inkscape:window-maximized="1"
+     showguides="true"
+     inkscape:guide-bbox="true"
+     inkscape:snap-bbox="true"
+     inkscape:bbox-paths="true"
+     inkscape:bbox-nodes="true"
+     inkscape:snap-object-midpoints="true"
+     inkscape:snap-center="true">
+    <sodipodi:guide
+       position="90.337101,488.05927"
+       orientation="0,1"
+       id="guide1180"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="855.83987,723.13851"
+       orientation="0,1"
+       id="guide1224"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <metadata
+     id="metadata1130">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <image
+       sodipodi:absref="bg.png"
+       xlink:href="bg.png"
+       width="140.48672"
+       height="249.7292"
+       preserveAspectRatio="none"
+       style="image-rendering:auto"
+       id="p1"
+       x="6.86379"
+       y="-452.28128" />
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1582"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:1.25;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"
+       transform="matrix(0.28822706,0,0,0.28822706,111.07059,-357.83193)"><flowRegion
+         id="flowRegion1574"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"><rect
+           id="rect1572"
+           width="354.72894"
+           height="139.03342"
+           x="-295"
+           y="-265"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none" /></flowRegion><flowPara
+         id="flowPara1580"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Amaranth;-inkscape-font-specification:Amaranth;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none">Easy to use</flowPara></flowRoot>    <image
+       sodipodi:absref="bg.png"
+       xlink:href="bg.png"
+       width="140.48672"
+       height="249.7292"
+       preserveAspectRatio="none"
+       style="image-rendering:auto"
+       id="p2"
+       x="195.85188"
+       y="-452.28128" />
+    <image
+       sodipodi:absref="bg.png"
+       xlink:href="bg.png"
+       width="140.48672"
+       height="249.7292"
+       preserveAspectRatio="none"
+       style="image-rendering:auto"
+       id="p3"
+       x="390.88757"
+       y="-452.28128" />
+    <image
+       sodipodi:absref="bg.png"
+       xlink:href="bg.png"
+       width="140.48672"
+       height="249.7292"
+       preserveAspectRatio="none"
+       style="image-rendering:auto"
+       id="p4"
+       x="587.43518"
+       y="-452.28128" />
+    <image
+       sodipodi:absref="bg.png"
+       xlink:href="bg.png"
+       width="140.48672"
+       height="249.7292"
+       preserveAspectRatio="none"
+       style="image-rendering:auto"
+       id="p5"
+       x="776.42328"
+       y="-452.28128" />
+    <image
+       sodipodi:absref="bg.png"
+       xlink:href="bg.png"
+       width="140.48672"
+       height="249.7292"
+       preserveAspectRatio="none"
+       style="image-rendering:auto"
+       id="p6"
+       x="965.4115"
+       y="-452.28128" />
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot992"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:1.25;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"
+       transform="matrix(0.28822706,0,0,0.28822706,300.05869,-356.36774)"><flowRegion
+         id="flowRegion988"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"><rect
+           id="rect986"
+           width="354.72894"
+           height="139.03342"
+           x="-295"
+           y="-265"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none" /></flowRegion><flowPara
+         id="flowPara990"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Amaranth;-inkscape-font-specification:Amaranth;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none">... and more</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1012"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:1.25;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"
+       transform="matrix(0.28822706,0,0,0.28822706,495.0944,-357.58405)"><flowRegion
+         id="flowRegion1008"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"><rect
+           id="rect1006"
+           width="354.72894"
+           height="139.03342"
+           x="-295"
+           y="-265"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none" /></flowRegion><flowPara
+         id="flowPara1010"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Amaranth;-inkscape-font-specification:Amaranth;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none">Exercise gestures</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1022"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:1.25;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"
+       transform="matrix(0.28822706,0,0,0.28822706,691.64202,-357.60711)"><flowRegion
+         id="flowRegion1018"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"><rect
+           id="rect1016"
+           width="354.72894"
+           height="139.03342"
+           x="-295"
+           y="-265"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none" /></flowRegion><flowPara
+         id="flowPara1020"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Amaranth;-inkscape-font-specification:Amaranth;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none">Exercise typing</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1032"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:1.25;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"
+       transform="matrix(0.28822706,0,0,0.28822706,882.30988,-363.87188)"><flowRegion
+         id="flowRegion1028"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"><rect
+           id="rect1026"
+           width="354.72894"
+           height="139.03342"
+           x="-295"
+           y="-265"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none" /></flowRegion><flowPara
+         id="flowPara1030"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Amaranth;-inkscape-font-specification:Amaranth;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none">Exercise text selection</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1042"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:1.25;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"
+       transform="matrix(0.28822706,0,0,0.28822706,1069.6182,-357.55523)"><flowRegion
+         id="flowRegion1038"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none"><rect
+           id="rect1036"
+           width="354.72894"
+           height="139.03342"
+           x="-295"
+           y="-265"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none" /></flowRegion><flowPara
+         id="flowPara1040"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Amaranth;-inkscape-font-specification:Amaranth;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none">Study icons</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1044"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       transform="matrix(1.7974452,0,0,1.7974452,55.482414,3394.5436)"><flowRegion
+         id="flowRegion1046"><rect
+           id="rect1048"
+           width="554.28571"
+           height="365.71429"
+           x="-17.142857"
+           y="-2208.9089" /></flowRegion><flowPara
+         id="flowPara1050">p1</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1066"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       transform="matrix(1.7974452,0,0,1.7974452,270.17289,3394.5436)"><flowRegion
+         id="flowRegion1062"><rect
+           id="rect1060"
+           width="554.28571"
+           height="365.71429"
+           x="-17.142857"
+           y="-2208.9089" /></flowRegion><flowPara
+         id="flowPara1064">p2</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1082"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       transform="matrix(1.7974452,0,0,1.7974452,436.48241,3394.5436)"><flowRegion
+         id="flowRegion1078"><rect
+           id="rect1076"
+           width="554.28571"
+           height="365.71429"
+           x="-17.142857"
+           y="-2208.9089" /></flowRegion><flowPara
+         id="flowPara1080">p3</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1090"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       transform="matrix(1.7974452,0,0,1.7974452,645.12527,3394.5436)"><flowRegion
+         id="flowRegion1086"><rect
+           id="rect1084"
+           width="554.28571"
+           height="365.71429"
+           x="-17.142857"
+           y="-2208.9089" /></flowRegion><flowPara
+         id="flowPara1088">p4</flowPara></flowRoot>    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1098"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       transform="matrix(1.7974452,0,0,1.7974452,808.41099,3394.5436)"><flowRegion
+         id="flowRegion1094"><rect
+           id="rect1092"
+           width="554.28571"
+           height="365.71429"
+           x="-17.142857"
+           y="-2208.9089" /></flowRegion><flowPara
+         id="flowPara1096">p5</flowPara></flowRoot>    <flowRoot
+       transform="matrix(1.7974452,0,0,1.7974452,1027.6371,3394.5436)"
+       style="font-style:normal;font-weight:normal;font-size:40px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none"
+       id="flowRoot1058"
+       xml:space="preserve"><flowRegion
+         id="flowRegion1054"><rect
+           y="-2208.9089"
+           x="-17.142857"
+           height="365.71429"
+           width="554.28571"
+           id="rect1052" /></flowRegion><flowPara
+         id="flowPara1056">p6</flowPara></flowRoot>    <image
+       sodipodi:absref="phone/1.png"
+       xlink:href="phone/1.png"
+       width="93.539253"
+       height="197.47177"
+       preserveAspectRatio="none"
+       style="image-rendering:optimizeQuality"
+       id="image1108"
+       x="30.337526"
+       y="-388.53107" />
+    <image
+       sodipodi:absref="phone/2.png"
+       xlink:href="phone/2.png"
+       width="93.539253"
+       height="197.47177"
+       preserveAspectRatio="none"
+       style="image-rendering:optimizeQuality"
+       id="image1119"
+       x="219.32562"
+       y="-388.49551" />
+    <image
+       sodipodi:absref="phone/3.png"
+       xlink:href="phone/3.png"
+       width="93.539253"
+       height="197.47177"
+       preserveAspectRatio="none"
+       style="image-rendering:optimizeQuality"
+       id="image1130"
+       x="414.3613"
+       y="-388.49551" />
+    <image
+       sodipodi:absref="phone/4.png"
+       xlink:href="phone/4.png"
+       width="93.539253"
+       height="197.47177"
+       preserveAspectRatio="none"
+       style="image-rendering:optimizeQuality"
+       id="image1141"
+       x="610.90894"
+       y="-388.49551" />
+    <image
+       sodipodi:absref="phone/5.png"
+       xlink:href="phone/5.png"
+       width="93.539253"
+       height="197.47177"
+       preserveAspectRatio="none"
+       style="image-rendering:optimizeQuality"
+       id="image1152"
+       x="799.89703"
+       y="-388.49551" />
+    <image
+       sodipodi:absref="phone/6.png"
+       xlink:href="phone/6.png"
+       width="93.539253"
+       height="197.47177"
+       preserveAspectRatio="none"
+       style="image-rendering:optimizeQuality"
+       id="image1163"
+       x="988.88525"
+       y="-388.49551" />
+  </g>
+  <style
+     id="style2"><![CDATA[
+#keylines circle, #keylines rect { 
+   vector-effect: non-scaling-stroke;
+   fill: none;
+   stroke: #0000FF;
+}
+#mask path, #mask rect, #mask circle, #hatching path { 
+   vector-effect: non-scaling-stroke;
+   fill: none;
+   stroke: #FF0000;
+}
+#keylines, #mask {
+   opacity: 0.5;
+}
+]]></style>
+</svg>
