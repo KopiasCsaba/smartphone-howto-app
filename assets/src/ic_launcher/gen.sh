@@ -15,7 +15,9 @@ inkscape icon.svg --export-png ../../../assets/app/ic_launcher.png --export-area
 
 
 
-inkscape icon.svg --export-png ./playstore/app_icon.png --export-area-page --export-width=512 &
+inkscape icon.svg --export-png ./playstore/app_icon.png --export-area-page --export-width=800 &
+convert ./playstore/app_icon.png  -gravity center -crop 512x512+0+0  +repage ./playstore/app_icon2.png
+
 inkscape icon.svg --export-png ./playstore/play_feature_graphic.png --export-id=play_feature_graphic --export-width=1024 &
 inkscape icon.svg --export-png ./playstore/screenshots/bg.png --export-id=screenshot_phone --export-width=1250 &
 
