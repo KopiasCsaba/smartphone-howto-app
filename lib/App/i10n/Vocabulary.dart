@@ -187,7 +187,7 @@ You can open the drawer by clicking on the three horizontal lines!""";
 These menus let you select from multiple options relating to the app or a part of an application. 
 """;
 
-  String get exercise4TheMenu_instruction1 => "Find all 5 menus, and use them!";
+  String get exercise4TheMenu_instruction1 => "Find all five menus ( ⋮ ), and use them! One of them is tricky, think out of the box and look around very carefully, to find it!";
 
   String exercise4TheMenu_good1(int n) => "Very good! You did that $n times!";
 
@@ -203,7 +203,7 @@ These menus let you select from multiple options relating to the app or a part o
 
   List<String> get exercise4TheMenu_appLabels => ["Feeling good", "Feeling awesome", "Feeling marvelous", "Feeling okay"];
 
-  String get exercise4TheMenu_appPopupTitle => "😊 Mood";
+  String get exercise4TheMenu_appPopupTitle => "😊 Mood (this is tricky!)";
 
   String getExercise4TheMenu_resultsTitle(int all, int selected) => "Results ($all/$selected)";
 
