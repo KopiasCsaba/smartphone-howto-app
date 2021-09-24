@@ -798,15 +798,15 @@ The universal sign for sharing on Android is this:
 When you see this icon, that means that you can share the related content!
   """;
 
-  String get exercise12p1step1_1_Instruction => "The following list contains different types of contents, let's share them all!";
+  String get exercise12p1step1_1_Instruction => "The following list contains different types of contents, let's share them all! Feel free to send them as text messages, email messages or IM messages to your friends & family!";
 
   String get exercise12SharingText => "Sharing text";
 
-  String get exercise12Text => "I'm learning to use android with androidfromzero.com!";
+  String get exercise12Text => "I'm learning to use my Android device with https://androidfromzero.com!";
 
   String get exercise12Text2 => "Over the mountains and the sea,\nYour river runs with love for me.";
 
-  String get exercise12Text3 => "Well everyone needs compassion,\nA love that's never failing.";
+  String get exercise12Text3 => "Everyone needs compassion,\nA love that's never failing.";
 
   String get exercise12SharingImage => "Sharing photos";
 
@@ -833,7 +833,7 @@ awaiting for you to share some content with it!
  
 When you share something, choose this application, and you'll be redirected here again!
 
-
+   ![](resource:assets/share/share.gif#240x240)
   """;
 
   String get exercise12p2step1_1_Instruction => """Open other applications, and share content from them with this application!  
