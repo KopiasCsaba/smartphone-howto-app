@@ -789,11 +789,11 @@ When you see this icon, that means that you can share the related content!
 
   String get exercise12SharingText => "Sharing text";
 
-  String get exercise12Text => "Over the mountains and the sea,\nYour river runs with love for me.";
+  String get exercise12Text => "I'm learning to use android with androidfromzero.com!";
 
-  String get exercise12Text2 => "Well everyone needs compassion,\nA love that's never failing.";
+  String get exercise12Text2 => "Over the mountains and the sea,\nYour river runs with love for me.";
 
-  String get exercise12Text3 => "http://mozilla.org";
+  String get exercise12Text3 => "Well everyone needs compassion,\nA love that's never failing.";
 
   String get exercise12SharingImage => "Sharing photos";
 
