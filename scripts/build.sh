@@ -26,6 +26,9 @@ mkdir -p $RELEASE_DIR;
 cp build/app/outputs/flutter-apk/* $RELEASE_DIR;
 cp build/app/outputs/bundle/release/* $RELEASE_DIR;
 cd $RELEASE_DIR;
+rm *debug.apk *x86_64* *arm64* *armeabi* *-release.apk || true
+
 rename 's/app/androidfromzero-'$VERSION'/' *
+rename 's/-release//' *
 
 echo "Release dir: $RELEASE_DIR"
