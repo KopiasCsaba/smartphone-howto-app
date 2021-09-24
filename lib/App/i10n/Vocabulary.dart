@@ -271,6 +271,9 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
   String get exercise6AppBars_Step2Back => "Show me the \"Navigate back\" (<-) version!";
 
   String get exercise6AppBars_Step2BackSnackbar => "If this weren't a demo, the previous page would have popped back!";
+  String get exercise6AppBars_SnackbarForHeartAction => "Glad you liked it!";
+  String get exercise6AppBars_SnackbarForInfoAction => "This would show some information on a real-world application!";
+  String get exercise6AppBars_SnackbarForMenuAction => "This is an example menu element!";
 
   String get exercise6AppBars_Step2Sandwich => "Show me the \"App drawer\" (☰) version!";
 

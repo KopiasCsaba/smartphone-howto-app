@@ -113,6 +113,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                   DoneableButton(
                       child: Text(T(ctx).exercise9Feedback_Step4ShowSn(1)),
                       onPressed: () {
+                        Scaffold.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss);
                         Scaffold.of(ctx).showSnackBar(SnackBar(
                           content: Text(T(ctx).exercise9Feedback_Step4Sn1Text),
                           duration: Duration(seconds: 10),
@@ -123,6 +124,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                   DoneableButton(
                       child: Text(T(ctx).exercise9Feedback_Step4ShowSn(2)),
                       onPressed: () {
+                        Scaffold.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss);
                         Scaffold.of(ctx).showSnackBar(SnackBar(
                           content: Text(T(ctx).exercise9Feedback_Step4Sn2Text),
                           duration: Duration(seconds: 20),

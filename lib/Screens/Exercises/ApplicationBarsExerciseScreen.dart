@@ -250,8 +250,22 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
         Container(
           color: trailingGlowA.value,
           child: Row(children: [
-            if (iconsEnabled) IconButton(visualDensity: VisualDensity.compact, icon: Icon(Icons.favorite), onPressed: () {}),
-            if (iconsEnabled) IconButton(visualDensity: VisualDensity.compact, icon: Icon(Icons.info), onPressed: () {}),
+            if (iconsEnabled)
+              IconButton(
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(Icons.favorite),
+                  onPressed: () {
+                    globalKey.currentState.hideCurrentSnackBar();
+                    globalKey.currentState.showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForHeartAction)));
+                  }),
+            if (iconsEnabled)
+              IconButton(
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(Icons.info),
+                  onPressed: () {
+                    globalKey.currentState.hideCurrentSnackBar();
+                    globalKey.currentState.showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForInfoAction)));
+                  }),
             if (overflowEnabled)
               PopupMenuButton<String>(
                 itemBuilder: (BuildContext context) {
@@ -259,6 +273,10 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                     return PopupMenuItem<String>(
                       value: choice,
                       child: Text(choice),
+                      onTap: () {
+                        globalKey.currentState.hideCurrentSnackBar();
+                        globalKey.currentState.showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForMenuAction)));
+                      },
                     );
                   }).toList();
                 },
