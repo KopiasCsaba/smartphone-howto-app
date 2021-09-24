@@ -228,9 +228,10 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                   content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
                 ),
                 HorizontalDivider(height: 20),
-                ElevatedButton(
+                ElevatedButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  child: Text(T(ctx).generalBack),
+                  icon: Icon(Icons.arrow_back),
+                  label: Text(T(ctx).generalBack),
                 )
               ],
             ),

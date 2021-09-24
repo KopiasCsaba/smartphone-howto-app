@@ -59,9 +59,10 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
                   content: (Vocabulary v) => v.exercise3NavDraw_good1(task1Count),
                 ),
                 HorizontalDivider(height: 20),
-                ElevatedButton(
+                ElevatedButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  child: Text(T(ctx).generalBack),
+                  icon: Icon(Icons.arrow_back),
+                  label: Text(T(ctx).generalBack),
                 )
               ],
             ),

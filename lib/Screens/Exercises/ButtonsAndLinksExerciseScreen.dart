@@ -111,9 +111,10 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                   content: (Vocabulary v) => v.exercise8Tap_DialogGood(finishedTasks.length, isStateDone()),
                 ),
                 HorizontalDivider(height: 40),
-                ElevatedButton(
+                ElevatedButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  child: Text(T(ctx).generalBack),
+                  icon: Icon(Icons.arrow_back),
+                  label: Text(T(ctx).generalBack),
                 )
               ],
             ),

@@ -51,9 +51,10 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
                   content: (Vocabulary v) => v.exercise1Drag_good(dragCount),
                 ),
                 HorizontalDivider(height: 20),
-                ElevatedButton(
+                ElevatedButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  child: Text(T(ctx).generalBack),
+                  icon: Icon(Icons.arrow_back),
+                  label: Text(T(ctx).generalBack),
                 )
               ],
             ),

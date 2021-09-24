@@ -121,9 +121,11 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
               HorizontalDivider(height: 10),
               Text(T(ctx).exercise7Tabs_Instruction1(bottom), style: Theme.of(ctx).textTheme.bodyText1),
               HorizontalDivider(height: 10),
-              ElevatedButton(
+              ElevatedButton.icon(
                 onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
+                icon: Icon(Icons.arrow_back),
+                label: Text(T(ctx).generalBack),
+                // child: Text(T(ctx).generalBack),
               )
             ],
           ),
@@ -217,9 +219,11 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
             ),
             HorizontalDivider(height: 10),
             HorizontalDivider(height: 30),
-            ElevatedButton(
+            ElevatedButton.icon(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(T(ctx).generalBack),
+              icon: Icon(Icons.arrow_back),
+              label: Text(T(ctx).generalBack),
+              // child: Text(T(ctx).generalBack),
             )
           ],
         ),

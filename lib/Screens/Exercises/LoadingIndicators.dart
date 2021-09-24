@@ -19,19 +19,9 @@ enum LoadingIndicatorType {
   definiteAppBar,
 }
 
-List<LoadingIndicatorType> _circular = [
-  LoadingIndicatorType.definiteCircular,
-  LoadingIndicatorType.indefiniteCircular
-];
-List<LoadingIndicatorType> _linear = [
-  LoadingIndicatorType.definiteLinear,
-  LoadingIndicatorType.indefiniteLinear
-];
-List<LoadingIndicatorType> _definite = [
-  LoadingIndicatorType.definiteCircular,
-  LoadingIndicatorType.definiteLinear,
-  LoadingIndicatorType.definiteAppBar
-];
+List<LoadingIndicatorType> _circular = [LoadingIndicatorType.definiteCircular, LoadingIndicatorType.indefiniteCircular];
+List<LoadingIndicatorType> _linear = [LoadingIndicatorType.definiteLinear, LoadingIndicatorType.indefiniteLinear];
+List<LoadingIndicatorType> _definite = [LoadingIndicatorType.definiteCircular, LoadingIndicatorType.definiteLinear, LoadingIndicatorType.definiteAppBar];
 
 class LoadingIndicators extends StatefulWidget {
   final LoadingIndicatorsArguments args;
@@ -53,7 +43,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
   Widget build(BuildContext ctx) {
     Widget bottomIndicator;
     Widget mainIndicator;
-    double value = definite ? ( (currentElement / elements)) : null;
+    double value = definite ? ((currentElement / elements)) : null;
 
     if (_circular.contains(widget.args.type)) {
       mainIndicator = Align(
@@ -80,9 +70,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
       );
     }
 
-    String loadingText = definite
-        ? T(ctx).exercise9Feedback_LoadingTextDefinite(elements, currentElement)
-        : T(ctx).exercise9Feedback_LoadingTextIndefinite;
+    String loadingText = definite ? T(ctx).exercise9Feedback_LoadingTextDefinite(elements, currentElement) : T(ctx).exercise9Feedback_LoadingTextIndefinite;
 
     return Scaffold(
         appBar: AppBar(
@@ -137,8 +125,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
 
 const double _kMyLinearProgressIndicatorHeight = 6.0;
 
-class MyLinearProgressIndicator extends LinearProgressIndicator
-    implements PreferredSizeWidget {
+class MyLinearProgressIndicator extends LinearProgressIndicator implements PreferredSizeWidget {
   MyLinearProgressIndicator({
     Key key,
     double value,

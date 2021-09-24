@@ -106,9 +106,11 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                     content: (Vocabulary v) => v.exercise5_DialogGood(eventCount),
                   ),
                   HorizontalDivider(height: 30),
-                  ElevatedButton(
+                  ElevatedButton.icon(
                     onPressed: () => Navigator.of(ctx).pop(),
-                    child: Text(T(ctx).generalBack),
+                    icon: Icon(Icons.arrow_back),
+                    label: Text(T(ctx).generalBack),
+                    // child: Text(T(ctx).generalBack),
                   )
                 ],
               ),
