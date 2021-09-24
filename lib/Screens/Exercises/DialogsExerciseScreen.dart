@@ -128,7 +128,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
     setState(() {
       eventCount++;
     });
-    if (eventCount == 5) {
+    if (eventCount == 2) {
       AppPrefs().setExerciseCompleted(Nav.EXE_DIALOGS_EXERCISE_SCREEN);
     }
   }
