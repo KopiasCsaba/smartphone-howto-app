@@ -17,14 +17,15 @@ VERSION=$(bundletool dump manifest --bundle $BUILD_PATH/app-release.aab --xpath 
 RELEASE_DIR="releases/v$VERSION/"
 
 
-flutter build apk --split-per-abi
+#flutter build apk
 
 
-rm -Rf "$RELEASE_DIR/*" || true;
+rm -Rf "$RELEASE_DIR" || true;
 mkdir -p $RELEASE_DIR;
 
 cp build/app/outputs/flutter-apk/* $RELEASE_DIR;
 cp build/app/outputs/bundle/release/* $RELEASE_DIR;
-
+cd $RELEASE_DIR;
+rename 's/app/androidfromzero-'$VERSION'/' *
 
 echo "Release dir: $RELEASE_DIR"
