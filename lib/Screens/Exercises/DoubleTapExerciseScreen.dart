@@ -69,7 +69,11 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                         ),
                         child: Align(
                           alignment: Alignment.center,
-                          child: Text(T(ctx).exercise1DoubleTap_BoxText, style: Theme.of(ctx).textTheme.headline4),
+                          child: Text(
+                            T(ctx).exercise1DoubleTap_BoxText,
+                            style: Theme.of(ctx).textTheme.headline4,
+                            textAlign: TextAlign.center,
+                          ),
                         ),
                       ),
                     ),

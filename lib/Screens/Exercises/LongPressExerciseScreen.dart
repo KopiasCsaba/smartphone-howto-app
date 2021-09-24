@@ -69,7 +69,7 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
                         ),
                         child: Align(
                           alignment: Alignment.center,
-                          child: Text(T(ctx).exercise1LongPress_BoxText, style: Theme.of(ctx).textTheme.headline4),
+                          child: Text(T(ctx).exercise1LongPress_BoxText, style: Theme.of(ctx).textTheme.headline4, textAlign: TextAlign.center),
                         ),
                       ),
                     ),

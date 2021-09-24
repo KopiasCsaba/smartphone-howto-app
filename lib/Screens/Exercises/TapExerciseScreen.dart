@@ -71,7 +71,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                         ),
                         child: Align(
                           alignment: Alignment.center,
-                          child: Text(T(ctx).exercise1Tap_BoxText, style: Theme.of(ctx).textTheme.headline4),
+                          child: Text(T(ctx).exercise1Tap_BoxText, style: Theme.of(ctx).textTheme.headline4, textAlign: TextAlign.center),
                         ),
                       ),
                     ),

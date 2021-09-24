@@ -25,9 +25,9 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
           child: ListView(
             children: [
               Text(T(ctx).exerciseContentTitle, style: Theme.of(ctx).textTheme.headline3),
-              // Divider(height: 10, color: Colors.transparent),
+              Divider(height: 10, color: Colors.transparent),
               Text(T(ctx).exerciseContent, style: Theme.of(ctx).textTheme.headline6),
-              // Divider(height: 20, color: Colors.transparent),
+              Divider(height: 20, color: Colors.transparent),
 
               /// === GESTURES
               Text(T(ctx).exercise1Heading, style: Theme.of(ctx).textTheme.headline4),
