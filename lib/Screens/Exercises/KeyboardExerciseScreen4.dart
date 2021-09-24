@@ -26,7 +26,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
         finishedTasks.add(i);
       }
       if (isStateDone()) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3);
+        AppPrefs().setExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4);
       }
     });
   }
@@ -35,7 +35,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4));
 
     return Scaffold(
       appBar: AppBar(title: Text(T(ctx).exercise10p4Title + T(ctx).exerciseCompletedTitle(isCompleted))),
