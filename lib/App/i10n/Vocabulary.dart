@@ -128,7 +128,7 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise1Zoom_intro => """Do this with two fingers touching the display simultaneously while changing the distance between your fingers as well as the rotation of your fingers in respect to each other!""";
 
-  String get exercise1Zoom_Instruction => "Rotate the image to be horizontal, and scale it up!";
+  String get exercise1Zoom_Instruction => "Rotate the image to be horizontal, and scale it up! Restart when done. Do it five times!";
 
   String exercise1Zoom_good(int n) => "You have scaled & zoomed $n times!";
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -25,6 +26,8 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
   int currentRotation = 0;
   int currentScale = 0;
   double initialScale;
+  Widget resultWidget;
+  ScrollController _scrollController = new ScrollController();
 
   @override
   void initState() {
@@ -63,10 +66,20 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
     });
 
     if (currentRotation > 90 && currentScale >= 100 && resetCount >= successCount) {
-      successCount++;
-      if (successCount >= 5) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_ZOOM_EXERCISE_SCREEN);
-      }
+      setState(() {
+        successCount++;
+        if (successCount >= 5) {
+          AppPrefs().setExerciseCompleted(Nav.EXE_ZOOM_EXERCISE_SCREEN);
+        }
+      });
+
+      new Timer(const Duration(milliseconds: 1000), () {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          curve: Curves.easeOut,
+          duration: const Duration(milliseconds: 200),
+        );
+      });
     }
   }
 
@@ -78,6 +91,54 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
   Widget build(BuildContext ctx) {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_ZOOM_EXERCISE_SCREEN));
     bool isDone = successCount >= 5;
+
+    if (successCount == resetCount) {
+      resultWidget = Table(columnWidths: {
+        0: FlexColumnWidth(10),
+        1: FlexColumnWidth(1),
+        2: FlexColumnWidth(10),
+      }, children: [
+        TableRow(children: [
+          TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_scale))),
+          TableCell(child: VerticalDivider(width: 1)),
+          TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_rotation))),
+        ]),
+        TableRow(children: [
+          TableCell(
+              child: LinearProgressIndicator(
+            value: currentScale / 100,
+            minHeight: 10,
+            valueColor: AlwaysStoppedAnimation<Color>(currentScale < 100 ? Colors.orange : Colors.green),
+          )),
+          TableCell(child: VerticalDivider(width: 1)),
+          TableCell(
+              child: LinearProgressIndicator(
+            value: currentRotation / 100,
+            valueColor: AlwaysStoppedAnimation<Color>(currentRotation < 90 ? Colors.orange : Colors.green),
+            minHeight: 10,
+          )),
+        ]),
+      ]);
+    } else {
+      resultWidget = ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: double.infinity),
+        child: ElevatedButton(
+          style: ButtonStyle(
+            backgroundColor: MaterialStateProperty.all<Color>(
+              Colors.lightGreen,
+            ),
+          ),
+          // color: Colors.lightGreen,
+          onPressed: () {
+            setState(() {
+              resetCount++;
+            });
+            reset();
+          },
+          child: Text(T(ctx).exercise1Zoom_reset),
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -92,6 +153,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                 child: SingleChildScrollView(
+                  controller: _scrollController,
                   // shrinkWrap: true,
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
@@ -103,32 +165,15 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                       // Text("\n"),
                       // Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),
                       HorizontalDivider(height: 10),
-                      Table(columnWidths: {
-                        0: FlexColumnWidth(10),
-                        1: FlexColumnWidth(1),
-                        2: FlexColumnWidth(10),
-                      }, children: [
-                        TableRow(children: [
-                          TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_scale))),
-                          TableCell(child: VerticalDivider(width: 1)),
-                          TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_rotation))),
-                        ]),
-                        TableRow(children: [
-                          TableCell(
-                              child: LinearProgressIndicator(
-                            value: currentScale / 100,
-                            minHeight: 10,
-                            valueColor: AlwaysStoppedAnimation<Color>(currentScale < 100 ? Colors.orange : Colors.green),
-                          )),
-                          TableCell(child: VerticalDivider(width: 1)),
-                          TableCell(
-                              child: LinearProgressIndicator(
-                            value: currentRotation / 100,
-                            valueColor: AlwaysStoppedAnimation<Color>(currentRotation < 90 ? Colors.orange : Colors.green),
-                            minHeight: 10,
-                          )),
-                        ]),
-                      ]),
+                      AnimatedSwitcher(
+                        switchInCurve: Curves.fastOutSlowIn,
+                        switchOutCurve: Curves.fastOutSlowIn,
+                        transitionBuilder: (Widget child, Animation<double> animation) {
+                          return ScaleTransition(scale: animation, child: child);
+                        },
+                        duration: Duration(milliseconds: 700),
+                        child: resultWidget,
+                      ),
 
                       HorizontalDivider(height: 10),
                       ResultCard(
@@ -138,22 +183,22 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                         content: (Vocabulary v) => v.exercise1Zoom_good(successCount),
                       ),
 
-                      if (successCount != resetCount)
-                        ElevatedButton(
-                          style: ButtonStyle(
-                            backgroundColor: MaterialStateProperty.all<Color>(
-                              Colors.lightGreen,
-                            ),
-                          ),
-                          // color: Colors.lightGreen,
-                          onPressed: () {
-                            setState(() {
-                              resetCount++;
-                            });
-                            reset();
-                          },
-                          child: Text(T(ctx).exercise1Zoom_reset),
-                        ),
+                      // if (successCount != resetCount)
+                      //   ElevatedButton(
+                      //     style: ButtonStyle(
+                      //       backgroundColor: MaterialStateProperty.all<Color>(
+                      //         Colors.lightGreen,
+                      //       ),
+                      //     ),
+                      //     // color: Colors.lightGreen,
+                      //     onPressed: () {
+                      //       setState(() {
+                      //         resetCount++;
+                      //       });
+                      //       reset();
+                      //     },
+                      //     child: Text(T(ctx).exercise1Zoom_reset),
+                      //   ),
 
                       HorizontalDivider(height: 20),
                       ElevatedButton.icon(
