@@ -11,7 +11,10 @@ const blackText = TextStyle(
 var themeData = ThemeData(
   textButtonTheme: TextButtonThemeData(
       style: ButtonStyle(
-    foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.deepOrange),
+    // foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.deepOrange),
+    foregroundColor: MaterialStateProperty.resolveWith<Color>(
+      (Set<MaterialState> states) => states.contains(MaterialState.disabled) ? Colors.grey : Colors.deepOrange,
+    ),
   )),
   primarySwatch: Colors.orange,
   brightness: Brightness.light,
