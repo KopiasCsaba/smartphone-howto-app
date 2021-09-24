@@ -42,25 +42,29 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              InfoCard((Vocabulary v) => v.exercise3NavDraw_intro),
-              HorizontalDivider(height: 10),
-              Text(T(ctx).exercise3NavDraw_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 10),
-              HorizontalDivider(height: 10),
-              ResultCard(
-                visible: (task1Count > 0),
-                success: isTask1Done(),
-                complete: isTask1Done(),
-                content: (Vocabulary v) => v.exercise3NavDraw_good1(task1Count),
-              ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise3NavDraw_intro),
+                HorizontalDivider(height: 10),
+                Text(T(ctx).exercise3NavDraw_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
+                HorizontalDivider(height: 10),
+                HorizontalDivider(height: 10),
+                ResultCard(
+                  visible: (task1Count > 0),
+                  success: isTask1Done(),
+                  complete: isTask1Done(),
+                  content: (Vocabulary v) => v.exercise3NavDraw_good1(task1Count),
+                ),
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),

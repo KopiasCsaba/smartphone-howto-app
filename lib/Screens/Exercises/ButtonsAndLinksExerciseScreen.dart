@@ -45,74 +45,78 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              InfoCard((Vocabulary v) => v.exercise8Tap_intro),
-              HorizontalDivider(height: 20),
-              Text(T(ctx).exercise8Tap_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 10),
-              InfoCard((Vocabulary v) => v.exercise8Tap_Intro2),
-              HorizontalDivider(height: 10),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        finishTask(0);
-                      },
-                      child: DoneableContent(child: Text(T(ctx).exercise8Tap_Step2Contained), done: isFinished(0)),
-                    ),
-                    OutlinedButton(
-                      onPressed: () {
-                        finishTask(1);
-                      },
-                      child: DoneableContent(child: Text(T(ctx).exercise8Tap_Step2Outlined), done: isFinished(1)),
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        finishTask(2);
-                      },
-                      child: DoneableContent(child: Text(T(ctx).exercise8Tap_Step2Text), done: isFinished(2)),
-                    ),
-                  ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise8Tap_intro),
+                HorizontalDivider(height: 20),
+                Text(T(ctx).exercise8Tap_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                HorizontalDivider(height: 10),
+                InfoCard((Vocabulary v) => v.exercise8Tap_Intro2),
+                HorizontalDivider(height: 10),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {
+                          finishTask(0);
+                        },
+                        child: DoneableContent(child: Text(T(ctx).exercise8Tap_Step2Contained), done: isFinished(0)),
+                      ),
+                      OutlinedButton(
+                        onPressed: () {
+                          finishTask(1);
+                        },
+                        child: DoneableContent(child: Text(T(ctx).exercise8Tap_Step2Outlined), done: isFinished(1)),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          finishTask(2);
+                        },
+                        child: DoneableContent(child: Text(T(ctx).exercise8Tap_Step2Text), done: isFinished(2)),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              InfoCard((Vocabulary v) => v.exercise8Tap_Intro3),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // ignore: missing_required_param
-                    ElevatedButton(
-                      child: Text(T(ctx).exercise8Tap_Step3Contained),
-                    ),
-                    // ignore: missing_required_param
-                    OutlinedButton(
-                      child: Text(T(ctx).exercise8Tap_Step3Outlined),
-                    ),
-                    // ignore: missing_required_param
-                    TextButton(
-                      child: Text(T(ctx).exercise8Tap_Step3Text),
-                    ),
-                  ],
+                InfoCard((Vocabulary v) => v.exercise8Tap_Intro3),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // ignore: missing_required_param
+                      ElevatedButton(
+                        child: Text(T(ctx).exercise8Tap_Step3Contained),
+                      ),
+                      // ignore: missing_required_param
+                      OutlinedButton(
+                        child: Text(T(ctx).exercise8Tap_Step3Outlined),
+                      ),
+                      // ignore: missing_required_param
+                      TextButton(
+                        child: Text(T(ctx).exercise8Tap_Step3Text),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              HorizontalDivider(height: 20),
-              ResultCard(
-                visible: finishedTasks.length > 0,
-                success: isStateDone(),
-                complete: isCompleted,
-                content: (Vocabulary v) => v.exercise8Tap_DialogGood(finishedTasks.length, isStateDone()),
-              ),
-              HorizontalDivider(height: 40),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+                HorizontalDivider(height: 20),
+                ResultCard(
+                  visible: finishedTasks.length > 0,
+                  success: isStateDone(),
+                  complete: isCompleted,
+                  content: (Vocabulary v) => v.exercise8Tap_DialogGood(finishedTasks.length, isStateDone()),
+                ),
+                HorizontalDivider(height: 40),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),

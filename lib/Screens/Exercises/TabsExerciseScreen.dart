@@ -100,29 +100,33 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
     return Scrollbar(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-        child: ListView(
-          children: [
-            InfoCard((Vocabulary v) => v.exercise7Tabs_intro(bottom)),
-            HorizontalDivider(height: 20),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InfoCard((Vocabulary v) => v.exercise7Tabs_intro(bottom)),
+              HorizontalDivider(height: 20),
 
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8.0),
-              child: Image.asset('assets/tabs/cabinet_${T(ctx).generalLanguageShort}.jpg'),
-            ),
-            // ResultCard(
-            //   visible: (tapCount > 0 && lastError == null),
-            //   success: isStateDone,
-            //   complete: isStateDone,
-            //   content: (Vocabulary v) => v.exercise1Tap_good(tapCount),
-            // ),
-            HorizontalDivider(height: 10),
-            Text(T(ctx).exercise7Tabs_Instruction1(bottom), style: Theme.of(ctx).textTheme.bodyText1),
-            HorizontalDivider(height: 10),
-            ElevatedButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(T(ctx).generalBack),
-            )
-          ],
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8.0),
+                child: Image.asset('assets/tabs/cabinet_${T(ctx).generalLanguageShort}.jpg'),
+              ),
+              // ResultCard(
+              //   visible: (tapCount > 0 && lastError == null),
+              //   success: isStateDone,
+              //   complete: isStateDone,
+              //   content: (Vocabulary v) => v.exercise1Tap_good(tapCount),
+              // ),
+              HorizontalDivider(height: 10),
+              Text(T(ctx).exercise7Tabs_Instruction1(bottom), style: Theme.of(ctx).textTheme.bodyText1),
+              HorizontalDivider(height: 10),
+              ElevatedButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: Text(T(ctx).generalBack),
+              )
+            ],
+          ),
         ),
       ),
     );

@@ -91,73 +91,77 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
             child: Scrollbar(
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    InfoCard((Vocabulary v) => v.exercise1Zoom_intro),
-                    HorizontalDivider(height: 10),
-                    Text(T(ctx).exercise1Zoom_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-                    // Text("\n"),
-                    // Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),
-                    HorizontalDivider(height: 10),
-                    Table(columnWidths: {
-                      0: FlexColumnWidth(10),
-                      1: FlexColumnWidth(1),
-                      2: FlexColumnWidth(10),
-                    }, children: [
-                      TableRow(children: [
-                        TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_scale))),
-                        TableCell(child: VerticalDivider(width: 1)),
-                        TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_rotation))),
+                child: SingleChildScrollView(
+                  // shrinkWrap: true,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      InfoCard((Vocabulary v) => v.exercise1Zoom_intro),
+                      HorizontalDivider(height: 10),
+                      Text(T(ctx).exercise1Zoom_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                      // Text("\n"),
+                      // Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),
+                      HorizontalDivider(height: 10),
+                      Table(columnWidths: {
+                        0: FlexColumnWidth(10),
+                        1: FlexColumnWidth(1),
+                        2: FlexColumnWidth(10),
+                      }, children: [
+                        TableRow(children: [
+                          TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_scale))),
+                          TableCell(child: VerticalDivider(width: 1)),
+                          TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_rotation))),
+                        ]),
+                        TableRow(children: [
+                          TableCell(
+                              child: LinearProgressIndicator(
+                            value: currentScale / 100,
+                            minHeight: 10,
+                            valueColor: AlwaysStoppedAnimation<Color>(currentScale < 100 ? Colors.orange : Colors.green),
+                          )),
+                          TableCell(child: VerticalDivider(width: 1)),
+                          TableCell(
+                              child: LinearProgressIndicator(
+                            value: currentRotation / 100,
+                            valueColor: AlwaysStoppedAnimation<Color>(currentRotation < 90 ? Colors.orange : Colors.green),
+                            minHeight: 10,
+                          )),
+                        ]),
                       ]),
-                      TableRow(children: [
-                        TableCell(
-                            child: LinearProgressIndicator(
-                          value: currentScale / 100,
-                          minHeight: 10,
-                          valueColor: AlwaysStoppedAnimation<Color>(currentScale < 100 ? Colors.orange : Colors.green),
-                        )),
-                        TableCell(child: VerticalDivider(width: 1)),
-                        TableCell(
-                            child: LinearProgressIndicator(
-                          value: currentRotation / 100,
-                          valueColor: AlwaysStoppedAnimation<Color>(currentRotation < 90 ? Colors.orange : Colors.green),
-                          minHeight: 10,
-                        )),
-                      ]),
-                    ]),
 
-                    HorizontalDivider(height: 10),
-                    ResultCard(
-                      visible: (successCount > 0),
-                      success: isDone,
-                      complete: isDone,
-                      content: (Vocabulary v) => v.exercise1Zoom_good(successCount),
-                    ),
-
-                    if (successCount != resetCount)
-                      ElevatedButton(
-                        style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all<Color>(
-                            Colors.lightGreen,
-                          ),
-                        ),
-                        // color: Colors.lightGreen,
-                        onPressed: () {
-                          setState(() {
-                            resetCount++;
-                          });
-                          reset();
-                        },
-                        child: Text(T(ctx).exercise1Zoom_reset),
+                      HorizontalDivider(height: 10),
+                      ResultCard(
+                        visible: (successCount > 0),
+                        success: isDone,
+                        complete: isDone,
+                        content: (Vocabulary v) => v.exercise1Zoom_good(successCount),
                       ),
 
-                    HorizontalDivider(height: 20),
-                    ElevatedButton(
-                      onPressed: () => Navigator.of(ctx).pop(),
-                      child: Text(T(ctx).generalBack),
-                    ),
-                  ],
+                      if (successCount != resetCount)
+                        ElevatedButton(
+                          style: ButtonStyle(
+                            backgroundColor: MaterialStateProperty.all<Color>(
+                              Colors.lightGreen,
+                            ),
+                          ),
+                          // color: Colors.lightGreen,
+                          onPressed: () {
+                            setState(() {
+                              resetCount++;
+                            });
+                            reset();
+                          },
+                          child: Text(T(ctx).exercise1Zoom_reset),
+                        ),
+
+                      HorizontalDivider(height: 20),
+                      ElevatedButton(
+                        onPressed: () => Navigator.of(ctx).pop(),
+                        child: Text(T(ctx).generalBack),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

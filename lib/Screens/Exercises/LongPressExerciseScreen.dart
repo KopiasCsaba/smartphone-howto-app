@@ -29,71 +29,75 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              InfoCard((Vocabulary v) => v.exercise1LongPress_intro),
-              Text("\n"),
-              Text(T(ctx).exercise1LongPress_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-              Text("\n"),
-              SizedBox(
-                height: MediaQuery.of(ctx).size.width * 0.5,
-                child: FractionallySizedBox(
-                  child: InkWell(
-                    onLongPress: () {
-                      setState(() {
-                        tapCount++;
-                        if (tapCount >= 5) {
-                          AppPrefs().setExerciseCompleted(Nav.EXE_LONG_PRESS_EXERCISE_SCREEN);
-                        }
-                        lastError = null;
-                      });
-                    },
-                    onDoubleTap: () {
-                      setState(() {
-                        lastError = (Vocabulary v) => v.exercise1LongPress_TapWrongDoubleTap;
-                      });
-                    },
-                    onTap: () {
-                      setState(() {
-                        lastError = (Vocabulary v) => v.exercise1LongPress_TapWrongTap;
-                      });
-                    },
-                    child: Ink(
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.teal[400], width: 2),
-                        color: Colors.teal,
-                        borderRadius: BorderRadius.all(Radius.circular(7)),
-                      ),
-                      child: Align(
-                        alignment: Alignment.center,
-                        child: Text(T(ctx).exercise1LongPress_BoxText, style: Theme.of(ctx).textTheme.headline4),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise1LongPress_intro),
+                Text("\n"),
+                Text(T(ctx).exercise1LongPress_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                Text("\n"),
+                SizedBox(
+                  height: MediaQuery.of(ctx).size.width * 0.5,
+                  child: FractionallySizedBox(
+                    child: InkWell(
+                      onLongPress: () {
+                        setState(() {
+                          tapCount++;
+                          if (tapCount >= 5) {
+                            AppPrefs().setExerciseCompleted(Nav.EXE_LONG_PRESS_EXERCISE_SCREEN);
+                          }
+                          lastError = null;
+                        });
+                      },
+                      onDoubleTap: () {
+                        setState(() {
+                          lastError = (Vocabulary v) => v.exercise1LongPress_TapWrongDoubleTap;
+                        });
+                      },
+                      onTap: () {
+                        setState(() {
+                          lastError = (Vocabulary v) => v.exercise1LongPress_TapWrongTap;
+                        });
+                      },
+                      child: Ink(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.teal[400], width: 2),
+                          color: Colors.teal,
+                          borderRadius: BorderRadius.all(Radius.circular(7)),
+                        ),
+                        child: Align(
+                          alignment: Alignment.center,
+                          child: Text(T(ctx).exercise1LongPress_BoxText, style: Theme.of(ctx).textTheme.headline4),
+                        ),
                       ),
                     ),
+                    widthFactor: 0.8,
+                    heightFactor: 1,
+                    // heightFactor: 0.8,
                   ),
-                  widthFactor: 0.8,
-                  heightFactor: 1,
-                  // heightFactor: 0.8,
                 ),
-              ),
-              HorizontalDivider(height: 10),
-              ResultCard(
-                visible: (tapCount > 0 && lastError == null),
-                success: isStateDone,
-                complete: isStateDone,
-                content: (Vocabulary v) => v.exercise1LongPress_good(tapCount),
-              ),
-              if (lastError != null)
-                Text(
-                  T(ctx).key(lastError),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
+                HorizontalDivider(height: 10),
+                ResultCard(
+                  visible: (tapCount > 0 && lastError == null),
+                  success: isStateDone,
+                  complete: isStateDone,
+                  content: (Vocabulary v) => v.exercise1LongPress_good(tapCount),
                 ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+                if (lastError != null)
+                  Text(
+                    T(ctx).key(lastError),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
+                  ),
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),

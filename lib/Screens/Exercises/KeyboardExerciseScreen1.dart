@@ -44,7 +44,8 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
       if (isStateDone()) {
         AppPrefs().setExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1);
       }
-      new Timer(const Duration(milliseconds: 100), () {
+
+      new Timer(const Duration(milliseconds: 1000), () {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
           curve: Curves.easeOut,
@@ -70,43 +71,47 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
+          child: SingleChildScrollView(
             controller: _scrollController,
-            children: [
-              InfoCard((Vocabulary v) => v.exercise10p1_Intro),
-              HorizontalDivider(height: 20),
-              Text(T(ctx).exercise10p1_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise10p1_Intro),
+                HorizontalDivider(height: 20),
+                Text(T(ctx).exercise10p1_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                HorizontalDivider(height: 20),
 
-              new TextFormField(
-                decoration: new InputDecoration(
-                  labelText: T(ctx).exercise10_FieldName,
-                  fillColor: Colors.white,
-                  border: new OutlineInputBorder(
-                    borderRadius: new BorderRadius.circular(25.0),
-                    borderSide: new BorderSide(),
+                new TextFormField(
+                  decoration: new InputDecoration(
+                    labelText: T(ctx).exercise10_FieldName,
+                    fillColor: Colors.white,
+                    border: new OutlineInputBorder(
+                      borderRadius: new BorderRadius.circular(25.0),
+                      borderSide: new BorderSide(),
+                    ),
+                  ),
+                  style: new TextStyle(
+                    fontFamily: "Poppins",
                   ),
                 ),
-                style: new TextStyle(
-                  fontFamily: "Poppins",
-                ),
-              ),
 
-              //
-              HorizontalDivider(height: 20),
-              //
-              ResultCard(
-                visible: openCount > 0,
-                success: isStateDone(),
-                complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p1_Good(openCount, closeCount),
-              ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).exercise10p1Back),
-              )
-            ],
+                //
+                HorizontalDivider(height: 20),
+                //
+                ResultCard(
+                  visible: openCount > 0,
+                  success: isStateDone(),
+                  complete: isCompleted,
+                  content: (Vocabulary v) => v.exercise10p1_Good(openCount, closeCount),
+                ),
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).exercise10p1Back),
+                )
+              ],
+            ),
           ),
         ),
       ),

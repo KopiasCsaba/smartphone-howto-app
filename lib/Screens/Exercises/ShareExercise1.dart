@@ -49,187 +49,191 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              InfoCard((Vocabulary v) => v.exercise12p1step1_1_Intro),
-              HorizontalDivider(height: 20),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise12p1step1_1_Intro),
+                HorizontalDivider(height: 20),
 
-              /// ----------------------------
-              MarkdownBody(
-                data: T(ctx).exercise12p1step1_1_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-              Text(T(ctx).exercise12SharingText, style: Theme.of(ctx).textTheme.headline4),
+                /// ----------------------------
+                MarkdownBody(
+                  data: T(ctx).exercise12p1step1_1_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
+                Text(T(ctx).exercise12SharingText, style: Theme.of(ctx).textTheme.headline4),
 
-              TextField(
-                  readOnly: true,
-                  maxLines: 3,
-                  decoration: InputDecoration(
-                      filled: true,
-                      fillColor: isFinished(0) ? Colors.green : null,
-                      contentPadding: EdgeInsets.only(top: 20),
-                      // add padding to adjust text
-                      isDense: true,
-                      hintText: T(ctx).exercise12Text,
-                      suffixIcon: Padding(
-                          padding: EdgeInsets.only(top: 15), // add padding to adjust icon
-                          child: TextButton(
-                            child: Icon(Icons.share),
-                            onPressed: () {
-                              Share.share(T(ctx).exercise12Text);
-                              finishTask(0);
-                            },
-                          )))),
-              Text("\n"),
-              TextField(
-                  readOnly: true,
-                  maxLines: 3,
-                  decoration: InputDecoration(
-                      filled: true,
-                      fillColor: isFinished(1) ? Colors.green : null,
-                      contentPadding: EdgeInsets.only(top: 20),
-                      // add padding to adjust text
-                      isDense: true,
-                      hintText: T(ctx).exercise12Text2,
-                      suffixIcon: Padding(
-                          padding: EdgeInsets.only(top: 15), // add padding to adjust icon
-                          child: TextButton(
-                            child: Icon(Icons.share),
-                            onPressed: () {
-                              Share.share(T(ctx).exercise12Text2);
-                              finishTask(1);
-                            },
-                          )))),
-              Text("\n"),
-              TextField(
-                  readOnly: true,
-                  maxLines: 3,
-                  decoration: InputDecoration(
-                      filled: true,
-                      fillColor: isFinished(4) ? Colors.green : null,
-                      contentPadding: EdgeInsets.only(top: 20),
-                      // add padding to adjust text
-                      isDense: true,
-                      hintText: T(ctx).exercise12Text3,
-                      suffixIcon: Padding(
-                          padding: EdgeInsets.only(top: 15), // add padding to adjust icon
-                          child: TextButton(
-                            child: Icon(Icons.share),
-                            onPressed: () {
-                              Share.share(T(ctx).exercise12Text3);
-                              finishTask(4);
-                            },
-                          )))),
-              Text("\n\n"),
-              Text(T(ctx).exercise12SharingImage, style: Theme.of(ctx).textTheme.headline4),
-              Text("\n"),
-              Column(
-                children: [
-                  SizedBox(
-                    width: 200,
-                    height: 200,
-                    child: ActionableImageCard(
-                      color: isFinished(2) ? Colors.green : null,
-                      title: T(ctx).getExercise4TheMenuPhotoCardTitle(1),
-                      imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][1]}.jpg',
-                      action: TextButton(
-                        style: ButtonStyle(
-                          foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.black),
+                TextField(
+                    readOnly: true,
+                    maxLines: 3,
+                    decoration: InputDecoration(
+                        filled: true,
+                        fillColor: isFinished(0) ? Colors.green : null,
+                        contentPadding: EdgeInsets.only(top: 20),
+                        // add padding to adjust text
+                        isDense: true,
+                        hintText: T(ctx).exercise12Text,
+                        suffixIcon: Padding(
+                            padding: EdgeInsets.only(top: 15), // add padding to adjust icon
+                            child: TextButton(
+                              child: Icon(Icons.share),
+                              onPressed: () {
+                                Share.share(T(ctx).exercise12Text);
+                                finishTask(0);
+                              },
+                            )))),
+                Text("\n"),
+                TextField(
+                    readOnly: true,
+                    maxLines: 3,
+                    decoration: InputDecoration(
+                        filled: true,
+                        fillColor: isFinished(1) ? Colors.green : null,
+                        contentPadding: EdgeInsets.only(top: 20),
+                        // add padding to adjust text
+                        isDense: true,
+                        hintText: T(ctx).exercise12Text2,
+                        suffixIcon: Padding(
+                            padding: EdgeInsets.only(top: 15), // add padding to adjust icon
+                            child: TextButton(
+                              child: Icon(Icons.share),
+                              onPressed: () {
+                                Share.share(T(ctx).exercise12Text2);
+                                finishTask(1);
+                              },
+                            )))),
+                Text("\n"),
+                TextField(
+                    readOnly: true,
+                    maxLines: 3,
+                    decoration: InputDecoration(
+                        filled: true,
+                        fillColor: isFinished(4) ? Colors.green : null,
+                        contentPadding: EdgeInsets.only(top: 20),
+                        // add padding to adjust text
+                        isDense: true,
+                        hintText: T(ctx).exercise12Text3,
+                        suffixIcon: Padding(
+                            padding: EdgeInsets.only(top: 15), // add padding to adjust icon
+                            child: TextButton(
+                              child: Icon(Icons.share),
+                              onPressed: () {
+                                Share.share(T(ctx).exercise12Text3);
+                                finishTask(4);
+                              },
+                            )))),
+                Text("\n\n"),
+                Text(T(ctx).exercise12SharingImage, style: Theme.of(ctx).textTheme.headline4),
+                Text("\n"),
+                Column(
+                  children: [
+                    SizedBox(
+                      width: 200,
+                      height: 200,
+                      child: ActionableImageCard(
+                        color: isFinished(2) ? Colors.green : null,
+                        title: T(ctx).getExercise4TheMenuPhotoCardTitle(1),
+                        imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][1]}.jpg',
+                        action: TextButton(
+                          style: ButtonStyle(
+                            foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.black),
+                          ),
+                          child: Icon(Icons.share),
+                          onPressed: () async {
+                            String path = 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][1]}.jpg';
+                            await shareFile(path, T(ctx).exercise12ImgShare1Text);
+                            finishTask(2);
+                          },
                         ),
-                        child: Icon(Icons.share),
-                        onPressed: () async {
-                          String path = 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][1]}.jpg';
-                          await shareFile(path, T(ctx).exercise12ImgShare1Text);
-                          finishTask(2);
-                        },
                       ),
                     ),
-                  ),
-                  SizedBox(
-                    width: 200,
-                    height: 200,
-                    child: ActionableImageCard(
-                        color: isFinished(3) ? Colors.green : null,
-                        title: T(ctx).getExercise4TheMenuPhotoCardTitle(0),
-                        imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg',
-                        action: SimplePopupMenuButton(
-                          options: T(ctx).exercise12shareLabels1,
-                          groupName: T(ctx).getExercise12TheMenuPhotoCardTitle(0),
-                          onSelect: (a, b) async {
-                            if (b == T(ctx).exercise12shareLabels1share) {
-                              String path = 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg';
-                              await shareFile(path, T(ctx).exercise12ImgShare2Text);
-                              finishTask(3);
-                            }
-                          },
-                        )),
-                  ),
-                ],
-              ),
-              Text("\n"),
-              Text(T(ctx).exercise12ShareFile, style: Theme.of(ctx).textTheme.headline4),
-              Text("\n"),
-              ListTile(
-                tileColor: isFinished(5) ? Colors.green : null,
-                leading: Icon(
-                  Icons.file_copy,
-                  color: Colors.black,
+                    SizedBox(
+                      width: 200,
+                      height: 200,
+                      child: ActionableImageCard(
+                          color: isFinished(3) ? Colors.green : null,
+                          title: T(ctx).getExercise4TheMenuPhotoCardTitle(0),
+                          imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg',
+                          action: SimplePopupMenuButton(
+                            options: T(ctx).exercise12shareLabels1,
+                            groupName: T(ctx).getExercise12TheMenuPhotoCardTitle(0),
+                            onSelect: (a, b) async {
+                              if (b == T(ctx).exercise12shareLabels1share) {
+                                String path = 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg';
+                                await shareFile(path, T(ctx).exercise12ImgShare2Text);
+                                finishTask(3);
+                              }
+                            },
+                          )),
+                    ),
+                  ],
                 ),
-                title: Text("shared_pdf_file.pdf"),
-                trailing: TextButton(
-                  style: ButtonStyle(
-                    foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.black),
+                Text("\n"),
+                Text(T(ctx).exercise12ShareFile, style: Theme.of(ctx).textTheme.headline4),
+                Text("\n"),
+                ListTile(
+                  tileColor: isFinished(5) ? Colors.green : null,
+                  leading: Icon(
+                    Icons.file_copy,
+                    color: Colors.black,
                   ),
-                  child: Icon(Icons.share),
-                  onPressed: () async {
-                    await shareFile('assets/share/shared_pdf_file.pdf', T(ctx).exercise12PdfShareText);
-                    finishTask(5);
-                  },
+                  title: Text("shared_pdf_file.pdf"),
+                  trailing: TextButton(
+                    style: ButtonStyle(
+                      foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.black),
+                    ),
+                    child: Icon(Icons.share),
+                    onPressed: () async {
+                      await shareFile('assets/share/shared_pdf_file.pdf', T(ctx).exercise12PdfShareText);
+                      finishTask(5);
+                    },
+                  ),
                 ),
-              ),
-              //
-              // VerifierFormField(
-              //   label: T(ctx).exercise10_FieldName,
-              //   initialValue: T(ctx).exercise11p1step1_1_initialValue,
-              //   desiredInput: T(ctx).exercise11p1step1_1_desiredText,
-              //   onDesiredInput: () => finishTask(0),
-              //   caseSensitive: false,
-              //   useStillError: true,
-              // ),
-              // HorizontalDivider(height: 40),
-              //
-              // /// ----------------------------
-              // MarkdownBody(
-              //   data: T(ctx).exercise11p1step1_2_Instruction,
-              //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              // ),
-              // HorizontalDivider(height: 20),
-              //
-              // VerifierFormField(
-              //   label: T(ctx).exercise10_FieldName,
-              //   initialValue: T(ctx).exercise11p1step1_2_initialValue,
-              //   desiredInput: T(ctx).exercise11p1step1_2_desiredText,
-              //   onDesiredInput: () => finishTask(1),
-              //   caseSensitive: false,
-              //   useStillError: true,
-              // ),
-              // HorizontalDivider(height: 20),
-              //
-              // /// ----------------------------
+                //
+                // VerifierFormField(
+                //   label: T(ctx).exercise10_FieldName,
+                //   initialValue: T(ctx).exercise11p1step1_1_initialValue,
+                //   desiredInput: T(ctx).exercise11p1step1_1_desiredText,
+                //   onDesiredInput: () => finishTask(0),
+                //   caseSensitive: false,
+                //   useStillError: true,
+                // ),
+                // HorizontalDivider(height: 40),
+                //
+                // /// ----------------------------
+                // MarkdownBody(
+                //   data: T(ctx).exercise11p1step1_2_Instruction,
+                //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                // ),
+                // HorizontalDivider(height: 20),
+                //
+                // VerifierFormField(
+                //   label: T(ctx).exercise10_FieldName,
+                //   initialValue: T(ctx).exercise11p1step1_2_initialValue,
+                //   desiredInput: T(ctx).exercise11p1step1_2_desiredText,
+                //   onDesiredInput: () => finishTask(1),
+                //   caseSensitive: false,
+                //   useStillError: true,
+                // ),
+                // HorizontalDivider(height: 20),
+                //
+                // /// ----------------------------
 
-              ResultCard(
-                visible: finishedTasks.length > 0,
-                success: isStateDone(),
-                complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
-              ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+                ResultCard(
+                  visible: finishedTasks.length > 0,
+                  success: isStateDone(),
+                  complete: isCompleted,
+                  content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
+                ),
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),

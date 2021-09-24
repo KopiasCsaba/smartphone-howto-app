@@ -71,8 +71,6 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
   Widget build(BuildContext ctx) {
     final ShareExerciseScreen2Arguments args = ModalRoute.of(ctx)?.settings?.arguments;
 
-    print("BUIDLING!");
-    print(widget.args);
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_SHARE_EXERCISE_SCREEN_2));
     List<SharedMediaFile> sharedFiles = (widget.args?.sharedFiles) ?? [];
     String sharedText = widget.args?.sharedText ?? "";
@@ -81,65 +79,69 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
+          child: SingleChildScrollView(
             controller: _scrollController,
-            children: [
-              InfoCard((Vocabulary v) => v.exercise12p2step1_1_Intro),
-              HorizontalDivider(height: 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise12p2step1_1_Intro),
+                HorizontalDivider(height: 20),
 
-              /// ----------------------------
-              MarkdownBody(
-                data: T(ctx).exercise12p2step1_1_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-              Text(T(ctx).exercise12p2_incomingData, style: Theme.of(ctx).textTheme.headline4),
-              Text(""),
-              // /// ----------------------------
-              if (sharedFiles.length > 0 || sharedText.length > 0)
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(10.0)),
-                    color: Colors.green,
-                  ),
-                  child: Padding(
-                      padding: const EdgeInsets.all(10.0),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.max,
-                        children: <Widget>[
-                          if (sharedFiles.length > 0) Text(T(ctx).exercise12p2_sharedFilesHeadline, style: Theme.of(ctx).textTheme.headline5),
-                          if (sharedFiles.length > 0) FileRenderer(widget.args?.sharedFiles),
-                          if (sharedText.length > 0) Text(T(ctx).exercise12p2_sharedTextHeadline, style: Theme.of(ctx).textTheme.headline5),
-                          if (sharedText.length > 0) Text(sharedText, style: TextStyle(fontSize: 15), textAlign: TextAlign.left)
-                        ],
-                      )),
+                /// ----------------------------
+                MarkdownBody(
+                  data: T(ctx).exercise12p2step1_1_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-              if (sharedFiles.length == 0 && sharedText.length == 0)
-                Padding(
-                  padding: const EdgeInsets.all(15.0),
-                  child: Container(
-                    color: Colors.red,
+                HorizontalDivider(height: 20),
+                Text(T(ctx).exercise12p2_incomingData, style: Theme.of(ctx).textTheme.headline4),
+                Text(""),
+                // /// ----------------------------
+                if (sharedFiles.length > 0 || sharedText.length > 0)
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                      color: Colors.green,
+                    ),
                     child: Padding(
-                      padding: const EdgeInsets.all(10.0),
-                      child: Text(T(ctx).exercise12p2_nothingShared, style: Theme.of(ctx).textTheme.headline6),
+                        padding: const EdgeInsets.all(10.0),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.max,
+                          children: <Widget>[
+                            if (sharedFiles.length > 0) Text(T(ctx).exercise12p2_sharedFilesHeadline, style: Theme.of(ctx).textTheme.headline5),
+                            if (sharedFiles.length > 0) FileRenderer(widget.args?.sharedFiles),
+                            if (sharedText.length > 0) Text(T(ctx).exercise12p2_sharedTextHeadline, style: Theme.of(ctx).textTheme.headline5),
+                            if (sharedText.length > 0) Text(sharedText, style: TextStyle(fontSize: 15), textAlign: TextAlign.left)
+                          ],
+                        )),
+                  ),
+                if (sharedFiles.length == 0 && sharedText.length == 0)
+                  Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: Container(
+                      color: Colors.red,
+                      child: Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: Text(T(ctx).exercise12p2_nothingShared, style: Theme.of(ctx).textTheme.headline6),
+                      ),
                     ),
                   ),
+                Text("\n"),
+                ResultCard(
+                  visible: AppPrefs().getShareCount() > 0,
+                  success: AppPrefs().getShareCount() >= taskCount,
+                  complete: AppPrefs().getShareCount() >= taskCount,
+                  content: (Vocabulary v) => v.exercise12p2__Good(AppPrefs().getShareCount(), taskCount),
                 ),
-              Text("\n"),
-              ResultCard(
-                visible: AppPrefs().getShareCount() > 0,
-                success: AppPrefs().getShareCount() >= taskCount,
-                complete: AppPrefs().getShareCount() >= taskCount,
-                content: (Vocabulary v) => v.exercise12p2__Good(AppPrefs().getShareCount(), taskCount),
-              ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).popAndPushNamed(Nav.EXERCISE),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).popAndPushNamed(Nav.EXERCISE),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),
@@ -156,7 +158,6 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
 
     print("didUpdateWidget");
     if (!(this.widget?.args?.isEmpty() ?? true)) {
-      print("XXXXXXXXXXXXXXXIGEN");
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
       });

@@ -42,100 +42,104 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              InfoCard((Vocabulary v) => v.exercise10p4step1_1_Intro),
-              HorizontalDivider(height: 10),
-              Image.asset('assets/keyboard/pages/output_pages_${T(ctx).generalLanguageShort}.png'),
-              HorizontalDivider(height: 20),
-              InfoCard((Vocabulary v) => v.exercise10p4step1_1_Intro2),
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise10p4step1_1_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise10p4step1_1_Intro),
+                HorizontalDivider(height: 10),
+                Image.asset('assets/keyboard/pages/output_pages_${T(ctx).generalLanguageShort}.png'),
+                HorizontalDivider(height: 20),
+                InfoCard((Vocabulary v) => v.exercise10p4step1_1_Intro2),
+                HorizontalDivider(height: 20),
+                MarkdownBody(
+                  data: T(ctx).exercise10p4step1_1_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
 
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p4step1_1_desiredText,
-                onDesiredInput: () => finishTask(0),
-                caseSensitive: false,
-              ),
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise10p4step1_2_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
+                VerifierFormField(
+                  label: T(ctx).exercise10_FieldName,
+                  desiredInput: T(ctx).exercise10p4step1_1_desiredText,
+                  onDesiredInput: () => finishTask(0),
+                  caseSensitive: false,
+                ),
+                HorizontalDivider(height: 20),
+                MarkdownBody(
+                  data: T(ctx).exercise10p4step1_2_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
 
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p4step1_2_desiredText,
-                onDesiredInput: () => finishTask(1),
-                caseSensitive: false,
-              ),
+                VerifierFormField(
+                  label: T(ctx).exercise10_FieldName,
+                  desiredInput: T(ctx).exercise10p4step1_2_desiredText,
+                  onDesiredInput: () => finishTask(1),
+                  caseSensitive: false,
+                ),
 
-              ///
+                ///
 
-              HorizontalDivider(height: 20),
-              InfoCard((Vocabulary v) => v.exercise10p4step2_1_Intro2),
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise10p4step2_1_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
+                HorizontalDivider(height: 20),
+                InfoCard((Vocabulary v) => v.exercise10p4step2_1_Intro2),
+                HorizontalDivider(height: 20),
+                MarkdownBody(
+                  data: T(ctx).exercise10p4step2_1_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
 
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p4step2_1_desiredText,
-                onDesiredInput: () => finishTask(2),
-                caseSensitive: false,
-              ),
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise10p4step2_2_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
+                VerifierFormField(
+                  label: T(ctx).exercise10_FieldName,
+                  desiredInput: T(ctx).exercise10p4step2_1_desiredText,
+                  onDesiredInput: () => finishTask(2),
+                  caseSensitive: false,
+                ),
+                HorizontalDivider(height: 20),
+                MarkdownBody(
+                  data: T(ctx).exercise10p4step2_2_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
 
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p4step2_2_desiredText,
-                onDesiredInput: () => finishTask(3),
-                caseSensitive: false,
-              ),
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise10p4step2_3_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
+                VerifierFormField(
+                  label: T(ctx).exercise10_FieldName,
+                  desiredInput: T(ctx).exercise10p4step2_2_desiredText,
+                  onDesiredInput: () => finishTask(3),
+                  caseSensitive: false,
+                ),
+                HorizontalDivider(height: 20),
+                MarkdownBody(
+                  data: T(ctx).exercise10p4step2_3_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
 
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                desiredInput: T(ctx).exercise10p4step2_3_desiredText,
-                onDesiredInput: () => finishTask(4),
-                caseSensitive: false,
-              ),
+                VerifierFormField(
+                  label: T(ctx).exercise10_FieldName,
+                  desiredInput: T(ctx).exercise10p4step2_3_desiredText,
+                  onDesiredInput: () => finishTask(4),
+                  caseSensitive: false,
+                ),
 
-              //
-              //
-              //
-              HorizontalDivider(height: 20),
-              ResultCard(
-                visible: finishedTasks.length > 0,
-                success: isStateDone(),
-                complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
-              ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+                //
+                //
+                //
+                HorizontalDivider(height: 20),
+                ResultCard(
+                  visible: finishedTasks.length > 0,
+                  success: isStateDone(),
+                  complete: isCompleted,
+                  content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
+                ),
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),

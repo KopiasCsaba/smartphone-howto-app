@@ -129,110 +129,114 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              InfoCard((Vocabulary v) => v.exercise6AppBars_Intro),
-              HorizontalDivider(height: 20),
-              Text(T(ctx).exercise6AppBars_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 10),
-              DoneableButton(
-                  child: Text(T(ctx).exercise6AppBars_Step1ButtonTitle),
-                  onPressed: () {
-                    startAppbarGlow();
-                    finishTask(0);
-                  },
-                  done: isFinished(0)),
-              HorizontalDivider(height: 20),
-              Text(T(ctx).exercise6AppBars_Step2Heading, style: Theme.of(ctx).textTheme.headline4),
-              HorizontalDivider(height: 10),
-              Text(T(ctx).exercise6AppBars_Step2Description, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 20),
-              DoneableButton(
-                  child: Text(T(ctx).exercise6AppBars_Step2Sandwich),
-                  onPressed: () {
-                    setState(() {
-                      drawerEnabled = true;
-                    });
-                    startLeadingGlow();
-                    finishTask(2);
-                  },
-                  done: isFinished(2)),
-              DoneableButton(
-                  child: Text(T(ctx).exercise6AppBars_Step2Back),
-                  onPressed: () {
-                    setState(() {
-                      drawerEnabled = false;
-                    });
-                    startLeadingGlow();
-                    finishTask(3);
-                  },
-                  done: isFinished(3)),
-              HorizontalDivider(height: 20),
-              Text(T(ctx).exercise6AppBars_Step3Heading, style: Theme.of(ctx).textTheme.headline4),
-              HorizontalDivider(height: 10),
-              Text(T(ctx).exercise6AppBars_Step3Description, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 20),
-              DoneableButton(
-                  child: Text(T(ctx).exercise6AppBars_Step3ButtonTitle),
-                  onPressed: () {
-                    setState(() {
-                      appbarTitle = (appbarTitle + 1) % T(ctx).exercise6AppBars_Title.length;
-                    });
-                    startAppbarGlow();
-                    finishTask(4);
-                  },
-                  done: isFinished(4)),
-              HorizontalDivider(height: 20),
-              Text(T(ctx).exercise6AppBars_Step4Heading, style: Theme.of(ctx).textTheme.headline4),
-              HorizontalDivider(height: 10),
-              Text(T(ctx).exercise6AppBars_Step4Description, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 20),
-              DoneableButton(
-                  child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle1),
-                  onPressed: () {
-                    setState(() {
-                      iconsEnabled = true;
-                      overflowEnabled = false;
-                    });
-                    startTrailingGlow();
-                    finishTask(5);
-                  },
-                  done: isFinished(5)),
-              DoneableButton(
-                  child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle2),
-                  onPressed: () {
-                    setState(() {
-                      iconsEnabled = false;
-                      overflowEnabled = true;
-                    });
-                    startTrailingGlow();
-                    finishTask(6);
-                  },
-                  done: isFinished(6)),
-              DoneableButton(
-                  child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle3),
-                  onPressed: () {
-                    setState(() {
-                      iconsEnabled = true;
-                      overflowEnabled = true;
-                    });
-                    startTrailingGlow();
-                    finishTask(7);
-                  },
-                  done: isFinished(7)),
-              HorizontalDivider(height: 10),
-              ResultCard(
-                visible: isStateDone(),
-                success: isStateDone(),
-                complete: isCompleted,
-                content: (Vocabulary v) => v.generalCompleted,
-              ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise6AppBars_Intro),
+                HorizontalDivider(height: 20),
+                Text(T(ctx).exercise6AppBars_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                HorizontalDivider(height: 10),
+                DoneableButton(
+                    child: Text(T(ctx).exercise6AppBars_Step1ButtonTitle),
+                    onPressed: () {
+                      startAppbarGlow();
+                      finishTask(0);
+                    },
+                    done: isFinished(0)),
+                HorizontalDivider(height: 20),
+                Text(T(ctx).exercise6AppBars_Step2Heading, style: Theme.of(ctx).textTheme.headline4),
+                HorizontalDivider(height: 10),
+                Text(T(ctx).exercise6AppBars_Step2Description, style: Theme.of(ctx).textTheme.bodyText1),
+                HorizontalDivider(height: 20),
+                DoneableButton(
+                    child: Text(T(ctx).exercise6AppBars_Step2Sandwich),
+                    onPressed: () {
+                      setState(() {
+                        drawerEnabled = true;
+                      });
+                      startLeadingGlow();
+                      finishTask(2);
+                    },
+                    done: isFinished(2)),
+                DoneableButton(
+                    child: Text(T(ctx).exercise6AppBars_Step2Back),
+                    onPressed: () {
+                      setState(() {
+                        drawerEnabled = false;
+                      });
+                      startLeadingGlow();
+                      finishTask(3);
+                    },
+                    done: isFinished(3)),
+                HorizontalDivider(height: 20),
+                Text(T(ctx).exercise6AppBars_Step3Heading, style: Theme.of(ctx).textTheme.headline4),
+                HorizontalDivider(height: 10),
+                Text(T(ctx).exercise6AppBars_Step3Description, style: Theme.of(ctx).textTheme.bodyText1),
+                HorizontalDivider(height: 20),
+                DoneableButton(
+                    child: Text(T(ctx).exercise6AppBars_Step3ButtonTitle),
+                    onPressed: () {
+                      setState(() {
+                        appbarTitle = (appbarTitle + 1) % T(ctx).exercise6AppBars_Title.length;
+                      });
+                      startAppbarGlow();
+                      finishTask(4);
+                    },
+                    done: isFinished(4)),
+                HorizontalDivider(height: 20),
+                Text(T(ctx).exercise6AppBars_Step4Heading, style: Theme.of(ctx).textTheme.headline4),
+                HorizontalDivider(height: 10),
+                Text(T(ctx).exercise6AppBars_Step4Description, style: Theme.of(ctx).textTheme.bodyText1),
+                HorizontalDivider(height: 20),
+                DoneableButton(
+                    child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle1),
+                    onPressed: () {
+                      setState(() {
+                        iconsEnabled = true;
+                        overflowEnabled = false;
+                      });
+                      startTrailingGlow();
+                      finishTask(5);
+                    },
+                    done: isFinished(5)),
+                DoneableButton(
+                    child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle2),
+                    onPressed: () {
+                      setState(() {
+                        iconsEnabled = false;
+                        overflowEnabled = true;
+                      });
+                      startTrailingGlow();
+                      finishTask(6);
+                    },
+                    done: isFinished(6)),
+                DoneableButton(
+                    child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle3),
+                    onPressed: () {
+                      setState(() {
+                        iconsEnabled = true;
+                        overflowEnabled = true;
+                      });
+                      startTrailingGlow();
+                      finishTask(7);
+                    },
+                    done: isFinished(7)),
+                HorizontalDivider(height: 10),
+                ResultCard(
+                  visible: isStateDone(),
+                  success: isStateDone(),
+                  complete: isCompleted,
+                  content: (Vocabulary v) => v.generalCompleted,
+                ),
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),

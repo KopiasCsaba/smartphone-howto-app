@@ -70,45 +70,49 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              InfoCard((Vocabulary v) => v.exercise4TheMenu_intro),
-              HorizontalDivider(height: 10),
-              Text(T(ctx).exercise4TheMenu_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 10),
-              Text(T(ctx).exercise4TheMenu_photoTitle, style: Theme.of(ctx).textTheme.headline4),
-              SizedBox(height: 200, child: SeasonList(onSelect: this.selectElement)),
-              HorizontalDivider(height: 10),
-              Text(T(ctx).exercise4TheMenu_animalsTitle, style: Theme.of(ctx).textTheme.headline4),
-              AnimalList(onSelect: this.selectElement),
-              HorizontalDivider(height: 10),
-              Text(T(ctx).getExercise4TheMenu_resultsTitle(selections.entries.length, selected), style: Theme.of(ctx).textTheme.headline4),
-              ListView(
-                physics: NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                scrollDirection: Axis.vertical,
-                children: selections.entries
-                    .map((e) => ListTile(
-                          title: Text(e.key),
-                          trailing: Text(
-                            e.value == null ? "?" : e.value,
-                            style: TextStyle(color: e.value == null ? Colors.red : Colors.green),
-                          ),
-                        ))
-                    .toList(),
-              ),
-              ResultCard(
-                visible: taskDone,
-                success: taskDone,
-                complete: taskDone,
-                content: (Vocabulary v) => v.generalCompleted,
-              ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise4TheMenu_intro),
+                HorizontalDivider(height: 10),
+                Text(T(ctx).exercise4TheMenu_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
+                HorizontalDivider(height: 10),
+                Text(T(ctx).exercise4TheMenu_photoTitle, style: Theme.of(ctx).textTheme.headline4),
+                SizedBox(height: 200, child: SeasonList(onSelect: this.selectElement)),
+                HorizontalDivider(height: 10),
+                Text(T(ctx).exercise4TheMenu_animalsTitle, style: Theme.of(ctx).textTheme.headline4),
+                AnimalList(onSelect: this.selectElement),
+                HorizontalDivider(height: 10),
+                Text(T(ctx).getExercise4TheMenu_resultsTitle(selections.entries.length, selected), style: Theme.of(ctx).textTheme.headline4),
+                ListView(
+                  physics: NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  scrollDirection: Axis.vertical,
+                  children: selections.entries
+                      .map((e) => ListTile(
+                            title: Text(e.key),
+                            trailing: Text(
+                              e.value == null ? "?" : e.value,
+                              style: TextStyle(color: e.value == null ? Colors.red : Colors.green),
+                            ),
+                          ))
+                      .toList(),
+                ),
+                ResultCard(
+                  visible: taskDone,
+                  success: taskDone,
+                  complete: taskDone,
+                  content: (Vocabulary v) => v.generalCompleted,
+                ),
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),

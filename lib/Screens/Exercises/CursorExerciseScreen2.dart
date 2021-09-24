@@ -43,82 +43,86 @@ class _CursorExerciseScreen2State extends State<CursorExerciseScreen2> {
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              InfoCard((Vocabulary v) => v.exercise11p2step1_1_Intro),
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise11p2step1_1_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-              SelectionCheckingInput(
-                label: T(ctx).exercise10_FieldName,
-                initialValue: T(ctx).exercise11p2step1_1_initialValue,
-                desiredSelection: T(ctx).exercise11p2step1_1_desiredSelection,
-                onDesiredInput: () => finishTask(0),
-              ),
-              HorizontalDivider(height: 20),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise11p2step1_1_Intro),
+                HorizontalDivider(height: 20),
+                MarkdownBody(
+                  data: T(ctx).exercise11p2step1_1_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
+                SelectionCheckingInput(
+                  label: T(ctx).exercise10_FieldName,
+                  initialValue: T(ctx).exercise11p2step1_1_initialValue,
+                  desiredSelection: T(ctx).exercise11p2step1_1_desiredSelection,
+                  onDesiredInput: () => finishTask(0),
+                ),
+                HorizontalDivider(height: 20),
 
-              /// =============
-              HorizontalDivider(height: 20),
+                /// =============
+                HorizontalDivider(height: 20),
 
-              MarkdownBody(
-                data: T(ctx).exercise11p2step1_2_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-              SelectionCheckingInput(
-                label: T(ctx).exercise10_FieldName,
-                initialValue: T(ctx).exercise11p2step1_2_initialValue,
-                desiredSelection: T(ctx).exercise11p2step1_2_desiredSelection,
-                onDesiredInput: () => finishTask(1),
-              ),
-              HorizontalDivider(height: 20),
+                MarkdownBody(
+                  data: T(ctx).exercise11p2step1_2_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
+                SelectionCheckingInput(
+                  label: T(ctx).exercise10_FieldName,
+                  initialValue: T(ctx).exercise11p2step1_2_initialValue,
+                  desiredSelection: T(ctx).exercise11p2step1_2_desiredSelection,
+                  onDesiredInput: () => finishTask(1),
+                ),
+                HorizontalDivider(height: 20),
 
-              /// =============
-              InfoCard((Vocabulary v) => v.exercise11p2step2_1_Intro),
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise11p2step2_1_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-              SelectionCheckingInput(
-                label: T(ctx).exercise10_FieldName,
-                initialValue: T(ctx).exercise11p2step2_1_initialValue,
-                desiredSelection: T(ctx).exercise11p2step2_1_desiredSelection,
-                onDesiredInput: () => finishTask(2),
-              ),
-              HorizontalDivider(height: 20),
+                /// =============
+                InfoCard((Vocabulary v) => v.exercise11p2step2_1_Intro),
+                HorizontalDivider(height: 20),
+                MarkdownBody(
+                  data: T(ctx).exercise11p2step2_1_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
+                SelectionCheckingInput(
+                  label: T(ctx).exercise10_FieldName,
+                  initialValue: T(ctx).exercise11p2step2_1_initialValue,
+                  desiredSelection: T(ctx).exercise11p2step2_1_desiredSelection,
+                  onDesiredInput: () => finishTask(2),
+                ),
+                HorizontalDivider(height: 20),
 
-              /// =============
-              HorizontalDivider(height: 20),
-              MarkdownBody(
-                data: T(ctx).exercise11p2step2_2_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
-              SelectionCheckingInput(
-                label: T(ctx).exercise10_FieldName,
-                initialValue: T(ctx).exercise11p2step2_2_initialValue,
-                desiredSelection: T(ctx).exercise11p2step2_2_desiredSelection,
-                onDesiredInput: () => finishTask(3),
-              ),
-              HorizontalDivider(height: 20),
+                /// =============
+                HorizontalDivider(height: 20),
+                MarkdownBody(
+                  data: T(ctx).exercise11p2step2_2_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
+                SelectionCheckingInput(
+                  label: T(ctx).exercise10_FieldName,
+                  initialValue: T(ctx).exercise11p2step2_2_initialValue,
+                  desiredSelection: T(ctx).exercise11p2step2_2_desiredSelection,
+                  onDesiredInput: () => finishTask(3),
+                ),
+                HorizontalDivider(height: 20),
 
-              ResultCard(
-                visible: finishedTasks.length > 0,
-                success: isStateDone(),
-                complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
-              ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+                ResultCard(
+                  visible: finishedTasks.length > 0,
+                  success: isStateDone(),
+                  complete: isCompleted,
+                  content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
+                ),
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),

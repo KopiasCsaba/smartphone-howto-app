@@ -27,32 +27,36 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              InfoCard((Vocabulary v) => v.exercise1Drag_intro),
-              HorizontalDivider(height: 10),
-              Text(T(ctx).exercise1Drag_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 10),
-              DraggableBox(() {
-                dragCount++;
-                setState(() {});
-                if (dragCount >= 5) {
-                  AppPrefs().setExerciseCompleted(Nav.EXE_DRAG_EXERCISE_SCREEN);
-                }
-              }),
-              HorizontalDivider(height: 10),
-              ResultCard(
-                visible: (dragCount > 0),
-                success: isCompleted,
-                complete: isCompleted,
-                content: (Vocabulary v) => v.exercise1Drag_good(dragCount),
-              ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise1Drag_intro),
+                HorizontalDivider(height: 10),
+                Text(T(ctx).exercise1Drag_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                HorizontalDivider(height: 10),
+                DraggableBox(() {
+                  dragCount++;
+                  setState(() {});
+                  if (dragCount >= 5) {
+                    AppPrefs().setExerciseCompleted(Nav.EXE_DRAG_EXERCISE_SCREEN);
+                  }
+                }),
+                HorizontalDivider(height: 10),
+                ResultCard(
+                  visible: (dragCount > 0),
+                  success: isCompleted,
+                  complete: isCompleted,
+                  content: (Vocabulary v) => v.exercise1Drag_good(dragCount),
+                ),
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),

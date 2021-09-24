@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:learn_android/App/i10n/Vocabulary.dart';
 
@@ -24,6 +26,7 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
 
   @override
   Widget build(BuildContext ctx) {
+    print("${widget.label} - ${widget.isFinished ? "fin" : "nemfin"} - ${completed ? "comp" : "nemcomp"}");
     completed = widget.isFinished || completed;
 
     return Column(
@@ -44,12 +47,13 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
             onChanged: (value) {
               print(value);
               setState(() {
-                soFarSoGood = value == widget.desiredInput.substring(0, value.length);
+                soFarSoGood = value == widget.desiredInput.substring(0, min(value.length, widget.desiredInput.length));
               });
 
               if (value == widget.desiredInput || (!widget.caseSensitive && value.toLowerCase() == widget.desiredInput.toLowerCase())) {
                 if (completed != true) {
                   setState(() {
+                    print("COMPLETED!");
                     completed = true;
                   });
                   widget.onDesiredInput();

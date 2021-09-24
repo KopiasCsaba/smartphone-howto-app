@@ -43,59 +43,63 @@ class _CursorExerciseScreen1State extends State<CursorExerciseScreen1> {
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-          child: ListView(
-            children: [
-              InfoCard((Vocabulary v) => v.exercise11p1step1_1_Intro),
-              HorizontalDivider(height: 20),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InfoCard((Vocabulary v) => v.exercise11p1step1_1_Intro),
+                HorizontalDivider(height: 20),
 
-              /// ----------------------------
-              MarkdownBody(
-                data: T(ctx).exercise11p1step1_1_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
+                /// ----------------------------
+                MarkdownBody(
+                  data: T(ctx).exercise11p1step1_1_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
 
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                initialValue: T(ctx).exercise11p1step1_1_initialValue,
-                desiredInput: T(ctx).exercise11p1step1_1_desiredText,
-                onDesiredInput: () => finishTask(0),
-                caseSensitive: false,
-                useStillError: true,
-              ),
-              HorizontalDivider(height: 40),
+                VerifierFormField(
+                  label: T(ctx).exercise10_FieldName,
+                  initialValue: T(ctx).exercise11p1step1_1_initialValue,
+                  desiredInput: T(ctx).exercise11p1step1_1_desiredText,
+                  onDesiredInput: () => finishTask(0),
+                  caseSensitive: false,
+                  useStillError: true,
+                ),
+                HorizontalDivider(height: 40),
 
-              /// ----------------------------
-              MarkdownBody(
-                data: T(ctx).exercise11p1step1_2_Instruction,
-                styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
-              ),
-              HorizontalDivider(height: 20),
+                /// ----------------------------
+                MarkdownBody(
+                  data: T(ctx).exercise11p1step1_2_Instruction,
+                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                ),
+                HorizontalDivider(height: 20),
 
-              VerifierFormField(
-                label: T(ctx).exercise10_FieldName,
-                initialValue: T(ctx).exercise11p1step1_2_initialValue,
-                desiredInput: T(ctx).exercise11p1step1_2_desiredText,
-                onDesiredInput: () => finishTask(1),
-                caseSensitive: false,
-                useStillError: true,
-              ),
-              HorizontalDivider(height: 20),
+                VerifierFormField(
+                  label: T(ctx).exercise10_FieldName,
+                  initialValue: T(ctx).exercise11p1step1_2_initialValue,
+                  desiredInput: T(ctx).exercise11p1step1_2_desiredText,
+                  onDesiredInput: () => finishTask(1),
+                  caseSensitive: false,
+                  useStillError: true,
+                ),
+                HorizontalDivider(height: 20),
 
-              /// ----------------------------
+                /// ----------------------------
 
-              ResultCard(
-                visible: finishedTasks.length > 0,
-                success: isStateDone(),
-                complete: isCompleted,
-                content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
-              ),
-              HorizontalDivider(height: 20),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
-              )
-            ],
+                ResultCard(
+                  visible: finishedTasks.length > 0,
+                  success: isStateDone(),
+                  complete: isCompleted,
+                  content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
+                ),
+                HorizontalDivider(height: 20),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text(T(ctx).generalBack),
+                )
+              ],
+            ),
           ),
         ),
       ),
