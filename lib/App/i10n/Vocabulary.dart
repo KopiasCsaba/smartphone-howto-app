@@ -432,10 +432,15 @@ but the keyboard will **open** automatically when you need it!
 The system knows that you'll need the keyboard, whenever
 you tap into any text field!
 
-To **close** the keyboard, tap on the BACK button on your device!
-""";
+To **open** the keyboard, tap into the text field below!     
+          
 
-  String get exercise10p1_Instruction => """Tap into the text field below to open the keyboard! Then close it! Repeat five times!""";
+To **close** the keyboard, tap on the **back navigation button** on your device!
+   ![](resource:assets/keyboard/open/kbdclose.gif#300x150)
+   
+   """;
+  String get exercise10p1Back => "Return to the exercises";
+  String get exercise10p1_Instruction => """Open and close the keyboard five times!""";
 
   String get exercise10_FieldName => """Message""";
 

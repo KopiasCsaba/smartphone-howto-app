@@ -104,7 +104,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
               HorizontalDivider(height: 20),
               ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(T(ctx).generalBack),
+                child: Text(T(ctx).exercise10p1Back),
               )
             ],
           ),
