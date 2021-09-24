@@ -63,6 +63,7 @@ flutter:
      - assets/app/
      - assets/menu/
      - assets/tabs/
+     - assets/description/
      - assets/keyboard/open/
      - assets/keyboard/longpress/
      - assets/keyboard/specials/

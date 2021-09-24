@@ -164,7 +164,10 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise3NavDraw_intro => """The purpose of the app drawer is to let you switch between separate top-level parts of an application.
   
-You can open the drawer by clicking on the three horizontal lines!""";
+You can open the drawer by clicking on the three horizontal lines!
+
+ ![](resource:assets/description/nav.png#140x140)
+""";
 
   String get exercise3NavDraw_instruction1 => "Open the drawer and select an element five times!";
 
@@ -185,6 +188,8 @@ You can open the drawer by clicking on the three horizontal lines!""";
   String get exercise4TheMenu_intro => """When you see an icon with three vertical dots, that usually means that you can open a menu right there to do or change something!
 
 These menus let you select from multiple options relating to the app or a part of an application. 
+
+ ![](resource:assets/description/menu.png#140x140)
 """;
 
   String get exercise4TheMenu_instruction1 => "Find all five menus ( ⋮ ), and use them! One of them is tricky, think out of the box and look around very carefully, to find it!";
