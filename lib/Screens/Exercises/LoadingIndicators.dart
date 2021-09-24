@@ -47,7 +47,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
 
     if (_circular.contains(widget.args.type)) {
       mainIndicator = Align(
-          alignment: Alignment(0, -0.1),
+          alignment: Alignment(0, -0.3),
           child: SizedBox(
               width: 100,
               height: 100,
@@ -56,7 +56,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
               )));
     } else if (_linear.contains(widget.args.type)) {
       mainIndicator = Align(
-          alignment: Alignment(0, -0.1),
+          alignment: Alignment(0, -0.3),
           child: SizedBox(
               width: MediaQuery.of(context).size.width * 0.8,
               height: 10,
