@@ -806,7 +806,7 @@ When you see this icon, that means that you can share the related content!
 
   String get exercise12Text2 => "Over the mountains and the sea,\nYour river runs with love for me.";
 
-  String get exercise12Text3 => "Everyone needs compassion,\nA love that's never failing.";
+  String get exercise12Text3 => "https://androidfromzero.com";
 
   String get exercise12SharingImage => "Sharing photos";
 
@@ -854,7 +854,7 @@ Do this five times!
 
   String get exercise12p2_sharedFilesHeadline => "Shared file(s)\n";
 
-  String get exercise12p2_sharedTextHeadline => "Shared text/URL\n";
+  String get exercise12p2_sharedTextHeadline => "Shared content\n";
 
   String exercise12formatIncomingUnknownFile(String fileName, String type) => "* $type: $fileName";
 

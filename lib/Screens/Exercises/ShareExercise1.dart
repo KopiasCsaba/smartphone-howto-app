@@ -168,6 +168,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                             },
                           )),
                     ),
+
                   ],
                 ),
                 Text("\n"),
