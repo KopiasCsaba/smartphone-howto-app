@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/DoneableButton.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
-import 'package:learn_android/Screens/Exercises/LoadingIndicators.dart';
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/DoneableButton.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
+import '../../Screens/Exercises/LoadingIndicators.dart';
 import 'package:provider/provider.dart';
 
 class FeedbackExerciseScreen extends StatefulWidget {
@@ -113,8 +113,8 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                   DoneableButton(
                       child: Text(T(ctx).exercise9Feedback_Step4ShowSn(1)),
                       onPressed: () {
-                        Scaffold.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss);
-                        Scaffold.of(ctx).showSnackBar(SnackBar(
+                        ScaffoldMessenger.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss);
+                        ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
                           content: Text(T(ctx).exercise9Feedback_Step4Sn1Text),
                           duration: Duration(seconds: 10),
                         ));
@@ -124,13 +124,13 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                   DoneableButton(
                       child: Text(T(ctx).exercise9Feedback_Step4ShowSn(2)),
                       onPressed: () {
-                        Scaffold.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss);
-                        Scaffold.of(ctx).showSnackBar(SnackBar(
+                        ScaffoldMessenger.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss);
+                        ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
                           content: Text(T(ctx).exercise9Feedback_Step4Sn2Text),
                           duration: Duration(seconds: 20),
                           action: SnackBarAction(
                             label: T(ctx).exercise9Feedback_Step4Sn2Btn,
-                            onPressed: () => Scaffold.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss),
+                            onPressed: () => ScaffoldMessenger.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss),
                           ),
                         ));
                         finishTask(7);

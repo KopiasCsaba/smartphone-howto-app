@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
 import 'package:provider/provider.dart';
+
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
 
 class ExerciseScreen extends StatefulWidget {
   @override
@@ -125,15 +126,13 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
 }
 
 class Exercise extends StatelessWidget {
-  final Future<Object> Function() onPressed;
   final TranslationKey title;
   final String screen;
 
   const Exercise({
-    Key key,
-    this.onPressed,
-    this.title,
-    this.screen,
+    Key? key,
+   required this.title,
+   required this.screen,
   }) : super(key: key);
 
   @override

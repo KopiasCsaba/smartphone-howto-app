@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
+import '../../App/i10n/Vocabulary.dart';
 
 class LoadingIndicatorsArguments {
   LoadingIndicatorType type;
 
-  LoadingIndicatorsArguments({this.type});
+  LoadingIndicatorsArguments({required this.type});
 }
 
 enum LoadingIndicatorType {
@@ -26,7 +26,7 @@ List<LoadingIndicatorType> _definite = [LoadingIndicatorType.definiteCircular, L
 class LoadingIndicators extends StatefulWidget {
   final LoadingIndicatorsArguments args;
 
-  LoadingIndicators(this.args, {Key key}) : super(key: key);
+  LoadingIndicators(this.args, {Key? key}) : super(key: key);
 
   @override
   _LoadingIndicatorsState createState() => _LoadingIndicatorsState();
@@ -34,16 +34,16 @@ class LoadingIndicators extends StatefulWidget {
 
 class _LoadingIndicatorsState extends State<LoadingIndicators> {
   bool definite = false;
-  Timer t;
-  int elements;
+  late Timer t;
+  late int elements;
   int currentElement = 1;
   Random rng = new Random();
 
   @override
   Widget build(BuildContext ctx) {
-    Widget bottomIndicator;
+    PreferredSizeWidget? bottomIndicator;
     Widget mainIndicator;
-    double value = definite ? ((currentElement / elements)) : null;
+    double? value = definite ? ((currentElement / elements)) : null;
 
     if (_circular.contains(widget.args.type)) {
       mainIndicator = Align(
@@ -127,10 +127,10 @@ const double _kMyLinearProgressIndicatorHeight = 6.0;
 
 class MyLinearProgressIndicator extends LinearProgressIndicator implements PreferredSizeWidget {
   MyLinearProgressIndicator({
-    Key key,
-    double value,
-    Color backgroundColor,
-    Animation<Color> valueColor,
+    Key? key,
+    double? value,
+    Color? backgroundColor,
+    Animation<Color?>? valueColor,
   }) : super(
           key: key,
           value: value,
@@ -141,5 +141,5 @@ class MyLinearProgressIndicator extends LinearProgressIndicator implements Prefe
   }
 
   @override
-  Size preferredSize;
+  late Size preferredSize;
 }

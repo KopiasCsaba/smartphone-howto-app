@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class DoubleTapExerciseScreen extends StatefulWidget {
@@ -14,7 +14,7 @@ class DoubleTapExerciseScreen extends StatefulWidget {
 
 class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
   int tapCount = 0;
-  TranslationKey lastError;
+  TranslationKey? lastError;
 
   @override
   Widget build(BuildContext ctx) {
@@ -63,7 +63,7 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                       },
                       child: Ink(
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.teal[400], width: 2),
+                          border: Border.all(color: Colors.teal, width: 2),
                           color: Colors.teal,
                           borderRadius: BorderRadius.all(Radius.circular(7)),
                         ),
@@ -91,9 +91,9 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                 ),
                 if (lastError != null)
                   Text(
-                    T(ctx).key(lastError),
+                    T(ctx).key(lastError!),
                     textAlign: TextAlign.center,
-                    style: Theme.of(ctx).textTheme.bodyText1.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
+                    style: Theme.of(ctx).textTheme.bodyText1!.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
                   ),
                 HorizontalDivider(height: 20),
                 ElevatedButton.icon(

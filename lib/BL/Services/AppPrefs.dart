@@ -13,7 +13,7 @@ class AppPrefs extends ChangeNotifier {
   static const _COMPLETED_EXERCISES = "completed_exercises";
   static const _SHARE_COUNT = "share_count";
   static const _RSS_CONTENT = "rss_content";
-  SharedPreferences _prefs;
+  late SharedPreferences _prefs;
 
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();

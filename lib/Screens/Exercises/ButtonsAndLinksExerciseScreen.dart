@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
 import 'package:provider/provider.dart';
+
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
 
 class ButtonsAndLinksExerciseScreen extends StatefulWidget {
   @override
@@ -88,16 +89,17 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      // ignore: missing_required_param
                       ElevatedButton(
                         child: Text(T(ctx).exercise8Tap_Step3Contained),
+                        onPressed: null,
                       ),
-                      // ignore: missing_required_param
                       OutlinedButton(
+                        onPressed: null,
                         child: Text(T(ctx).exercise8Tap_Step3Outlined),
                       ),
                       // ignore: missing_required_param
                       TextButton(
+                        onPressed: null,
                         child: Text(T(ctx).exercise8Tap_Step3Text),
                       ),
                     ],
@@ -105,7 +107,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                 ),
                 HorizontalDivider(height: 20),
                 ResultCard(
-                  visible: finishedTasks.length > 0,
+                  visible: finishedTasks.isNotEmpty,
                   success: isStateDone(),
                   complete: isCompleted,
                   content: (Vocabulary v) => v.exercise8Tap_DialogGood(finishedTasks.length, isStateDone()),
@@ -113,7 +115,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                 HorizontalDivider(height: 40),
                 ElevatedButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],
@@ -129,7 +131,7 @@ class DoneableContent extends StatelessWidget {
   final Widget child;
   final bool done;
 
-  DoneableContent({this.child, this.done = false});
+  DoneableContent({required this.child, this.done = false});
 
   @override
   Widget build(BuildContext ctx) {
@@ -138,7 +140,7 @@ class DoneableContent extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         done
-            ? Icon(
+            ? const Icon(
                 Icons.check,
                 color: Colors.green,
               )

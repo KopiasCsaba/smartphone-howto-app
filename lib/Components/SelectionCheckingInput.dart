@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
+
+import '../App/i10n/Vocabulary.dart';
 
 class SelectionCheckingInput extends StatefulWidget {
   final String label;
@@ -9,7 +10,7 @@ class SelectionCheckingInput extends StatefulWidget {
 
   final Function onDesiredInput;
 
-  SelectionCheckingInput({this.label, this.initialValue, this.desiredSelection, this.onDesiredInput, this.maxLines = 1});
+  SelectionCheckingInput({required this.label, required this.initialValue, required this.desiredSelection, required this.onDesiredInput, this.maxLines = 1});
 
   @override
   _SelectionCheckingInputState createState() => _SelectionCheckingInputState();
@@ -18,7 +19,7 @@ class SelectionCheckingInput extends StatefulWidget {
 class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
   bool completed = false;
   final myController = TextEditingController();
-  String selectedText;
+  String? selectedText;
 
   @override
   void initState() {
@@ -31,7 +32,7 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
 
   _printLatestValue() {
     print("SELECTION: ${myController.selection.start} - ${myController.selection.end}  ");
-    String w;
+    String? w;
     if (myController.selection.start != -1 && myController.selection.end != -1) {
       w = myController.value.text.substring(myController.selection.start, myController.selection.end);
       print('Selected: $w');
@@ -45,7 +46,7 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
     }
 
     setState(() {
-      selectedText = (w != null && w.length != 0) ? w : null;
+      selectedText = (w != null && w.isNotEmpty) ? w : null;
     });
   }
 
@@ -91,7 +92,7 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
           ),
         ),
         Text(
-          T(ctx).selectionCheckingInputSelectedText(selectedText),
+          T(ctx).selectionCheckingInputSelectedText(selectedText ?? ""),
           // style: TextStyle(color: soFarSoGood ? Colors.green : Colors.red),
         )
       ],

@@ -9,7 +9,7 @@ class ClipboardCheckingInput extends StatefulWidget {
 
   final Function onDesiredInput;
 
-  ClipboardCheckingInput({this.label, this.initialValue, this.desiredSelection, this.onDesiredInput, this.maxLines = 1});
+  ClipboardCheckingInput({required this.label, required this.initialValue, required this.desiredSelection, required this.onDesiredInput, this.maxLines = 1});
 
   @override
   _ClipboardCheckingInputState createState() => _ClipboardCheckingInputState();
@@ -18,7 +18,6 @@ class ClipboardCheckingInput extends StatefulWidget {
 class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
   bool completed = false;
   final myController = TextEditingController();
-  String selectedText;
 
   @override
   void initState() {
@@ -28,8 +27,6 @@ class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
     myController.addListener(_printLatestValue);
     myController.text = widget.initialValue;
   }
-
-  String clipboardText;
 
   // void _getClipboard() async {
   //   ClipboardData data = await Clipboard.getData(Clipboard.kTextPlain);
@@ -42,9 +39,9 @@ class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
   _printLatestValue() async {
     print("SELECTION: ${myController.selection.start} - ${myController.selection.end}  ");
 
-    ClipboardData data = await Clipboard.getData(Clipboard.kTextPlain);
+    ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
 
-    if (data.text == widget.desiredSelection) {
+    if (data != null && data.text == widget.desiredSelection) {
       setState(() {
         completed = true;
       });

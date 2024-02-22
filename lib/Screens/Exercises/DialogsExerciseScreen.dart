@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class DialogsExerciseScreen extends StatefulWidget {
@@ -69,7 +69,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                   ElevatedButton(
                     child: Text(T(ctx).exercise5_DialogOpener(2)),
                     onPressed: () {
-                      Future<AlertDialog> x = showDialog(
+                      Future<AlertDialog?> x = showDialog<AlertDialog>(
                           barrierDismissible: true,
                           context: ctx,
                           builder: (_) => WillPopScope(
@@ -89,7 +89,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                                         duration: Duration(seconds: 3),
                                       );
 
-                                      Scaffold.of(ctx).showSnackBar(snackBar);
+                                      ScaffoldMessenger.of(ctx).showSnackBar(snackBar);
                                     },
                                     child: Text(T(ctx).exercise5_Dialog2OkButton),
                                   ),

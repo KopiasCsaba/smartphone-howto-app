@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 typedef void SimplePopupMenuButtonSelection(String key, String selectedItem);
@@ -8,7 +7,7 @@ class SimplePopupMenuButton extends StatelessWidget {
   final String groupName;
   final SimplePopupMenuButtonSelection onSelect;
 
-  SimplePopupMenuButton({this.options, this.groupName, this.onSelect});
+  SimplePopupMenuButton({required this.options, required this.groupName, required this.onSelect});
 
   @override
   Widget build(BuildContext ctx) {

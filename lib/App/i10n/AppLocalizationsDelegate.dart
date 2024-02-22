@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/App/i10n/VocabularyEn.dart';
+
+import 'Vocabulary.dart';
+import 'VocabularyEn.dart';
 
 class AppLocalizationsDelegate extends LocalizationsDelegate<Vocabulary> {
   const AppLocalizationsDelegate();

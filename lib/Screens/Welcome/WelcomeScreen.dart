@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/Common.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/Components/RSSReader.dart';
-import 'package:learn_android/Components/SimplePopupMenuButton.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher_string.dart';
+
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../Components/RSSReader.dart';
+import '../../Components/SimplePopupMenuButton.dart';
 
 class WelcomeScreen extends StatelessWidget {
   @override
@@ -37,7 +38,7 @@ class WelcomeScreen extends StatelessWidget {
               Divider(height: 20, color: Colors.transparent),
               MainButton(title: T(ctx).featuredAppsButton, onPressed: () => Navigator.of(ctx).pushNamed(Nav.FEATURED_APPS)),
               Divider(height: 20, color: Colors.transparent),
-              MainButton(title: T(ctx).openWebsite, onPressed: () => launchURL("https://androidfromzero.com")),
+              MainButton(title: T(ctx).openWebsite, onPressed: () => launchUrlString("https://androidfromzero.com")),
               Divider(height: 10, color: Colors.transparent),
               // Divider(height: 30, color: Colors.black),
               Divider(height: 10, color: Colors.transparent),
@@ -61,12 +62,12 @@ class WelcomeScreen extends StatelessWidget {
           applicationLegalese: T(ctx).welcomeLicenseText,
           applicationIcon: SizedBox(width: 100, child: Image.asset('assets/app/ic_launcher.png')),
           children: [
-            TextButton(child: Text(T(ctx).welcomeLicenseWebsite), onPressed: () => launchURL("https://androidfromzero.com")),
+            TextButton(child: Text(T(ctx).welcomeLicenseWebsite), onPressed: () => launchUrlString("https://androidfromzero.com")),
           ],
         );
         break;
       case Vocabulary.welcomeMenuLabelFeedbackIndex:
-        launchURL("https://androidfromzero.com/contact/");
+        launchUrlString("https://androidfromzero.com/contact/");
         break;
     }
   }
@@ -74,12 +75,12 @@ class WelcomeScreen extends StatelessWidget {
 
 class MainButton extends StatelessWidget {
   final String title;
-  final Function onPressed;
+  final void Function() onPressed;
 
   const MainButton({
-    Key key,
-    this.title,
-    this.onPressed,
+    Key? key,
+   required this.title,
+   required this.onPressed,
   }) : super(key: key);
 
   @override

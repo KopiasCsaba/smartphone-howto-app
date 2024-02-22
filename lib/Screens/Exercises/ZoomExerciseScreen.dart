@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
@@ -21,12 +21,12 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
   static const DEFAULT_ROTATION = 45 * pi / 180;
   int successCount = 0;
   int resetCount = 0;
-  PhotoViewControllerBase controller;
-  PhotoViewScaleStateController scaleStateController;
+  late PhotoViewControllerBase controller;
+  late PhotoViewScaleStateController scaleStateController;
   int currentRotation = 0;
   int currentScale = 0;
-  double initialScale;
-  Widget resultWidget;
+  double? initialScale;
+  Widget? resultWidget;
   ScrollController _scrollController = new ScrollController();
 
   @override
@@ -59,7 +59,8 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
     print("degree: $rDegree, dev: $rDev, initialScale: $initialScale scale: ${value.scale}");
 
     double sMaxDev = 0.15;
-    double sDev = (initialScale - (value?.scale ?? initialScale)).abs();
+    // @TODO check that ??1, it might be wrong.
+    double sDev = (initialScale! - (value.scale ?? initialScale??1)).abs();
     setState(() {
       currentRotation = 100 - (((rDev / 45) * 100).round());
       currentScale = min(100, sDev / sMaxDev * 100).toInt();

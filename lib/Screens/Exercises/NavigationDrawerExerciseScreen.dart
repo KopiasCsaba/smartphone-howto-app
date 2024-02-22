@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
+import '../../App/i10n/Vocabulary.dart';
 
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
+import '../../App/Constants.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class NavigationDrawerExerciseScreen extends StatefulWidget {
@@ -29,6 +29,8 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
           task1Count++;
           disabledElements.add(index);
         });
+        ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(T(ctx).exercise3NavDraw_onTap(T(ctx).exercise3NavDraw_drawerItem(index)))));
+
         if (isTask1Done()) {
           AppPrefs().setExerciseCompleted(Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN);
         }

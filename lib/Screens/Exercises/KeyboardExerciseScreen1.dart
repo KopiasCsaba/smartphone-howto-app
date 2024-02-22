@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class KeyboardExerciseScreen1 extends StatefulWidget {
@@ -20,7 +20,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
   int closeCount = 0;
   ScrollController _scrollController = new ScrollController();
 
-  StreamSubscription<bool> kvc;
+  late StreamSubscription<bool> kvc;
 
   bool isStateDone() => (openCount >= 5 && closeCount >= 5);
 

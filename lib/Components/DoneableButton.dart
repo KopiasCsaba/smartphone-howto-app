@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 class DoneableButton extends StatelessWidget {
-  final Function onPressed;
+  final void Function()? onPressed;
   final Widget child;
   final bool done;
 
-  DoneableButton({this.onPressed, this.child, this.done = false});
+  DoneableButton({required this.onPressed, required this.child, this.done = false});
 
   @override
   Widget build(BuildContext ctx) {

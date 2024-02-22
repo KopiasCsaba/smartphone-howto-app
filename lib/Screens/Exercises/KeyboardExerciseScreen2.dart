@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
-import 'package:learn_android/Components/VerifiableFormField.dart';
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
+import '../../Components/VerifiableFormField.dart';
 import 'package:provider/provider.dart';
 
 class KeyboardExerciseScreen2 extends StatefulWidget {
@@ -57,7 +57,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                 HorizontalDivider(height: 20),
 
                 VerifierFormField(
-                  label: T(ctx).exercise10_FieldName + "EZAZ",
+                  label: T(ctx).exercise10_FieldName,
                   desiredInput: T(ctx).exercise10p2step1_1_desiredText,
                   onDesiredInput: () => finishTask(0),
                   caseSensitive: false,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
+
+import '../App/i10n/Vocabulary.dart';
 
 class ResultCard extends StatefulWidget {
   final TranslationKey content;
@@ -7,14 +8,14 @@ class ResultCard extends StatefulWidget {
   final bool complete;
   final bool visible;
 
-  ResultCard({this.content, this.success, this.visible, this.complete});
+  ResultCard({required this.content, required this.success, required this.visible, required this.complete});
 
   @override
   _ResultCardState createState() => _ResultCardState();
 }
 
 class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateMixin {
-  AnimationController _controller;
+  late AnimationController _controller;
 
   @override
   void initState() {

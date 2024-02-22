@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
+
 class ShareExerciseScreen2Arguments {
-  List<SharedMediaFile> sharedFiles;
-  String sharedText;
+  List<SharedMediaFile>? sharedFiles;
+  String? sharedText;
 
   ShareExerciseScreen2Arguments({this.sharedFiles, this.sharedText});
 
@@ -21,14 +22,14 @@ class ShareExerciseScreen2Arguments {
   }
 
   bool isEmpty() {
-    return (this.sharedFiles == null || this.sharedFiles.length == 0) && (this.sharedText == null || this.sharedText.length == 0);
+    return (this.sharedFiles == null || this.sharedFiles!.isEmpty) && (this.sharedText == null || this.sharedText!.isEmpty);
   }
 }
 
 class ShareExerciseScreen2 extends StatefulWidget {
-  final ShareExerciseScreen2Arguments args;
+  final ShareExerciseScreen2Arguments? args;
 
-  ShareExerciseScreen2(this.args, {Key key}) : super(key: key);
+  ShareExerciseScreen2(this.args, {Key? key}) : super(key: key);
 
   @override
   _ShareExerciseScreen2State createState() => _ShareExerciseScreen2State();
@@ -69,7 +70,8 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
 
   @override
   Widget build(BuildContext ctx) {
-    final ShareExerciseScreen2Arguments args = ModalRoute.of(ctx)?.settings?.arguments;
+    Object? oArgs = ModalRoute.of(ctx)?.settings.arguments;
+    final ShareExerciseScreen2Arguments? args = oArgs != null ? oArgs as ShareExerciseScreen2Arguments : null;
 
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_SHARE_EXERCISE_SCREEN_2));
     List<SharedMediaFile> sharedFiles = (widget.args?.sharedFiles) ?? [];
@@ -168,17 +170,21 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
 class FileRenderer extends StatelessWidget {
   const FileRenderer(
     this.sharedFiles, {
-    Key key,
+    Key? key,
   }) : super(key: key);
-  final List<SharedMediaFile> sharedFiles;
+  final List<SharedMediaFile>? sharedFiles;
 
   @override
   Widget build(BuildContext ctx) {
+    if (sharedFiles == null) {
+      return Container();
+    }
+
     return Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.max,
-        children: sharedFiles.map((f) {
+        children: sharedFiles!.map((f) {
           String type = f.type.toString().replaceFirst("SharedMediaType.", "");
           // if (type.toLowerCase() == "image") {
           //   return Image.file(new File(f.path));

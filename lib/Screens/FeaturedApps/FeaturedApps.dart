@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/Common.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/Components/InfoCard.dart';
+import 'package:url_launcher/url_launcher_string.dart';
+
+import '../../App/i10n/Vocabulary.dart';
+import '../../Components/InfoCard.dart';
 
 class FeaturedApps extends StatelessWidget {
   @override
@@ -40,14 +41,14 @@ class FeaturedApps extends StatelessWidget {
 class FeaturedAppLE extends StatelessWidget {
   final FeaturedAppDescription app;
 
-  const FeaturedAppLE({Key key, this.app}) : super(key: key);
+  const FeaturedAppLE({Key? key, required this.app}) : super(key: key);
 
   @override
   Widget build(BuildContext ctx) {
     return ListTile(
       title: Text(
         app.name,
-        style: Theme.of(ctx).textTheme.headline5.copyWith(fontWeight: FontWeight.bold),
+        style: Theme.of(ctx).textTheme.headline5!.copyWith(fontWeight: FontWeight.bold),
       ),
       subtitle: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -67,7 +68,7 @@ class FeaturedAppLE extends StatelessWidget {
                   SizedBox(
                     height: 38.3,
                     child: GestureDetector(
-                      onTap: () => launchURL(app.links[FeaturedAppLinkType.FDroid]),
+                      onTap: () => launchUrlString(app.links[FeaturedAppLinkType.FDroid]!),
                       child: Image.asset('assets/featured/get-it-on-fdroid.png'),
                     ),
                   ),
@@ -76,7 +77,7 @@ class FeaturedAppLE extends StatelessWidget {
                   SizedBox(
                     height: 38,
                     child: GestureDetector(
-                      onTap: () => launchURL(app.links[FeaturedAppLinkType.GooglePlay]),
+                      onTap: () => launchUrlString(app.links[FeaturedAppLinkType.GooglePlay]!),
                       child: Image.asset('assets/featured/google-play-badge.png'),
                     ),
                   ),

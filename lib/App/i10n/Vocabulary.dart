@@ -21,7 +21,7 @@ class IconDescription {
 }
 
 abstract class Vocabulary {
-  static Vocabulary of(BuildContext context) {
+  static Vocabulary? of(BuildContext context) {
     return Localizations.of<Vocabulary>(context, Vocabulary);
   }
 
@@ -179,6 +179,7 @@ You can open the drawer by clicking on the three horizontal lines!
 
   String exercise3NavDraw_drawerItem(int n) => n < exercise3NavDraw_drawerItems.length ? exercise3NavDraw_drawerItems[n] : "Menu #$n";
 
+  String exercise3NavDraw_onTap(String s) => "Good job! You have selected '$s'!";
   /// == The Menu
 
   String get exercise4Heading => "3. The menu ";
@@ -245,7 +246,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String get exercise5_Dialog2OkButtonMessage => "Close this dialog by clicking outside of it!";
 
-  String exercise5_DialogGood(int n) => "You have opened $n dialogs!";
+  String exercise5_DialogGood(int n) => "You have opened and closed $n dialogs!";
 
   String get exercise6Heading => "5. Application bars";
 
@@ -281,7 +282,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String get exercise6AppBars_Step3Description => """In the center of the app bar, you can see a title. This title is usually
   the title of the current screen, or even the title of the app.
-  This helps you always to know where you are inside the application.
+  This helps you to always know where you are inside the application.
   """;
 
   String get exercise6AppBars_Step3ButtonTitle => "Change the title!";
@@ -359,7 +360,7 @@ The reason for all this is the question of emphasis. The design of a button reve
 
   String get exercise9Feedback_intro => """Let's see the different ways applications use to provide feedback to you!
 
-Feedback might be given to inform you that something is loading or processing some information is in progress.
+Feedback might be given to inform you that something is loading, or processing is in progress.
 
 """;
 
@@ -1041,7 +1042,7 @@ Tap on the \"Get it on...\" badges to install them.""";
 }
 
 Vocabulary T(BuildContext ctx) {
-  return Vocabulary.of(ctx);
+  return Vocabulary.of(ctx)!;
 }
 
 typedef String TranslationKey(Vocabulary v);

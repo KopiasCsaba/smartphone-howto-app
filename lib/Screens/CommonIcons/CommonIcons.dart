@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/Components/InfoCard.dart';
+
+import '../../App/i10n/Vocabulary.dart';
+import '../../Components/InfoCard.dart';
 
 class CommonIcons extends StatelessWidget {
   @override
@@ -39,14 +40,14 @@ class CommonIcons extends StatelessWidget {
 class CommonIconLE extends StatelessWidget {
   final IconDescription icon;
 
-  const CommonIconLE({Key key, this.icon}) : super(key: key);
+  const CommonIconLE({Key? key, required this.icon}) : super(key: key);
 
   @override
   Widget build(BuildContext ctx) {
     return ListTile(
       title: Text(
         icon.name,
-        style: Theme.of(ctx).textTheme.headline5.copyWith(fontWeight: FontWeight.bold),
+        style: Theme.of(ctx).textTheme.headline5!.copyWith(fontWeight: FontWeight.bold),
       ),
       subtitle: Column(
         mainAxisAlignment: MainAxisAlignment.start,

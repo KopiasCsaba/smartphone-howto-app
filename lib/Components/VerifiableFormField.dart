@@ -1,7 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
+
+import '../App/i10n/Vocabulary.dart';
 
 class VerifierFormField extends StatefulWidget {
   final String label;
@@ -10,11 +11,11 @@ class VerifierFormField extends StatefulWidget {
   final bool isFinished;
   final Function onDesiredInput;
 
-  final String initialValue;
+  final String? initialValue;
 
   final bool useStillError;
 
-  VerifierFormField({this.label, this.desiredInput, this.onDesiredInput, this.initialValue, this.caseSensitive = true, this.isFinished = false, this.useStillError = false});
+  VerifierFormField({required this.label, required this.desiredInput, required this.onDesiredInput, this.initialValue, this.caseSensitive = true, this.isFinished = false, this.useStillError = false});
 
   @override
   _VerifierFormFieldState createState() => _VerifierFormFieldState();
@@ -22,11 +23,11 @@ class VerifierFormField extends StatefulWidget {
 
 class _VerifierFormFieldState extends State<VerifierFormField> {
   bool completed = false;
-  bool soFarSoGood;
+  bool? soFarSoGood;
 
   @override
   Widget build(BuildContext ctx) {
-    print("${widget.label} - ${widget.isFinished ? "fin" : "nemfin"} - ${completed ? "comp" : "nemcomp"}");
+    print("${widget.label} - finished: ${widget.isFinished ? "t" : "f"} - completed: ${completed ? "t" : "f"} sofarSoGood: $soFarSoGood");
     completed = widget.isFinished || completed;
 
     return Column(
@@ -37,10 +38,10 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
           contentPadding: EdgeInsets.all(completed ? 4 : 0),
           trailing: completed
               ? Icon(
-                  Icons.check,
-                  color: Colors.black,
-                  size: 40,
-                )
+            Icons.check,
+            color: Colors.black,
+            size: 40,
+          )
               : null,
           title: TextFormField(
             initialValue: widget.initialValue,
@@ -76,8 +77,8 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
         ),
         if (!completed && soFarSoGood != null)
           Text(
-            T(ctx).verifiableFormField(soFarSoGood, widget.useStillError),
-            style: TextStyle(color: soFarSoGood ? Colors.green : Colors.red),
+            T(ctx).verifiableFormField(soFarSoGood!, widget.useStillError),
+            style: TextStyle(color: soFarSoGood! ? Colors.green : Colors.red),
           )
       ],
     );

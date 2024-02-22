@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class DragExerciseScreen extends StatefulWidget {
@@ -79,7 +79,7 @@ class DraggableBox extends StatelessWidget {
       width: width,
       child: Container(
         decoration: BoxDecoration(
-          border: Border.all(color: Colors.teal[400], width: 2),
+          border: Border.all(color: Colors.teal, width: 2),
           color: Colors.teal,
           borderRadius: BorderRadius.all(Radius.circular(7)),
         ),

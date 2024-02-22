@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
+
+import '../App/i10n/Vocabulary.dart';
 
 class InfoCard extends StatelessWidget {
   final TranslationKey content;

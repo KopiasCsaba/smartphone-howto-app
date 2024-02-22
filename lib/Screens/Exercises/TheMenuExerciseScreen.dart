@@ -1,16 +1,16 @@
 import 'dart:collection';
 
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/ActionableImageCard.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
-import 'package:learn_android/Components/SimplePopupMenuButton.dart';
 import 'package:provider/provider.dart';
+
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/ActionableImageCard.dart';
+import '../../Components/Common.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
+import '../../Components/SimplePopupMenuButton.dart';
 
 class TheMenuExerciseScreen extends StatefulWidget {
   @override
@@ -18,7 +18,7 @@ class TheMenuExerciseScreen extends StatefulWidget {
 }
 
 class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
-  LinkedHashMap<String, String> selections = new LinkedHashMap();
+  LinkedHashMap<String, String?> selections = LinkedHashMap<String, String?>();
 
   @override
   void initState() {
@@ -94,7 +94,7 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
                       .map((e) => ListTile(
                             title: Text(e.key),
                             trailing: Text(
-                              e.value == null ? "?" : e.value,
+                              e.value ?? "?",
                               style: TextStyle(color: e.value == null ? Colors.red : Colors.green),
                             ),
                           ))
@@ -124,20 +124,17 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
 class SeasonList extends StatefulWidget {
   final SimplePopupMenuButtonSelection onSelect;
 
-  SeasonList({Key key, this.onSelect}) : super(key: key);
+  SeasonList({Key? key, required this.onSelect}) : super(key: key);
 
   @override
   _SeasonListState createState() => _SeasonListState();
 }
 
 class _SeasonListState extends State<SeasonList> {
-  ScrollController _controller;
-
   @override
   Widget build(BuildContext ctx) {
     return Scrollbar(
       child: ListView.builder(
-        controller: _controller,
         physics: ClampingScrollPhysics(),
         shrinkWrap: true,
         scrollDirection: Axis.horizontal,
@@ -146,10 +143,7 @@ class _SeasonListState extends State<SeasonList> {
           child: SizedBox(
             height: 200,
             width: 200,
-            child: ActionableImageCard(
-                title: T(ctx).getExercise4TheMenuPhotoCardTitle(index),
-                imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][index]}.jpg',
-                action: SimplePopupMenuButton(options: T(ctx).exercise4TheMenu_groupLabels, groupName: T(ctx).getExercise4TheMenuPhotoCardTitle(index), onSelect: widget.onSelect)),
+            child: ActionableImageCard(title: T(ctx).getExercise4TheMenuPhotoCardTitle(index), imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][index]}.jpg', action: SimplePopupMenuButton(options: T(ctx).exercise4TheMenu_groupLabels, groupName: T(ctx).getExercise4TheMenuPhotoCardTitle(index), onSelect: widget.onSelect)),
           ),
         ),
       ),
@@ -160,7 +154,7 @@ class _SeasonListState extends State<SeasonList> {
 class AnimalList extends StatefulWidget {
   final SimplePopupMenuButtonSelection onSelect;
 
-  AnimalList({Key key, this.onSelect}) : super(key: key);
+  AnimalList({Key? key, required this.onSelect}) : super(key: key);
 
   @override
   _AnimalListState createState() => _AnimalListState();

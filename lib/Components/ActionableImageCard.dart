@@ -6,14 +6,14 @@ class ActionableImageCard extends StatelessWidget {
   final String imageAssetPath;
   final Widget action;
 
-  final Color color;
+  final Color? color;
 
-  const ActionableImageCard({Key key, @required this.title, @required this.imageAssetPath, @required this.action, this.color}) : super(key: key);
+  const ActionableImageCard({Key? key, required this.title, required this.imageAssetPath, required this.action, this.color}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: this.color ?? Colors.orange,
+      color: this.color,
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [

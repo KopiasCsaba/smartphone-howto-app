@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:learn_android/App/Constants.dart';
-import 'package:learn_android/App/i10n/Vocabulary.dart';
-import 'package:learn_android/BL/Services/AppPrefs.dart';
-import 'package:learn_android/Components/Common.dart';
-import 'package:learn_android/Components/DoneableButton.dart';
-import 'package:learn_android/Components/InfoCard.dart';
-import 'package:learn_android/Components/ResultCard.dart';
+import '../../App/Constants.dart';
+import '../../App/i10n/Vocabulary.dart';
+import '../../BL/Services/AppPrefs.dart';
+import '../../Components/Common.dart';
+import '../../Components/DoneableButton.dart';
+import '../../Components/InfoCard.dart';
+import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
+
 
 class ApplicationBarsExerciseScreen extends StatefulWidget {
   @override
@@ -15,12 +16,12 @@ class ApplicationBarsExerciseScreen extends StatefulWidget {
 
 class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseScreen> with TickerProviderStateMixin {
   int eventCount = 0;
-  AnimationController appbarGlowAC;
-  Animation<Color> appbarGlowA;
-  AnimationController leadingGlowAC;
-  Animation<Color> leadingGlowA;
-  AnimationController trailingGlowAC;
-  Animation<Color> trailingGlowA;
+  late AnimationController appbarGlowAC;
+  late Animation<Color?> appbarGlowA;
+  late AnimationController leadingGlowAC;
+  late Animation<Color?> leadingGlowA;
+  late AnimationController trailingGlowAC;
+  late Animation<Color?> trailingGlowA;
   final globalKey = GlobalKey<ScaffoldState>();
 
   bool drawerEnabled = false;
@@ -51,9 +52,11 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
 
     appbarGlowAC = AnimationController(duration: const Duration(milliseconds: 200), vsync: this);
 
-    appbarGlowA = ColorTween(begin: Colors.orange, end: Colors.black38).animate(
+    appbarGlowA = ColorTween(begin: Colors.orange, end: Colors.black38)
+        .animate(
       CurvedAnimation(parent: appbarGlowAC, curve: Curves.bounceInOut),
-    )..addListener(() {
+    )
+      ..addListener(() {
         setState(() {});
       });
 
@@ -61,7 +64,8 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
 
     leadingGlowA = ColorTween(begin: Colors.transparent, end: Colors.black38).animate(
       CurvedAnimation(parent: leadingGlowAC, curve: Curves.bounceInOut),
-    )..addListener(() {
+    )
+      ..addListener(() {
         setState(() {});
       });
 
@@ -69,7 +73,8 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
 
     trailingGlowA = ColorTween(begin: Colors.transparent, end: Colors.black38).animate(
       CurvedAnimation(parent: trailingGlowAC, curve: Curves.bounceInOut),
-    )..addListener(() {
+    )
+      ..addListener(() {
         setState(() {});
       });
   }
@@ -119,11 +124,11 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
       key: globalKey,
       drawer: drawerEnabled
           ? getDrawer(
-              context,
-              (int index) {
-                Navigator.pop(context);
-              },
-            )
+        context,
+            (int index) {
+          Navigator.pop(context);
+        },
+      )
           : null,
       appBar: buildAppBar(ctx, isCompleted),
       body: Scrollbar(
@@ -136,7 +141,10 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
               children: [
                 InfoCard((Vocabulary v) => v.exercise6AppBars_Intro),
                 HorizontalDivider(height: 20),
-                Text(T(ctx).exercise6AppBars_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                Text(T(ctx).exercise6AppBars_Instruction, style: Theme
+                    .of(ctx)
+                    .textTheme
+                    .bodyText1),
                 HorizontalDivider(height: 10),
                 DoneableButton(
                     child: Text(T(ctx).exercise6AppBars_Step1ButtonTitle),
@@ -146,9 +154,15 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                     },
                     done: isFinished(0)),
                 HorizontalDivider(height: 20),
-                Text(T(ctx).exercise6AppBars_Step2Heading, style: Theme.of(ctx).textTheme.headline4),
+                Text(T(ctx).exercise6AppBars_Step2Heading, style: Theme
+                    .of(ctx)
+                    .textTheme
+                    .headline4),
                 HorizontalDivider(height: 10),
-                Text(T(ctx).exercise6AppBars_Step2Description, style: Theme.of(ctx).textTheme.bodyText1),
+                Text(T(ctx).exercise6AppBars_Step2Description, style: Theme
+                    .of(ctx)
+                    .textTheme
+                    .bodyText1),
                 HorizontalDivider(height: 20),
                 DoneableButton(
                     child: Text(T(ctx).exercise6AppBars_Step2Sandwich),
@@ -171,9 +185,15 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                     },
                     done: isFinished(3)),
                 HorizontalDivider(height: 20),
-                Text(T(ctx).exercise6AppBars_Step3Heading, style: Theme.of(ctx).textTheme.headline4),
+                Text(T(ctx).exercise6AppBars_Step3Heading, style: Theme
+                    .of(ctx)
+                    .textTheme
+                    .headline4),
                 HorizontalDivider(height: 10),
-                Text(T(ctx).exercise6AppBars_Step3Description, style: Theme.of(ctx).textTheme.bodyText1),
+                Text(T(ctx).exercise6AppBars_Step3Description, style: Theme
+                    .of(ctx)
+                    .textTheme
+                    .bodyText1),
                 HorizontalDivider(height: 20),
                 DoneableButton(
                     child: Text(T(ctx).exercise6AppBars_Step3ButtonTitle),
@@ -186,9 +206,15 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                     },
                     done: isFinished(4)),
                 HorizontalDivider(height: 20),
-                Text(T(ctx).exercise6AppBars_Step4Heading, style: Theme.of(ctx).textTheme.headline4),
+                Text(T(ctx).exercise6AppBars_Step4Heading, style: Theme
+                    .of(ctx)
+                    .textTheme
+                    .headline4),
                 HorizontalDivider(height: 10),
-                Text(T(ctx).exercise6AppBars_Step4Description, style: Theme.of(ctx).textTheme.bodyText1),
+                Text(T(ctx).exercise6AppBars_Step4Description, style: Theme
+                    .of(ctx)
+                    .textTheme
+                    .bodyText1),
                 HorizontalDivider(height: 20),
                 DoneableButton(
                     child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle1),
@@ -255,16 +281,16 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                   visualDensity: VisualDensity.compact,
                   icon: Icon(Icons.favorite),
                   onPressed: () {
-                    globalKey.currentState.hideCurrentSnackBar();
-                    globalKey.currentState.showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForHeartAction)));
+                    ScaffoldMessenger.of(ctx).hideCurrentSnackBar();
+                    ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForHeartAction)));
                   }),
             if (iconsEnabled)
               IconButton(
                   visualDensity: VisualDensity.compact,
                   icon: Icon(Icons.info),
                   onPressed: () {
-                    globalKey.currentState.hideCurrentSnackBar();
-                    globalKey.currentState.showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForInfoAction)));
+                    ScaffoldMessenger.of(ctx).hideCurrentSnackBar();
+                    ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForInfoAction)));
                   }),
             if (overflowEnabled)
               PopupMenuButton<String>(
@@ -274,8 +300,8 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                       value: choice,
                       child: Text(choice),
                       onTap: () {
-                        globalKey.currentState.hideCurrentSnackBar();
-                        globalKey.currentState.showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForMenuAction)));
+                        ScaffoldMessenger.of(ctx).hideCurrentSnackBar();
+                        ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForMenuAction)));
                       },
                     );
                   }).toList();
@@ -287,9 +313,13 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
       leading: GestureDetector(
         onTap: () {
           if (drawerEnabled) {
-            globalKey.currentState.openDrawer();
+            // @TODO verify
+            // globalKey.currentState.openDrawer();
+            if (globalKey?.currentContext != null) {
+              Scaffold.of(globalKey.currentContext!).openDrawer();
+            }
           } else {
-            globalKey.currentState.showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_Step2BackSnackbar)));
+            ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_Step2BackSnackbar)));
           }
         },
         child: Container(
@@ -303,7 +333,8 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
   }
 }
 
-Drawer getDrawer(BuildContext ctx, Function onElementSelect) => Drawer(
+Drawer getDrawer(BuildContext ctx, Function onElementSelect) =>
+    Drawer(
       // Add a ListView to the drawer. This ensures the user can scroll
       // through the options in the drawer if there isn't enough vertical
       // space to fit everything.
