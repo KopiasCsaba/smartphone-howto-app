@@ -53,7 +53,7 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
               children: [
                 InfoCard((Vocabulary v) => v.exercise3NavDraw_intro),
                 const HorizontalDivider(height: 10),
-                Text(T(ctx).exercise3NavDraw_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
+                Text(T(ctx).exercise3NavDraw_instruction1, style: Theme.of(ctx).textTheme.bodyLarge),
                 const HorizontalDivider(height: 10),
                 const HorizontalDivider(height: 10),
                 ResultCard(

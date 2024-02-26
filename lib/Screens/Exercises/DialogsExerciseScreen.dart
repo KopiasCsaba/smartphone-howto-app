@@ -39,7 +39,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                 children: [
                   InfoCard((Vocabulary v) => v.exercise5Intro),
                   const HorizontalDivider(height: 20),
-                  Text(T(ctx).exercise5_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                  Text(T(ctx).exercise5_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
                   const HorizontalDivider(height: 10),
                   FilledButton(
                     child: Text(T(ctx).exercise5_DialogOpener(1)),

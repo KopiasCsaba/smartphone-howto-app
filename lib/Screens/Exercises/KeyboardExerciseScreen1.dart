@@ -81,7 +81,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
               children: [
                 InfoCard((Vocabulary v) => v.exercise10p1_Intro),
                 const HorizontalDivider(height: 20),
-                Text(T(ctx).exercise10p1_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                Text(T(ctx).exercise10p1_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
                 const HorizontalDivider(height: 20),
 
                 TextFormField(

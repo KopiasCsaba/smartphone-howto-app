@@ -164,7 +164,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                     children: [
                       InfoCard((Vocabulary v) => v.exercise1Zoom_intro),
                       const HorizontalDivider(height: 10),
-                      Text(T(ctx).exercise1Zoom_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                      Text(T(ctx).exercise1Zoom_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
                       // Text("\n"),
                       // Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),
                       const HorizontalDivider(height: 10),

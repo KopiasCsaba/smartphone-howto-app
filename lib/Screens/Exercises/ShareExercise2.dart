@@ -96,7 +96,7 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
                 const HorizontalDivider(height: 20),
-                Text(T(ctx).exercise12p2_incomingData, style: Theme.of(ctx).textTheme.headline4),
+                Text(T(ctx).exercise12p2_incomingData, style: Theme.of(ctx).textTheme.headlineMedium),
                 const Text(""),
                 // /// ----------------------------
                 if (sharedFiles.isNotEmpty || sharedText.isNotEmpty)
@@ -112,9 +112,9 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.max,
                           children: <Widget>[
-                            if (sharedFiles.isNotEmpty) Text(T(ctx).exercise12p2_sharedFilesHeadline, style: Theme.of(ctx).textTheme.headline5),
+                            if (sharedFiles.isNotEmpty) Text(T(ctx).exercise12p2_sharedFilesHeadline, style: Theme.of(ctx).textTheme.headlineSmall),
                             if (sharedFiles.isNotEmpty) FileRenderer(widget.args?.sharedFiles),
-                            if (sharedText.isNotEmpty) Text(T(ctx).exercise12p2_sharedTextHeadline, style: Theme.of(ctx).textTheme.headline5),
+                            if (sharedText.isNotEmpty) Text(T(ctx).exercise12p2_sharedTextHeadline, style: Theme.of(ctx).textTheme.headlineSmall),
                             if (sharedText.isNotEmpty) Text(sharedText, style: const TextStyle(fontSize: 15), textAlign: TextAlign.left)
                           ],
                         )),
@@ -126,7 +126,7 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                       color: Colors.red,
                       child: Padding(
                         padding: const EdgeInsets.all(10.0),
-                        child: Text(T(ctx).exercise12p2_nothingShared, style: Theme.of(ctx).textTheme.headline6),
+                        child: Text(T(ctx).exercise12p2_nothingShared, style: Theme.of(ctx).textTheme.titleLarge),
                       ),
                     ),
                   ),

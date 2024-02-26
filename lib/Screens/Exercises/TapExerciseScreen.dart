@@ -38,7 +38,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
               children: [
                 InfoCard((Vocabulary v) => v.exercise1Tap_intro),
                 const HorizontalDivider(height: 20),
-                Text(T(ctx).exercise1Tap_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                Text(T(ctx).exercise1Tap_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
                 const HorizontalDivider(height: 10),
                 SizedBox(
                   height: MediaQuery.of(ctx).size.width * 0.5,
@@ -75,7 +75,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                         ),
                         child: Align(
                           alignment: Alignment.center,
-                          child: Text(T(ctx).exercise1Tap_BoxText, style: Theme.of(ctx).textTheme.headline4, textAlign: TextAlign.center),
+                          child: Text(T(ctx).exercise1Tap_BoxText, style: Theme.of(ctx).textTheme.headlineMedium, textAlign: TextAlign.center),
                         ),
                       ),
                     ),
@@ -93,7 +93,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                   Text(
                     T(ctx).key(lastError!),
                     textAlign: TextAlign.center,
-                    style: Theme.of(ctx).textTheme.bodyText1!.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
+                    style: Theme.of(ctx).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
                   ),
                 const HorizontalDivider(height: 20),
                 FilledButton.icon(

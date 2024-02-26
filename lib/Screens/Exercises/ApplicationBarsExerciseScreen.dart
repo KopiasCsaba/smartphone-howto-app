@@ -146,7 +146,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                 Text(T(ctx).exercise6AppBars_Instruction, style: Theme
                     .of(ctx)
                     .textTheme
-                    .bodyText1),
+                    .bodyLarge),
                 const HorizontalDivider(height: 10),
                 DoneableButton(
                     onPressed: () {
@@ -159,12 +159,12 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                 Text(T(ctx).exercise6AppBars_Step2Heading, style: Theme
                     .of(ctx)
                     .textTheme
-                    .headline4),
+                    .headlineMedium),
                 const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise6AppBars_Step2Description, style: Theme
                     .of(ctx)
                     .textTheme
-                    .bodyText1),
+                    .bodyLarge),
                 const HorizontalDivider(height: 20),
                 DoneableButton(
                     onPressed: () {
@@ -190,12 +190,12 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                 Text(T(ctx).exercise6AppBars_Step3Heading, style: Theme
                     .of(ctx)
                     .textTheme
-                    .headline4),
+                    .headlineMedium),
                 const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise6AppBars_Step3Description, style: Theme
                     .of(ctx)
                     .textTheme
-                    .bodyText1),
+                    .bodyLarge),
                 const HorizontalDivider(height: 20),
                 DoneableButton(
                     onPressed: () {
@@ -211,12 +211,12 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                 Text(T(ctx).exercise6AppBars_Step4Heading, style: Theme
                     .of(ctx)
                     .textTheme
-                    .headline4),
+                    .headlineMedium),
                 const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise6AppBars_Step4Description, style: Theme
                     .of(ctx)
                     .textTheme
-                    .bodyText1),
+                    .bodyLarge),
                 const HorizontalDivider(height: 20),
                 DoneableButton(
                     onPressed: () {

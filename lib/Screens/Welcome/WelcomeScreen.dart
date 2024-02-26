@@ -29,9 +29,9 @@ class WelcomeScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: ListView(
             children: [
-              Text(T(context).welcomeContentTitle, style: Theme.of(context).textTheme.headline3),
+              Text(T(context).welcomeContentTitle, style: Theme.of(context).textTheme.displaySmall),
               const Divider(height: 10, color: Colors.transparent),
-              Text(T(context).welcomeContent, style: Theme.of(context).textTheme.headline6),
+              Text(T(context).welcomeContent, style: Theme.of(context).textTheme.titleLarge),
               const Divider(height: 20, color: Colors.transparent),
               MainButton(title: T(context).exerciseButton, onPressed: () => Navigator.of(context).pushNamed(Nav.EXERCISE)),
               // MainButton(title: T(ctx).openCourse, onPressed: () => launchURL("https://androidfromzero.com")),

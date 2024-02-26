@@ -36,7 +36,7 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
               children: [
                 InfoCard((Vocabulary v) => v.exercise1Drag_intro),
                 const HorizontalDivider(height: 10),
-                Text(T(ctx).exercise1Drag_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                Text(T(ctx).exercise1Drag_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
                 const HorizontalDivider(height: 10),
                 DraggableBox(() {
                   dragCount++;
@@ -87,7 +87,7 @@ class DraggableBox extends StatelessWidget {
         ),
         child: Align(
           alignment: Alignment.center,
-          child: Text(T(context).exercise1Drag_BoxText, style: Theme.of(context).textTheme.headline4, textAlign: TextAlign.center),
+          child: Text(T(context).exercise1Drag_BoxText, style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
         ),
       ),
     );

@@ -74,7 +74,7 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
                 )),
         title: Text(
           T(ctx).key(widget.content),
-          style: Theme.of(ctx).textTheme.bodyText1,
+          style: Theme.of(ctx).textTheme.bodyLarge,
           textAlign: TextAlign.center,
         ),
       ),

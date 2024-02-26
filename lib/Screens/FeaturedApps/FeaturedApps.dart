@@ -19,7 +19,7 @@ class FeaturedApps extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: ListView(
             children: [
-              Text(T(context).featuredAppsTitle, style: Theme.of(context).textTheme.headline3),
+              Text(T(context).featuredAppsTitle, style: Theme.of(context).textTheme.displaySmall),
               const Divider(height: 10, color: Colors.transparent),
               InfoCard((Vocabulary v) => v.featuredAppsContent),
               const Divider(height: 20, color: Colors.transparent),
@@ -50,7 +50,7 @@ class FeaturedAppLE extends StatelessWidget {
     return ListTile(
       title: Text(
         app.name,
-        style: Theme.of(context).textTheme.headline5!.copyWith(fontWeight: FontWeight.bold),
+        style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.bold),
       ),
       subtitle: Column(
         mainAxisAlignment: MainAxisAlignment.start,

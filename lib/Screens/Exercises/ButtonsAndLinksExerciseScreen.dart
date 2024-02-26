@@ -55,7 +55,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
               children: [
                 InfoCard((Vocabulary v) => v.exercise8Tap_intro),
                 const HorizontalDivider(height: 20),
-                Text(T(ctx).exercise8Tap_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                Text(T(ctx).exercise8Tap_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
                 const HorizontalDivider(height: 10),
                 InfoCard((Vocabulary v) => v.exercise8Tap_Intro2),
                 const HorizontalDivider(height: 10),

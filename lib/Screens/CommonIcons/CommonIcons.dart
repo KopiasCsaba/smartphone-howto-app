@@ -18,7 +18,7 @@ class CommonIcons extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: ListView(
             children: [
-              Text(T(context).commonIconsTitle, style: Theme.of(context).textTheme.headline3),
+              Text(T(context).commonIconsTitle, style: Theme.of(context).textTheme.displaySmall),
               const Divider(height: 10, color: Colors.transparent),
               InfoCard((Vocabulary v) => v.commonIconsContent),
               const Divider(height: 20, color: Colors.transparent),
@@ -49,7 +49,7 @@ class CommonIconLE extends StatelessWidget {
     return ListTile(
       title: Text(
         icon.name,
-        style: Theme.of(context).textTheme.headline5!.copyWith(fontWeight: FontWeight.bold),
+        style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.bold),
       ),
       subtitle: Column(
         mainAxisAlignment: MainAxisAlignment.start,

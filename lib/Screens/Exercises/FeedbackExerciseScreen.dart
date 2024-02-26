@@ -55,9 +55,9 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                 children: [
                   InfoCard((Vocabulary v) => v.exercise9Feedback_intro),
                   const HorizontalDivider(height: 20),
-                  Text(T(ctx).exercise9Feedback_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
+                  Text(T(ctx).exercise9Feedback_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
                   const HorizontalDivider(height: 20),
-                  Text(T(ctx).exercise9Feedback_Step1ProgressIndicatorHeading, style: Theme.of(ctx).textTheme.headline4),
+                  Text(T(ctx).exercise9Feedback_Step1ProgressIndicatorHeading, style: Theme.of(ctx).textTheme.headlineMedium),
                   InfoCard((Vocabulary v) => v.exercise9Feedback_Intro2),
                   const HorizontalDivider(height: 10),
                   DoneableButton(
@@ -109,7 +109,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                       done: isFinished(5),
                       child: Text(T(ctx).exercise9Feedback_Step3Circular)),
 
-                  Text(T(ctx).exercise9Feedback_Step4SnackBarHeading, style: Theme.of(ctx).textTheme.headline4),
+                  Text(T(ctx).exercise9Feedback_Step4SnackBarHeading, style: Theme.of(ctx).textTheme.headlineMedium),
                   InfoCard((Vocabulary v) => v.exercise9Feedback_Step4SnackBarIntro),
                   const HorizontalDivider(height: 10),
                   DoneableButton(

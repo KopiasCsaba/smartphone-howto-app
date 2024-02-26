@@ -121,7 +121,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
               //   content: (Vocabulary v) => v.exercise1Tap_good(tapCount),
               // ),
               const HorizontalDivider(height: 10),
-              Text(T(ctx).exercise7Tabs_Instruction1(bottom), style: Theme.of(ctx).textTheme.bodyText1),
+              Text(T(ctx).exercise7Tabs_Instruction1(bottom), style: Theme.of(ctx).textTheme.bodyLarge),
               const HorizontalDivider(height: 10),
               FilledButton.icon(
                 onPressed: () => Navigator.of(ctx).pop(),
@@ -174,7 +174,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
           children: [
             InfoCard((Vocabulary v) => v.exercise7Tabs_Intro3),
             const HorizontalDivider(height: 10),
-            Text(T(ctx).exercise7Tabs_Instruction3, style: Theme.of(ctx).textTheme.bodyText1),
+            Text(T(ctx).exercise7Tabs_Instruction3, style: Theme.of(ctx).textTheme.bodyLarge),
             const HorizontalDivider(height: 20),
             const Row(
               crossAxisAlignment: CrossAxisAlignment.center,

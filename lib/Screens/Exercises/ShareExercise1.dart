@@ -65,7 +65,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
                 const HorizontalDivider(height: 20),
-                Text(T(ctx).exercise12SharingText, style: Theme.of(ctx).textTheme.headline4),
+                Text(T(ctx).exercise12SharingText, style: Theme.of(ctx).textTheme.headlineMedium),
 
                 TextField(
                     readOnly: true,
@@ -127,7 +127,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                               },
                             )))),
                 const Text("\n\n"),
-                Text(T(ctx).exercise12SharingImage, style: Theme.of(ctx).textTheme.headline4),
+                Text(T(ctx).exercise12SharingImage, style: Theme.of(ctx).textTheme.headlineMedium),
                 const Text("\n"),
                 Column(
                   children: [
@@ -174,7 +174,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                   ],
                 ),
                 const Text("\n"),
-                Text(T(ctx).exercise12ShareFile, style: Theme.of(ctx).textTheme.headline4),
+                Text(T(ctx).exercise12ShareFile, style: Theme.of(ctx).textTheme.headlineMedium),
                 const Text("\n"),
                 ListTile(
                   tileColor: isFinished(5) ? Colors.green : null,

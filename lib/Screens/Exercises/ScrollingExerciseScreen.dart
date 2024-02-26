@@ -40,9 +40,9 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
             children: <Widget>[
               InfoCard((Vocabulary v) => v.exercise2Scrolling_intro),
               const HorizontalDivider(height: 10),
-              Text(T(ctx).exercise2Scrolling_title1, style: Theme.of(ctx).textTheme.headline4),
+              Text(T(ctx).exercise2Scrolling_title1, style: Theme.of(ctx).textTheme.headlineMedium),
               const HorizontalDivider(height: 20),
-              Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
+              Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyLarge),
               const HorizontalDivider(height: 10),
               SizedBox(
                 height: 100.0,
@@ -69,9 +69,9 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                 content: (Vocabulary v) => v.exercise2Scrolling_good1(horizScrollCount),
               ),
               const HorizontalDivider(height: 30),
-              Text(T(ctx).exercise2Scrolling_title2, style: Theme.of(ctx).textTheme.headline4),
+              Text(T(ctx).exercise2Scrolling_title2, style: Theme.of(ctx).textTheme.headlineMedium),
               const HorizontalDivider(height: 20),
-              Text(T(ctx).exercise2Scrolling_instruction2, style: Theme.of(ctx).textTheme.bodyText1),
+              Text(T(ctx).exercise2Scrolling_instruction2, style: Theme.of(ctx).textTheme.bodyLarge),
               const HorizontalDivider(height: 10),
               SizedBox(
                 height: 170,
@@ -179,7 +179,7 @@ class _LongListState extends State<LongList> {
                   child: Center(
                       child: Text(
                     '# ${index + 1}',
-                    style: Theme.of(ctx).textTheme.headline4!.copyWith(fontWeight: FontWeight.bold),
+                    style: Theme.of(ctx).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold),
                   ))),
             ),
           ),

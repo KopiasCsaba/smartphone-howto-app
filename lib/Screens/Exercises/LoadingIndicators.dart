@@ -86,7 +86,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
                 alignment: const Alignment(0, 0.2),
                 child: Text(
                   loadingText,
-                  style: Theme.of(ctx).textTheme.bodyText1,
+                  style: Theme.of(ctx).textTheme.bodyLarge,
                   textAlign: TextAlign.center,
                 )),
           ],
