@@ -10,6 +10,8 @@ import '../../Components/VerifiableFormField.dart';
 import 'package:provider/provider.dart';
 
 class CursorExerciseScreen1 extends StatefulWidget {
+  const CursorExerciseScreen1({super.key});
+
   @override
   _CursorExerciseScreen1State createState() => _CursorExerciseScreen1State();
 }
@@ -49,14 +51,14 @@ class _CursorExerciseScreen1State extends State<CursorExerciseScreen1> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise11p1step1_1_Intro),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 /// ----------------------------
                 MarkdownBody(
                   data: T(ctx).exercise11p1step1_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -66,14 +68,14 @@ class _CursorExerciseScreen1State extends State<CursorExerciseScreen1> {
                   caseSensitive: false,
                   useStillError: true,
                 ),
-                HorizontalDivider(height: 40),
+                const HorizontalDivider(height: 40),
 
                 /// ----------------------------
                 MarkdownBody(
                   data: T(ctx).exercise11p1step1_2_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -83,20 +85,20 @@ class _CursorExerciseScreen1State extends State<CursorExerciseScreen1> {
                   caseSensitive: false,
                   useStillError: true,
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 /// ----------------------------
 
                 ResultCard(
-                  visible: finishedTasks.length > 0,
+                  visible: finishedTasks.isNotEmpty,
                   success: isStateDone(),
                   complete: isCompleted,
                   content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],

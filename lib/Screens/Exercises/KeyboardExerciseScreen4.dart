@@ -10,6 +10,8 @@ import '../../Components/VerifiableFormField.dart';
 import 'package:provider/provider.dart';
 
 class KeyboardExerciseScreen4 extends StatefulWidget {
+  const KeyboardExerciseScreen4({super.key});
+
   @override
   _KeyboardExerciseScreen4State createState() => _KeyboardExerciseScreen4State();
 }
@@ -48,16 +50,16 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise10p4step1_1_Intro),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 Image.asset('assets/keyboard/pages/output_pages_${T(ctx).generalLanguageShort}.png'),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 InfoCard((Vocabulary v) => v.exercise10p4step1_1_Intro2),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p4step1_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -65,12 +67,12 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                   onDesiredInput: () => finishTask(0),
                   caseSensitive: false,
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p4step1_2_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -81,14 +83,14 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
 
                 ///
 
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 InfoCard((Vocabulary v) => v.exercise10p4step2_1_Intro2),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p4step2_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -96,12 +98,12 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                   onDesiredInput: () => finishTask(2),
                   caseSensitive: false,
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p4step2_2_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -109,12 +111,12 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                   onDesiredInput: () => finishTask(3),
                   caseSensitive: false,
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p4step2_3_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -126,17 +128,17 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                 //
                 //
                 //
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 ResultCard(
-                  visible: finishedTasks.length > 0,
+                  visible: finishedTasks.isNotEmpty,
                   success: isStateDone(),
                   complete: isCompleted,
                   content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],

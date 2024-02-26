@@ -10,7 +10,7 @@ class SelectionCheckingInput extends StatefulWidget {
 
   final Function onDesiredInput;
 
-  SelectionCheckingInput({required this.label, required this.initialValue, required this.desiredSelection, required this.onDesiredInput, this.maxLines = 1});
+  const SelectionCheckingInput({super.key, required this.label, required this.initialValue, required this.desiredSelection, required this.onDesiredInput, this.maxLines = 1});
 
   @override
   _SelectionCheckingInputState createState() => _SelectionCheckingInputState();
@@ -31,11 +31,11 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
   }
 
   _printLatestValue() {
-    print("SELECTION: ${myController.selection.start} - ${myController.selection.end}  ");
+    // print("SELECTION: ${myController.selection.start} - ${myController.selection.end}  ");
     String? w;
     if (myController.selection.start != -1 && myController.selection.end != -1) {
       w = myController.value.text.substring(myController.selection.start, myController.selection.end);
-      print('Selected: $w');
+      // print('Selected: $w');
 
       if (w == widget.desiredSelection) {
         setState(() {
@@ -67,7 +67,7 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
           selectedTileColor: Colors.lightGreen,
           contentPadding: EdgeInsets.all(completed ? 4 : 0),
           trailing: completed
-              ? Icon(
+              ? const Icon(
                   Icons.check,
                   color: Colors.black,
                   size: 40,
@@ -77,22 +77,22 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
             readOnly: true,
             controller: myController,
             maxLines: widget.maxLines,
-            decoration: new InputDecoration(
+            decoration: InputDecoration(
               labelText: widget.label,
               fillColor: Colors.white,
-              border: new OutlineInputBorder(
-                borderRadius: new BorderRadius.circular(25.0),
-                borderSide: new BorderSide(),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(25.0),
+                borderSide: const BorderSide(),
               ),
               //fillColor: Colors.green
             ),
-            style: new TextStyle(
+            style: const TextStyle(
               fontFamily: "Poppins",
             ),
           ),
         ),
         Text(
-          T(ctx).selectionCheckingInputSelectedText(selectedText ?? ""),
+          T(ctx).selectionCheckingInputSelectedText(selectedText),
           // style: TextStyle(color: soFarSoGood ? Colors.green : Colors.red),
         )
       ],

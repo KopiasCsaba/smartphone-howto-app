@@ -8,6 +8,8 @@ import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class DragExerciseScreen extends StatefulWidget {
+  const DragExerciseScreen({super.key});
+
   @override
   _DragExerciseScreenState createState() => _DragExerciseScreenState();
 }
@@ -33,9 +35,9 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise1Drag_intro),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise1Drag_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 DraggableBox(() {
                   dragCount++;
                   setState(() {});
@@ -43,17 +45,17 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
                     AppPrefs().setExerciseCompleted(Nav.EXE_DRAG_EXERCISE_SCREEN);
                   }
                 }),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 ResultCard(
                   visible: (dragCount > 0),
                   success: isCompleted,
                   complete: isCompleted,
                   content: (Vocabulary v) => v.exercise1Drag_good(dragCount),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],
@@ -68,12 +70,12 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
 class DraggableBox extends StatelessWidget {
   final Function onDragEnd;
 
-  DraggableBox(this.onDragEnd);
+  const DraggableBox(this.onDragEnd, {super.key});
 
   @override
-  Widget build(BuildContext ctx) {
-    double width = MediaQuery.of(ctx).size.width * 0.8;
-    double height = MediaQuery.of(ctx).size.height * 0.3;
+  Widget build(BuildContext context) {
+    double width = MediaQuery.of(context).size.width * 0.8;
+    double height = MediaQuery.of(context).size.height * 0.3;
     Widget child = SizedBox(
       height: height,
       width: width,
@@ -81,11 +83,11 @@ class DraggableBox extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border.all(color: Colors.teal, width: 2),
           color: Colors.teal,
-          borderRadius: BorderRadius.all(Radius.circular(7)),
+          borderRadius: const BorderRadius.all(Radius.circular(7)),
         ),
         child: Align(
           alignment: Alignment.center,
-          child: Text(T(ctx).exercise1Drag_BoxText, style: Theme.of(ctx).textTheme.headline4, textAlign: TextAlign.center),
+          child: Text(T(context).exercise1Drag_BoxText, style: Theme.of(context).textTheme.headline4, textAlign: TextAlign.center),
         ),
       ),
     );
@@ -94,9 +96,9 @@ class DraggableBox extends StatelessWidget {
       onDragEnd: (_) {
         onDragEnd();
       },
-      child: child,
       feedback: child,
       childWhenDragging: child,
+      child: child,
     );
   }
 }

@@ -1,15 +1,9 @@
-import 'package:companion_app_v2/App/Common.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:http/http.dart' as http;
-import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
-import '../App/i10n/Vocabulary.dart';
-import '../BL/Services/AppPrefs.dart';
 
 class RSSReader extends StatefulWidget {
+  const RSSReader({super.key});
+
   @override
   _RSSReaderState createState() => _RSSReaderState();
 }
@@ -18,7 +12,7 @@ class _RSSReaderState extends State<RSSReader> {
   @override
   Widget build(BuildContext ctx) {
     // @TODO Fix this, webfeed is too old, conflicts on intl
-    return Text("");
+    return const Text("");
   }
 
 }

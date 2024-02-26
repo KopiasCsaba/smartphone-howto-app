@@ -5,31 +5,33 @@ import '../../App/i10n/Vocabulary.dart';
 import '../../Components/InfoCard.dart';
 
 class FeaturedApps extends StatelessWidget {
+  const FeaturedApps({super.key});
+
   @override
-  Widget build(BuildContext ctx) {
-    List<FeaturedAppDescription> fas = T(ctx).featuredApps;
+  Widget build(BuildContext context) {
+    List<FeaturedAppDescription> fas = T(context).featuredApps;
     fas.sort((a, b) => a.name.compareTo(b.name));
 
     return Scaffold(
-      appBar: AppBar(title: Text(T(ctx).featuredAppsButton)),
+      appBar: AppBar(title: Text(T(context).featuredAppsButton)),
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: ListView(
             children: [
-              Text(T(ctx).featuredAppsTitle, style: Theme.of(ctx).textTheme.headline3),
-              Divider(height: 10, color: Colors.transparent),
+              Text(T(context).featuredAppsTitle, style: Theme.of(context).textTheme.headline3),
+              const Divider(height: 10, color: Colors.transparent),
               InfoCard((Vocabulary v) => v.featuredAppsContent),
-              Divider(height: 20, color: Colors.transparent),
+              const Divider(height: 20, color: Colors.transparent),
               ListView.builder(
-                physics: ScrollPhysics(),
+                physics: const ScrollPhysics(),
                 shrinkWrap: true,
                 reverse: false,
                 itemBuilder: (_, int index) => FeaturedAppLE(app: fas[index]),
                 itemCount: fas.length,
               ),
-              Divider(height: 20, color: Colors.transparent),
-              FilledButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(T(ctx).generalBack)),
+              const Divider(height: 20, color: Colors.transparent),
+              FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(T(context).generalBack)),
             ],
           ),
         ),
@@ -41,14 +43,14 @@ class FeaturedApps extends StatelessWidget {
 class FeaturedAppLE extends StatelessWidget {
   final FeaturedAppDescription app;
 
-  const FeaturedAppLE({Key? key, required this.app}) : super(key: key);
+  const FeaturedAppLE({super.key, required this.app});
 
   @override
-  Widget build(BuildContext ctx) {
+  Widget build(BuildContext context) {
     return ListTile(
       title: Text(
         app.name,
-        style: Theme.of(ctx).textTheme.headline5!.copyWith(fontWeight: FontWeight.bold),
+        style: Theme.of(context).textTheme.headline5!.copyWith(fontWeight: FontWeight.bold),
       ),
       subtitle: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -56,7 +58,7 @@ class FeaturedAppLE extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(app.label),
-          SizedBox(height: 5),
+          const SizedBox(height: 5),
           Align(
             alignment: Alignment.centerRight,
             child: Column(
@@ -72,7 +74,7 @@ class FeaturedAppLE extends StatelessWidget {
                       child: Image.asset('assets/featured/get-it-on-fdroid.png'),
                     ),
                   ),
-                SizedBox(height: 8),
+                const SizedBox(height: 8),
                 if (app.links.containsKey(FeaturedAppLinkType.GooglePlay))
                   SizedBox(
                     height: 38,
@@ -84,7 +86,7 @@ class FeaturedAppLE extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: 15),
+          const SizedBox(height: 15),
         ],
       ),
     );

@@ -9,6 +9,8 @@ import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class NavigationDrawerExerciseScreen extends StatefulWidget {
+  const NavigationDrawerExerciseScreen({super.key});
+
   @override
   _NavigationDrawerExerciseScreenState createState() => _NavigationDrawerExerciseScreenState();
 }
@@ -50,20 +52,20 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise3NavDraw_intro),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise3NavDraw_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-                HorizontalDivider(height: 10),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 ResultCard(
                   visible: (task1Count > 0),
                   success: isTask1Done(),
                   complete: isTask1Done(),
                   content: (Vocabulary v) => v.exercise3NavDraw_good1(task1Count),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],
@@ -97,10 +99,10 @@ Drawer getDrawer(BuildContext ctx, List<int> disabledElements, Function onElemen
             padding: EdgeInsets.zero,
             children: <Widget>[
               DrawerHeader(
-                child: Text(T(ctx).exercise3NavDraw_drawerHeader),
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.blue,
                 ),
+                child: Text(T(ctx).exercise3NavDraw_drawerHeader),
               ),
               ...elements
             ],

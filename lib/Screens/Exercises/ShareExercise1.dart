@@ -16,6 +16,8 @@ import 'package:share_plus/share_plus.dart';
 import 'package:path_provider/path_provider.dart';
 
 class ShareExerciseScreen1 extends StatefulWidget {
+  const ShareExerciseScreen1({super.key});
+
   @override
   _ShareExerciseScreen1State createState() => _ShareExerciseScreen1State();
 }
@@ -55,14 +57,14 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise12p1step1_1_Intro),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 /// ----------------------------
                 MarkdownBody(
                   data: T(ctx).exercise12p1step1_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise12SharingText, style: Theme.of(ctx).textTheme.headline4),
 
                 TextField(
@@ -71,62 +73,62 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                     decoration: InputDecoration(
                         filled: true,
                         fillColor: isFinished(0) ? Colors.green : null,
-                        contentPadding: EdgeInsets.only(top: 20),
+                        contentPadding: const EdgeInsets.only(top: 20),
                         // add padding to adjust text
                         isDense: true,
                         hintText: T(ctx).exercise12Text,
                         suffixIcon: Padding(
-                            padding: EdgeInsets.only(top: 15), // add padding to adjust icon
+                            padding: const EdgeInsets.only(top: 15), // add padding to adjust icon
                             child: TextButton(
-                              child: Icon(Icons.share),
+                              child: const Icon(Icons.share),
                               onPressed: () {
                                 Share.share(T(ctx).exercise12Text);
                                 finishTask(0);
                               },
                             )))),
-                Text("\n"),
+                const Text("\n"),
                 TextField(
                     readOnly: true,
                     maxLines: 3,
                     decoration: InputDecoration(
                         filled: true,
                         fillColor: isFinished(1) ? Colors.green : null,
-                        contentPadding: EdgeInsets.only(top: 20),
+                        contentPadding: const EdgeInsets.only(top: 20),
                         // add padding to adjust text
                         isDense: true,
                         hintText: T(ctx).exercise12Text2,
                         suffixIcon: Padding(
-                            padding: EdgeInsets.only(top: 15), // add padding to adjust icon
+                            padding: const EdgeInsets.only(top: 15), // add padding to adjust icon
                             child: TextButton(
-                              child: Icon(Icons.share),
+                              child: const Icon(Icons.share),
                               onPressed: () {
                                 Share.share(T(ctx).exercise12Text2);
                                 finishTask(1);
                               },
                             )))),
-                Text("\n"),
+                const Text("\n"),
                 TextField(
                     readOnly: true,
                     maxLines: 3,
                     decoration: InputDecoration(
                         filled: true,
                         fillColor: isFinished(4) ? Colors.green : null,
-                        contentPadding: EdgeInsets.only(top: 20),
+                        contentPadding: const EdgeInsets.only(top: 20),
                         // add padding to adjust text
                         isDense: true,
                         hintText: T(ctx).exercise12Text3,
                         suffixIcon: Padding(
-                            padding: EdgeInsets.only(top: 15), // add padding to adjust icon
+                            padding: const EdgeInsets.only(top: 15), // add padding to adjust icon
                             child: TextButton(
-                              child: Icon(Icons.share),
+                              child: const Icon(Icons.share),
                               onPressed: () {
                                 Share.share(T(ctx).exercise12Text3);
                                 finishTask(4);
                               },
                             )))),
-                Text("\n\n"),
+                const Text("\n\n"),
                 Text(T(ctx).exercise12SharingImage, style: Theme.of(ctx).textTheme.headline4),
-                Text("\n"),
+                const Text("\n"),
                 Column(
                   children: [
                     SizedBox(
@@ -140,7 +142,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                           style: ButtonStyle(
                             foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.black),
                           ),
-                          child: Icon(Icons.share),
+                          child: const Icon(Icons.share),
                           onPressed: () async {
                             String path = 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][1]}.jpg';
                             await shareFile(path, T(ctx).exercise12ImgShare1Text);
@@ -171,21 +173,21 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
 
                   ],
                 ),
-                Text("\n"),
+                const Text("\n"),
                 Text(T(ctx).exercise12ShareFile, style: Theme.of(ctx).textTheme.headline4),
-                Text("\n"),
+                const Text("\n"),
                 ListTile(
                   tileColor: isFinished(5) ? Colors.green : null,
-                  leading: Icon(
+                  leading: const Icon(
                     Icons.file_copy,
                     color: Colors.black,
                   ),
-                  title: Text("shared_pdf_file.pdf"),
+                  title: const Text("shared_pdf_file.pdf"),
                   trailing: TextButton(
                     style: ButtonStyle(
                       foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.black),
                     ),
-                    child: Icon(Icons.share),
+                    child: const Icon(Icons.share),
                     onPressed: () async {
                       await shareFile('assets/share/shared_pdf_file.pdf', T(ctx).exercise12PdfShareText);
                       finishTask(5);
@@ -223,15 +225,15 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                 // /// ----------------------------
 
                 ResultCard(
-                  visible: finishedTasks.length > 0,
+                  visible: finishedTasks.isNotEmpty,
                   success: isStateDone(),
                   complete: isCompleted,
                   content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],

@@ -22,21 +22,21 @@ class ShareExerciseScreen2Arguments {
   }
 
   bool isEmpty() {
-    return (this.sharedFiles == null || this.sharedFiles!.isEmpty) && (this.sharedText == null || this.sharedText!.isEmpty);
+    return (sharedFiles == null || sharedFiles!.isEmpty) && (sharedText == null || sharedText!.isEmpty);
   }
 }
 
 class ShareExerciseScreen2 extends StatefulWidget {
   final ShareExerciseScreen2Arguments? args;
 
-  ShareExerciseScreen2(this.args, {Key? key}) : super(key: key);
+  const ShareExerciseScreen2(this.args, {super.key});
 
   @override
   _ShareExerciseScreen2State createState() => _ShareExerciseScreen2State();
 }
 
 class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
-  ScrollController _scrollController = new ScrollController();
+  final ScrollController _scrollController = ScrollController();
 
   List<int> finishedTasks = [];
 
@@ -88,20 +88,20 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise12p2step1_1_Intro),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 /// ----------------------------
                 MarkdownBody(
                   data: T(ctx).exercise12p2step1_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise12p2_incomingData, style: Theme.of(ctx).textTheme.headline4),
-                Text(""),
+                const Text(""),
                 // /// ----------------------------
-                if (sharedFiles.length > 0 || sharedText.length > 0)
+                if (sharedFiles.isNotEmpty || sharedText.isNotEmpty)
                   Container(
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       borderRadius: BorderRadius.all(Radius.circular(10.0)),
                       color: Colors.green,
                     ),
@@ -112,14 +112,14 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.max,
                           children: <Widget>[
-                            if (sharedFiles.length > 0) Text(T(ctx).exercise12p2_sharedFilesHeadline, style: Theme.of(ctx).textTheme.headline5),
-                            if (sharedFiles.length > 0) FileRenderer(widget.args?.sharedFiles),
-                            if (sharedText.length > 0) Text(T(ctx).exercise12p2_sharedTextHeadline, style: Theme.of(ctx).textTheme.headline5),
-                            if (sharedText.length > 0) Text(sharedText, style: TextStyle(fontSize: 15), textAlign: TextAlign.left)
+                            if (sharedFiles.isNotEmpty) Text(T(ctx).exercise12p2_sharedFilesHeadline, style: Theme.of(ctx).textTheme.headline5),
+                            if (sharedFiles.isNotEmpty) FileRenderer(widget.args?.sharedFiles),
+                            if (sharedText.isNotEmpty) Text(T(ctx).exercise12p2_sharedTextHeadline, style: Theme.of(ctx).textTheme.headline5),
+                            if (sharedText.isNotEmpty) Text(sharedText, style: const TextStyle(fontSize: 15), textAlign: TextAlign.left)
                           ],
                         )),
                   ),
-                if (sharedFiles.length == 0 && sharedText.length == 0)
+                if (sharedFiles.isEmpty && sharedText.isEmpty)
                   Padding(
                     padding: const EdgeInsets.all(15.0),
                     child: Container(
@@ -130,14 +130,14 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                       ),
                     ),
                   ),
-                Text("\n"),
+                const Text("\n"),
                 ResultCard(
                   visible: AppPrefs().getShareCount() > 0,
                   success: AppPrefs().getShareCount() >= taskCount,
                   complete: AppPrefs().getShareCount() >= taskCount,
                   content: (Vocabulary v) => v.exercise12p2__Good(AppPrefs().getShareCount(), taskCount),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton(
                   onPressed: () => Navigator.of(ctx).popAndPushNamed(Nav.EXERCISE),
                   child: Text(T(ctx).generalBack),
@@ -159,7 +159,7 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
     }
 
     print("didUpdateWidget");
-    if (!(this.widget?.args?.isEmpty() ?? true)) {
+    if (!(widget.args?.isEmpty() ?? true)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
       });
@@ -170,12 +170,12 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
 class FileRenderer extends StatelessWidget {
   const FileRenderer(
     this.sharedFiles, {
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
   final List<SharedMediaFile>? sharedFiles;
 
   @override
-  Widget build(BuildContext ctx) {
+  Widget build(BuildContext context) {
     if (sharedFiles == null) {
       return Container();
     }
@@ -189,7 +189,7 @@ class FileRenderer extends StatelessWidget {
           // if (type.toLowerCase() == "image") {
           //   return Image.file(new File(f.path));
           // } else {
-          return Text(T(ctx).exercise12formatIncomingUnknownFile(f.path.split('/').last, type));
+          return Text(T(context).exercise12formatIncomingUnknownFile(f.path.split('/').last, type));
           // }
         }).toList());
     // return Text((widget.args?.sharedFiles ?? []).map((f) => "{Path: ${f.path}, Type: ${f.type.toString().replaceFirst("SharedMediaType.", "")}}\n").join(",\n") ?? "");

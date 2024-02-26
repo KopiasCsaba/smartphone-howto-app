@@ -9,6 +9,8 @@ import '../../Components/InfoCard.dart';
 import '../../Components/ResultCard.dart';
 
 class ButtonsAndLinksExerciseScreen extends StatefulWidget {
+  const ButtonsAndLinksExerciseScreen({super.key});
+
   @override
   _ButtonsAndLinksExerciseScreenState createState() => _ButtonsAndLinksExerciseScreenState();
 }
@@ -52,11 +54,11 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise8Tap_intro),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise8Tap_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 InfoCard((Vocabulary v) => v.exercise8Tap_Intro2),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Column(
@@ -66,19 +68,19 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                         onPressed: () {
                           finishTask(0);
                         },
-                        child: DoneableContent(child: Text(T(ctx).exercise8Tap_Step2Contained), done: isFinished(0)),
+                        child: DoneableContent(done: isFinished(0), child: Text(T(ctx).exercise8Tap_Step2Contained)),
                       ),
                       OutlinedButton(
                         onPressed: () {
                           finishTask(1);
                         },
-                        child: DoneableContent(child: Text(T(ctx).exercise8Tap_Step2Outlined), done: isFinished(1)),
+                        child: DoneableContent(done: isFinished(1), child: Text(T(ctx).exercise8Tap_Step2Outlined)),
                       ),
                       TextButton(
                         onPressed: () {
                           finishTask(2);
                         },
-                        child: DoneableContent(child: Text(T(ctx).exercise8Tap_Step2Text), done: isFinished(2)),
+                        child: DoneableContent(done: isFinished(2), child: Text(T(ctx).exercise8Tap_Step2Text)),
                       ),
                     ],
                   ),
@@ -90,8 +92,8 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       FilledButton(
-                        child: Text(T(ctx).exercise8Tap_Step3Contained),
                         onPressed: null,
+                        child: Text(T(ctx).exercise8Tap_Step3Contained),
                       ),
                       OutlinedButton(
                         onPressed: null,
@@ -105,14 +107,14 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                     ],
                   ),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 ResultCard(
                   visible: finishedTasks.isNotEmpty,
                   success: isStateDone(),
                   complete: isCompleted,
                   content: (Vocabulary v) => v.exercise8Tap_DialogGood(finishedTasks.length, isStateDone()),
                 ),
-                HorizontalDivider(height: 40),
+                const HorizontalDivider(height: 40),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: const Icon(Icons.arrow_back),
@@ -131,10 +133,10 @@ class DoneableContent extends StatelessWidget {
   final Widget child;
   final bool done;
 
-  DoneableContent({required this.child, this.done = false});
+  const DoneableContent({super.key, required this.child, this.done = false});
 
   @override
-  Widget build(BuildContext ctx) {
+  Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.center,

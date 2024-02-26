@@ -10,6 +10,8 @@ import '../../Screens/Exercises/LoadingIndicators.dart';
 import 'package:provider/provider.dart';
 
 class FeedbackExerciseScreen extends StatefulWidget {
+  const FeedbackExerciseScreen({super.key});
+
   @override
   _FeedbackExerciseScreenState createState() => _FeedbackExerciseScreenState();
 }
@@ -52,82 +54,81 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   InfoCard((Vocabulary v) => v.exercise9Feedback_intro),
-                  HorizontalDivider(height: 20),
+                  const HorizontalDivider(height: 20),
                   Text(T(ctx).exercise9Feedback_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-                  HorizontalDivider(height: 20),
+                  const HorizontalDivider(height: 20),
                   Text(T(ctx).exercise9Feedback_Step1ProgressIndicatorHeading, style: Theme.of(ctx).textTheme.headline4),
                   InfoCard((Vocabulary v) => v.exercise9Feedback_Intro2),
-                  HorizontalDivider(height: 10),
+                  const HorizontalDivider(height: 10),
                   DoneableButton(
-                      child: Text(T(ctx).exercise9Feedback_Step2AppBar),
                       onPressed: () {
                         Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.definiteAppBar));
                         finishTask(0);
                       },
-                      done: isFinished(0)),
+                      done: isFinished(0),
+                      child: Text(T(ctx).exercise9Feedback_Step2AppBar)),
                   DoneableButton(
-                      child: Text(T(ctx).exercise9Feedback_Step2Linear),
                       onPressed: () {
                         Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.definiteLinear));
 
                         finishTask(1);
                       },
-                      done: isFinished(1)),
+                      done: isFinished(1),
+                      child: Text(T(ctx).exercise9Feedback_Step2Linear)),
                   DoneableButton(
-                      child: Text(T(ctx).exercise9Feedback_Step2Circular),
                       onPressed: () {
                         Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.definiteCircular));
 
                         finishTask(2);
                       },
-                      done: isFinished(2)),
+                      done: isFinished(2),
+                      child: Text(T(ctx).exercise9Feedback_Step2Circular)),
                   InfoCard((Vocabulary v) => v.exercise9Feedback_Intro3),
                   DoneableButton(
-                      child: Text(T(ctx).exercise9Feedback_Step3AppBar),
                       onPressed: () {
                         Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.indefiniteAppBar));
 
                         finishTask(3);
                       },
-                      done: isFinished(3)),
+                      done: isFinished(3),
+                      child: Text(T(ctx).exercise9Feedback_Step3AppBar)),
                   DoneableButton(
-                      child: Text(T(ctx).exercise9Feedback_Step3Linear),
                       onPressed: () {
                         Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.indefiniteLinear));
 
                         finishTask(4);
                       },
-                      done: isFinished(4)),
+                      done: isFinished(4),
+                      child: Text(T(ctx).exercise9Feedback_Step3Linear)),
                   DoneableButton(
-                      child: Text(T(ctx).exercise9Feedback_Step3Circular),
                       onPressed: () {
                         Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.indefiniteCircular));
 
                         finishTask(5);
                       },
-                      done: isFinished(5)),
+                      done: isFinished(5),
+                      child: Text(T(ctx).exercise9Feedback_Step3Circular)),
 
                   Text(T(ctx).exercise9Feedback_Step4SnackBarHeading, style: Theme.of(ctx).textTheme.headline4),
                   InfoCard((Vocabulary v) => v.exercise9Feedback_Step4SnackBarIntro),
-                  HorizontalDivider(height: 10),
+                  const HorizontalDivider(height: 10),
                   DoneableButton(
-                      child: Text(T(ctx).exercise9Feedback_Step4ShowSn(1)),
                       onPressed: () {
                         ScaffoldMessenger.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss);
                         ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
                           content: Text(T(ctx).exercise9Feedback_Step4Sn1Text),
-                          duration: Duration(seconds: 10),
+                          duration: const Duration(seconds: 10),
                         ));
                         finishTask(6);
                       },
-                      done: isFinished(6)),
+                      done: isFinished(6),
+                      child: Text(T(ctx).exercise9Feedback_Step4ShowSn(1))),
                   DoneableButton(
-                      child: Text(T(ctx).exercise9Feedback_Step4ShowSn(2)),
                       onPressed: () {
                         ScaffoldMessenger.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss);
                         ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
                           content: Text(T(ctx).exercise9Feedback_Step4Sn2Text),
-                          duration: Duration(seconds: 20),
+                          duration: const Duration(seconds: 20),
                           action: SnackBarAction(
                             label: T(ctx).exercise9Feedback_Step4Sn2Btn,
                             onPressed: () => ScaffoldMessenger.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss),
@@ -135,25 +136,26 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                         ));
                         finishTask(7);
                       },
-                      done: isFinished(7)),
+                      done: isFinished(7),
+                      child: Text(T(ctx).exercise9Feedback_Step4ShowSn(2))),
 
                   //
                   //
                   //
                   //
 
-                  HorizontalDivider(height: 40),
+                  const HorizontalDivider(height: 40),
                   ResultCard(
-                    visible: finishedTasks.length > 0,
+                    visible: finishedTasks.isNotEmpty,
                     success: isStateDone(),
                     complete: isCompleted,
                     content: (Vocabulary v) => v.exercise9Feedback_DialogGood(finishedTasks.length, isStateDone()),
                   ),
 
-                  HorizontalDivider(height: 20),
+                  const HorizontalDivider(height: 20),
                   FilledButton.icon(
                     onPressed: () => Navigator.of(ctx).pop(),
-                    icon: Icon(Icons.arrow_back),
+                    icon: const Icon(Icons.arrow_back),
                     label: Text(T(ctx).generalBack),
                     // child: Text(T(ctx).generalBack),
                   )

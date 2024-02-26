@@ -6,10 +6,10 @@ import '../App/i10n/Vocabulary.dart';
 class InfoCard extends StatelessWidget {
   final TranslationKey content;
 
-  InfoCard(this.content);
+  const InfoCard(this.content, {super.key});
 
   @override
-  Widget build(BuildContext ctx) {
+  Widget build(BuildContext context) {
     return Card(
       // color: Color.fromRGBO(231, 241, 255, 1),
       clipBehavior: Clip.antiAlias,
@@ -25,7 +25,7 @@ class InfoCard extends StatelessWidget {
                 // TextSpan(text: T(ctx).key(content).trim(), style: Theme.of(ctx).textTheme.bodyText1),
                 WidgetSpan(
                     child: MarkdownBody(
-                  data: T(ctx).key(content).trim(),
+                  data: T(context).key(content).trim(),
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.4),
                 )),
               ]),

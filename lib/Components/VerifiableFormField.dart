@@ -15,7 +15,7 @@ class VerifierFormField extends StatefulWidget {
 
   final bool useStillError;
 
-  VerifierFormField({required this.label, required this.desiredInput, required this.onDesiredInput, this.initialValue, this.caseSensitive = true, this.isFinished = false, this.useStillError = false});
+  const VerifierFormField({super.key, required this.label, required this.desiredInput, required this.onDesiredInput, this.initialValue, this.caseSensitive = true, this.isFinished = false, this.useStillError = false});
 
   @override
   _VerifierFormFieldState createState() => _VerifierFormFieldState();
@@ -27,7 +27,7 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
 
   @override
   Widget build(BuildContext ctx) {
-    print("${widget.label} - finished: ${widget.isFinished ? "t" : "f"} - completed: ${completed ? "t" : "f"} sofarSoGood: $soFarSoGood");
+    // print("${widget.label} - finished: ${widget.isFinished ? "t" : "f"} - completed: ${completed ? "t" : "f"} sofarSoGood: $soFarSoGood");
     completed = widget.isFinished || completed;
 
     return Column(
@@ -37,7 +37,7 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
           selectedTileColor: Colors.lightGreen,
           contentPadding: EdgeInsets.all(completed ? 4 : 0),
           leading: completed
-              ? Icon(
+              ? const Icon(
             Icons.check,
             color: Colors.green,
             size: 60,
@@ -46,7 +46,7 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
           title: TextFormField(
             initialValue: widget.initialValue,
             onChanged: (value) {
-              print(value);
+              // print(value);
               setState(() {
                 soFarSoGood = value == widget.desiredInput.substring(0, min(value.length, widget.desiredInput.length));
               });
@@ -54,30 +54,30 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
               if (value == widget.desiredInput || (!widget.caseSensitive && value.toLowerCase() == widget.desiredInput.toLowerCase())) {
                 if (completed != true) {
                   setState(() {
-                    print("COMPLETED!");
+                    // print("COMPLETED!");
                     completed = true;
                   });
                   widget.onDesiredInput();
                 }
               }
             },
-            decoration: new InputDecoration(
+            decoration: InputDecoration(
               labelText: widget.label,
               fillColor: Colors.white,
-              border: new OutlineInputBorder(
-                borderRadius: new BorderRadius.circular(25.0),
-                borderSide: new BorderSide(),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(25.0),
+                borderSide: const BorderSide(),
               ),
               //fillColor: Colors.green
             ),
-            style: new TextStyle(
+            style: const TextStyle(
               fontFamily: "Poppins",
             ),
           ),
         ),
         if (!completed && soFarSoGood != null)
           Text(
-            T(ctx).verifiableFormField(soFarSoGood!, widget.useStillError),
+            T(ctx).verifiableFormField(soFarSoGood, widget.useStillError),
             style: TextStyle(color: soFarSoGood! ? Colors.green : Colors.red),
           )
       ],

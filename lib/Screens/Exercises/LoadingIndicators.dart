@@ -26,7 +26,7 @@ List<LoadingIndicatorType> _definite = [LoadingIndicatorType.definiteCircular, L
 class LoadingIndicators extends StatefulWidget {
   final LoadingIndicatorsArguments args;
 
-  LoadingIndicators(this.args, {Key? key}) : super(key: key);
+  const LoadingIndicators(this.args, {super.key});
 
   @override
   _LoadingIndicatorsState createState() => _LoadingIndicatorsState();
@@ -37,7 +37,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
   late Timer t;
   late int elements;
   int currentElement = 1;
-  Random rng = new Random();
+  Random rng = Random();
 
   @override
   Widget build(BuildContext ctx) {
@@ -47,7 +47,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
 
     if (_circular.contains(widget.args.type)) {
       mainIndicator = Align(
-          alignment: Alignment(0, -0.3),
+          alignment: const Alignment(0, -0.3),
           child: SizedBox(
               width: 100,
               height: 100,
@@ -56,7 +56,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
               )));
     } else if (_linear.contains(widget.args.type)) {
       mainIndicator = Align(
-          alignment: Alignment(0, -0.3),
+          alignment: const Alignment(0, -0.3),
           child: SizedBox(
               width: MediaQuery.of(context).size.width * 0.8,
               height: 10,
@@ -79,19 +79,17 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
           ),
           bottom: bottomIndicator,
         ),
-        body: Container(
-          child: Stack(
-            children: [
-              mainIndicator,
-              Align(
-                  alignment: Alignment(0, 0.2),
-                  child: Text(
-                    loadingText,
-                    style: Theme.of(ctx).textTheme.bodyText1,
-                    textAlign: TextAlign.center,
-                  )),
-            ],
-          ),
+        body: Stack(
+          children: [
+            mainIndicator,
+            Align(
+                alignment: const Alignment(0, 0.2),
+                child: Text(
+                  loadingText,
+                  style: Theme.of(ctx).textTheme.bodyText1,
+                  textAlign: TextAlign.center,
+                )),
+          ],
         ));
   }
 
@@ -106,7 +104,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
     }
 
     elements = (definite ? 10 : 5) + rng.nextInt(5);
-    t = Timer.periodic(Duration(milliseconds: 1000), (timer) {
+    t = Timer.periodic(const Duration(milliseconds: 1000), (timer) {
       setState(() {
         currentElement++;
       });
@@ -118,7 +116,7 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
 
   @override
   void dispose() {
-    t?.cancel();
+    t.cancel();
     super.dispose();
   }
 }
@@ -127,17 +125,12 @@ const double _kMyLinearProgressIndicatorHeight = 6.0;
 
 class MyLinearProgressIndicator extends LinearProgressIndicator implements PreferredSizeWidget {
   MyLinearProgressIndicator({
-    Key? key,
-    double? value,
-    Color? backgroundColor,
-    Animation<Color?>? valueColor,
-  }) : super(
-          key: key,
-          value: value,
-          backgroundColor: backgroundColor,
-          valueColor: valueColor,
-        ) {
-    preferredSize = Size(double.infinity, _kMyLinearProgressIndicatorHeight);
+    super.key,
+    super.value,
+    super.backgroundColor,
+    super.valueColor,
+  }) {
+    preferredSize = const Size(double.infinity, _kMyLinearProgressIndicatorHeight);
   }
 
   @override

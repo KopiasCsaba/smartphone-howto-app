@@ -10,6 +10,8 @@ import '../../Components/VerifiableFormField.dart';
 import 'package:provider/provider.dart';
 
 class KeyboardExerciseScreen2 extends StatefulWidget {
+  const KeyboardExerciseScreen2({super.key});
+
   @override
   _KeyboardExerciseScreen2State createState() => _KeyboardExerciseScreen2State();
 }
@@ -49,12 +51,12 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise10p2step1_1_Intro),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p2step1_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -62,12 +64,12 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                   onDesiredInput: () => finishTask(0),
                   caseSensitive: false,
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p2step1_2_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -77,14 +79,14 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                 ),
 
                 /// ====================
-                HorizontalDivider(height: 40),
+                const HorizontalDivider(height: 40),
                 InfoCard((Vocabulary v) => v.exercise10p2step2_1_Intro),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 MarkdownBody(
                   data: T(ctx).exercise10p2step2_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -93,17 +95,17 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                   onDesiredInput: () => finishTask(2),
                   caseSensitive: false,
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 /// ====================
-                HorizontalDivider(height: 40),
+                const HorizontalDivider(height: 40),
                 InfoCard((Vocabulary v) => v.exercise10p2step3_1_Intro),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 MarkdownBody(
                   data: T(ctx).exercise10p2step3_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -114,12 +116,12 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                 ),
                 Align(alignment: Alignment.centerRight, child: OutlinedButton(onPressed: () => finishTask(3), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
 
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p2step3_2_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -131,12 +133,12 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
 
                 Align(alignment: Alignment.centerRight, child: OutlinedButton(onPressed: () => finishTask(4), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
 
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p2step3_3_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -149,14 +151,14 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                 Align(alignment: Alignment.centerRight, child: OutlinedButton(onPressed: () => finishTask(7), child: Text(T(ctx).exercise10p2Step3_notAvailable))),
 
                 /// ====================
-                HorizontalDivider(height: 40),
+                const HorizontalDivider(height: 40),
                 InfoCard((Vocabulary v) => v.exercise10p2step4_1_Intro),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 MarkdownBody(
                   data: T(ctx).exercise10p2step4_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -164,12 +166,12 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                   onDesiredInput: () => finishTask(5),
                   caseSensitive: false,
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p2step4_2_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -183,17 +185,17 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                 //
                 //
                 //
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 ResultCard(
-                  visible: finishedTasks.length > 0,
+                  visible: finishedTasks.isNotEmpty,
                   success: isStateDone(),
                   complete: isCompleted,
                   content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],

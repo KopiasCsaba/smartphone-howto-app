@@ -5,17 +5,18 @@ class DoneableButton extends StatelessWidget {
   final Widget child;
   final bool done;
 
-  DoneableButton({required this.onPressed, required this.child, this.done = false});
+  const DoneableButton({super.key, required this.onPressed, required this.child, this.done = false});
 
   @override
-  Widget build(BuildContext ctx) {
+  Widget build(BuildContext context) {
     return FilledButton(
+      onPressed: onPressed,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           done
-              ? Icon(
+              ? const Icon(
                   Icons.check,
                   color: Colors.green,
                 )
@@ -23,7 +24,6 @@ class DoneableButton extends StatelessWidget {
           child,
         ],
       ),
-      onPressed: onPressed,
     );
   }
 }

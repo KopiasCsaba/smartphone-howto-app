@@ -13,6 +13,8 @@ import '../../Components/ResultCard.dart';
 import '../../Components/SimplePopupMenuButton.dart';
 
 class TheMenuExerciseScreen extends StatefulWidget {
+  const TheMenuExerciseScreen({super.key});
+
   @override
   _TheMenuExerciseScreenState createState() => _TheMenuExerciseScreenState();
 }
@@ -63,7 +65,7 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
           SimplePopupMenuButton(
             options: T(ctx).exercise4TheMenu_appLabels,
             groupName: T(ctx).exercise4TheMenu_appPopupTitle,
-            onSelect: this.selectElement,
+            onSelect: selectElement,
           )
         ],
       ),
@@ -76,18 +78,18 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise4TheMenu_intro),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise4TheMenu_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise4TheMenu_photoTitle, style: Theme.of(ctx).textTheme.headline4),
-                SizedBox(height: 200, child: SeasonList(onSelect: this.selectElement)),
-                HorizontalDivider(height: 10),
+                SizedBox(height: 200, child: SeasonList(onSelect: selectElement)),
+                const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise4TheMenu_animalsTitle, style: Theme.of(ctx).textTheme.headline4),
-                AnimalList(onSelect: this.selectElement),
-                HorizontalDivider(height: 10),
+                AnimalList(onSelect: selectElement),
+                const HorizontalDivider(height: 10),
                 Text(T(ctx).getExercise4TheMenu_resultsTitle(selections.entries.length, selected), style: Theme.of(ctx).textTheme.headline4),
                 ListView(
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
                   scrollDirection: Axis.vertical,
                   children: selections.entries
@@ -106,10 +108,10 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
                   complete: taskDone,
                   content: (Vocabulary v) => v.generalCompleted,
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],
@@ -124,7 +126,7 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
 class SeasonList extends StatefulWidget {
   final SimplePopupMenuButtonSelection onSelect;
 
-  SeasonList({Key? key, required this.onSelect}) : super(key: key);
+  const SeasonList({super.key, required this.onSelect});
 
   @override
   _SeasonListState createState() => _SeasonListState();
@@ -135,7 +137,7 @@ class _SeasonListState extends State<SeasonList> {
   Widget build(BuildContext ctx) {
     return Scrollbar(
       child: ListView.builder(
-        physics: ClampingScrollPhysics(),
+        physics: const ClampingScrollPhysics(),
         shrinkWrap: true,
         scrollDirection: Axis.horizontal,
         itemCount: 2,
@@ -154,7 +156,7 @@ class _SeasonListState extends State<SeasonList> {
 class AnimalList extends StatefulWidget {
   final SimplePopupMenuButtonSelection onSelect;
 
-  AnimalList({Key? key, required this.onSelect}) : super(key: key);
+  const AnimalList({super.key, required this.onSelect});
 
   @override
   _AnimalListState createState() => _AnimalListState();
@@ -165,12 +167,12 @@ class _AnimalListState extends State<AnimalList> {
   Widget build(BuildContext ctx) {
     return Scrollbar(
       child: ListView.separated(
-        separatorBuilder: (context, index) => Divider(
+        separatorBuilder: (context, index) => const Divider(
           height: 10,
           thickness: 1,
           color: Colors.black,
         ),
-        physics: NeverScrollableScrollPhysics(),
+        physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         scrollDirection: Axis.vertical,
         itemCount: 2 + 2,

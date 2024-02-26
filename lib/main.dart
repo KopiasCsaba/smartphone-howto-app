@@ -51,14 +51,14 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => AppPrefs()),
       ],
-      child: MyApp(),
+      child: const MyApp(),
     ),
   );
 }
 
 class NavigationService {
   // https://medium.com/flutter-community/navigate-without-context-in-flutter-with-a-navigation-service-e6d76e880c1c
-  final GlobalKey<NavigatorState> navigatorKey = new GlobalKey<NavigatorState>();
+  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
   Future<dynamic> navigateTo(String routeName, ShareExerciseScreen2Arguments args) {
     print("Navigating..");
@@ -69,6 +69,8 @@ class NavigationService {
 }
 
 class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
   @override
   _MyAppState createState() => _MyAppState();
 }
@@ -77,6 +79,7 @@ class _MyAppState extends State<MyApp> {
   late StreamSubscription _intentDataStreamSubscription;
   String initialRoute = Nav.MAIN;
 
+  @override
   void initState() {
     super.initState();
     checkShareState();
@@ -148,32 +151,32 @@ class _MyAppState extends State<MyApp> {
       onGenerateRoute: (RouteSettings rs) {
         print('build route for ${rs.name} (initial route is: $initialRoute) (arguments: ${rs.arguments}) )');
         var routes = {
-          Nav.MAIN: (BuildContext ctx) => WelcomeScreen(),
-          Nav.EXERCISE: (BuildContext ctx) => ExerciseScreen(),
-          Nav.FEATURED_APPS: (BuildContext ctx) => FeaturedApps(),
-          Nav.COMMON_ICONS: (BuildContext ctx) => CommonIcons(),
-          Nav.EXE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => TapExerciseScreen(),
-          Nav.EXE_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => LongPressExerciseScreen(),
-          Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => DoubleTapExerciseScreen(),
-          Nav.EXE_DRAG_EXERCISE_SCREEN: (BuildContext ctx) => DragExerciseScreen(),
-          Nav.EXE_ZOOM_EXERCISE_SCREEN: (BuildContext ctx) => ZoomExerciseScreen(),
-          Nav.EXE_SCROLLING_EXERCISE_SCREEN: (BuildContext ctx) => ScrollingExerciseScreen(),
-          Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN: (BuildContext ctx) => NavigationDrawerExerciseScreen(),
-          Nav.EXE_THEMENU_EXERCISE_SCREEN: (BuildContext ctx) => TheMenuExerciseScreen(),
-          Nav.EXE_DIALOGS_EXERCISE_SCREEN: (BuildContext ctx) => DialogsExerciseScreen(),
-          Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN: (BuildContext ctx) => ApplicationBarsExerciseScreen(),
-          Nav.EXE_TABS_EXERCISE_SCREEN: (BuildContext ctx) => TabsExerciseScreen(),
-          Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN: (BuildContext ctx) => ButtonsAndLinksExerciseScreen(),
-          Nav.EXE_FEEDBACK_EXERCISE_SCREEN: (BuildContext ctx) => FeedbackExerciseScreen(),
+          Nav.MAIN: (BuildContext ctx) => const WelcomeScreen(),
+          Nav.EXERCISE: (BuildContext ctx) => const ExerciseScreen(),
+          Nav.FEATURED_APPS: (BuildContext ctx) => const FeaturedApps(),
+          Nav.COMMON_ICONS: (BuildContext ctx) => const CommonIcons(),
+          Nav.EXE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => const TapExerciseScreen(),
+          Nav.EXE_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => const LongPressExerciseScreen(),
+          Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => const DoubleTapExerciseScreen(),
+          Nav.EXE_DRAG_EXERCISE_SCREEN: (BuildContext ctx) => const DragExerciseScreen(),
+          Nav.EXE_ZOOM_EXERCISE_SCREEN: (BuildContext ctx) => const ZoomExerciseScreen(),
+          Nav.EXE_SCROLLING_EXERCISE_SCREEN: (BuildContext ctx) => const ScrollingExerciseScreen(),
+          Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN: (BuildContext ctx) => const NavigationDrawerExerciseScreen(),
+          Nav.EXE_THEMENU_EXERCISE_SCREEN: (BuildContext ctx) => const TheMenuExerciseScreen(),
+          Nav.EXE_DIALOGS_EXERCISE_SCREEN: (BuildContext ctx) => const DialogsExerciseScreen(),
+          Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN: (BuildContext ctx) => const ApplicationBarsExerciseScreen(),
+          Nav.EXE_TABS_EXERCISE_SCREEN: (BuildContext ctx) => const TabsExerciseScreen(),
+          Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN: (BuildContext ctx) => const ButtonsAndLinksExerciseScreen(),
+          Nav.EXE_FEEDBACK_EXERCISE_SCREEN: (BuildContext ctx) => const FeedbackExerciseScreen(),
           Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS: (BuildContext ctx) => LoadingIndicators(rs.arguments as LoadingIndicatorsArguments),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1: (BuildContext ctx) => KeyboardExerciseScreen1(),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2: (BuildContext ctx) => KeyboardExerciseScreen2(),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3: (BuildContext ctx) => KeyboardExerciseScreen3(),
-          Nav.EXE_CURSOR_EXERCISE_SCREEN_1: (BuildContext ctx) => CursorExerciseScreen1(),
-          Nav.EXE_CURSOR_EXERCISE_SCREEN_2: (BuildContext ctx) => CursorExerciseScreen2(),
-          Nav.EXE_CURSOR_EXERCISE_SCREEN_3: (BuildContext ctx) => CursorExerciseScreen3(),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4: (BuildContext ctx) => KeyboardExerciseScreen4(),
-          Nav.EXE_SHARE_EXERCISE_SCREEN_1: (BuildContext ctx) => ShareExerciseScreen1(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1: (BuildContext ctx) => const KeyboardExerciseScreen1(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2: (BuildContext ctx) => const KeyboardExerciseScreen2(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3: (BuildContext ctx) => const KeyboardExerciseScreen3(),
+          Nav.EXE_CURSOR_EXERCISE_SCREEN_1: (BuildContext ctx) => const CursorExerciseScreen1(),
+          Nav.EXE_CURSOR_EXERCISE_SCREEN_2: (BuildContext ctx) => const CursorExerciseScreen2(),
+          Nav.EXE_CURSOR_EXERCISE_SCREEN_3: (BuildContext ctx) => const CursorExerciseScreen3(),
+          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4: (BuildContext ctx) => const KeyboardExerciseScreen4(),
+          Nav.EXE_SHARE_EXERCISE_SCREEN_1: (BuildContext ctx) => const ShareExerciseScreen1(),
           Nav.EXE_SHARE_EXERCISE_SCREEN_2: (BuildContext ctx) => ShareExerciseScreen2(rs.arguments != null ? rs.arguments as ShareExerciseScreen2Arguments : null),
         };
 
@@ -194,10 +197,10 @@ class _MyAppState extends State<MyApp> {
               );
             });
       },
-      supportedLocales: [
+      supportedLocales: const [
         Locale('en', ''),
       ],
-      localizationsDelegates: [
+      localizationsDelegates: const [
         AppLocalizationsDelegate(),
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

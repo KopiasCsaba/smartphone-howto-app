@@ -8,6 +8,8 @@ import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class DoubleTapExerciseScreen extends StatefulWidget {
+  const DoubleTapExerciseScreen({super.key});
+
   @override
   _DoubleTapExerciseScreenState createState() => _DoubleTapExerciseScreenState();
 }
@@ -35,12 +37,14 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise1DoubleTap_intro),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise1DoubleTap_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 SizedBox(
                   height: MediaQuery.of(ctx).size.width * 0.5,
                   child: FractionallySizedBox(
+                    widthFactor: 0.8,
+                    heightFactor: 1,
                     child: InkWell(
                       onDoubleTap: () {
                         setState(() {
@@ -65,7 +69,7 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                         decoration: BoxDecoration(
                           border: Border.all(color: Colors.teal, width: 2),
                           color: Colors.teal,
-                          borderRadius: BorderRadius.all(Radius.circular(7)),
+                          borderRadius: const BorderRadius.all(Radius.circular(7)),
                         ),
                         child: Align(
                           alignment: Alignment.center,
@@ -77,12 +81,10 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                         ),
                       ),
                     ),
-                    widthFactor: 0.8,
-                    heightFactor: 1,
                     // heightFactor: 0.8,
                   ),
                 ),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 ResultCard(
                   visible: (tapCount > 0 && lastError == null),
                   success: isStateDone,
@@ -95,10 +97,10 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                     textAlign: TextAlign.center,
                     style: Theme.of(ctx).textTheme.bodyText1!.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
                   ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],

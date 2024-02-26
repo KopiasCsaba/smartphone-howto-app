@@ -8,6 +8,8 @@ import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class TabsExerciseScreen extends StatefulWidget {
+  const TabsExerciseScreen({super.key});
+
   @override
   _TabsExerciseScreenState createState() => _TabsExerciseScreenState();
 }
@@ -46,13 +48,13 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
       ),
       bottomNavigationBar: !bottom ? null : Container(color: Colors.orange, child: getTabBar(ctx)),
       body: TabBarView(
+        controller: tc,
         children: <Widget>[
           getTab1(ctx),
           getTab2(ctx),
           getTab3(ctx),
           getTab4(ctx),
         ],
-        controller: tc,
       ),
     );
   }
@@ -66,7 +68,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
       // setState(() {
       //   _selectedIndex = _controller.index;
       // });
-      print("Selected Index: " + tc.index.toString());
+      print("Selected Index: ${tc.index}");
       finishTask(tc.index);
     });
   }
@@ -87,7 +89,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
       indicatorSize: TabBarIndicatorSize.tab,
       indicatorWeight: 10,
       isScrollable: true,
-      tabs: <Widget>[
+      tabs: const <Widget>[
         Tab(icon: Icon(Icons.home), text: 'Home'),
         Tab(icon: RotatedBox(quarterTurns: 1, child: Icon(Icons.compare_arrows_rounded)), text: 'Up&Down'),
         Tab(icon: Icon(Icons.compare_arrows_rounded), text: 'Swipe'),
@@ -106,7 +108,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               InfoCard((Vocabulary v) => v.exercise7Tabs_intro(bottom)),
-              HorizontalDivider(height: 20),
+              const HorizontalDivider(height: 20),
 
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.0),
@@ -118,12 +120,12 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
               //   complete: isStateDone,
               //   content: (Vocabulary v) => v.exercise1Tap_good(tapCount),
               // ),
-              HorizontalDivider(height: 10),
+              const HorizontalDivider(height: 10),
               Text(T(ctx).exercise7Tabs_Instruction1(bottom), style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 10),
+              const HorizontalDivider(height: 10),
               FilledButton.icon(
                 onPressed: () => Navigator.of(ctx).pop(),
-                icon: Icon(Icons.arrow_back),
+                icon: const Icon(Icons.arrow_back),
                 label: Text(T(ctx).generalBack),
                 // child: Text(T(ctx).generalBack),
               )
@@ -141,8 +143,8 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
         child: ListView(
           children: [
             InfoCard((Vocabulary v) => v.exercise7Tabs_Intro2),
-            HorizontalDivider(height: 20),
-            HorizontalDivider(height: 20),
+            const HorizontalDivider(height: 20),
+            const HorizontalDivider(height: 20),
             FilledButton(
               onPressed: () {
                 setState(() {
@@ -151,9 +153,9 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
               },
               child: Text(T(ctx).exercise7Tabs_Instruction2),
             ),
-            HorizontalDivider(height: 100),
+            const HorizontalDivider(height: 100),
             ResultCard(
-              visible: finishedTasks.length > 0,
+              visible: finishedTasks.isNotEmpty,
               success: isStateDone(),
               complete: isStateDone(),
               content: (Vocabulary v) => v.exercise7Tabs_DialogGood(finishedTasks.length, isStateDone()),
@@ -171,10 +173,10 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
         child: ListView(
           children: [
             InfoCard((Vocabulary v) => v.exercise7Tabs_Intro3),
-            HorizontalDivider(height: 10),
+            const HorizontalDivider(height: 10),
             Text(T(ctx).exercise7Tabs_Instruction3, style: Theme.of(ctx).textTheme.bodyText1),
-            HorizontalDivider(height: 20),
-            Row(
+            const HorizontalDivider(height: 20),
+            const Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -190,9 +192,9 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
                     )),
               ],
             ),
-            HorizontalDivider(height: 100),
+            const HorizontalDivider(height: 100),
             ResultCard(
-              visible: finishedTasks.length > 0,
+              visible: finishedTasks.isNotEmpty,
               success: isStateDone(),
               complete: isStateDone(),
               content: (Vocabulary v) => v.exercise7Tabs_DialogGood(finishedTasks.length, isStateDone()),
@@ -210,18 +212,18 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
         child: ListView(
           children: [
             InfoCard((Vocabulary v) => v.exercise7Tabs_intro4),
-            HorizontalDivider(height: 20),
+            const HorizontalDivider(height: 20),
             ResultCard(
-              visible: finishedTasks.length > 0,
+              visible: finishedTasks.isNotEmpty,
               success: isStateDone(),
               complete: isStateDone(),
               content: (Vocabulary v) => v.exercise7Tabs_DialogGood(finishedTasks.length, isStateDone()),
             ),
-            HorizontalDivider(height: 10),
-            HorizontalDivider(height: 30),
+            const HorizontalDivider(height: 10),
+            const HorizontalDivider(height: 30),
             FilledButton.icon(
               onPressed: () => Navigator.of(ctx).pop(),
-              icon: Icon(Icons.arrow_back),
+              icon: const Icon(Icons.arrow_back),
               label: Text(T(ctx).generalBack),
               // child: Text(T(ctx).generalBack),
             )

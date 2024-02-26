@@ -11,6 +11,8 @@ import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class KeyboardExerciseScreen1 extends StatefulWidget {
+  const KeyboardExerciseScreen1({super.key});
+
   @override
   _KeyboardExerciseScreen1State createState() => _KeyboardExerciseScreen1State();
 }
@@ -18,7 +20,7 @@ class KeyboardExerciseScreen1 extends StatefulWidget {
 class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
   int openCount = 0;
   int closeCount = 0;
-  ScrollController _scrollController = new ScrollController();
+  final ScrollController _scrollController = ScrollController();
 
   late StreamSubscription<bool> kvc;
 
@@ -45,7 +47,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
         AppPrefs().setExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1);
       }
 
-      new Timer(const Duration(milliseconds: 1000), () {
+      Timer(const Duration(milliseconds: 1000), () {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
           curve: Curves.easeOut,
@@ -58,7 +60,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
 
   @override
   void dispose() {
-    kvc?.cancel();
+    kvc.cancel();
     super.dispose();
   }
 
@@ -78,26 +80,26 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise10p1_Intro),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise10p1_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
 
-                new TextFormField(
-                  decoration: new InputDecoration(
+                TextFormField(
+                  decoration: InputDecoration(
                     labelText: T(ctx).exercise10_FieldName,
                     fillColor: Colors.white,
-                    border: new OutlineInputBorder(
-                      borderRadius: new BorderRadius.circular(25.0),
-                      borderSide: new BorderSide(),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(25.0),
+                      borderSide: const BorderSide(),
                     ),
                   ),
-                  style: new TextStyle(
+                  style: const TextStyle(
                     fontFamily: "Poppins",
                   ),
                 ),
 
                 //
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 //
                 ResultCard(
                   visible: openCount > 0,
@@ -105,10 +107,10 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
                   complete: isCompleted,
                   content: (Vocabulary v) => v.exercise10p1_Good(openCount, closeCount),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).exercise10p1Back),
                 )
               ],

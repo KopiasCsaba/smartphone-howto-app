@@ -12,6 +12,8 @@ import '../../Components/VerifiableFormField.dart';
 import 'package:provider/provider.dart';
 
 class CursorExerciseScreen3 extends StatefulWidget {
+  const CursorExerciseScreen3({super.key});
+
   @override
   _CursorExerciseScreen3State createState() => _CursorExerciseScreen3State();
 }
@@ -37,7 +39,7 @@ class _CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
 
   @override
   void initState() {
-    ClipboardData data = ClipboardData(text: '');
+    ClipboardData data = const ClipboardData(text: '');
     Clipboard.setData(data);
     super.initState();
   }
@@ -57,19 +59,19 @@ class _CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise11p3step1_1_Intro),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise11p3step1_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 ClipboardCheckingInput(
                   label: T(ctx).exercise10_FieldName,
                   initialValue: T(ctx).exercise11p3step1_1_initialValue,
                   desiredSelection: T(ctx).exercise11p3step1_1_desiredSelection,
                   onDesiredInput: () => finishTask(0),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise11p3step1_1_Instruction2,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
@@ -81,23 +83,23 @@ class _CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
                   isFinished: isFinished(1),
                   caseSensitive: false,
                 ),
-                HorizontalDivider(height: 40),
-                Divider(height: 20, thickness: 3, color: Colors.black),
-                HorizontalDivider(height: 40),
+                const HorizontalDivider(height: 40),
+                const Divider(height: 20, thickness: 3, color: Colors.black),
+                const HorizontalDivider(height: 40),
 
                 /// ===================
                 MarkdownBody(
                   data: T(ctx).exercise11p3step2_1_Instruction,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 ClipboardCheckingInput(
                   label: T(ctx).exercise10_FieldName,
                   initialValue: T(ctx).exercise11p3step2_1_initialValue,
                   desiredSelection: T(ctx).exercise11p3step2_1_desiredSelection,
                   onDesiredInput: () => finishTask(2),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise11p3step2_1_Instruction2,
                   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
@@ -109,17 +111,17 @@ class _CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
                   isFinished: isFinished(3),
                   caseSensitive: false,
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 ResultCard(
-                  visible: finishedTasks.length > 0,
+                  visible: finishedTasks.isNotEmpty,
                   success: isStateDone(),
                   complete: isCompleted,
                   content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],

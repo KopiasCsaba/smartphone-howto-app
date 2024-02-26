@@ -8,16 +8,19 @@ import '../../Components/RSSReader.dart';
 import '../../Components/SimplePopupMenuButton.dart';
 
 class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
+
   @override
-  Widget build(BuildContext ctx) {
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(T(ctx).welcomeTitle),
+        title: Text(T(context).welcomeTitle),
         actions: [
           SimplePopupMenuButton(
-            options: T(ctx).welcomeMenuLabels,
+            options: T(context).welcomeMenuLabels,
             groupName: "",
-            onSelect: (String k, String selectedItem) => this.selectElement(ctx, k, selectedItem),
+            // ignore: unnecessary_this
+            onSelect: (String k, String selectedItem) => this.selectElement(context, k, selectedItem),
           )
         ],
       ),
@@ -26,23 +29,23 @@ class WelcomeScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: ListView(
             children: [
-              Text(T(ctx).welcomeContentTitle, style: Theme.of(ctx).textTheme.headline3),
-              Divider(height: 10, color: Colors.transparent),
-              Text(T(ctx).welcomeContent, style: Theme.of(ctx).textTheme.headline6),
-              Divider(height: 20, color: Colors.transparent),
-              MainButton(title: T(ctx).exerciseButton, onPressed: () => Navigator.of(ctx).pushNamed(Nav.EXERCISE)),
+              Text(T(context).welcomeContentTitle, style: Theme.of(context).textTheme.headline3),
+              const Divider(height: 10, color: Colors.transparent),
+              Text(T(context).welcomeContent, style: Theme.of(context).textTheme.headline6),
+              const Divider(height: 20, color: Colors.transparent),
+              MainButton(title: T(context).exerciseButton, onPressed: () => Navigator.of(context).pushNamed(Nav.EXERCISE)),
               // MainButton(title: T(ctx).openCourse, onPressed: () => launchURL("https://androidfromzero.com")),
               // Divider(height: 20, color: Colors.transparent),
-              Divider(height: 20, color: Colors.transparent),
-              MainButton(title: T(ctx).iconsListButton, onPressed: () => Navigator.of(ctx).pushNamed(Nav.COMMON_ICONS)),
-              Divider(height: 20, color: Colors.transparent),
-              MainButton(title: T(ctx).featuredAppsButton, onPressed: () => Navigator.of(ctx).pushNamed(Nav.FEATURED_APPS)),
-              Divider(height: 20, color: Colors.transparent),
-              MainButton(title: T(ctx).openWebsite, onPressed: () => launchUrlString("https://androidfromzero.com")),
-              Divider(height: 10, color: Colors.transparent),
+              const Divider(height: 20, color: Colors.transparent),
+              MainButton(title: T(context).iconsListButton, onPressed: () => Navigator.of(context).pushNamed(Nav.COMMON_ICONS)),
+              const Divider(height: 20, color: Colors.transparent),
+              MainButton(title: T(context).featuredAppsButton, onPressed: () => Navigator.of(context).pushNamed(Nav.FEATURED_APPS)),
+              const Divider(height: 20, color: Colors.transparent),
+              MainButton(title: T(context).openWebsite, onPressed: () => launchUrlString("https://androidfromzero.com")),
+              const Divider(height: 10, color: Colors.transparent),
               // Divider(height: 30, color: Colors.black),
-              Divider(height: 10, color: Colors.transparent),
-              RSSReader(),
+              const Divider(height: 10, color: Colors.transparent),
+              const RSSReader(),
             ],
           ),
         ),
@@ -78,13 +81,13 @@ class MainButton extends StatelessWidget {
   final void Function() onPressed;
 
   const MainButton({
-    Key? key,
+    super.key,
    required this.title,
    required this.onPressed,
-  }) : super(key: key);
+  });
 
   @override
-  Widget build(BuildContext ctx) {
+  Widget build(BuildContext context) {
     return FilledButton(
       onPressed: onPressed,
       child: Padding(

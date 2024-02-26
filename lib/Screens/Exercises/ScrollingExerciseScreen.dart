@@ -9,6 +9,8 @@ import '../../Components/InfoCard.dart';
 import '../../Components/ResultCard.dart';
 
 class ScrollingExerciseScreen extends StatefulWidget {
+  const ScrollingExerciseScreen({super.key});
+
   @override
   _ScrollingExerciseScreenState createState() => _ScrollingExerciseScreenState();
 }
@@ -37,11 +39,11 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               InfoCard((Vocabulary v) => v.exercise2Scrolling_intro),
-              HorizontalDivider(height: 10),
+              const HorizontalDivider(height: 10),
               Text(T(ctx).exercise2Scrolling_title1, style: Theme.of(ctx).textTheme.headline4),
-              HorizontalDivider(height: 20),
+              const HorizontalDivider(height: 20),
               Text(T(ctx).exercise2Scrolling_instruction1, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 10),
+              const HorizontalDivider(height: 10),
               SizedBox(
                 height: 100.0,
                 child: LongList(
@@ -66,11 +68,11 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                 complete: isHorizStateDone,
                 content: (Vocabulary v) => v.exercise2Scrolling_good1(horizScrollCount),
               ),
-              HorizontalDivider(height: 30),
+              const HorizontalDivider(height: 30),
               Text(T(ctx).exercise2Scrolling_title2, style: Theme.of(ctx).textTheme.headline4),
-              HorizontalDivider(height: 20),
+              const HorizontalDivider(height: 20),
               Text(T(ctx).exercise2Scrolling_instruction2, style: Theme.of(ctx).textTheme.bodyText1),
-              HorizontalDivider(height: 10),
+              const HorizontalDivider(height: 10),
               SizedBox(
                 height: 170,
                 child: LongList(
@@ -89,10 +91,10 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                 complete: isVertStateDone,
                 content: (Vocabulary v) => v.exercise2Scrolling_good2(vertScrollCount),
               ),
-              HorizontalDivider(height: 80),
+              const HorizontalDivider(height: 80),
               FilledButton.icon(
                 onPressed: () => Navigator.of(ctx).pop(),
-                icon: Icon(Icons.arrow_back),
+                icon: const Icon(Icons.arrow_back),
                 label: Text(T(ctx).generalBack),
                 // child: Text(T(ctx).generalBack),
               )
@@ -111,14 +113,14 @@ class LongList extends StatefulWidget {
   final Function? onScrolled;
   final Function? onLastTileTap;
 
-  LongList({Key? key, required this.axis, this.width, this.height, this.onLastTileTap, this.onScrolled}) : super(key: key);
+  const LongList({super.key, required this.axis, this.width, this.height, this.onLastTileTap, this.onScrolled});
 
   @override
   _LongListState createState() => _LongListState();
 }
 
 class _LongListState extends State<LongList> {
-  final List<Color> colors = [Color(0xFFBDBDBD), Color(0xFFEEEEEE), Colors.grey, Color(0xFFE0E0E0), Color(0xFF757575)];
+  final List<Color> colors = [const Color(0xFFBDBDBD), const Color(0xFFEEEEEE), Colors.grey, const Color(0xFFE0E0E0), const Color(0xFF757575)];
   late ScrollController _controller;
 
   bool lastAtBeginning = true;
@@ -151,7 +153,7 @@ class _LongListState extends State<LongList> {
   }
 
   void onLastTileTap() {
-    _controller.animateTo(0, duration: Duration(milliseconds: 500), curve: Curves.ease);
+    _controller.animateTo(0, duration: const Duration(milliseconds: 500), curve: Curves.ease);
     if (widget.onLastTileTap != null) widget.onLastTileTap!();
   }
 
@@ -160,14 +162,15 @@ class _LongListState extends State<LongList> {
     return Scrollbar(
       child: ListView.builder(
         controller: _controller,
-        physics: ClampingScrollPhysics(),
+        physics: const ClampingScrollPhysics(),
         shrinkWrap: true,
-        padding: EdgeInsets.all(8),
+        padding: const EdgeInsets.all(8),
         scrollDirection: widget.axis,
         itemCount: 30,
         itemBuilder: (BuildContext context, int index) => GestureDetector(
           onTap: index == 29 ? () => onLastTileTap() : null,
           child: Card(
+            color: colors[index % (colors.length - 1)],
             child: Padding(
               padding: const EdgeInsets.all(8.0),
               child: SizedBox(
@@ -179,7 +182,6 @@ class _LongListState extends State<LongList> {
                     style: Theme.of(ctx).textTheme.headline4!.copyWith(fontWeight: FontWeight.bold),
                   ))),
             ),
-            color: colors[index % (colors.length - 1)],
           ),
         ),
       ),

@@ -38,7 +38,7 @@ class AppPrefs extends ChangeNotifier {
   }
 
   void incrementShareCount() {
-    int newValue = this.getShareCount() + 1;
+    int newValue = getShareCount() + 1;
     _prefs.setInt(_SHARE_COUNT, newValue);
   }
 

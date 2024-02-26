@@ -8,6 +8,8 @@ import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
 
 class LongPressExerciseScreen extends StatefulWidget {
+  const LongPressExerciseScreen({super.key});
+
   @override
   _LongPressExerciseScreenState createState() => _LongPressExerciseScreenState();
 }
@@ -35,12 +37,14 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise1LongPress_intro),
-                Text("\n"),
+                const Text("\n"),
                 Text(T(ctx).exercise1LongPress_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-                Text("\n"),
+                const Text("\n"),
                 SizedBox(
                   height: MediaQuery.of(ctx).size.width * 0.5,
                   child: FractionallySizedBox(
+                    widthFactor: 0.8,
+                    heightFactor: 1,
                     child: InkWell(
                       onLongPress: () {
                         setState(() {
@@ -65,7 +69,7 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
                         decoration: BoxDecoration(
                           border: Border.all(color: Colors.teal, width: 2),
                           color: Colors.teal,
-                          borderRadius: BorderRadius.all(Radius.circular(7)),
+                          borderRadius: const BorderRadius.all(Radius.circular(7)),
                         ),
                         child: Align(
                           alignment: Alignment.center,
@@ -73,12 +77,10 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
                         ),
                       ),
                     ),
-                    widthFactor: 0.8,
-                    heightFactor: 1,
                     // heightFactor: 0.8,
                   ),
                 ),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 ResultCard(
                   visible: (tapCount > 0 && lastError == null),
                   success: isStateDone,
@@ -91,10 +93,10 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
                     textAlign: TextAlign.center,
                     style: Theme.of(ctx).textTheme.bodyText1!.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
                   ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],

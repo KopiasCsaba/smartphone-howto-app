@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../../App/Constants.dart';
 import '../../App/i10n/Vocabulary.dart';
 import '../../BL/Services/AppPrefs.dart';
 import '../../Components/Common.dart';
 import '../../Components/InfoCard.dart';
 import '../../Components/ResultCard.dart';
-import 'package:provider/provider.dart';
 
 class DialogsExerciseScreen extends StatefulWidget {
+  const DialogsExerciseScreen({super.key});
+
   @override
   _DialogsExerciseScreenState createState() => _DialogsExerciseScreenState();
 }
@@ -35,9 +38,9 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   InfoCard((Vocabulary v) => v.exercise5Intro),
-                  HorizontalDivider(height: 20),
+                  const HorizontalDivider(height: 20),
                   Text(T(ctx).exercise5_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
-                  HorizontalDivider(height: 10),
+                  const HorizontalDivider(height: 10),
                   FilledButton(
                     child: Text(T(ctx).exercise5_DialogOpener(1)),
                     onPressed: () {
@@ -65,11 +68,11 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                               ));
                     },
                   ),
-                  HorizontalDivider(height: 10),
+                  const HorizontalDivider(height: 10),
                   FilledButton(
                     child: Text(T(ctx).exercise5_DialogOpener(2)),
                     onPressed: () {
-                      Future<AlertDialog?> x = showDialog<AlertDialog>(
+                      showDialog<AlertDialog>(
                           barrierDismissible: true,
                           context: ctx,
                           builder: (_) => WillPopScope(
@@ -86,7 +89,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                                     onPressed: () {
                                       final snackBar = SnackBar(
                                         content: Text(T(ctx).exercise5_Dialog2OkButtonMessage),
-                                        duration: Duration(seconds: 3),
+                                        duration: const Duration(seconds: 3),
                                       );
 
                                       ScaffoldMessenger.of(ctx).showSnackBar(snackBar);
@@ -95,20 +98,20 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                                   ),
                                 ],
                               )));
-                      x.catchError((e) => print(e));
+                      // x.catchError((e) => print(e));
                     },
                   ),
-                  HorizontalDivider(height: 10),
+                  const HorizontalDivider(height: 10),
                   ResultCard(
                     visible: (eventCount > 0),
                     success: eventCount >= 2,
                     complete: eventCount >= 2,
                     content: (Vocabulary v) => v.exercise5_DialogGood(eventCount),
                   ),
-                  HorizontalDivider(height: 30),
+                  const HorizontalDivider(height: 30),
                   FilledButton.icon(
                     onPressed: () => Navigator.of(ctx).pop(),
-                    icon: Icon(Icons.arrow_back),
+                    icon: const Icon(Icons.arrow_back),
                     label: Text(T(ctx).generalBack),
                     // child: Text(T(ctx).generalBack),
                   )

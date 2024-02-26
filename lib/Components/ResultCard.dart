@@ -8,7 +8,7 @@ class ResultCard extends StatefulWidget {
   final bool complete;
   final bool visible;
 
-  ResultCard({required this.content, required this.success, required this.visible, required this.complete});
+  const ResultCard({super.key, required this.content, required this.success, required this.visible, required this.complete});
 
   @override
   _ResultCardState createState() => _ResultCardState();
@@ -56,6 +56,7 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext ctx) {
+    // ignore: unnecessary_this
     if (!this.widget.visible) {
       return Container();
     }
@@ -67,7 +68,7 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
             ? null
             : RotationTransition(
                 turns: Tween(begin: 0.9, end: 1.1).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOutCubic)),
-                child: Text(
+                child: const Text(
                   "🎉",
                   style: TextStyle(fontSize: 26),
                 )),

@@ -9,7 +9,7 @@ class ClipboardCheckingInput extends StatefulWidget {
 
   final Function onDesiredInput;
 
-  ClipboardCheckingInput({required this.label, required this.initialValue, required this.desiredSelection, required this.onDesiredInput, this.maxLines = 1});
+  const ClipboardCheckingInput({super.key, required this.label, required this.initialValue, required this.desiredSelection, required this.onDesiredInput, this.maxLines = 1});
 
   @override
   _ClipboardCheckingInputState createState() => _ClipboardCheckingInputState();
@@ -37,7 +37,7 @@ class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
   // }
 
   _printLatestValue() async {
-    print("SELECTION: ${myController.selection.start} - ${myController.selection.end}  ");
+    // print("SELECTION: ${myController.selection.start} - ${myController.selection.end}  ");
 
     ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
 
@@ -66,7 +66,7 @@ class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
           selectedTileColor: Colors.lightGreen,
           contentPadding: EdgeInsets.all(completed ? 4 : 0),
           trailing: completed
-              ? Icon(
+              ? const Icon(
                   Icons.check,
                   color: Colors.black,
                   size: 40,
@@ -76,16 +76,16 @@ class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
             readOnly: true,
             controller: myController,
             maxLines: widget.maxLines,
-            decoration: new InputDecoration(
+            decoration: InputDecoration(
               labelText: widget.label,
               fillColor: Colors.white,
-              border: new OutlineInputBorder(
-                borderRadius: new BorderRadius.circular(25.0),
-                borderSide: new BorderSide(),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(25.0),
+                borderSide: const BorderSide(),
               ),
               //fillColor: Colors.green
             ),
-            style: new TextStyle(
+            style: const TextStyle(
               fontFamily: "Poppins",
             ),
           ),

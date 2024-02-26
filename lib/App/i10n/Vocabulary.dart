@@ -620,7 +620,7 @@ Wonder no more, we are going to find them all!
 You can switch back and forth between these three pages with three buttons:
 
  * ?123
- * =\<
+ * =\\<
  * ABC
 
 
@@ -647,7 +647,7 @@ Let's exercise the use of the second page, the numbers & signs page!
 Now let's see what's on the third page!
   """;
 
-  String verifiableFormField(bool soFarSoGood, bool useStillError) => soFarSoGood == null
+  String verifiableFormField(bool? soFarSoGood, bool useStillError) => soFarSoGood == null
       ? ""
       : soFarSoGood == true
           ? "(So far so good!)"
@@ -719,7 +719,7 @@ When you select a word, it will look like this!
 
   String get exercise11p2step1_2_desiredSelection => "Android";
 
-  String selectionCheckingInputSelectedText(String text) => text == null ? "" : "Current selection: '$text'";
+  String selectionCheckingInputSelectedText(String? text) => text == null ? "" : "Current selection: '$text'";
 
   String get exercise11p2step2_1_Intro => """# 2) Changing the selection
     
@@ -817,7 +817,7 @@ When you see this icon, that means that you can share the related content!
 
   String get exercise12shareLabels1share => "Share";
 
-  List<String> get exercise12shareLabels1 => ["~Delete~", "~Rename~", this.exercise12shareLabels1share];
+  List<String> get exercise12shareLabels1 => ["~Delete~", "~Rename~", exercise12shareLabels1share];
 
   String get exercise12ImgShare2Text => "Summer is marvelous";
 
@@ -870,7 +870,7 @@ Do this five times!
   String get featuredAppsContent => """These applications are featured in the course, each has a lesson on how to use them. 
   
 
-Tap on the \"Get it on...\" badges to install them.""";
+Tap on the "Get it on..." badges to install them.""";
 
   List<FeaturedAppDescription> get featuredApps => [
         FeaturedAppDescription(
@@ -1045,5 +1045,5 @@ Vocabulary T(BuildContext ctx) {
   return Vocabulary.of(ctx)!;
 }
 
-typedef String TranslationKey(Vocabulary v);
+typedef TranslationKey = String Function(Vocabulary v);
 // typedef x Map<String, dynamic>;

@@ -10,6 +10,8 @@ import 'package:provider/provider.dart';
 
 
 class ApplicationBarsExerciseScreen extends StatefulWidget {
+  const ApplicationBarsExerciseScreen({super.key});
+
   @override
   _ApplicationBarsExerciseScreenState createState() => _ApplicationBarsExerciseScreenState();
 }
@@ -81,7 +83,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
 
   void startAppbarGlow() {
     TickerFuture tf = appbarGlowAC.repeat(reverse: true);
-    tf.timeout(Duration(seconds: 3), onTimeout: () {
+    tf.timeout(const Duration(seconds: 3), onTimeout: () {
       appbarGlowAC.forward(from: 0);
       appbarGlowAC.stop(canceled: true);
     });
@@ -91,7 +93,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
     leadingGlowAC.forward(from: 0);
     leadingGlowAC.stop(canceled: true);
     TickerFuture tf = leadingGlowAC.repeat(reverse: true);
-    tf.timeout(Duration(seconds: 3), onTimeout: () {
+    tf.timeout(const Duration(seconds: 3), onTimeout: () {
       leadingGlowAC.forward(from: 0);
       leadingGlowAC.stop(canceled: true);
     });
@@ -101,7 +103,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
     trailingGlowAC.forward(from: 0);
     trailingGlowAC.stop(canceled: true);
     TickerFuture tf = trailingGlowAC.repeat(reverse: true);
-    tf.timeout(Duration(seconds: 3), onTimeout: () {
+    tf.timeout(const Duration(seconds: 3), onTimeout: () {
       trailingGlowAC.forward(from: 0);
       trailingGlowAC.stop(canceled: true);
     });
@@ -140,32 +142,31 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise6AppBars_Intro),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise6AppBars_Instruction, style: Theme
                     .of(ctx)
                     .textTheme
                     .bodyText1),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 DoneableButton(
-                    child: Text(T(ctx).exercise6AppBars_Step1ButtonTitle),
                     onPressed: () {
                       startAppbarGlow();
                       finishTask(0);
                     },
-                    done: isFinished(0)),
-                HorizontalDivider(height: 20),
+                    done: isFinished(0),
+                    child: Text(T(ctx).exercise6AppBars_Step1ButtonTitle)),
+                const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise6AppBars_Step2Heading, style: Theme
                     .of(ctx)
                     .textTheme
                     .headline4),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise6AppBars_Step2Description, style: Theme
                     .of(ctx)
                     .textTheme
                     .bodyText1),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 DoneableButton(
-                    child: Text(T(ctx).exercise6AppBars_Step2Sandwich),
                     onPressed: () {
                       setState(() {
                         drawerEnabled = true;
@@ -173,9 +174,9 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                       startLeadingGlow();
                       finishTask(2);
                     },
-                    done: isFinished(2)),
+                    done: isFinished(2),
+                    child: Text(T(ctx).exercise6AppBars_Step2Sandwich)),
                 DoneableButton(
-                    child: Text(T(ctx).exercise6AppBars_Step2Back),
                     onPressed: () {
                       setState(() {
                         drawerEnabled = false;
@@ -183,20 +184,20 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                       startLeadingGlow();
                       finishTask(3);
                     },
-                    done: isFinished(3)),
-                HorizontalDivider(height: 20),
+                    done: isFinished(3),
+                    child: Text(T(ctx).exercise6AppBars_Step2Back)),
+                const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise6AppBars_Step3Heading, style: Theme
                     .of(ctx)
                     .textTheme
                     .headline4),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise6AppBars_Step3Description, style: Theme
                     .of(ctx)
                     .textTheme
                     .bodyText1),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 DoneableButton(
-                    child: Text(T(ctx).exercise6AppBars_Step3ButtonTitle),
                     onPressed: () {
                       setState(() {
                         appbarTitle = (appbarTitle + 1) % T(ctx).exercise6AppBars_Title.length;
@@ -204,20 +205,20 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                       startAppbarGlow();
                       finishTask(4);
                     },
-                    done: isFinished(4)),
-                HorizontalDivider(height: 20),
+                    done: isFinished(4),
+                    child: Text(T(ctx).exercise6AppBars_Step3ButtonTitle)),
+                const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise6AppBars_Step4Heading, style: Theme
                     .of(ctx)
                     .textTheme
                     .headline4),
-                HorizontalDivider(height: 10),
+                const HorizontalDivider(height: 10),
                 Text(T(ctx).exercise6AppBars_Step4Description, style: Theme
                     .of(ctx)
                     .textTheme
                     .bodyText1),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 DoneableButton(
-                    child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle1),
                     onPressed: () {
                       setState(() {
                         iconsEnabled = true;
@@ -226,9 +227,9 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                       startTrailingGlow();
                       finishTask(5);
                     },
-                    done: isFinished(5)),
+                    done: isFinished(5),
+                    child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle1)),
                 DoneableButton(
-                    child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle2),
                     onPressed: () {
                       setState(() {
                         iconsEnabled = false;
@@ -237,9 +238,9 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                       startTrailingGlow();
                       finishTask(6);
                     },
-                    done: isFinished(6)),
+                    done: isFinished(6),
+                    child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle2)),
                 DoneableButton(
-                    child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle3),
                     onPressed: () {
                       setState(() {
                         iconsEnabled = true;
@@ -248,18 +249,19 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                       startTrailingGlow();
                       finishTask(7);
                     },
-                    done: isFinished(7)),
-                HorizontalDivider(height: 10),
+                    done: isFinished(7),
+                    child: Text(T(ctx).exercise6AppBars_Step4ButtonTitle3)),
+                const HorizontalDivider(height: 10),
                 ResultCard(
                   visible: isStateDone(),
                   success: isStateDone(),
                   complete: isCompleted,
                   content: (Vocabulary v) => v.generalCompleted,
                 ),
-                HorizontalDivider(height: 20),
+                const HorizontalDivider(height: 20),
                 FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
-                  icon: Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
                 )
               ],
@@ -279,7 +281,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
             if (iconsEnabled)
               IconButton(
                   visualDensity: VisualDensity.compact,
-                  icon: Icon(Icons.favorite),
+                  icon: const Icon(Icons.favorite),
                   onPressed: () {
                     ScaffoldMessenger.of(ctx).hideCurrentSnackBar();
                     ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForHeartAction)));
@@ -287,7 +289,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
             if (iconsEnabled)
               IconButton(
                   visualDensity: VisualDensity.compact,
-                  icon: Icon(Icons.info),
+                  icon: const Icon(Icons.info),
                   onPressed: () {
                     ScaffoldMessenger.of(ctx).hideCurrentSnackBar();
                     ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_SnackbarForInfoAction)));
@@ -315,7 +317,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
           if (drawerEnabled) {
             // @TODO verify
             // globalKey.currentState.openDrawer();
-            if (globalKey?.currentContext != null) {
+            if (globalKey.currentContext != null) {
               Scaffold.of(globalKey.currentContext!).openDrawer();
             }
           } else {
@@ -324,7 +326,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
         },
         child: Container(
           color: leadingGlowA.value,
-          child: drawerEnabled ? Icon(Icons.menu) : Icon(Icons.arrow_back),
+          child: drawerEnabled ? const Icon(Icons.menu) : const Icon(Icons.arrow_back),
         ),
       ),
       backgroundColor: appbarGlowA.value,
@@ -345,7 +347,7 @@ Drawer getDrawer(BuildContext ctx, Function onElementSelect) =>
           for (int i = 1; i <= 8; i++) {
             elements.add(
               ListTile(
-                title: Text(T(ctx).exercise3NavDraw_drawerItem(i), style: TextStyle(color: Colors.black)),
+                title: Text(T(ctx).exercise3NavDraw_drawerItem(i), style: const TextStyle(color: Colors.black)),
                 onTap: () => onElementSelect(i),
               ),
             );
@@ -355,10 +357,10 @@ Drawer getDrawer(BuildContext ctx, Function onElementSelect) =>
             padding: EdgeInsets.zero,
             children: <Widget>[
               DrawerHeader(
-                child: Text(T(ctx).exercise3NavDraw_drawerHeader),
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.blue,
                 ),
+                child: Text(T(ctx).exercise3NavDraw_drawerHeader),
               ),
               ...elements
             ],

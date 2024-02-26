@@ -12,6 +12,8 @@ import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
 class ZoomExerciseScreen extends StatefulWidget {
+  const ZoomExerciseScreen({super.key});
+
   @override
   _ZoomExerciseScreenState createState() => _ZoomExerciseScreenState();
 }
@@ -27,7 +29,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
   int currentScale = 0;
   double? initialScale;
   Widget? resultWidget;
-  ScrollController _scrollController = new ScrollController();
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -74,7 +76,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
         }
       });
 
-      new Timer(const Duration(milliseconds: 1000), () {
+      Timer(const Duration(milliseconds: 1000), () {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
           curve: Curves.easeOut,
@@ -94,14 +96,14 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
     bool isDone = successCount >= 5;
 
     if (successCount == resetCount) {
-      resultWidget = Table(columnWidths: {
+      resultWidget = Table(columnWidths: const {
         0: FlexColumnWidth(10),
         1: FlexColumnWidth(1),
         2: FlexColumnWidth(10),
       }, children: [
         TableRow(children: [
           TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_scale))),
-          TableCell(child: VerticalDivider(width: 1)),
+          const TableCell(child: VerticalDivider(width: 1)),
           TableCell(child: Center(child: Text(T(ctx).exercise1Zoom_rotation))),
         ]),
         TableRow(children: [
@@ -111,7 +113,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
             minHeight: 10,
             valueColor: AlwaysStoppedAnimation<Color>(currentScale < 100 ? Colors.orange : Colors.green),
           )),
-          TableCell(child: VerticalDivider(width: 1)),
+          const TableCell(child: VerticalDivider(width: 1)),
           TableCell(
               child: LinearProgressIndicator(
             value: currentRotation / 100,
@@ -161,22 +163,22 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       InfoCard((Vocabulary v) => v.exercise1Zoom_intro),
-                      HorizontalDivider(height: 10),
+                      const HorizontalDivider(height: 10),
                       Text(T(ctx).exercise1Zoom_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
                       // Text("\n"),
                       // Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),
-                      HorizontalDivider(height: 10),
+                      const HorizontalDivider(height: 10),
                       AnimatedSwitcher(
                         switchInCurve: Curves.fastOutSlowIn,
                         switchOutCurve: Curves.fastOutSlowIn,
                         transitionBuilder: (Widget child, Animation<double> animation) {
                           return ScaleTransition(scale: animation, child: child);
                         },
-                        duration: Duration(milliseconds: 700),
+                        duration: const Duration(milliseconds: 700),
                         child: resultWidget,
                       ),
 
-                      HorizontalDivider(height: 10),
+                      const HorizontalDivider(height: 10),
                       ResultCard(
                         visible: (successCount > 0),
                         success: isDone,
@@ -201,10 +203,10 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                       //     child: Text(T(ctx).exercise1Zoom_reset),
                       //   ),
 
-                      HorizontalDivider(height: 20),
+                      const HorizontalDivider(height: 20),
                       FilledButton.icon(
                         onPressed: () => Navigator.of(ctx).pop(),
-                        icon: Icon(Icons.arrow_back),
+                        icon: const Icon(Icons.arrow_back),
                         label: Text(T(ctx).generalBack),
                       ),
                     ],
