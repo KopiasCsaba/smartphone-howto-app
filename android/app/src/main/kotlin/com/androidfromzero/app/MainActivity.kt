@@ -1,4 +1,4 @@
-package com.example.companion_app_v2
+package com.androidfromzero.app
 
 import io.flutter.embedding.android.FlutterActivity
 
