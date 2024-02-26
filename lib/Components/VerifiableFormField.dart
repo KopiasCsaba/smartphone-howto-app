@@ -25,6 +25,14 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
   bool completed = false;
   bool? soFarSoGood;
 
+  late TextEditingController c;
+
+  @override
+  void initState() {
+    super.initState();
+    c = TextEditingController(text: widget.initialValue);
+  }
+
   @override
   Widget build(BuildContext ctx) {
     // print("${widget.label} - finished: ${widget.isFinished ? "t" : "f"} - completed: ${completed ? "t" : "f"} sofarSoGood: $soFarSoGood");
@@ -38,13 +46,14 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
           contentPadding: EdgeInsets.all(completed ? 4 : 0),
           leading: completed
               ? const Icon(
-            Icons.check,
-            color: Colors.green,
-            size: 60,
-          )
+                  Icons.check,
+                  color: Colors.green,
+                  size: 60,
+                )
               : null,
           title: TextFormField(
-            initialValue: widget.initialValue,
+            controller: c,
+            // initialValue: widget.initialValue,
             onChanged: (value) {
               // print(value);
               setState(() {
@@ -79,7 +88,16 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
           Text(
             T(ctx).verifiableFormField(soFarSoGood, widget.useStillError),
             style: TextStyle(color: soFarSoGood! ? Colors.green : Colors.red),
-          )
+          ),
+        if (c.text != widget.initialValue && (widget.initialValue?.isNotEmpty ?? false) && !completed)
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              onPressed: () => c.text = widget.initialValue ?? "",
+              icon: const Icon(Icons.refresh),
+              label: Text(T(ctx).generalRetry),
+            ),
+          ),
       ],
     );
   }

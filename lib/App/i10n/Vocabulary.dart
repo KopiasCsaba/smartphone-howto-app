@@ -34,6 +34,7 @@ abstract class Vocabulary {
   String get generalAppTitle => "Android From Zero";
 
   String get generalBack => "Back";
+  String get generalRetry => "Retry";
 
   String get generalCompleted => "Completed";
 
