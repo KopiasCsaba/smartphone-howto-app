@@ -104,7 +104,6 @@ class _MyAppState extends State<MyApp> {
       print(navigationService);
       openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
     });
-    // @TODO fix this, SharedMediaFile.type alapjan SharedMediaFile.path a text ~/.pub-cache/hosted/pub.dev/receive_sharing_intent-1.6.7/lib/receive_sharing_intent.dart
     //   // For sharing or opening urls/text coming from outside the app while the app is in the memory
     //   _intentDataStreamSubscription = ReceiveSharingIntent.getTextStream().listen((String value) {
     //     if (value == null || value == "") {

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:provider/provider.dart';
@@ -188,11 +190,15 @@ class FileRenderer extends StatelessWidget {
         mainAxisSize: MainAxisSize.max,
         children: sharedFiles!.map((f) {
           String type = f.type.toString().replaceFirst("SharedMediaType.", "");
-          // if (type.toLowerCase() == "image") {
-          //   return Image.file(new File(f.path));
-          // } else {
-          return Text(T(context).exercise12formatIncomingUnknownFile(f.path.split('/').last, type));
-          // }
+          print("type ${f.type} msg: ${f.message} path: ${f.path} mime: ${f.mimeType}");
+
+          if (type.toLowerCase() == "text") {
+            return Text(T(context).exercise12formatIncomingUnknownFile(f.path ?? "", type));
+          } else if (type.toLowerCase() == "image") {
+            return Image.file(File(f.path));
+          } else {
+            return Text(T(context).exercise12formatIncomingUnknownFile(f.path.split('/').last, type));
+          }
         }).toList());
     // return Text((widget.args?.sharedFiles ?? []).map((f) => "{Path: ${f.path}, Type: ${f.type.toString().replaceFirst("SharedMediaType.", "")}}\n").join(",\n") ?? "");
   }

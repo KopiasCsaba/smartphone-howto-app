@@ -62,7 +62,6 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
     print("degree: $rDegree, dev: $rDev, initialScale: $initialScale scale: ${value.scale}");
 
     double sMaxDev = 0.15;
-    // @TODO check that ??1, it might be wrong.
     double sDev = (initialScale! - (value.scale ?? initialScale ?? 1)).abs();
     setState(() {
       currentRotation = 100 - (((rDev / 45) * 100).round());

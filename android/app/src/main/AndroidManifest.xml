@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="companion_app_v2"
+        android:label="Android From Zero"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -43,7 +43,7 @@
                 <data android:scheme="https"/>
             </intent-filter>
 
-            <!--TODO:  Add this filter, if you want support opening files into your app-->
+            <!-- Add this filter, if you want support opening files into your app-->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -52,14 +52,14 @@
                     android:scheme="content" />
             </intent-filter>
 
-            <!--TODO: Add this filter, if you want to support sharing text into your app-->
+            <!--Add this filter, if you want to support sharing text into your app-->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/*" />
             </intent-filter>
 
-            <!--TODO: Add this filter, if you want to support sharing images into your app-->
+            <!-- Add this filter, if you want to support sharing images into your app-->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -72,7 +72,7 @@
                 <data android:mimeType="image/*" />
             </intent-filter>
 
-            <!--TODO: Add this filter, if you want to support sharing videos into your app-->
+            <!-- Add this filter, if you want to support sharing videos into your app-->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -84,7 +84,7 @@
                 <data android:mimeType="video/*" />
             </intent-filter>
 
-            <!--TODO: Add this filter, if you want to support sharing any type of files-->
+            <!-- Add this filter, if you want to support sharing any type of files-->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

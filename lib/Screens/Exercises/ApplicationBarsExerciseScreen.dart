@@ -316,7 +316,6 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
       leading: GestureDetector(
         onTap: () {
           if (drawerEnabled) {
-            // @TODO verify
             // globalKey.currentState.openDrawer();
             if (globalKey.currentContext != null) {
               Scaffold.of(globalKey.currentContext!).openDrawer();
