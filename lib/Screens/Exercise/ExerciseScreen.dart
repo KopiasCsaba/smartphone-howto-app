@@ -121,7 +121,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               FilledButton(
                 onPressed: () => AppPrefs().clearCompletedExercises(),
                 child: Text(T(ctx).exerciseClearCompleted),
-              )
+              ),
+              const Divider(height: 20, color: Colors.transparent),
             ],
           ),
         ),

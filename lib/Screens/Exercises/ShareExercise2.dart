@@ -141,7 +141,8 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                 FilledButton(
                   onPressed: () => Navigator.of(ctx).popAndPushNamed(Nav.EXERCISE),
                   child: Text(T(ctx).generalBack),
-                )
+                ),
+                const HorizontalDivider(height: 20),
               ],
             ),
           ),
@@ -172,6 +173,7 @@ class FileRenderer extends StatelessWidget {
     this.sharedFiles, {
     super.key,
   });
+
   final List<SharedMediaFile>? sharedFiles;
 
   @override

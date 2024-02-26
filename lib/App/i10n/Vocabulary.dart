@@ -866,7 +866,7 @@ Do this five times!
 (If you run out of ideas, you can repeat the same share action.)
   """;
 
-  String get exercise12p2_nothingShared => "Nothing is shared with this app right now.";
+  String get exercise12p2_nothingShared => "Nothing is shared with this app yet.";
 
   String get exercise12p2_sharedFilesHeadline => "Shared file(s)\n";
 

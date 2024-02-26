@@ -64,13 +64,13 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
       children: [
         ListTile(
           selected: completed,
-          selectedTileColor: Colors.lightGreen,
+          // selectedTileColor: Colors.lightGreen,
           contentPadding: EdgeInsets.all(completed ? 4 : 0),
           trailing: completed
               ? const Icon(
                   Icons.check,
-                  color: Colors.black,
-                  size: 40,
+                  color: Colors.green,
+                  size: 30,
                 )
               : null,
           title: TextFormField(

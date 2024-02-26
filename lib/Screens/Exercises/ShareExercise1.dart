@@ -3,6 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
+
 import '../../App/Constants.dart';
 import '../../App/i10n/Vocabulary.dart';
 import '../../BL/Services/AppPrefs.dart';
@@ -11,9 +15,6 @@ import '../../Components/Common.dart';
 import '../../Components/InfoCard.dart';
 import '../../Components/ResultCard.dart';
 import '../../Components/SimplePopupMenuButton.dart';
-import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
-import 'package:path_provider/path_provider.dart';
 
 class ShareExerciseScreen1 extends StatefulWidget {
   const ShareExerciseScreen1({super.key});
@@ -170,7 +171,6 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                             },
                           )),
                     ),
-
                   ],
                 ),
                 const Text("\n"),
@@ -235,7 +235,8 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
-                )
+                ),
+                const HorizontalDivider(height: 20),
               ],
             ),
           ),

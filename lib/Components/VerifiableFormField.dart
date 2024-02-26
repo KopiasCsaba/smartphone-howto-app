@@ -44,11 +44,11 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
           // selected: completed,
           selectedTileColor: Colors.lightGreen,
           contentPadding: EdgeInsets.all(completed ? 4 : 0),
-          leading: completed
+          trailing: completed
               ? const Icon(
                   Icons.check,
                   color: Colors.green,
-                  size: 60,
+                  size: 30,
                 )
               : null,
           title: TextFormField(
