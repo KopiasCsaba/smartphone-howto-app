@@ -9,7 +9,7 @@ class DoneableButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext ctx) {
-    return ElevatedButton(
+    return FilledButton(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,

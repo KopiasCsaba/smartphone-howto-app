@@ -13,7 +13,7 @@ class CommonIcons extends StatelessWidget {
       appBar: AppBar(title: Text(T(ctx).commonIconsTitle)),
       body: Scrollbar(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: ListView(
             children: [
               Text(T(ctx).commonIconsTitle, style: Theme.of(ctx).textTheme.headline3),
@@ -28,7 +28,7 @@ class CommonIcons extends StatelessWidget {
                 itemCount: cis.length,
               ),
               Divider(height: 20, color: Colors.transparent),
-              ElevatedButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(T(ctx).generalBack)),
+              FilledButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(T(ctx).generalBack)),
             ],
           ),
         ),

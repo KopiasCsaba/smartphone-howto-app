@@ -90,7 +90,7 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                 content: (Vocabulary v) => v.exercise2Scrolling_good2(vertScrollCount),
               ),
               HorizontalDivider(height: 80),
-              ElevatedButton.icon(
+              FilledButton.icon(
                 onPressed: () => Navigator.of(ctx).pop(),
                 icon: Icon(Icons.arrow_back),
                 label: Text(T(ctx).generalBack),

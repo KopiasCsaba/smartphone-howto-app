@@ -42,7 +42,7 @@ class _CursorExerciseScreen1State extends State<CursorExerciseScreen1> {
       appBar: AppBar(title: Text(T(ctx).exercise11Heading1 + T(ctx).exerciseCompletedTitle(isCompleted))),
       body: Scrollbar(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.max,
@@ -94,7 +94,7 @@ class _CursorExerciseScreen1State extends State<CursorExerciseScreen1> {
                   content: (Vocabulary v) => v.exercise10p2_Good(finishedTasks.length, taskCount),
                 ),
                 HorizontalDivider(height: 20),
-                ElevatedButton.icon(
+                FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),

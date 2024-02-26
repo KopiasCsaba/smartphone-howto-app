@@ -14,7 +14,7 @@ class FeaturedApps extends StatelessWidget {
       appBar: AppBar(title: Text(T(ctx).featuredAppsButton)),
       body: Scrollbar(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: ListView(
             children: [
               Text(T(ctx).featuredAppsTitle, style: Theme.of(ctx).textTheme.headline3),
@@ -29,7 +29,7 @@ class FeaturedApps extends StatelessWidget {
                 itemCount: fas.length,
               ),
               Divider(height: 20, color: Colors.transparent),
-              ElevatedButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(T(ctx).generalBack)),
+              FilledButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(T(ctx).generalBack)),
             ],
           ),
         ),

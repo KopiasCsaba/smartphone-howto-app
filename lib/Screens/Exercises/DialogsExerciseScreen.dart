@@ -28,7 +28,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
       body: Builder(
         builder: (ctx) => Scrollbar(
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+            padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.max,
@@ -38,7 +38,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                   HorizontalDivider(height: 20),
                   Text(T(ctx).exercise5_Instruction, style: Theme.of(ctx).textTheme.bodyText1),
                   HorizontalDivider(height: 10),
-                  ElevatedButton(
+                  FilledButton(
                     child: Text(T(ctx).exercise5_DialogOpener(1)),
                     onPressed: () {
                       showDialog(
@@ -66,7 +66,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                     },
                   ),
                   HorizontalDivider(height: 10),
-                  ElevatedButton(
+                  FilledButton(
                     child: Text(T(ctx).exercise5_DialogOpener(2)),
                     onPressed: () {
                       Future<AlertDialog?> x = showDialog<AlertDialog>(
@@ -106,7 +106,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                     content: (Vocabulary v) => v.exercise5_DialogGood(eventCount),
                   ),
                   HorizontalDivider(height: 30),
-                  ElevatedButton.icon(
+                  FilledButton.icon(
                     onPressed: () => Navigator.of(ctx).pop(),
                     icon: Icon(Icons.arrow_back),
                     label: Text(T(ctx).generalBack),

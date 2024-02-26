@@ -123,7 +123,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
     } else {
       resultWidget = ConstrainedBox(
         constraints: const BoxConstraints(minWidth: double.infinity),
-        child: ElevatedButton(
+        child: FilledButton(
           style: ButtonStyle(
             backgroundColor: MaterialStateProperty.all<Color>(
               Colors.lightGreen,
@@ -152,7 +152,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
           Expanded(
             child: Scrollbar(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
                 child: SingleChildScrollView(
                   controller: _scrollController,
                   // shrinkWrap: true,
@@ -185,7 +185,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                       ),
 
                       // if (successCount != resetCount)
-                      //   ElevatedButton(
+                      //   FilledButton(
                       //     style: ButtonStyle(
                       //       backgroundColor: MaterialStateProperty.all<Color>(
                       //         Colors.lightGreen,
@@ -202,7 +202,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                       //   ),
 
                       HorizontalDivider(height: 20),
-                      ElevatedButton.icon(
+                      FilledButton.icon(
                         onPressed: () => Navigator.of(ctx).pop(),
                         icon: Icon(Icons.arrow_back),
                         label: Text(T(ctx).generalBack),

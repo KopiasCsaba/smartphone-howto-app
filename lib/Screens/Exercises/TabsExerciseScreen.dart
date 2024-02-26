@@ -99,7 +99,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
   Widget getTab1(BuildContext ctx) {
     return Scrollbar(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.max,
@@ -121,7 +121,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
               HorizontalDivider(height: 10),
               Text(T(ctx).exercise7Tabs_Instruction1(bottom), style: Theme.of(ctx).textTheme.bodyText1),
               HorizontalDivider(height: 10),
-              ElevatedButton.icon(
+              FilledButton.icon(
                 onPressed: () => Navigator.of(ctx).pop(),
                 icon: Icon(Icons.arrow_back),
                 label: Text(T(ctx).generalBack),
@@ -137,13 +137,13 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
   Widget getTab2(BuildContext ctx) {
     return Scrollbar(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
         child: ListView(
           children: [
             InfoCard((Vocabulary v) => v.exercise7Tabs_Intro2),
             HorizontalDivider(height: 20),
             HorizontalDivider(height: 20),
-            ElevatedButton(
+            FilledButton(
               onPressed: () {
                 setState(() {
                   bottom = !bottom;
@@ -167,7 +167,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
   Widget getTab3(BuildContext ctx) {
     return Scrollbar(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
         child: ListView(
           children: [
             InfoCard((Vocabulary v) => v.exercise7Tabs_Intro3),
@@ -206,7 +206,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
   Widget getTab4(BuildContext ctx) {
     return Scrollbar(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
         child: ListView(
           children: [
             InfoCard((Vocabulary v) => v.exercise7Tabs_intro4),
@@ -219,7 +219,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
             ),
             HorizontalDivider(height: 10),
             HorizontalDivider(height: 30),
-            ElevatedButton.icon(
+            FilledButton.icon(
               onPressed: () => Navigator.of(ctx).pop(),
               icon: Icon(Icons.arrow_back),
               label: Text(T(ctx).generalBack),

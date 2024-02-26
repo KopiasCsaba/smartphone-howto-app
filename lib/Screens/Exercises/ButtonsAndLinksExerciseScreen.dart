@@ -45,7 +45,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
       ),
       body: Scrollbar(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.max,
@@ -62,7 +62,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      ElevatedButton(
+                      FilledButton(
                         onPressed: () {
                           finishTask(0);
                         },
@@ -89,7 +89,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      ElevatedButton(
+                      FilledButton(
                         child: Text(T(ctx).exercise8Tap_Step3Contained),
                         onPressed: null,
                       ),
@@ -113,7 +113,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                   content: (Vocabulary v) => v.exercise8Tap_DialogGood(finishedTasks.length, isStateDone()),
                 ),
                 HorizontalDivider(height: 40),
-                ElevatedButton.icon(
+                FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),

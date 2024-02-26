@@ -43,7 +43,7 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
       ),
       body: Scrollbar(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.max,
@@ -61,7 +61,7 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
                   content: (Vocabulary v) => v.exercise3NavDraw_good1(task1Count),
                 ),
                 HorizontalDivider(height: 20),
-                ElevatedButton.icon(
+                FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),

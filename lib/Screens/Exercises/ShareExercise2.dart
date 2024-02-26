@@ -80,7 +80,7 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
       appBar: AppBar(title: Text(T(ctx).exercise12Heading2 + T(ctx).exerciseCompletedTitle(isCompleted))),
       body: Scrollbar(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: SingleChildScrollView(
             controller: _scrollController,
             child: Column(
@@ -138,7 +138,7 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                   content: (Vocabulary v) => v.exercise12p2__Good(AppPrefs().getShareCount(), taskCount),
                 ),
                 HorizontalDivider(height: 20),
-                ElevatedButton(
+                FilledButton(
                   onPressed: () => Navigator.of(ctx).popAndPushNamed(Nav.EXERCISE),
                   child: Text(T(ctx).generalBack),
                 )

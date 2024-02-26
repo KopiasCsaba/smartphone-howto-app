@@ -11,7 +11,7 @@ class InfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext ctx) {
     return Card(
-      color: Color.fromRGBO(231, 241, 255, 1),
+      // color: Color.fromRGBO(231, 241, 255, 1),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [

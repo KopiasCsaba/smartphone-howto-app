@@ -23,7 +23,7 @@ class WelcomeScreen extends StatelessWidget {
       ),
       body: Scrollbar(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: ListView(
             children: [
               Text(T(ctx).welcomeContentTitle, style: Theme.of(ctx).textTheme.headline3),
@@ -85,7 +85,7 @@ class MainButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext ctx) {
-    return ElevatedButton(
+    return FilledButton(
       onPressed: onPressed,
       child: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -93,7 +93,7 @@ class MainButton extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Text(
             title,
-            style: Theme.of(ctx).textTheme.headline5,
+            // style: Theme.of(ctx).textTheme.headline5,
             textAlign: TextAlign.right,
           ),
         ),

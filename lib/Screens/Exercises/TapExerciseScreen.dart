@@ -28,7 +28,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
       ),
       body: Scrollbar(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.max,
@@ -94,7 +94,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                     style: Theme.of(ctx).textTheme.bodyText1!.copyWith(fontWeight: FontWeight.bold, color: Colors.red),
                   ),
                 HorizontalDivider(height: 20),
-                ElevatedButton.icon(
+                FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),

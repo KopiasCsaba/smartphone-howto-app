@@ -33,14 +33,14 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
     return Column(
       children: [
         ListTile(
-          selected: completed,
+          // selected: completed,
           selectedTileColor: Colors.lightGreen,
           contentPadding: EdgeInsets.all(completed ? 4 : 0),
-          trailing: completed
+          leading: completed
               ? Icon(
             Icons.check,
-            color: Colors.black,
-            size: 40,
+            color: Colors.green,
+            size: 60,
           )
               : null,
           title: TextFormField(

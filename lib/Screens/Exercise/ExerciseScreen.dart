@@ -22,7 +22,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
         // isAlwaysShown: true,
         controller: sc,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+          // padding: const EdgeInsets.fromLTRB(20,0,20,10),
           child: ListView(
             children: [
               Text(T(ctx).exerciseContentTitle, style: Theme.of(ctx).textTheme.headline3),
@@ -113,7 +114,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               Exercise(title: (v) => v.exercise12Heading2, screen: Nav.EXE_SHARE_EXERCISE_SCREEN_2),
               Divider(height: 30, color: Colors.transparent),
 
-              ElevatedButton(
+              FilledButton(
                 onPressed: () => AppPrefs().clearCompletedExercises(),
                 child: Text(T(ctx).exerciseClearCompleted),
               )

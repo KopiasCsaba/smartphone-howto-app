@@ -45,7 +45,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
       body: Builder(
         builder: (ctx) => Scrollbar(
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+            padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.max,
@@ -151,7 +151,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                   ),
 
                   HorizontalDivider(height: 20),
-                  ElevatedButton.icon(
+                  FilledButton.icon(
                     onPressed: () => Navigator.of(ctx).pop(),
                     icon: Icon(Icons.arrow_back),
                     label: Text(T(ctx).generalBack),

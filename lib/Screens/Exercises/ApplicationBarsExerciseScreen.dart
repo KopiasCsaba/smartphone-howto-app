@@ -133,7 +133,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
       appBar: buildAppBar(ctx, isCompleted),
       body: Scrollbar(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.max,
@@ -257,7 +257,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                   content: (Vocabulary v) => v.generalCompleted,
                 ),
                 HorizontalDivider(height: 20),
-                ElevatedButton.icon(
+                FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
