@@ -6,14 +6,19 @@ import 'color_schemes.g.dart';
 
 var themeData = ThemeData(
   useMaterial3: true,
-  // brightness: Brightness.light,
-  // colorSchemeSeed: Colors.yellow,
-  // colorScheme: lightColorScheme,
-  colorScheme: const ColorScheme.light().copyWith(
-    primary: Colors.orange[800],
-    secondary: Colors.green,
-    tertiary: Colors.blue,
+  brightness: Brightness.light,
+  colorScheme: ColorScheme.fromSwatch(
+    primarySwatch: Colors.orange,
+    backgroundColor: Colors.white,
   ),
+  // colorSchemeSeed: Colors.black,
+  // colorScheme: lightColorScheme,
+  // colorScheme: const ColorScheme.light().copyWith(
+  //   primary: Colors.white24,
+  //   secondary: Colors.green,
+  //   tertiary: Colors.blue,
+  //
+  // ),
   // inputDecorationTheme: InputDecorationTheme(
   //   filled: true,
   //   fillColor: Theme.of(context).colorScheme.onPrimary,

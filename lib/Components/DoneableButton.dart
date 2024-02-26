@@ -18,7 +18,8 @@ class DoneableButton extends StatelessWidget {
           done
               ? const Icon(
                   Icons.check,
-                  color: Colors.green,
+                  color: Colors.black,
+                  size: 35,
                 )
               : Container(),
           child,

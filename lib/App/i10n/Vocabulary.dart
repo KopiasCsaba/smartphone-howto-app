@@ -173,13 +173,22 @@ You can open the drawer by clicking on the three horizontal lines!
 
   String exercise3NavDraw_good1(int n) => "Very good! You did that $n times!";
 
-  String get exercise3NavDraw_drawerHeader => "Navigational\nDrawer";
+  String get exercise3NavDraw_drawerHeader => "Navigational Drawer";
 
   List<String> exercise3NavDraw_drawerItems = ["Home", "Settings", "Profile", "Photos"];
+  List<List<Icon>> exercise3NavDraw_drawerIcons = [
+    [const Icon(Icons.home), const Icon(Icons.home_outlined)],
+    [const Icon(Icons.settings), const Icon(Icons.settings_outlined)],
+    [const Icon(Icons.person), const Icon(Icons.person_outlined)],
+    [const Icon(Icons.browse_gallery), const Icon(Icons.browse_gallery_outlined)],
+  ];
 
   String exercise3NavDraw_drawerItem(int n) => n < exercise3NavDraw_drawerItems.length ? exercise3NavDraw_drawerItems[n] : "Menu #$n";
 
+  List<Icon> exercise3NavDraw_drawerIcon(int n) => n < exercise3NavDraw_drawerIcons.length ? exercise3NavDraw_drawerIcons[n] : [const Icon(Icons.widgets), const Icon(Icons.widgets_outlined)];
+
   String exercise3NavDraw_onTap(String s) => "Good job! You have selected '$s'!";
+
   /// == The Menu
 
   String get exercise4Heading => "3. The menu ";
@@ -272,8 +281,11 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
   String get exercise6AppBars_Step2Back => "Show me the \"Navigate back\" (<-) version!";
 
   String get exercise6AppBars_Step2BackSnackbar => "If this weren't a demo, the previous page would have popped back!";
+
   String get exercise6AppBars_SnackbarForHeartAction => "Glad you liked it!";
+
   String get exercise6AppBars_SnackbarForInfoAction => "This would show some information on a real-world application!";
+
   String get exercise6AppBars_SnackbarForMenuAction => "This is an example menu element!";
 
   String get exercise6AppBars_Step2Sandwich => "Show me the \"App drawer\" (☰) version!";
@@ -374,11 +386,11 @@ Let's see a few examples!
 
 """;
 
-  String get exercise9Feedback_Step2AppBar => "Show the app bar loading indicator!";
+  String get exercise9Feedback_Step2AppBar => "App bar loading indicator";
 
-  String get exercise9Feedback_Step2Linear => "Show a linear loading indicator!";
+  String get exercise9Feedback_Step2Linear => "Linear loading indicator";
 
-  String get exercise9Feedback_Step2Circular => "Show a circular loading indicator!";
+  String get exercise9Feedback_Step2Circular => "Circular loading indicator";
 
   String get exercise9Feedback_Intro3 => """
 The previous examples provided enough information to guess how long the process will last roughly.
@@ -390,11 +402,11 @@ In this situation, these animations are "indefinite", and you only can hope that
 Here is a few examples of this!
 """;
 
-  String get exercise9Feedback_Step3AppBar => "Show the indefinite app bar loading indicator!";
+  String get exercise9Feedback_Step3AppBar => "Indefinite app bar loading indicator";
 
-  String get exercise9Feedback_Step3Linear => "Show the indefinite linear loading indicator!";
+  String get exercise9Feedback_Step3Linear => "Indefinite linear loading indicator";
 
-  String get exercise9Feedback_Step3Circular => "Show the indefinite circular loading indicator!";
+  String get exercise9Feedback_Step3Circular => "Indefinite circular loading indicator";
 
   /// The order should be equal to LoadingIndicators.dart:LoadingIndicatorType
   String exercise9Feedback_LoadingTitle(int n) => [
@@ -448,7 +460,9 @@ To **close** the keyboard, tap on the **back navigation button** on your device!
    ![](resource:assets/keyboard/open/kbdclose.gif#300x150)
    
    """;
+
   String get exercise10p1Back => "Return to the exercises";
+
   String get exercise10p1_Instruction => """Open and close the keyboard five times!""";
 
   String get exercise10_FieldName => """Message""";

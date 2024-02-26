@@ -113,7 +113,8 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
-                )
+                ),
+                const HorizontalDivider(height: 20),
               ],
             ),
           ),
