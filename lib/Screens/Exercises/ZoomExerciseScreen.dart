@@ -56,7 +56,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
       });
     }
 
-    double rDegree = ((value.rotation ?? 0) * 180 / pi) % 360;
+    double rDegree = ((value.rotation) * 180 / pi) % 360;
     double rDev = rDegree > 180 ? 360 - rDegree : rDegree;
     print("degree: $rDegree, dev: $rDev, initialScale: $initialScale scale: ${value.scale}");
 

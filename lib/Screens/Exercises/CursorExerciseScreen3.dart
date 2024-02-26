@@ -15,10 +15,10 @@ class CursorExerciseScreen3 extends StatefulWidget {
   const CursorExerciseScreen3({super.key});
 
   @override
-  _CursorExerciseScreen3State createState() => _CursorExerciseScreen3State();
+  CursorExerciseScreen3State createState() => CursorExerciseScreen3State();
 }
 
-class _CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
+class CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
   final int taskCount = 4;
   List<int> finishedTasks = [];
 
