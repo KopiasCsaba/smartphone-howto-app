@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../../App/Constants.dart';
 import '../../App/i10n/Vocabulary.dart';
 import '../../BL/Services/AppPrefs.dart';
 import '../../Components/Common.dart';
 import '../../Components/InfoCard.dart';
 import '../../Components/ResultCard.dart';
-import 'package:provider/provider.dart';
 
 class DragExerciseScreen extends StatefulWidget {
   const DragExerciseScreen({super.key});
@@ -35,9 +36,9 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise1Drag_intro),
-                const HorizontalDivider(height: 10),
+                 const Text("\n"),
                 Text(T(ctx).exercise1Drag_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
-                const HorizontalDivider(height: 10),
+                 const Text("\n"),
                 DraggableBox(() {
                   dragCount++;
                   setState(() {});
@@ -87,7 +88,7 @@ class DraggableBox extends StatelessWidget {
         ),
         child: Align(
           alignment: Alignment.center,
-          child: Text(T(context).exercise1Drag_BoxText, style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
+          child: Text(T(context).exercise1Drag_BoxText, style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 30.0, color: Colors.white), textAlign: TextAlign.center),
         ),
       ),
     );

@@ -96,7 +96,7 @@ class MainButton extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Text(
             title,
-            // style: Theme.of(ctx).textTheme.headline5,
+            style: const TextStyle(fontSize: 25.0),
             textAlign: TextAlign.right,
           ),
         ),

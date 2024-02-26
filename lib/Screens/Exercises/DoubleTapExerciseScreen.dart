@@ -3,6 +3,7 @@ import '../../App/Constants.dart';
 import '../../App/i10n/Vocabulary.dart';
 import '../../BL/Services/AppPrefs.dart';
 import '../../Components/Common.dart';
+import '../../Components/GestureTrainingBlock.dart';
 import '../../Components/InfoCard.dart';
 import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
@@ -37,9 +38,9 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InfoCard((Vocabulary v) => v.exercise1DoubleTap_intro),
-                const HorizontalDivider(height: 20),
+                 const Text("\n"),
                 Text(T(ctx).exercise1DoubleTap_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
-                const HorizontalDivider(height: 10),
+                 const Text("\n"),
                 SizedBox(
                   height: MediaQuery.of(ctx).size.width * 0.5,
                   child: FractionallySizedBox(
@@ -65,21 +66,7 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                           lastError = (Vocabulary v) => v.exercise1DoubleTap_TapWrongLongPress;
                         });
                       },
-                      child: Ink(
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.teal, width: 2),
-                          color: Colors.teal,
-                          borderRadius: const BorderRadius.all(Radius.circular(7)),
-                        ),
-                        child: Align(
-                          alignment: Alignment.center,
-                          child: Text(
-                            T(ctx).exercise1DoubleTap_BoxText,
-                            style: Theme.of(ctx).textTheme.headlineMedium,
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                      ),
+                      child: GestureTrainingBlock(label: T(ctx).exercise1DoubleTap_BoxText),
                     ),
                     // heightFactor: 0.8,
                   ),

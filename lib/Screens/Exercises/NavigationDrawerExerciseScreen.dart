@@ -99,10 +99,10 @@ Drawer getDrawer(BuildContext ctx, List<int> disabledElements, Function onElemen
             padding: EdgeInsets.zero,
             children: <Widget>[
               DrawerHeader(
-                decoration: const BoxDecoration(
-                  color: Colors.blue,
+                decoration:  BoxDecoration(
+                  color: Theme.of(context).primaryColor,
                 ),
-                child: Text(T(ctx).exercise3NavDraw_drawerHeader),
+                child: Text(T(ctx).exercise3NavDraw_drawerHeader,style:Theme.of(ctx).textTheme.headlineLarge!.copyWith(color:Colors.white)),
               ),
               ...elements
             ],

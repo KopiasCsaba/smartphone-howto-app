@@ -3,6 +3,7 @@ import '../../App/Constants.dart';
 import '../../App/i10n/Vocabulary.dart';
 import '../../BL/Services/AppPrefs.dart';
 import '../../Components/Common.dart';
+import '../../Components/GestureTrainingBlock.dart';
 import '../../Components/InfoCard.dart';
 import '../../Components/ResultCard.dart';
 import 'package:provider/provider.dart';
@@ -65,17 +66,7 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
                           lastError = (Vocabulary v) => v.exercise1LongPress_TapWrongTap;
                         });
                       },
-                      child: Ink(
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.teal, width: 2),
-                          color: Colors.teal,
-                          borderRadius: const BorderRadius.all(Radius.circular(7)),
-                        ),
-                        child: Align(
-                          alignment: Alignment.center,
-                          child: Text(T(ctx).exercise1LongPress_BoxText, style: Theme.of(ctx).textTheme.headlineMedium, textAlign: TextAlign.center),
-                        ),
-                      ),
+                      child: GestureTrainingBlock(label: T(ctx).exercise1LongPress_BoxText),
                     ),
                     // heightFactor: 0.8,
                   ),

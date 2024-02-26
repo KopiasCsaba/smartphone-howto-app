@@ -7,13 +7,13 @@ import 'color_schemes.g.dart';
 var themeData = ThemeData(
   useMaterial3: true,
   // brightness: Brightness.light,
-  colorSchemeSeed: Colors.orange,
+  // colorSchemeSeed: Colors.yellow,
   // colorScheme: lightColorScheme,
-  // colorScheme: const ColorScheme.light().copyWith(
-  //   primary: Colors.orange,
-  //   secondary: Colors.orange,
-  //   tertiary: Colors.green,
-  // ),
+  colorScheme: const ColorScheme.light().copyWith(
+    primary: Colors.orange[800],
+    secondary: Colors.green,
+    tertiary: Colors.blue,
+  ),
   // inputDecorationTheme: InputDecorationTheme(
   //   filled: true,
   //   fillColor: Theme.of(context).colorScheme.onPrimary,

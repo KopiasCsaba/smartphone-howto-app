@@ -183,7 +183,15 @@ class _MyAppState extends State<MyApp> {
         if (!routes.containsKey(rs.name)) {
           return null;
         }
-        WidgetBuilder builder = routes[rs.name]!;
+        WidgetBuilder builder = (BuildContext context){
+          final MediaQueryData data = MediaQuery.of(context);
+          return MediaQuery(
+            data: data.copyWith(
+                textScaleFactor: data.textScaleFactor * 1.2
+            ),
+            child: routes[rs.name]!(context),
+          );
+        };
 
         return PageRouteBuilder(
             settings: rs, // Pass this to make popUntil(), pushNamedAndRemoveUntil(), works

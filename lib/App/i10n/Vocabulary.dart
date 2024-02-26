@@ -173,7 +173,7 @@ You can open the drawer by clicking on the three horizontal lines!
 
   String exercise3NavDraw_good1(int n) => "Very good! You did that $n times!";
 
-  String get exercise3NavDraw_drawerHeader => "Navigational Drawer Header";
+  String get exercise3NavDraw_drawerHeader => "Navigational\nDrawer";
 
   List<String> exercise3NavDraw_drawerItems = ["Home", "Settings", "Profile", "Photos"];
 

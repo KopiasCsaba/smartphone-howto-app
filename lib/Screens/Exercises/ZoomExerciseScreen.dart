@@ -126,11 +126,11 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
       resultWidget = ConstrainedBox(
         constraints: const BoxConstraints(minWidth: double.infinity),
         child: FilledButton(
-          style: ButtonStyle(
-            backgroundColor: MaterialStateProperty.all<Color>(
-              Colors.lightGreen,
-            ),
-          ),
+          // style: ButtonStyle(
+          //   backgroundColor: MaterialStateProperty.all<Color>(
+          //     Colors.lightGreen,
+          //   ),
+          // ),
           // color: Colors.lightGreen,
           onPressed: () {
             setState(() {

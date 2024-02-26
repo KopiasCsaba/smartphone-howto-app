@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../App/Constants.dart';
 import '../../App/i10n/Vocabulary.dart';
 import '../../BL/Services/AppPrefs.dart';
+import '../../Components/InfoCard.dart';
 
 class ExerciseScreen extends StatefulWidget {
   const ExerciseScreen({super.key});
@@ -30,7 +31,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
             children: [
               Text(T(ctx).exerciseContentTitle, style: Theme.of(ctx).textTheme.displaySmall),
               const Divider(height: 10, color: Colors.transparent),
-              Text(T(ctx).exerciseContent, style: Theme.of(ctx).textTheme.titleLarge),
+              InfoCard((Vocabulary v) => v.exerciseContent),
+              // Text(T(ctx).exerciseContent, style: Theme.of(ctx).textTheme.titleLarge),
               const Divider(height: 20, color: Colors.transparent),
 
               /// === GESTURES
