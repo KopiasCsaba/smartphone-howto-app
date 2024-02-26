@@ -89,7 +89,8 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
-                )
+                ),
+                const HorizontalDivider(height: 20),
               ],
             ),
           ),

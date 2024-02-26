@@ -114,7 +114,8 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                     icon: const Icon(Icons.arrow_back),
                     label: Text(T(ctx).generalBack),
                     // child: Text(T(ctx).generalBack),
-                  )
+                  ),
+                  const HorizontalDivider(height: 20),
                 ],
               ),
             ),

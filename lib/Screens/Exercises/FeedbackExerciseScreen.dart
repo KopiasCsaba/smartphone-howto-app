@@ -158,7 +158,8 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                     icon: const Icon(Icons.arrow_back),
                     label: Text(T(ctx).generalBack),
                     // child: Text(T(ctx).generalBack),
-                  )
+                  ),
+                  const HorizontalDivider(height: 20),
                 ],
               ),
             ),

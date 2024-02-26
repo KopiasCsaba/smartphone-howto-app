@@ -100,7 +100,8 @@ class _CursorExerciseScreen1State extends State<CursorExerciseScreen1> {
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
-                )
+                ),
+                const HorizontalDivider(height: 20),
               ],
             ),
           ),

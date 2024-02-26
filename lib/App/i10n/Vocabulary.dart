@@ -259,7 +259,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String get exercise6Heading => "5. Application bars";
 
-  List<String> get exercise6AppBars_Title => ["<< This is the APP BAR >>", ">>>> This is the APP BAR <<<<", "This is awesome!"];
+  List<String> get exercise6AppBars_Title => ["> This is the APP BAR <","> YES! <"];
 
   List<String> get exercise6AppBars_MenuOptions => ["Like", "About", "Share"];
 
@@ -278,7 +278,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
   Press the following buttons, and tap on the left side of the app bar in both cases!
    """;
 
-  String get exercise6AppBars_Step2Back => "Show me the \"Navigate back\" (<-) version!";
+  String get exercise6AppBars_Step2Back => "Show the \"Navigate back\" (<-) version!";
 
   String get exercise6AppBars_Step2BackSnackbar => "If this weren't a demo, the previous page would have popped back!";
 
@@ -288,7 +288,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String get exercise6AppBars_SnackbarForMenuAction => "This is an example menu element!";
 
-  String get exercise6AppBars_Step2Sandwich => "Show me the \"App drawer\" (☰) version!";
+  String get exercise6AppBars_Step2Sandwich => "Show the \"App drawer\" (☰) version!";
 
   String get exercise6AppBars_Step3Heading => "Inbetween";
 

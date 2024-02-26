@@ -2,14 +2,15 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:photo_view/photo_view.dart';
+import 'package:provider/provider.dart';
+
 import '../../App/Constants.dart';
 import '../../App/i10n/Vocabulary.dart';
 import '../../BL/Services/AppPrefs.dart';
 import '../../Components/Common.dart';
 import '../../Components/InfoCard.dart';
 import '../../Components/ResultCard.dart';
-import 'package:photo_view/photo_view.dart';
-import 'package:provider/provider.dart';
 
 class ZoomExerciseScreen extends StatefulWidget {
   const ZoomExerciseScreen({super.key});
@@ -62,7 +63,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
 
     double sMaxDev = 0.15;
     // @TODO check that ??1, it might be wrong.
-    double sDev = (initialScale! - (value.scale ?? initialScale??1)).abs();
+    double sDev = (initialScale! - (value.scale ?? initialScale ?? 1)).abs();
     setState(() {
       currentRotation = 100 - (((rDev / 45) * 100).round());
       currentScale = min(100, sDev / sMaxDev * 100).toInt();
@@ -167,6 +168,13 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                       Text(T(ctx).exercise1Zoom_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
                       // Text("\n"),
                       // Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),
+                      ResultCard(
+                        visible: (successCount > 0),
+                        success: isDone,
+                        complete: isDone,
+                        content: (Vocabulary v) => v.exercise1Zoom_good(successCount),
+                      ),
+
                       const HorizontalDivider(height: 10),
                       AnimatedSwitcher(
                         switchInCurve: Curves.fastOutSlowIn,
@@ -178,13 +186,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                         child: resultWidget,
                       ),
 
-                      const HorizontalDivider(height: 10),
-                      ResultCard(
-                        visible: (successCount > 0),
-                        success: isDone,
-                        complete: isDone,
-                        content: (Vocabulary v) => v.exercise1Zoom_good(successCount),
-                      ),
+                      // const HorizontalDivider(height: 10),
 
                       // if (successCount != resetCount)
                       //   FilledButton(
@@ -203,12 +205,13 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                       //     child: Text(T(ctx).exercise1Zoom_reset),
                       //   ),
 
-                      const HorizontalDivider(height: 20),
+                      const HorizontalDivider(height: 10),
                       FilledButton.icon(
                         onPressed: () => Navigator.of(ctx).pop(),
                         icon: const Icon(Icons.arrow_back),
                         label: Text(T(ctx).generalBack),
                       ),
+                      const HorizontalDivider(height: 20),
                     ],
                   ),
                 ),

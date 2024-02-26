@@ -197,7 +197,8 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
-                )
+                ),
+                const HorizontalDivider(height: 20),
               ],
             ),
           ),

@@ -97,7 +97,8 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                 icon: const Icon(Icons.arrow_back),
                 label: Text(T(ctx).generalBack),
                 // child: Text(T(ctx).generalBack),
-              )
+              ),
+              const HorizontalDivider(height: 20),
             ],
           ),
         ),

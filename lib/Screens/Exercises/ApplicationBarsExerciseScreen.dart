@@ -263,7 +263,8 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
                   onPressed: () => Navigator.of(ctx).pop(),
                   icon: const Icon(Icons.arrow_back),
                   label: Text(T(ctx).generalBack),
-                )
+                ),
+                const HorizontalDivider(height: 20),
               ],
             ),
           ),

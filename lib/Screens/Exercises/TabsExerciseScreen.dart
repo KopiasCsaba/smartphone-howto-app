@@ -128,7 +128,8 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
                 icon: const Icon(Icons.arrow_back),
                 label: Text(T(ctx).generalBack),
                 // child: Text(T(ctx).generalBack),
-              )
+              ),
+              const HorizontalDivider(height: 20),
             ],
           ),
         ),
