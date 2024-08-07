@@ -253,6 +253,6 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
     final buffer = imageBytes.buffer;
     await file.writeAsBytes(buffer.asUint8List(imageBytes.offsetInBytes, imageBytes.lengthInBytes));
 
-    Share.shareFiles([file.path], text: text);
+    Share.shareXFiles([XFile(file.path)], text: text);
   }
 }
