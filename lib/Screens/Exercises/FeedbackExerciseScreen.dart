@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../../App/Constants.dart';
 import '../../App/i10n/Vocabulary.dart';
 import '../../BL/Services/AppPrefs.dart';
@@ -7,7 +9,6 @@ import '../../Components/DoneableButton.dart';
 import '../../Components/InfoCard.dart';
 import '../../Components/ResultCard.dart';
 import '../../Screens/Exercises/LoadingIndicators.dart';
-import 'package:provider/provider.dart';
 
 class FeedbackExerciseScreen extends StatefulWidget {
   const FeedbackExerciseScreen({super.key});
@@ -130,6 +131,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                           content: Text(T(ctx).exercise9Feedback_Step4Sn2Text),
                           duration: const Duration(seconds: 20),
                           action: SnackBarAction(
+                            backgroundColor: Colors.orange,
                             label: T(ctx).exercise9Feedback_Step4Sn2Btn,
                             onPressed: () => ScaffoldMessenger.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss),
                           ),
