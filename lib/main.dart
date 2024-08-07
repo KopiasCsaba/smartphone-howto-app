@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
-import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
 import 'App/Constants.dart';
 import 'App/Theme.dart';
@@ -86,24 +85,27 @@ class _MyAppState extends State<MyApp> {
   }
 
   void checkShareState() {
-    _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream().listen((List<SharedMediaFile> value) {
-      if (value.isEmpty) {
-        return;
-      }
-      print(navigationService);
-      openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
-    }, onError: (err) {
-      print("XXXX getIntentDataStream error: $err");
-    });
+    // @TODO FIX THIS
+    // _intentDataStreamSubscription = ReceiveSharingIntent.getMediaStream().listen((List<SharedMediaFile> value) {
+    //   if (value.isEmpty) {
+    //     return;
+    //   }
+    //   print(navigationService);
+    //   openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
+    // }, onError: (err) {
+    //   print("XXXX getIntentDataStream error: $err");
+    // });
+    //
+    // @TODO FIX THIS
+    // // For sharing images coming from outside the app while the app is closed
+    // ReceiveSharingIntent.getInitialMedia().then((List<SharedMediaFile> value) {
+    //   if (value.isEmpty) {
+    //     return;
+    //   }
+    //   print(navigationService);
+    //   openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
+    // });
 
-    // For sharing images coming from outside the app while the app is closed
-    ReceiveSharingIntent.getInitialMedia().then((List<SharedMediaFile> value) {
-      if (value.isEmpty) {
-        return;
-      }
-      print(navigationService);
-      openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
-    });
     //   // For sharing or opening urls/text coming from outside the app while the app is in the memory
     //   _intentDataStreamSubscription = ReceiveSharingIntent.getTextStream().listen((String value) {
     //     if (value == null || value == "") {
@@ -182,12 +184,10 @@ class _MyAppState extends State<MyApp> {
         if (!routes.containsKey(rs.name)) {
           return null;
         }
-        WidgetBuilder builder = (BuildContext context){
+        WidgetBuilder builder = (BuildContext context) {
           final MediaQueryData data = MediaQuery.of(context);
           return MediaQuery(
-            data: data.copyWith(
-                textScaleFactor: data.textScaleFactor * 1.2
-            ),
+            data: data.copyWith(textScaleFactor: data.textScaleFactor * 1.2),
             child: routes[rs.name]!(context),
           );
         };
