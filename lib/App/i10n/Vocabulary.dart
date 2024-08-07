@@ -31,15 +31,16 @@ abstract class Vocabulary {
 
   String get generalLanguageShort => "en";
 
-  String get generalAppTitle => "Android From Zero";
+  String get generalAppTitle => "Smartphone How To";
 
   String get generalBack => "Back";
+
   String get generalRetry => "Retry";
 
   String get generalCompleted => "Completed";
 
   /// Welcome screen
-  String get welcomeTitle => "Android From Zero";
+  String get welcomeTitle => "Smartphone How To";
 
   String get welcomeContentTitle => "Welcome";
 
@@ -260,7 +261,7 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String get exercise6Heading => "5. Application bars";
 
-  List<String> get exercise6AppBars_Title => ["> This is the APP BAR <","> YES! <"];
+  List<String> get exercise6AppBars_Title => ["> This is the APP BAR <", "> YES! <"];
 
   List<String> get exercise6AppBars_MenuOptions => ["Like", "About", "Share"];
 
@@ -818,11 +819,11 @@ When you see this icon, that means that you can share the related content!
 
   String get exercise12SharingText => "Sharing text";
 
-  String get exercise12Text => "I'm learning to use my Android device with https://androidfromzero.com!";
+  String get exercise12Text => "I'm learning to use my Android device with https://smartphonehowto.com!";
 
   String get exercise12Text2 => "Over the mountains and the sea,\nYour river runs with love for me.";
 
-  String get exercise12Text3 => "https://androidfromzero.com";
+  String get exercise12Text3 => "https://smartphonehowto.com";
 
   String get exercise12SharingImage => "Sharing photos";
 
@@ -954,11 +955,11 @@ Tap on the "Get it on..." badges to install them.""";
           },
         ),
         FeaturedAppDescription(
-          "Simple Gallery Pro",
+          "Fossify Gallery",
           "Video & Photo Manager & Editor",
           {
-            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/com.simplemobiletools.gallery.pro/",
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.simplemobiletools.gallery.pro",
+            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/org.fossify.gallery/",
+            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=org.fossify.gallery",
           },
         ),
         FeaturedAppDescription(
@@ -1039,7 +1040,7 @@ Tap on the "Get it on..." badges to install them.""";
 
   String get rssHeader1 => "News";
 
-  String get rssHeader2 => "by [androidfromzero.com](https://androidfromzero.com)"; // Markdown!
+  String get rssHeader2 => "by [smartphonehowto.com](https://smartphonehowto.com)"; // Markdown!
 
   static const int welcomeMenuLabelFeedbackIndex = 0;
   static const int welcomeMenuLabelAboutIndex = 1;
@@ -1053,7 +1054,7 @@ Tap on the "Get it on..." badges to install them.""";
 
   String get welcomeLicenseText => "All rights reserved. The names and logos of third party products and companies shown in the applicaton are the property of their respective owners and may also be trademarks.";
 
-  String get welcomeLicenseWebsite => "https://androidfromzero.com";
+  String get welcomeLicenseWebsite => "https://smartphonehowto.com";
 }
 
 Vocabulary T(BuildContext ctx) {

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class RSSReader extends StatefulWidget {
   const RSSReader({super.key});
 
@@ -14,10 +13,9 @@ class _RSSReaderState extends State<RSSReader> {
     // @TODO Fix this, webfeed is too old, conflicts on intl
     return const Text("");
   }
-
 }
 // class _RSSReaderState extends State<RSSReader> {
-//   static const String FEED_URL = 'https://androidfromzero.com/feed/';
+//   static const String FEED_URL = 'https://smartphonehowto.com/feed/';
 //
 //   RssFeed _feed; // RSS Feed Object
 //   String _rssContent;

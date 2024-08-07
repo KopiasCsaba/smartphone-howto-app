@@ -29,7 +29,7 @@ cp build/app/outputs/bundle/release/* "$RELEASE_DIR";
 cd "$RELEASE_DIR";
 
 
-rename 's/app/androidfromzero-'"$VERSION"'/' *
+rename 's/app/smartphonehowto-'"$VERSION"'/' *
 rename 's/-release//' *
 
 echo "Release dir: $RELEASE_DIR"

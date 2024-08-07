@@ -34,14 +34,14 @@ class WelcomeScreen extends StatelessWidget {
               Text(T(context).welcomeContent, style: Theme.of(context).textTheme.titleLarge),
               const Divider(height: 20, color: Colors.transparent),
               MainButton(title: T(context).exerciseButton, onPressed: () => Navigator.of(context).pushNamed(Nav.EXERCISE)),
-              // MainButton(title: T(ctx).openCourse, onPressed: () => launchURL("https://androidfromzero.com")),
+              // MainButton(title: T(ctx).openCourse, onPressed: () => launchURL("https://smartphonehowto.com")),
               // Divider(height: 20, color: Colors.transparent),
               const Divider(height: 20, color: Colors.transparent),
               MainButton(title: T(context).iconsListButton, onPressed: () => Navigator.of(context).pushNamed(Nav.COMMON_ICONS)),
               const Divider(height: 20, color: Colors.transparent),
               MainButton(title: T(context).featuredAppsButton, onPressed: () => Navigator.of(context).pushNamed(Nav.FEATURED_APPS)),
               const Divider(height: 20, color: Colors.transparent),
-              MainButton(title: T(context).openWebsite, onPressed: () => launchUrlString("https://androidfromzero.com")),
+              MainButton(title: T(context).openWebsite, onPressed: () => launchUrlString("https://smartphonehowto.com")),
               const Divider(height: 10, color: Colors.transparent),
               // Divider(height: 30, color: Colors.black),
               const Divider(height: 10, color: Colors.transparent),
@@ -65,12 +65,12 @@ class WelcomeScreen extends StatelessWidget {
           applicationLegalese: T(ctx).welcomeLicenseText,
           applicationIcon: SizedBox(width: 100, child: Image.asset('assets/app/ic_launcher.png')),
           children: [
-            TextButton(child: Text(T(ctx).welcomeLicenseWebsite), onPressed: () => launchUrlString("https://androidfromzero.com")),
+            TextButton(child: Text(T(ctx).welcomeLicenseWebsite), onPressed: () => launchUrlString("https://smartphonehowto.com")),
           ],
         );
         break;
       case Vocabulary.welcomeMenuLabelFeedbackIndex:
-        launchUrlString("https://androidfromzero.com/contact/");
+        launchUrlString("https://smartphonehowto.com/#contact");
         break;
     }
   }
@@ -82,8 +82,8 @@ class MainButton extends StatelessWidget {
 
   const MainButton({
     super.key,
-   required this.title,
-   required this.onPressed,
+    required this.title,
+    required this.onPressed,
   });
 
   @override
