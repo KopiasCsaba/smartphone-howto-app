@@ -31,7 +31,7 @@ abstract class Vocabulary {
 
   String get generalLanguageShort => "en";
 
-  String get generalAppTitle => "Smartphone How To";
+  String get generalAppTitle => "Smartphone How-To";
 
   String get generalBack => "Back";
 
@@ -40,7 +40,7 @@ abstract class Vocabulary {
   String get generalCompleted => "Completed";
 
   /// Welcome screen
-  String get welcomeTitle => "Smartphone How To";
+  String get welcomeTitle => "Smartphone How-To";
 
   String get welcomeContentTitle => "Welcome";
 
