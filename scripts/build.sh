@@ -31,5 +31,6 @@ cd "$RELEASE_DIR";
 
 rename 's/app/smartphonehowto-'"$VERSION"'/' *
 rename 's/-release//' *
+rm *debug.apk*
 
 echo "Release dir: $RELEASE_DIR"
