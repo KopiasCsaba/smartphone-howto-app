@@ -44,13 +44,13 @@ abstract class Vocabulary {
 
   String get welcomeContentTitle => "Welcome";
 
-  String get welcomeContent => "I'm glad you are here! What would you like to do?";
+  String get welcomeContent => "This free companion app complements our 8+ hour video course, providing a hands-on way to illustrate basic concepts. \n\nWhat would you like to do?";
 
   String get exerciseButton => "Exercise";
 
   String get openCourse => "Open course";
 
-  String get openWebsite => "Visit website";
+  String get openWebsite => "Sign Up";
 
   /// Exercise screen
   String exerciseCompletedTitle(bool completed) => completed == true ? " (completed)" : "";
@@ -61,7 +61,7 @@ abstract class Vocabulary {
 
   String get exerciseContentTitle => "Let's exercise!";
 
-  String get exerciseContent => "The following list of exercises will help you understand the fundamental concepts in Android's user interface.";
+  String get exerciseContent => "The following list of exercises will help you understand the fundamental concepts in Android's user interface. \n \n &nbsp;\n\n Follow along the Video Course to get even more explanations about the topics.";
 
   String get exerciseOpen => "Open exercise";
 

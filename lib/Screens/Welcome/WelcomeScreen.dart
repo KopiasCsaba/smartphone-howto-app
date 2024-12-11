@@ -40,7 +40,7 @@ class WelcomeScreen extends StatelessWidget {
               MainButton(title: T(context).iconsListButton, onPressed: () => Navigator.of(context).pushNamed(Nav.COMMON_ICONS)),
               const Divider(height: 20, color: Colors.transparent),
               MainButton(title: T(context).featuredAppsButton, onPressed: () => Navigator.of(context).pushNamed(Nav.FEATURED_APPS)),
-              const Divider(height: 20, color: Colors.transparent),
+              const Divider(height: 100, color: Colors.transparent),
               MainButton(title: T(context).openWebsite, onPressed: () => launchUrlString("https://smartphonehowto.com")),
               const Divider(height: 10, color: Colors.transparent),
               // Divider(height: 30, color: Colors.black),
