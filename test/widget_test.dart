@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:smartphonehowto/BL/Services/AppPrefs.dart';
+import 'package:smartphonehowto/bl/services/app_prefs.dart';
 import 'package:smartphonehowto/main.dart';
 
 void main() {
