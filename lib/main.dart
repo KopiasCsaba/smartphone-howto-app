@@ -1,7 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
@@ -119,6 +118,10 @@ class _MyAppState extends State<MyApp> {
       navigatorKey: navigationService.navigatorKey,
       onGenerateTitle: (context) => T(context).generalAppTitle,
       theme: themeData,
+      // Lets dependencies that still use package:flutter/material.dart (flutter_markdown_plus,
+      // photo_view) see this app's theme and localizations.
+      // ignore: deprecated_member_use
+      builder: (BuildContext context, Widget? child) => MaterialUiCompatibilityBridge(child: child!),
       initialRoute: initialRoute,
       onGenerateRoute: (RouteSettings rs) {
         var routes = {
@@ -180,9 +183,7 @@ class _MyAppState extends State<MyApp> {
       ],
       localizationsDelegates: const [
         AppLocalizationsDelegate(),
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       localeResolutionCallback: (locale, supportedLocales) {
         for (var supportedLocale in supportedLocales) {

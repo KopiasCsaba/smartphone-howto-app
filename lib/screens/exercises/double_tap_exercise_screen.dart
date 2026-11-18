@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../app/constants.dart';
 import '../../app/i10n/vocabulary.dart';
 import '../../bl/services/app_prefs.dart';
