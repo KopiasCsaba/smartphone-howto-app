@@ -24,14 +24,9 @@ Builds:
     versionCode: 10
     commit: v2.1.0
     output: build/app/outputs/flutter-apk/app-release.apk
+    ndk: r28c
     srclibs:
       - flutter@stable
-    rm:
-      - ios
-      - linux
-      - macos
-      - web
-      - windows
     prebuild:
       - flutterVersion=$(cat .flutter-version)
       - '[[ $flutterVersion ]]'
