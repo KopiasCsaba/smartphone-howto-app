@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 import '../../app/constants.dart';
 import '../../app/i10n/vocabulary.dart';
 import '../../components/simple_popup_menu_button.dart';
+import '../../components/sponsor_card.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -38,7 +39,7 @@ class WelcomeScreen extends StatelessWidget {
               MainButton(title: T(context).featuredAppsButton, onPressed: () => Navigator.of(context).pushNamed(Nav.featuredApps)),
               const Divider(height: 100, color: Colors.transparent),
               MainButton(title: T(context).openWebsite, onPressed: () => launchUrlString("https://smartphonehowto.com")),
-              const Divider(height: 10, color: Colors.transparent),
+              const SponsorCard(),
               const Divider(height: 10, color: Colors.transparent),
             ],
           ),

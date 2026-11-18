@@ -1031,6 +1031,15 @@ Tap on the "Get it on..." badges to install them.""";
   String get welcomeLicenseText => "Free software, licensed under the GNU GPL v3 or later. The names and logos of third-party products and companies shown in the application are the property of their respective owners and may also be trademarks.";
 
   String get welcomeLicenseWebsite => "https://smartphonehowto.com";
+
+  /// Sponsor card (main screen)
+  String get sponsorTitle => "Enjoying Smartphone How-To?";
+
+  String get sponsorText => "Support its development on GitHub Sponsors.";
+
+  String get sponsorButton => "Sponsor";
+
+  String sponsorNoBrowser(String url) => "No browser found to open $url";
 }
 
 Vocabulary T(BuildContext ctx) {
