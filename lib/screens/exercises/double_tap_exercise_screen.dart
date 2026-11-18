@@ -12,7 +12,7 @@ class DoubleTapExerciseScreen extends StatefulWidget {
   const DoubleTapExerciseScreen({super.key});
 
   @override
-  _DoubleTapExerciseScreenState createState() => _DoubleTapExerciseScreenState();
+  State<DoubleTapExerciseScreen> createState() => _DoubleTapExerciseScreenState();
 }
 
 class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
@@ -21,7 +21,7 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeDoubleTapExerciseScreen));
     bool isStateDone = (tapCount >= 5);
     return Scaffold(
       appBar: AppBar(
@@ -51,7 +51,7 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                         setState(() {
                           tapCount++;
                           if (tapCount == 5) {
-                            AppPrefs().setExerciseCompleted(Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN);
+                            AppPrefs().setExerciseCompleted(Nav.exeDoubleTapExerciseScreen);
                           }
                           lastError = null;
                         });
@@ -68,7 +68,6 @@ class _DoubleTapExerciseScreenState extends State<DoubleTapExerciseScreen> {
                       },
                       child: GestureTrainingBlock(label: T(ctx).exercise1DoubleTap_BoxText),
                     ),
-                    // heightFactor: 0.8,
                   ),
                 ),
                 const HorizontalDivider(height: 10),

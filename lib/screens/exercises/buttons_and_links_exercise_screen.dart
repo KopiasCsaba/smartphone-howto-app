@@ -12,7 +12,7 @@ class ButtonsAndLinksExerciseScreen extends StatefulWidget {
   const ButtonsAndLinksExerciseScreen({super.key});
 
   @override
-  _ButtonsAndLinksExerciseScreenState createState() => _ButtonsAndLinksExerciseScreenState();
+  State<ButtonsAndLinksExerciseScreen> createState() => _ButtonsAndLinksExerciseScreenState();
 }
 
 class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseScreen> {
@@ -28,7 +28,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
         finishedTasks.add(i);
       }
       if (isStateDone()) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN);
+        AppPrefs().setExerciseCompleted(Nav.exeButtonsandlinksExerciseScreen);
       }
     });
   }
@@ -37,7 +37,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeButtonsandlinksExerciseScreen));
 
     return Scaffold(
       appBar: AppBar(
@@ -99,7 +99,6 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
                         onPressed: null,
                         child: Text(T(ctx).exercise8Tap_Step3Outlined),
                       ),
-                      // ignore: missing_required_param
                       TextButton(
                         onPressed: null,
                         child: Text(T(ctx).exercise8Tap_Step3Text),

@@ -12,7 +12,7 @@ class DragExerciseScreen extends StatefulWidget {
   const DragExerciseScreen({super.key});
 
   @override
-  _DragExerciseScreenState createState() => _DragExerciseScreenState();
+  State<DragExerciseScreen> createState() => _DragExerciseScreenState();
 }
 
 class _DragExerciseScreenState extends State<DragExerciseScreen> {
@@ -20,7 +20,7 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_DRAG_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeDragExerciseScreen));
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -43,7 +43,7 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
                   dragCount++;
                   setState(() {});
                   if (dragCount >= 5) {
-                    AppPrefs().setExerciseCompleted(Nav.EXE_DRAG_EXERCISE_SCREEN);
+                    AppPrefs().setExerciseCompleted(Nav.exeDragExerciseScreen);
                   }
                 }),
                 const HorizontalDivider(height: 10),

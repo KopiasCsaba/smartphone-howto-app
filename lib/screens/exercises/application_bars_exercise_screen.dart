@@ -8,12 +8,11 @@ import '../../components/info_card.dart';
 import '../../components/result_card.dart';
 import 'package:provider/provider.dart';
 
-
 class ApplicationBarsExerciseScreen extends StatefulWidget {
   const ApplicationBarsExerciseScreen({super.key});
 
   @override
-  _ApplicationBarsExerciseScreenState createState() => _ApplicationBarsExerciseScreenState();
+  State<ApplicationBarsExerciseScreen> createState() => _ApplicationBarsExerciseScreenState();
 }
 
 class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseScreen> with TickerProviderStateMixin {
@@ -41,7 +40,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
         finishedTasks.add(i);
       }
       if (isStateDone()) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN);
+        AppPrefs().setExerciseCompleted(Nav.exeApplicationbarsExerciseScreen);
       }
     });
   }
@@ -120,7 +119,7 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeApplicationbarsExerciseScreen));
 
     return Scaffold(
       key: globalKey,
@@ -316,7 +315,6 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
       leading: GestureDetector(
         onTap: () {
           if (drawerEnabled) {
-            // globalKey.currentState.openDrawer();
             if (globalKey.currentContext != null) {
               Scaffold.of(globalKey.currentContext!).openDrawer();
             }
@@ -337,9 +335,6 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
 
 Drawer getDrawer(BuildContext ctx, Function onElementSelect) =>
     Drawer(
-      // Add a ListView to the drawer. This ensures the user can scroll
-      // through the options in the drawer if there isn't enough vertical
-      // space to fit everything.
       child: Builder(
         builder: (context) {
           List<Widget> elements = [];
@@ -353,7 +348,6 @@ Drawer getDrawer(BuildContext ctx, Function onElementSelect) =>
             );
           }
           return ListView(
-            // Important: Remove any padding from the ListView.
             padding: EdgeInsets.zero,
             children: <Widget>[
               DrawerHeader(

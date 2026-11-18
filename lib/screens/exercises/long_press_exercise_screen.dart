@@ -12,7 +12,7 @@ class LongPressExerciseScreen extends StatefulWidget {
   const LongPressExerciseScreen({super.key});
 
   @override
-  _LongPressExerciseScreenState createState() => _LongPressExerciseScreenState();
+  State<LongPressExerciseScreen> createState() => _LongPressExerciseScreenState();
 }
 
 class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
@@ -21,7 +21,7 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_LONG_PRESS_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeLongPressExerciseScreen));
     bool isStateDone = (tapCount >= 5);
     return Scaffold(
       appBar: AppBar(
@@ -51,7 +51,7 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
                         setState(() {
                           tapCount++;
                           if (tapCount >= 5) {
-                            AppPrefs().setExerciseCompleted(Nav.EXE_LONG_PRESS_EXERCISE_SCREEN);
+                            AppPrefs().setExerciseCompleted(Nav.exeLongPressExerciseScreen);
                           }
                           lastError = null;
                         });
@@ -68,7 +68,6 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
                       },
                       child: GestureTrainingBlock(label: T(ctx).exercise1LongPress_BoxText),
                     ),
-                    // heightFactor: 0.8,
                   ),
                 ),
                 const HorizontalDivider(height: 10),

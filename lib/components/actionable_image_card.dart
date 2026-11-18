@@ -31,7 +31,6 @@ class ActionableImageCard extends StatelessWidget {
                   padding: const EdgeInsets.all(8.0),
                   child: Container(
                     decoration: const BoxDecoration(
-                      // border: Border.all(color: Colors.white, width: 2),
                       color: Colors.white,
                       borderRadius: BorderRadius.all(Radius.circular(7)),
                     ),

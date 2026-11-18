@@ -11,7 +11,7 @@ class TabsExerciseScreen extends StatefulWidget {
   const TabsExerciseScreen({super.key});
 
   @override
-  _TabsExerciseScreenState createState() => _TabsExerciseScreenState();
+  State<TabsExerciseScreen> createState() => _TabsExerciseScreenState();
 }
 
 class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProviderStateMixin {
@@ -28,7 +28,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
         finishedTasks.add(i);
       }
       if (isStateDone()) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_TABS_EXERCISE_SCREEN);
+        AppPrefs().setExerciseCompleted(Nav.exeTabsExerciseScreen);
       }
     });
   }
@@ -37,7 +37,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_TABS_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeTabsExerciseScreen));
 
     return Scaffold(
       appBar: AppBar(
@@ -65,10 +65,6 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
 
     tc = TabController(length: 4, vsync: this);
     tc.addListener(() {
-      // setState(() {
-      //   _selectedIndex = _controller.index;
-      // });
-      print("Selected Index: ${tc.index}");
       finishTask(tc.index);
     });
   }
@@ -114,12 +110,6 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
                 borderRadius: BorderRadius.circular(8.0),
                 child: Image.asset('assets/tabs/cabinet_${T(ctx).generalLanguageShort}.jpg'),
               ),
-              // ResultCard(
-              //   visible: (tapCount > 0 && lastError == null),
-              //   success: isStateDone,
-              //   complete: isStateDone,
-              //   content: (Vocabulary v) => v.exercise1Tap_good(tapCount),
-              // ),
               const HorizontalDivider(height: 10),
               Text(T(ctx).exercise7Tabs_Instruction1(bottom), style: Theme.of(ctx).textTheme.bodyLarge),
               const HorizontalDivider(height: 10),
@@ -127,7 +117,6 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
                 onPressed: () => Navigator.of(ctx).pop(),
                 icon: const Icon(Icons.arrow_back),
                 label: Text(T(ctx).generalBack),
-                // child: Text(T(ctx).generalBack),
               ),
               const HorizontalDivider(height: 20),
             ],
@@ -226,7 +215,6 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
               onPressed: () => Navigator.of(ctx).pop(),
               icon: const Icon(Icons.arrow_back),
               label: Text(T(ctx).generalBack),
-              // child: Text(T(ctx).generalBack),
             )
           ],
         ),

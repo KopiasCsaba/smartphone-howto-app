@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 // ignore_for_file: non_constant_identifier_names
 
-enum FeaturedAppLinkType { FDroid, GooglePlay, Course }
+enum FeaturedAppLinkType { fDroid, googlePlay }
 
 class FeaturedAppDescription {
   final String name;
@@ -47,8 +47,6 @@ abstract class Vocabulary {
   String get welcomeContent => "This free companion app complements our 8+ hour video course, providing a hands-on way to illustrate basic concepts. \n\nWhat would you like to do?";
 
   String get exerciseButton => "Exercise";
-
-  String get openCourse => "Open course";
 
   String get openWebsite => "Sign Up";
 
@@ -141,8 +139,6 @@ Therefore a tap is a single, short touch of the display!""";
   String get exercise1Zoom_reset => "Restart";
 
   /// == Scrolling exercise
-  String get exercise2Heading => "1.6. Scrolling";
-
   String get exercise2Scrolling => "1.6. Scrolling";
 
   String get exercise2Scrolling_intro => """When the content - like webpages or lists - is taller or wider than the available screen estate, there is no way to show the full content at once.""";
@@ -205,8 +201,6 @@ These menus let you select from multiple options relating to the app or a part o
 """;
 
   String get exercise4TheMenu_instruction1 => "Find all five menus ( ⋮ ), and use them! One of them is tricky, think out of the box and look around very carefully, to find it!";
-
-  String exercise4TheMenu_good1(int n) => "Very good! You did that $n times!";
 
   String get exercise4TheMenu_photoTitle => "Seasons";
 
@@ -493,11 +487,6 @@ Type "**interdisciplinary**" to the field below! """;
 
   String get exercise10p2step1_2_desiredText => "interdisciplinary";
 
-  String get exercise10p2step1_3_Instruction => """
-Type "**interdisciplinary**" to the field below! """;
-
-  String get exercise10p2step1_3_desiredText => "interdisciplinary";
-
   String get exercise10p2step2_1_Intro => """# 2) Deleting
 Often times you might want to delete characters,
 for example, when you made a typo!
@@ -515,9 +504,6 @@ to keep deleting the characters!
   String get exercise10p2step2_1_desiredText => "";
 
   String get exercise10p2step2_1_baseText => "Delete this sentence! Tap here ->";
-
-  String get exercise10p2step2_2_Instruction => """
-Type "**interdisciplinary**" to the field below! """;
 
   String get exercise10p2step3_1_Intro => """# 3) Alternative characters
 Many characters
@@ -839,8 +825,6 @@ When you see this icon, that means that you can share the related content!
 
   String get exercise12ShareFile => "Share files";
 
-  String get exercise12PdfShareBtnText => "Share a PDF file";
-
   String get exercise12PdfShareText => "This is a pdf file!";
 
   String get exercise12p2step1_1_Intro => """# Receiving shared content
@@ -893,112 +877,112 @@ Tap on the "Get it on..." badges to install them.""";
           "Firefox",
           "Internet browser",
           {
-            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/org.mozilla.fennec_fdroid",
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=org.mozilla.firefox",
+            FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/org.mozilla.fennec_fdroid",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=org.mozilla.firefox",
           },
         ),
         FeaturedAppDescription(
           "Google Maps",
           "Map & Navigation",
           {
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.google.android.apps.map",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.google.android.apps.map",
           },
         ),
         FeaturedAppDescription(
           "Google Mail",
           "E-Mail",
           {
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.google.android.gm",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.google.android.gm",
           },
         ),
         FeaturedAppDescription(
           "YouTube",
           "Video sharing platform",
           {
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/search?q=youtube",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/search?q=youtube",
           },
         ),
         FeaturedAppDescription(
           "Telegram",
           "Instant messaging & video calls",
           {
-            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/org.telegram.messenger/",
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=org.telegram.messenger",
+            FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/org.telegram.messenger/",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=org.telegram.messenger",
           },
         ),
         FeaturedAppDescription(
           "Messenger",
           "Text and Video Chat for Free",
           {
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.facebook.orca",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.facebook.orca",
           },
         ),
         FeaturedAppDescription(
           "Viber Messenger",
           "Free Video Calls & Group Chats",
           {
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.viber.voip",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.viber.voip",
           },
         ),
         FeaturedAppDescription(
           "Skype",
           "free IM & video calls",
           {
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.skype.raider",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.skype.raider",
           },
         ),
         FeaturedAppDescription(
           "NewPipe",
           "Lightweight YouTube frontend ",
           {
-            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/org.schabi.newpipe/",
+            FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/org.schabi.newpipe/",
           },
         ),
         FeaturedAppDescription(
           "Fossify Gallery",
           "Video & Photo Manager & Editor",
           {
-            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/org.fossify.gallery/",
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=org.fossify.gallery",
+            FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/org.fossify.gallery/",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=org.fossify.gallery",
           },
         ),
         FeaturedAppDescription(
           "Send Reduced",
           "Resize images easily",
           {
-            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/mobi.omegacentauri.SendReduced/",
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=mobi.omegacentauri.SendReduced",
+            FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/mobi.omegacentauri.SendReduced/",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=mobi.omegacentauri.SendReduced",
           },
         ),
         FeaturedAppDescription(
           "Material flashlight",
           "Easy to  use flash light",
           {
-            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/co.garmax.materialflashlight/",
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=co.garmax.materialflashlight",
+            FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/co.garmax.materialflashlight/",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=co.garmax.materialflashlight",
           },
         ),
         FeaturedAppDescription(
           "AdAway",
           "Advertisement blocker",
           {
-            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/org.adaway/",
+            FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/org.adaway/",
           },
         ),
         FeaturedAppDescription(
           "DiskUsage",
           "Visual storage space usage inspector",
           {
-            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/com.google.android.diskusage/",
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.google.android.diskusage",
+            FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/com.google.android.diskusage/",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.google.android.diskusage",
           },
         ),
         FeaturedAppDescription(
           "MuPDF",
           "Lightweight PDF & E-Book reader",
           {
-            FeaturedAppLinkType.FDroid: "https://f-droid.org/packages/com.artifex.mupdf.viewer.app/",
-            FeaturedAppLinkType.GooglePlay: "https://play.google.com/store/apps/details?id=com.artifex.mupdf.viewer.app",
+            FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/com.artifex.mupdf.viewer.app/",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.artifex.mupdf.viewer.app",
           },
         ),
       ];
@@ -1038,10 +1022,6 @@ Tap on the "Get it on..." badges to install them.""";
         IconDescription("Close", "Close the current view.", Icons.close),
       ];
 
-  String get rssHeader1 => "News";
-
-  String get rssHeader2 => "by [smartphonehowto.com](https://smartphonehowto.com)"; // Markdown!
-
   static const int welcomeMenuLabelFeedbackIndex = 0;
   static const int welcomeMenuLabelAboutIndex = 1;
 
@@ -1062,4 +1042,3 @@ Vocabulary T(BuildContext ctx) {
 }
 
 typedef TranslationKey = String Function(Vocabulary v);
-// typedef x Map<String, dynamic>;

@@ -14,7 +14,7 @@ class FeedbackExerciseScreen extends StatefulWidget {
   const FeedbackExerciseScreen({super.key});
 
   @override
-  _FeedbackExerciseScreenState createState() => _FeedbackExerciseScreenState();
+  State<FeedbackExerciseScreen> createState() => _FeedbackExerciseScreenState();
 }
 
 class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
@@ -28,7 +28,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
         finishedTasks.add(i);
       }
       if (isStateDone()) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_FEEDBACK_EXERCISE_SCREEN);
+        AppPrefs().setExerciseCompleted(Nav.exeFeedbackExerciseScreen);
       }
     });
   }
@@ -37,7 +37,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_FEEDBACK_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeFeedbackExerciseScreen));
 
     return Scaffold(
       appBar: AppBar(
@@ -63,14 +63,14 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                   const HorizontalDivider(height: 10),
                   DoneableButton(
                       onPressed: () {
-                        Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.definiteAppBar));
+                        Navigator.of(ctx).pushNamed(Nav.exeFeedbackExerciseScreenIndicators, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.definiteAppBar));
                         finishTask(0);
                       },
                       done: isFinished(0),
                       child: Text(T(ctx).exercise9Feedback_Step2AppBar)),
                   DoneableButton(
                       onPressed: () {
-                        Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.definiteLinear));
+                        Navigator.of(ctx).pushNamed(Nav.exeFeedbackExerciseScreenIndicators, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.definiteLinear));
 
                         finishTask(1);
                       },
@@ -78,7 +78,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                       child: Text(T(ctx).exercise9Feedback_Step2Linear)),
                   DoneableButton(
                       onPressed: () {
-                        Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.definiteCircular));
+                        Navigator.of(ctx).pushNamed(Nav.exeFeedbackExerciseScreenIndicators, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.definiteCircular));
 
                         finishTask(2);
                       },
@@ -87,7 +87,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                   InfoCard((Vocabulary v) => v.exercise9Feedback_Intro3),
                   DoneableButton(
                       onPressed: () {
-                        Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.indefiniteAppBar));
+                        Navigator.of(ctx).pushNamed(Nav.exeFeedbackExerciseScreenIndicators, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.indefiniteAppBar));
 
                         finishTask(3);
                       },
@@ -95,7 +95,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                       child: Text(T(ctx).exercise9Feedback_Step3AppBar)),
                   DoneableButton(
                       onPressed: () {
-                        Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.indefiniteLinear));
+                        Navigator.of(ctx).pushNamed(Nav.exeFeedbackExerciseScreenIndicators, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.indefiniteLinear));
 
                         finishTask(4);
                       },
@@ -103,7 +103,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                       child: Text(T(ctx).exercise9Feedback_Step3Linear)),
                   DoneableButton(
                       onPressed: () {
-                        Navigator.of(ctx).pushNamed(Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.indefiniteCircular));
+                        Navigator.of(ctx).pushNamed(Nav.exeFeedbackExerciseScreenIndicators, arguments: LoadingIndicatorsArguments(type: LoadingIndicatorType.indefiniteCircular));
 
                         finishTask(5);
                       },
@@ -141,11 +141,6 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                       done: isFinished(7),
                       child: Text(T(ctx).exercise9Feedback_Step4ShowSn(2))),
 
-                  //
-                  //
-                  //
-                  //
-
                   const HorizontalDivider(height: 40),
                   ResultCard(
                     visible: finishedTasks.isNotEmpty,
@@ -159,7 +154,6 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                     onPressed: () => Navigator.of(ctx).pop(),
                     icon: const Icon(Icons.arrow_back),
                     label: Text(T(ctx).generalBack),
-                    // child: Text(T(ctx).generalBack),
                   ),
                   const HorizontalDivider(height: 20),
                 ],

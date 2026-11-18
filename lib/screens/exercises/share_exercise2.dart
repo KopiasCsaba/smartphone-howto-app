@@ -34,7 +34,7 @@ class ShareExerciseScreen2 extends StatefulWidget {
   const ShareExerciseScreen2(this.args, {super.key});
 
   @override
-  _ShareExerciseScreen2State createState() => _ShareExerciseScreen2State();
+  State<ShareExerciseScreen2> createState() => _ShareExerciseScreen2State();
 }
 
 class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
@@ -52,28 +52,17 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
         finishedTasks.add(i);
       }
       if (isStateDone()) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_SHARE_EXERCISE_SCREEN_2);
+        AppPrefs().setExerciseCompleted(Nav.exeShareExerciseScreen2);
       }
     });
   }
 
   bool isFinished(int i) => finishedTasks.contains(i);
 
-  // @override
-  // void didUpdateWidget(ShareExerciseScreen2 oldWidget) {
-  //   super.didUpdateWidget(oldWidget);
-  //
-  //   print("didUpdateWidget");
-  //   if (!(this.widget?.args?.isEmpty() ?? true)) {
-  //     print("XXXXXXXXXXXXXXXIGEN");
-  //     _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
-  //   }
-  // }
-
   @override
   Widget build(BuildContext ctx) {
 
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_SHARE_EXERCISE_SCREEN_2));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeShareExerciseScreen2));
     List<SharedMediaFile> sharedFiles = (widget.args?.sharedFiles) ?? [];
     String sharedText = widget.args?.sharedText ?? "";
     return Scaffold(
@@ -98,7 +87,6 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                 const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise12p2_incomingData, style: Theme.of(ctx).textTheme.headlineMedium),
                 const Text(""),
-                // /// ----------------------------
                 if (sharedFiles.isNotEmpty || sharedText.isNotEmpty)
                   Container(
                     decoration: const BoxDecoration(
@@ -139,7 +127,7 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                 ),
                 const HorizontalDivider(height: 20),
                 FilledButton(
-                  onPressed: () => Navigator.of(ctx).popAndPushNamed(Nav.EXERCISE),
+                  onPressed: () => Navigator.of(ctx).popAndPushNamed(Nav.exercise),
                   child: Text(T(ctx).generalBack),
                 ),
                 const HorizontalDivider(height: 20),
@@ -156,10 +144,9 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
     super.initState();
 
     if (AppPrefs().getShareCount() >= taskCount) {
-      AppPrefs().setExerciseCompleted(Nav.EXE_SHARE_EXERCISE_SCREEN_2);
+      AppPrefs().setExerciseCompleted(Nav.exeShareExerciseScreen2);
     }
 
-    print("didUpdateWidget");
     if (!(widget.args?.isEmpty() ?? true)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
@@ -188,7 +175,6 @@ class FileRenderer extends StatelessWidget {
         mainAxisSize: MainAxisSize.max,
         children: sharedFiles!.map((f) {
           String type = f.type.toString().replaceFirst("SharedMediaType.", "");
-          print("type ${f.type} msg: ${f.message} path: ${f.path} mime: ${f.mimeType}");
 
           if (type.toLowerCase() == "text") {
             return Text(T(context).exercise12formatIncomingUnknownFile(f.path, type));
@@ -198,6 +184,5 @@ class FileRenderer extends StatelessWidget {
             return Text(T(context).exercise12formatIncomingUnknownFile(f.path.split('/').last, type));
           }
         }).toList());
-    // return Text((widget.args?.sharedFiles ?? []).map((f) => "{Path: ${f.path}, Type: ${f.type.toString().replaceFirst("SharedMediaType.", "")}}\n").join(",\n") ?? "");
   }
 }

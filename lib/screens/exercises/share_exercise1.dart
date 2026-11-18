@@ -20,7 +20,7 @@ class ShareExerciseScreen1 extends StatefulWidget {
   const ShareExerciseScreen1({super.key});
 
   @override
-  _ShareExerciseScreen1State createState() => _ShareExerciseScreen1State();
+  State<ShareExerciseScreen1> createState() => _ShareExerciseScreen1State();
 }
 
 class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
@@ -36,7 +36,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
         finishedTasks.add(i);
       }
       if (isStateDone()) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_SHARE_EXERCISE_SCREEN_1);
+        AppPrefs().setExerciseCompleted(Nav.exeShareExerciseScreen1);
       }
     });
   }
@@ -45,7 +45,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_SHARE_EXERCISE_SCREEN_1));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeShareExerciseScreen1));
 
     return Scaffold(
       appBar: AppBar(title: Text(T(ctx).exercise12Heading1 + T(ctx).exerciseCompletedTitle(isCompleted))),
@@ -138,14 +138,14 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                       child: ActionableImageCard(
                         color: isFinished(2) ? Colors.green : null,
                         title: T(ctx).getExercise4TheMenuPhotoCardTitle(1),
-                        imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][1]}.jpg',
+                        imageAssetPath: 'assets/menu/${['summer', 'winter'][1]}.jpg',
                         action: TextButton(
                           style: ButtonStyle(
                             foregroundColor: WidgetStateProperty.resolveWith((state) => Colors.black),
                           ),
                           child: const Icon(Icons.share),
                           onPressed: () async {
-                            String path = 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][1]}.jpg';
+                            String path = 'assets/menu/${['summer', 'winter'][1]}.jpg';
                             await shareFile(path, T(ctx).exercise12ImgShare1Text);
                             finishTask(2);
                           },
@@ -158,13 +158,13 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                       child: ActionableImageCard(
                           color: isFinished(3) ? Colors.green : null,
                           title: T(ctx).getExercise4TheMenuPhotoCardTitle(0),
-                          imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg',
+                          imageAssetPath: 'assets/menu/${['summer', 'winter'][0]}.jpg',
                           action: SimplePopupMenuButton(
                             options: T(ctx).exercise12shareLabels1,
                             groupName: T(ctx).getExercise12TheMenuPhotoCardTitle(0),
                             onSelect: (a, b) async {
                               if (b == T(ctx).exercise12shareLabels1share) {
-                                String path = 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][0]}.jpg';
+                                String path = 'assets/menu/${['summer', 'winter'][0]}.jpg';
                                 await shareFile(path, T(ctx).exercise12ImgShare2Text);
                                 finishTask(3);
                               }
@@ -194,35 +194,6 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                     },
                   ),
                 ),
-                //
-                // VerifierFormField(
-                //   label: T(ctx).exercise10_FieldName,
-                //   initialValue: T(ctx).exercise11p1step1_1_initialValue,
-                //   desiredInput: T(ctx).exercise11p1step1_1_desiredText,
-                //   onDesiredInput: () => finishTask(0),
-                //   caseSensitive: false,
-                //   useStillError: true,
-                // ),
-                // HorizontalDivider(height: 40),
-                //
-                // /// ----------------------------
-                // MarkdownBody(
-                //   data: T(ctx).exercise11p1step1_2_Instruction,
-                //   styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
-                // ),
-                // HorizontalDivider(height: 20),
-                //
-                // VerifierFormField(
-                //   label: T(ctx).exercise10_FieldName,
-                //   initialValue: T(ctx).exercise11p1step1_2_initialValue,
-                //   desiredInput: T(ctx).exercise11p1step1_2_desiredText,
-                //   onDesiredInput: () => finishTask(1),
-                //   caseSensitive: false,
-                //   useStillError: true,
-                // ),
-                // HorizontalDivider(height: 20),
-                //
-                // /// ----------------------------
 
                 ResultCard(
                   visible: finishedTasks.isNotEmpty,

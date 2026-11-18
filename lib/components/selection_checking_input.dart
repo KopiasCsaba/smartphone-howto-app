@@ -13,7 +13,7 @@ class SelectionCheckingInput extends StatefulWidget {
   const SelectionCheckingInput({super.key, required this.label, required this.initialValue, required this.desiredSelection, required this.onDesiredInput, this.maxLines = 1});
 
   @override
-  _SelectionCheckingInputState createState() => _SelectionCheckingInputState();
+  State<SelectionCheckingInput> createState() => _SelectionCheckingInputState();
 }
 
 class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
@@ -25,17 +25,14 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
   void initState() {
     super.initState();
 
-    // Start listening to changes.
-    myController.addListener(_printLatestValue);
+    myController.addListener(_checkSelection);
     myController.text = widget.initialValue;
   }
 
-  _printLatestValue() {
-    // print("SELECTION: ${myController.selection.start} - ${myController.selection.end}  ");
+  void _checkSelection() {
     String? w;
     if (myController.selection.start != -1 && myController.selection.end != -1) {
       w = myController.value.text.substring(myController.selection.start, myController.selection.end);
-      // print('Selected: $w');
 
       if (w == widget.desiredSelection) {
         setState(() {
@@ -52,8 +49,6 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
 
   @override
   void dispose() {
-    // Clean up the controller when the widget is removed from the
-    // widget tree.
     myController.dispose();
     super.dispose();
   }
@@ -64,7 +59,6 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
       children: [
         ListTile(
           selected: completed,
-          // selectedTileColor: Colors.lightGreen,
           contentPadding: EdgeInsets.all(completed ? 4 : 0),
           trailing: completed
               ? const Icon(
@@ -84,7 +78,6 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
                 borderRadius: BorderRadius.circular(25.0),
                 borderSide: const BorderSide(),
               ),
-              //fillColor: Colors.green
             ),
             style: const TextStyle(
               fontFamily: "Poppins",
@@ -93,7 +86,6 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
         ),
         Text(
           T(ctx).selectionCheckingInputSelectedText(selectedText),
-          // style: TextStyle(color: soFarSoGood ? Colors.green : Colors.red),
         )
       ],
     );

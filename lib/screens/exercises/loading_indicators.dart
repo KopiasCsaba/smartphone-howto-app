@@ -29,7 +29,7 @@ class LoadingIndicators extends StatefulWidget {
   const LoadingIndicators(this.args, {super.key});
 
   @override
-  _LoadingIndicatorsState createState() => _LoadingIndicatorsState();
+  State<LoadingIndicators> createState() => _LoadingIndicatorsState();
 }
 
 class _LoadingIndicatorsState extends State<LoadingIndicators> {

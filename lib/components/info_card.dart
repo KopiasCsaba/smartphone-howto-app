@@ -17,12 +17,8 @@ class InfoCard extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.all(16.0),
-            // child: Text(T(ctx).key(content), style: Theme.of(ctx).textTheme.bodyText1),
             child: RichText(
               text: TextSpan(children: [
-                // WidgetSpan(child: Icon(Icons.info, size: 20)),
-                // TextSpan(text: " "),
-                // TextSpan(text: T(ctx).key(content).trim(), style: Theme.of(ctx).textTheme.bodyText1),
                 WidgetSpan(
                     child: MarkdownBody(
                   data: T(context).key(content).trim(),

@@ -12,7 +12,7 @@ class ScrollingExerciseScreen extends StatefulWidget {
   const ScrollingExerciseScreen({super.key});
 
   @override
-  _ScrollingExerciseScreenState createState() => _ScrollingExerciseScreenState();
+  State<ScrollingExerciseScreen> createState() => _ScrollingExerciseScreenState();
 }
 
 class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
@@ -22,7 +22,7 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeScrollingExerciseScreen));
     bool isHorizStateDone = (horizScrollCount >= 5);
     bool isVertStateDone = (vertScrollCount >= 5);
     return Scaffold(
@@ -49,16 +49,10 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                 child: LongList(
                     axis: Axis.horizontal,
                     width: 93,
-                    // onScrolled: () {
-                    //   setState(() => horizScrollCount++);
-                    //   if (horizScrollCount >= 5 && vertScrollCount >= 5) {
-                    //     AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
-                    //   }
-                    // },
                     onLastTileTap: () {
                       setState(() => horizScrollCount++);
                       if (horizScrollCount >= 5 && vertScrollCount >= 5) {
-                        AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
+                        AppPrefs().setExerciseCompleted(Nav.exeScrollingExerciseScreen);
                       }
                     }),
               ),
@@ -81,7 +75,7 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                     onLastTileTap: () {
                       setState(() => vertScrollCount++);
                       if (horizScrollCount >= 5 && vertScrollCount >= 5) {
-                        AppPrefs().setExerciseCompleted(Nav.EXE_SCROLLING_EXERCISE_SCREEN);
+                        AppPrefs().setExerciseCompleted(Nav.exeScrollingExerciseScreen);
                       }
                     }),
               ),
@@ -96,7 +90,6 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                 onPressed: () => Navigator.of(ctx).pop(),
                 icon: const Icon(Icons.arrow_back),
                 label: Text(T(ctx).generalBack),
-                // child: Text(T(ctx).generalBack),
               ),
               const HorizontalDivider(height: 20),
             ],
@@ -117,7 +110,7 @@ class LongList extends StatefulWidget {
   const LongList({super.key, required this.axis, this.width, this.height, this.onLastTileTap, this.onScrolled});
 
   @override
-  _LongListState createState() => _LongListState();
+  State<LongList> createState() => _LongListState();
 }
 
 class _LongListState extends State<LongList> {
@@ -133,9 +126,8 @@ class _LongListState extends State<LongList> {
     super.initState();
   }
 
-  _scrollListener() {
+  void _scrollListener() {
     if (_controller.offset >= _controller.position.maxScrollExtent && !_controller.position.outOfRange) {
-      print("reach the bottom");
       if (lastAtBeginning) {
         setState(() {
           lastAtBeginning = false;

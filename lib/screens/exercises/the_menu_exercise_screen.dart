@@ -16,7 +16,7 @@ class TheMenuExerciseScreen extends StatefulWidget {
   const TheMenuExerciseScreen({super.key});
 
   @override
-  _TheMenuExerciseScreenState createState() => _TheMenuExerciseScreenState();
+  State<TheMenuExerciseScreen> createState() => _TheMenuExerciseScreenState();
 }
 
 class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
@@ -36,10 +36,6 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
       }); // executes after build
     });
   } //   T(context).getExercise4TheMenuPhotoCardTitle(0): "he",
-  //   T(context).getExercise4TheMenuPhotoCardTitle(0): null,
-  //   T(context).getExercise4TheMenuPhotoCardTitle(0): null,
-  //   T(context).getExercise4TheMenuPhotoCardTitle(0): null,
-  // });
 
   void selectElement(String key, String selectedItem) {
     setState(() {
@@ -47,7 +43,7 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
     });
 
     if (selections.values.fold(0, (prev, now) => prev += now == null ? 1 : 0) == 0) {
-      AppPrefs().setExerciseCompleted(Nav.EXE_THEMENU_EXERCISE_SCREEN);
+      AppPrefs().setExerciseCompleted(Nav.exeThemenuExerciseScreen);
     }
   }
 
@@ -55,7 +51,7 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
   Widget build(BuildContext ctx) {
     int selected = selections.values.fold(0, (previousValue, element) => previousValue += element == null ? 0 : 1);
     bool taskDone = selections.values.length - selected == 0;
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_THEMENU_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeThemenuExerciseScreen));
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -130,7 +126,7 @@ class SeasonList extends StatefulWidget {
   const SeasonList({super.key, required this.onSelect});
 
   @override
-  _SeasonListState createState() => _SeasonListState();
+  State<SeasonList> createState() => _SeasonListState();
 }
 
 class _SeasonListState extends State<SeasonList> {
@@ -146,7 +142,7 @@ class _SeasonListState extends State<SeasonList> {
           child: SizedBox(
             height: 200,
             width: 200,
-            child: ActionableImageCard(title: T(ctx).getExercise4TheMenuPhotoCardTitle(index), imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][index]}.jpg', action: SimplePopupMenuButton(options: T(ctx).exercise4TheMenu_groupLabels, groupName: T(ctx).getExercise4TheMenuPhotoCardTitle(index), onSelect: widget.onSelect)),
+            child: ActionableImageCard(title: T(ctx).getExercise4TheMenuPhotoCardTitle(index), imageAssetPath: 'assets/menu/${['summer', 'winter'][index]}.jpg', action: SimplePopupMenuButton(options: T(ctx).exercise4TheMenu_groupLabels, groupName: T(ctx).getExercise4TheMenuPhotoCardTitle(index), onSelect: widget.onSelect)),
           ),
         ),
       ),
@@ -160,7 +156,7 @@ class AnimalList extends StatefulWidget {
   const AnimalList({super.key, required this.onSelect});
 
   @override
-  _AnimalListState createState() => _AnimalListState();
+  State<AnimalList> createState() => _AnimalListState();
 }
 
 class _AnimalListState extends State<AnimalList> {

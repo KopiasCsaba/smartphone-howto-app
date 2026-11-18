@@ -14,7 +14,7 @@ class KeyboardExerciseScreen1 extends StatefulWidget {
   const KeyboardExerciseScreen1({super.key});
 
   @override
-  _KeyboardExerciseScreen1State createState() => _KeyboardExerciseScreen1State();
+  State<KeyboardExerciseScreen1> createState() => _KeyboardExerciseScreen1State();
 }
 
 class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
@@ -31,10 +31,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
     super.initState();
 
     var keyboardVisibilityController = KeyboardVisibilityController();
-    // Query
-    print('Keyboard visibility direct query: ${keyboardVisibilityController.isVisible}');
 
-    // Subscribe
     kvc = keyboardVisibilityController.onChange.listen((bool visible) {
       setState(() {
         if (visible) {
@@ -44,7 +41,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
         }
       });
       if (isStateDone()) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1);
+        AppPrefs().setExerciseCompleted(Nav.exeKeyboardExerciseScreen1);
       }
 
       Timer(const Duration(milliseconds: 1000), () {
@@ -54,7 +51,6 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
           duration: const Duration(milliseconds: 200),
         );
       });
-      print('Keyboard visibility update. Is visible: $visible');
     });
   }
 
@@ -66,7 +62,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeKeyboardExerciseScreen1));
 
     return Scaffold(
       appBar: AppBar(title: Text(T(ctx).exercise10p1Title + T(ctx).exerciseCompletedTitle(isCompleted))),
@@ -98,9 +94,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
                   ),
                 ),
 
-                //
                 const HorizontalDivider(height: 20),
-                //
                 ResultCard(
                   visible: openCount > 0,
                   success: isStateDone(),

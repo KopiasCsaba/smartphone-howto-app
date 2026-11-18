@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppPrefs extends ChangeNotifier {
@@ -10,9 +10,8 @@ class AppPrefs extends ChangeNotifier {
 
   AppPrefs._internal();
 
-  static const _COMPLETED_EXERCISES = "completed_exercises";
-  static const _SHARE_COUNT = "share_count";
-  static const _RSS_CONTENT = "rss_content";
+  static const _completedExercises = "completed_exercises";
+  static const _shareCount = "share_count";
   late SharedPreferences _prefs;
 
   Future<void> init() async {
@@ -25,12 +24,12 @@ class AppPrefs extends ChangeNotifier {
     if (!isExerciseCompleted(name)) {
       completed.add(name);
     }
-    _prefs.setStringList(_COMPLETED_EXERCISES, completed);
+    _prefs.setStringList(_completedExercises, completed);
     notifyListeners();
   }
 
   List<String> getCompletedExercises() {
-    return _prefs.getStringList(_COMPLETED_EXERCISES) ?? [];
+    return _prefs.getStringList(_completedExercises) ?? [];
   }
 
   bool isExerciseCompleted(String name) {
@@ -39,25 +38,16 @@ class AppPrefs extends ChangeNotifier {
 
   void incrementShareCount() {
     int newValue = getShareCount() + 1;
-    _prefs.setInt(_SHARE_COUNT, newValue);
+    _prefs.setInt(_shareCount, newValue);
   }
 
   int getShareCount() {
-    return _prefs.getInt(_SHARE_COUNT) ?? 0;
+    return _prefs.getInt(_shareCount) ?? 0;
   }
 
   void clearCompletedExercises() {
-    _prefs.setInt(_SHARE_COUNT, 0);
-    _prefs.setStringList(_COMPLETED_EXERCISES, []);
+    _prefs.setInt(_shareCount, 0);
+    _prefs.setStringList(_completedExercises, []);
     notifyListeners();
-  }
-
-  void setRssContent(String body) {
-    _prefs.setString(_RSS_CONTENT, body);
-    notifyListeners();
-  }
-
-  String getRssContent() {
-    return _prefs.getString(_RSS_CONTENT) ?? "";
   }
 }

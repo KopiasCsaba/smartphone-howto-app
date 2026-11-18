@@ -13,7 +13,7 @@ class KeyboardExerciseScreen2 extends StatefulWidget {
   const KeyboardExerciseScreen2({super.key});
 
   @override
-  _KeyboardExerciseScreen2State createState() => _KeyboardExerciseScreen2State();
+  State<KeyboardExerciseScreen2> createState() => _KeyboardExerciseScreen2State();
 }
 
 class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
@@ -29,7 +29,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
         finishedTasks.add(i);
       }
       if (isStateDone()) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2);
+        AppPrefs().setExerciseCompleted(Nav.exeKeyboardExerciseScreen2);
       }
     });
   }
@@ -38,7 +38,7 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeKeyboardExerciseScreen2));
 
     return Scaffold(
       appBar: AppBar(title: Text(T(ctx).exercise10p2Title + T(ctx).exerciseCompletedTitle(isCompleted))),
@@ -182,9 +182,6 @@ class _KeyboardExerciseScreen2State extends State<KeyboardExerciseScreen2> {
 
                 /// ====================
 
-                //
-                //
-                //
                 const HorizontalDivider(height: 20),
                 ResultCard(
                   visible: finishedTasks.isNotEmpty,

@@ -44,7 +44,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   navigationService = NavigationService();
-  print("XXXX NAV KEY: ${navigationService.navigatorKey}");
   await AppPrefs().init();
   runApp(
     MultiProvider(
@@ -57,13 +56,9 @@ Future<void> main() async {
 }
 
 class NavigationService {
-  // https://medium.com/flutter-community/navigate-without-context-in-flutter-with-a-navigation-service-e6d76e880c1c
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
   Future<dynamic> navigateTo(String routeName, ShareExerciseScreen2Arguments args) {
-    print("Navigating..");
-    print(navigatorKey);
-    print(args);
     return navigatorKey.currentState!.pushNamed(routeName, arguments: args);
   }
 }
@@ -72,12 +67,12 @@ class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
   @override
-  _MyAppState createState() => _MyAppState();
+  State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
   late StreamSubscription _intentDataStreamSubscription;
-  String initialRoute = Nav.MAIN;
+  String initialRoute = Nav.main;
 
   @override
   void initState() {
@@ -92,112 +87,81 @@ class _MyAppState extends State<MyApp> {
   }
 
   void checkShareState() {
-    // @TODO FIX THIS
+    // Content shared with the app while it is running
     _intentDataStreamSubscription = ReceiveSharingIntent.instance.getMediaStream().listen((List<SharedMediaFile> value) {
       if (value.isEmpty) {
         return;
       }
-      print(value);
       openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
-    }, onError: (err) {
-      print("XXXX getIntentDataStream error: $err");
-    });
-    //
-    // For sharing images coming from outside the app while the app is closed
+    }, onError: (Object err) => debugPrint('getMediaStream error: $err'));
+
+    // Content shared with the app while it was closed
     ReceiveSharingIntent.instance.getInitialMedia().then((List<SharedMediaFile> value) {
       if (value.isEmpty) {
         return;
       }
-      print(navigationService);
       openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
     });
-
-    //   // For sharing or opening urls/text coming from outside the app while the app is in the memory
-    //   _intentDataStreamSubscription = ReceiveSharingIntent.getTextStream().listen((String value) {
-    //     if (value == null || value == "") {
-    //       return;
-    //     }
-    //     print(navigationService);
-    //     print("XXXX Shared 3:" + value);
-    //     openShareScreen(ShareExerciseScreen2Arguments(sharedText: value));
-    //   }, onError: (err) {
-    //     print("XXXX getLinkStream error: $err");
-    //   });
-    //
-    //   // For sharing or opening urls/text coming from outside the app while the app is closed
-    //   ReceiveSharingIntent.getInitialText().then((String value) {
-    //     if (value == null || value == "") {
-    //       return;
-    //     }
-    //     print(navigationService);
-    //     print("XXXX Shared 4:" + value ?? "");
-    //     openShareScreen(ShareExerciseScreen2Arguments(sharedText: value));
-    //   });
   }
 
   void openShareScreen(ShareExerciseScreen2Arguments args) {
-    print("openShareScreen!");
-
-    initialRoute = Nav.EXE_SHARE_EXERCISE_SCREEN_2;
+    initialRoute = Nav.exeShareExerciseScreen2;
     // Because it is called from the initState, we should not be doing that
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      navigationService.navigateTo(Nav.EXE_SHARE_EXERCISE_SCREEN_2, args);
+      navigationService.navigateTo(Nav.exeShareExerciseScreen2, args);
     });
     AppPrefs().incrementShareCount();
-    // });
   }
 
   @override
   Widget build(BuildContext context) {
-    print("build");
     return MaterialApp(
       navigatorKey: navigationService.navigatorKey,
       onGenerateTitle: (context) => T(context).generalAppTitle,
       theme: themeData,
       initialRoute: initialRoute,
       onGenerateRoute: (RouteSettings rs) {
-        print('build route for ${rs.name} (initial route is: $initialRoute) (arguments: ${rs.arguments}) )');
         var routes = {
-          Nav.MAIN: (BuildContext ctx) => const WelcomeScreen(),
-          Nav.EXERCISE: (BuildContext ctx) => const ExerciseScreen(),
-          Nav.FEATURED_APPS: (BuildContext ctx) => const FeaturedApps(),
-          Nav.COMMON_ICONS: (BuildContext ctx) => const CommonIcons(),
-          Nav.EXE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => const TapExerciseScreen(),
-          Nav.EXE_LONG_PRESS_EXERCISE_SCREEN: (BuildContext ctx) => const LongPressExerciseScreen(),
-          Nav.EXE_DOUBLE_TAP_EXERCISE_SCREEN: (BuildContext ctx) => const DoubleTapExerciseScreen(),
-          Nav.EXE_DRAG_EXERCISE_SCREEN: (BuildContext ctx) => const DragExerciseScreen(),
-          Nav.EXE_ZOOM_EXERCISE_SCREEN: (BuildContext ctx) => const ZoomExerciseScreen(),
-          Nav.EXE_SCROLLING_EXERCISE_SCREEN: (BuildContext ctx) => const ScrollingExerciseScreen(),
-          Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN: (BuildContext ctx) => const NavigationDrawerExerciseScreen(),
-          Nav.EXE_THEMENU_EXERCISE_SCREEN: (BuildContext ctx) => const TheMenuExerciseScreen(),
-          Nav.EXE_DIALOGS_EXERCISE_SCREEN: (BuildContext ctx) => const DialogsExerciseScreen(),
-          Nav.EXE_APPLICATIONBARS_EXERCISE_SCREEN: (BuildContext ctx) => const ApplicationBarsExerciseScreen(),
-          Nav.EXE_TABS_EXERCISE_SCREEN: (BuildContext ctx) => const TabsExerciseScreen(),
-          Nav.EXE_BUTTONSANDLINKS_EXERCISE_SCREEN: (BuildContext ctx) => const ButtonsAndLinksExerciseScreen(),
-          Nav.EXE_FEEDBACK_EXERCISE_SCREEN: (BuildContext ctx) => const FeedbackExerciseScreen(),
-          Nav.EXE_FEEDBACK_EXERCISE_SCREEN_INDICATORS: (BuildContext ctx) => LoadingIndicators(rs.arguments as LoadingIndicatorsArguments),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_1: (BuildContext ctx) => const KeyboardExerciseScreen1(),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_2: (BuildContext ctx) => const KeyboardExerciseScreen2(),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_3: (BuildContext ctx) => const KeyboardExerciseScreen3(),
-          Nav.EXE_CURSOR_EXERCISE_SCREEN_1: (BuildContext ctx) => const CursorExerciseScreen1(),
-          Nav.EXE_CURSOR_EXERCISE_SCREEN_2: (BuildContext ctx) => const CursorExerciseScreen2(),
-          Nav.EXE_CURSOR_EXERCISE_SCREEN_3: (BuildContext ctx) => const CursorExerciseScreen3(),
-          Nav.EXE_KEYBOARD_EXERCISE_SCREEN_4: (BuildContext ctx) => const KeyboardExerciseScreen4(),
-          Nav.EXE_SHARE_EXERCISE_SCREEN_1: (BuildContext ctx) => const ShareExerciseScreen1(),
-          Nav.EXE_SHARE_EXERCISE_SCREEN_2: (BuildContext ctx) => ShareExerciseScreen2(rs.arguments != null ? rs.arguments as ShareExerciseScreen2Arguments : null),
+          Nav.main: (BuildContext ctx) => const WelcomeScreen(),
+          Nav.exercise: (BuildContext ctx) => const ExerciseScreen(),
+          Nav.featuredApps: (BuildContext ctx) => const FeaturedApps(),
+          Nav.commonIcons: (BuildContext ctx) => const CommonIcons(),
+          Nav.exeTapExerciseScreen: (BuildContext ctx) => const TapExerciseScreen(),
+          Nav.exeLongPressExerciseScreen: (BuildContext ctx) => const LongPressExerciseScreen(),
+          Nav.exeDoubleTapExerciseScreen: (BuildContext ctx) => const DoubleTapExerciseScreen(),
+          Nav.exeDragExerciseScreen: (BuildContext ctx) => const DragExerciseScreen(),
+          Nav.exeZoomExerciseScreen: (BuildContext ctx) => const ZoomExerciseScreen(),
+          Nav.exeScrollingExerciseScreen: (BuildContext ctx) => const ScrollingExerciseScreen(),
+          Nav.exeNavigationdrawerExerciseScreen: (BuildContext ctx) => const NavigationDrawerExerciseScreen(),
+          Nav.exeThemenuExerciseScreen: (BuildContext ctx) => const TheMenuExerciseScreen(),
+          Nav.exeDialogsExerciseScreen: (BuildContext ctx) => const DialogsExerciseScreen(),
+          Nav.exeApplicationbarsExerciseScreen: (BuildContext ctx) => const ApplicationBarsExerciseScreen(),
+          Nav.exeTabsExerciseScreen: (BuildContext ctx) => const TabsExerciseScreen(),
+          Nav.exeButtonsandlinksExerciseScreen: (BuildContext ctx) => const ButtonsAndLinksExerciseScreen(),
+          Nav.exeFeedbackExerciseScreen: (BuildContext ctx) => const FeedbackExerciseScreen(),
+          Nav.exeFeedbackExerciseScreenIndicators: (BuildContext ctx) => LoadingIndicators(rs.arguments as LoadingIndicatorsArguments),
+          Nav.exeKeyboardExerciseScreen1: (BuildContext ctx) => const KeyboardExerciseScreen1(),
+          Nav.exeKeyboardExerciseScreen2: (BuildContext ctx) => const KeyboardExerciseScreen2(),
+          Nav.exeKeyboardExerciseScreen3: (BuildContext ctx) => const KeyboardExerciseScreen3(),
+          Nav.exeCursorExerciseScreen1: (BuildContext ctx) => const CursorExerciseScreen1(),
+          Nav.exeCursorExerciseScreen2: (BuildContext ctx) => const CursorExerciseScreen2(),
+          Nav.exeCursorExerciseScreen3: (BuildContext ctx) => const CursorExerciseScreen3(),
+          Nav.exeKeyboardExerciseScreen4: (BuildContext ctx) => const KeyboardExerciseScreen4(),
+          Nav.exeShareExerciseScreen1: (BuildContext ctx) => const ShareExerciseScreen1(),
+          Nav.exeShareExerciseScreen2: (BuildContext ctx) => ShareExerciseScreen2(rs.arguments != null ? rs.arguments as ShareExerciseScreen2Arguments : null),
         };
 
         if (!routes.containsKey(rs.name)) {
           return null;
         }
-        WidgetBuilder builder = (BuildContext context) {
+        Widget builder(BuildContext context) {
           final MediaQueryData data = MediaQuery.of(context);
           return MediaQuery(
             // scale(1) == the system's linear text scale factor (what textScaleFactor used to return)
             data: data.copyWith(textScaler: TextScaler.linear(data.textScaler.scale(1) * 1.2)),
             child: routes[rs.name]!(context),
           );
-        };
+        }
 
         return PageRouteBuilder(
             settings: rs, // Pass this to make popUntil(), pushNamedAndRemoveUntil(), works

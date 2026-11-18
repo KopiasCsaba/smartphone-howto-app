@@ -12,7 +12,7 @@ class NavigationDrawerExerciseScreen extends StatefulWidget {
   const NavigationDrawerExerciseScreen({super.key});
 
   @override
-  _NavigationDrawerExerciseScreenState createState() => _NavigationDrawerExerciseScreenState();
+  State<NavigationDrawerExerciseScreen> createState() => _NavigationDrawerExerciseScreenState();
 }
 
 class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExerciseScreen> {
@@ -25,7 +25,7 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeNavigationdrawerExerciseScreen));
     return Scaffold(
       drawer: getDrawer(context, selectedIndex, (int index) {
         setState(() {
@@ -36,7 +36,7 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
         ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(T(ctx).exercise3NavDraw_onTap(T(ctx).exercise3NavDraw_drawerItem(index)))));
 
         if (isTask1Done()) {
-          AppPrefs().setExerciseCompleted(Nav.EXE_NAVIGATIONDRAWER_EXERCISE_SCREEN);
+          AppPrefs().setExerciseCompleted(Nav.exeNavigationdrawerExerciseScreen);
         }
         Navigator.pop(context);
       }),
@@ -79,40 +79,6 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
     );
   }
 }
-//
-// Drawer getDrawer(BuildContext ctx, List<int> disabledElements, Function onElementSelect) => Drawer(
-//       // Add a ListView to the drawer. This ensures the user can scroll
-//       // through the options in the drawer if there isn't enough vertical
-//       // space to fit everything.
-//       child: Builder(
-//         builder: (context) {
-//           List<Widget> elements = [];
-//
-//           for (int i = 1; i <= 8; i++) {
-//             bool disabled = disabledElements.contains(i);
-//             elements.add(
-//               ListTile(
-//                 title: Text(T(ctx).exercise3NavDraw_drawerItem(i), style: TextStyle(color: disabled ? Colors.grey : Colors.black)),
-//                 onTap: disabled ? null : () => onElementSelect(i),
-//               ),
-//             );
-//           }
-//           return ListView(
-//             // Important: Remove any padding from the ListView.
-//             padding: EdgeInsets.zero,
-//             children: <Widget>[
-//               DrawerHeader(
-//                 decoration: BoxDecoration(
-//                   color: Theme.of(context).primaryColor,
-//                 ),
-//                 child: Text(T(ctx).exercise3NavDraw_drawerHeader, style: const TextStyle(fontSize: 30)),
-//               ),
-//               ...elements
-//             ],
-//           );
-//         },
-//       ),
-//     );
 
 NavigationDrawer getDrawer(BuildContext context, int selectedIndex, void Function(int) onElementSelect) {
   List<Widget> elements = [];
@@ -135,8 +101,6 @@ NavigationDrawer getDrawer(BuildContext context, int selectedIndex, void Functio
   return NavigationDrawer(
     selectedIndex: selectedIndex,
     onDestinationSelected: onElementSelect,
-    // onDestinationSelected: handleScreenChanged,
-    // selectedIndex: screenIndex,
     children: <Widget>[
       Padding(
         padding: const EdgeInsets.fromLTRB(28, 16, 16, 10),
@@ -145,15 +109,6 @@ NavigationDrawer getDrawer(BuildContext context, int selectedIndex, void Functio
           style: Theme.of(context).textTheme.titleSmall,
         ),
       ),
-      // ...destinations.map(
-      //       (ExampleDestination destination) {
-      //     return NavigationDrawerDestination(
-      //       label: Text(destination.label),
-      //       icon: destination.icon,
-      //       selectedIcon: destination.selectedIcon,
-      //     );
-      //   },
-      // ),
       const Padding(padding: EdgeInsets.fromLTRB(28, 16, 28, 10), child: Divider()),
       ...elements,
     ],

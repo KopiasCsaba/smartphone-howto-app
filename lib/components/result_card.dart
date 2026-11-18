@@ -11,7 +11,7 @@ class ResultCard extends StatefulWidget {
   const ResultCard({super.key, required this.content, required this.success, required this.visible, required this.complete});
 
   @override
-  _ResultCardState createState() => _ResultCardState();
+  State<ResultCard> createState() => _ResultCardState();
 }
 
 class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateMixin {
@@ -24,7 +24,6 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
       vsync: this,
     );
     _controller.addStatusListener((status) {
-      // print(status);
       if (status == AnimationStatus.completed) {
         _controller.reverse();
       } else if (status == AnimationStatus.dismissed) {
@@ -56,8 +55,7 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext ctx) {
-    // ignore: unnecessary_this
-    if (!this.widget.visible) {
+    if (!widget.visible) {
       return Container();
     }
     return Card(

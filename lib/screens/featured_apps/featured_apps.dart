@@ -66,20 +66,20 @@ class FeaturedAppLE extends StatelessWidget {
               mainAxisSize: MainAxisSize.max,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                if (app.links.containsKey(FeaturedAppLinkType.FDroid))
+                if (app.links.containsKey(FeaturedAppLinkType.fDroid))
                   SizedBox(
                     height: 38.3,
                     child: GestureDetector(
-                      onTap: () => launchUrlString(app.links[FeaturedAppLinkType.FDroid]!),
+                      onTap: () => launchUrlString(app.links[FeaturedAppLinkType.fDroid]!),
                       child: Image.asset('assets/featured/get-it-on-fdroid.png'),
                     ),
                   ),
                 const SizedBox(height: 8),
-                if (app.links.containsKey(FeaturedAppLinkType.GooglePlay))
+                if (app.links.containsKey(FeaturedAppLinkType.googlePlay))
                   SizedBox(
                     height: 38,
                     child: GestureDetector(
-                      onTap: () => launchUrlString(app.links[FeaturedAppLinkType.GooglePlay]!),
+                      onTap: () => launchUrlString(app.links[FeaturedAppLinkType.googlePlay]!),
                       child: Image.asset('assets/featured/google-play-badge.png'),
                     ),
                   ),

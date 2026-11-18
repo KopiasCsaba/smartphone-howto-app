@@ -12,7 +12,7 @@ class DialogsExerciseScreen extends StatefulWidget {
   const DialogsExerciseScreen({super.key});
 
   @override
-  _DialogsExerciseScreenState createState() => _DialogsExerciseScreenState();
+  State<DialogsExerciseScreen> createState() => _DialogsExerciseScreenState();
 }
 
 class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
@@ -20,7 +20,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_DIALOGS_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeDialogsExerciseScreen));
 
     return Scaffold(
       appBar: AppBar(
@@ -58,7 +58,6 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                                     child: Text(T(ctx).exercise5_Dialog1OkCancel),
                                   ),
                                   TextButton(
-                                    // textColor: Color(0xFF6200EE),
                                     onPressed: () {
                                       dialogDismiss(ctx);
                                     },
@@ -75,17 +74,15 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                       showDialog<AlertDialog>(
                           barrierDismissible: true,
                           context: ctx,
-                          builder: (_) => WillPopScope(
-                              onWillPop: () {
-                                dialogDismiss(ctx, close: false);
-                                return Future.value(true);
+                          builder: (_) => PopScope(
+                              onPopInvokedWithResult: (bool didPop, Object? result) {
+                                if (didPop) dialogDismiss(ctx, close: false);
                               },
                               child: AlertDialog(
                                 title: Text(T(ctx).exercise5_Dialog2Title),
                                 content: Text(T(ctx).exercise5_Dialog2Content),
                                 actions: [
                                   TextButton(
-                                    // textColor: Color(0xFF6200EE),
                                     onPressed: () {
                                       final snackBar = SnackBar(
                                         content: Text(T(ctx).exercise5_Dialog2OkButtonMessage),
@@ -98,7 +95,6 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                                   ),
                                 ],
                               )));
-                      // x.catchError((e) => print(e));
                     },
                   ),
                   const HorizontalDivider(height: 10),
@@ -113,7 +109,6 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                     onPressed: () => Navigator.of(ctx).pop(),
                     icon: const Icon(Icons.arrow_back),
                     label: Text(T(ctx).generalBack),
-                    // child: Text(T(ctx).generalBack),
                   ),
                   const HorizontalDivider(height: 20),
                 ],
@@ -133,7 +128,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
       eventCount++;
     });
     if (eventCount == 2) {
-      AppPrefs().setExerciseCompleted(Nav.EXE_DIALOGS_EXERCISE_SCREEN);
+      AppPrefs().setExerciseCompleted(Nav.exeDialogsExerciseScreen);
     }
   }
 }

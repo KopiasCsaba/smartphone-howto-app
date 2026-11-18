@@ -12,7 +12,7 @@ class ClipboardCheckingInput extends StatefulWidget {
   const ClipboardCheckingInput({super.key, required this.label, required this.initialValue, required this.desiredSelection, required this.onDesiredInput, this.maxLines = 1});
 
   @override
-  _ClipboardCheckingInputState createState() => _ClipboardCheckingInputState();
+  State<ClipboardCheckingInput> createState() => _ClipboardCheckingInputState();
 }
 
 class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
@@ -23,21 +23,11 @@ class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
   void initState() {
     super.initState();
 
-    // Start listening to changes.
-    myController.addListener(_printLatestValue);
+    myController.addListener(_checkClipboard);
     myController.text = widget.initialValue;
   }
 
-  // void _getClipboard() async {
-  //   ClipboardData data = await Clipboard.getData(Clipboard.kTextPlain);
-  //
-  //   setState(() {
-  //     clipboardText = data.text;
-  //   });
-  // }
-
-  _printLatestValue() async {
-    // print("SELECTION: ${myController.selection.start} - ${myController.selection.end}  ");
+  Future<void> _checkClipboard() async {
 
     ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
 
@@ -51,8 +41,6 @@ class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
 
   @override
   void dispose() {
-    // Clean up the controller when the widget is removed from the
-    // widget tree.
     myController.dispose();
     super.dispose();
   }
@@ -63,7 +51,6 @@ class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
       children: [
         ListTile(
           selected: completed,
-          // selectedTileColor: Colors.lightGreen,
           contentPadding: EdgeInsets.all(completed ? 4 : 0),
           trailing: completed
               ? const Icon(
@@ -83,7 +70,6 @@ class _ClipboardCheckingInputState extends State<ClipboardCheckingInput> {
                 borderRadius: BorderRadius.circular(25.0),
                 borderSide: const BorderSide(),
               ),
-              //fillColor: Colors.green
             ),
             style: const TextStyle(
               fontFamily: "Poppins",

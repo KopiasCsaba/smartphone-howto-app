@@ -16,12 +16,12 @@ class ZoomExerciseScreen extends StatefulWidget {
   const ZoomExerciseScreen({super.key});
 
   @override
-  _ZoomExerciseScreenState createState() => _ZoomExerciseScreenState();
+  State<ZoomExerciseScreen> createState() => _ZoomExerciseScreenState();
 }
 
 class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
-  static const double DEFAULT_SCALE = 0.1;
-  static const DEFAULT_ROTATION = 45 * pi / 180;
+  static const double defaultScale = 0.1;
+  static const defaultRotation = 45 * pi / 180;
   int successCount = 0;
   int resetCount = 0;
   late PhotoViewControllerBase controller;
@@ -36,7 +36,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
   void initState() {
     controller = PhotoViewController()
       ..rotation = 0.9
-      ..scale = DEFAULT_SCALE
+      ..scale = defaultScale
       ..outputStateStream.listen(onController);
     reset();
     scaleStateController = PhotoViewScaleStateController()..outputScaleStateStream.listen(onScaleState);
@@ -45,12 +45,11 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
   }
 
   void reset() {
-    controller.rotation = DEFAULT_ROTATION;
-    controller.scale = DEFAULT_SCALE;
+    controller.rotation = defaultRotation;
+    controller.scale = defaultScale;
   }
 
   void onController(PhotoViewControllerValue value) {
-    // print("onController ${value}");
     if (initialScale == null) {
       setState(() {
         initialScale = value.scale;
@@ -59,7 +58,6 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
 
     double rDegree = ((value.rotation) * 180 / pi) % 360;
     double rDev = rDegree > 180 ? 360 - rDegree : rDegree;
-    print("degree: $rDegree, dev: $rDev, initialScale: $initialScale scale: ${value.scale}");
 
     double sMaxDev = 0.15;
     double sDev = (initialScale! - (value.scale ?? initialScale ?? 1)).abs();
@@ -72,7 +70,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
       setState(() {
         successCount++;
         if (successCount >= 5) {
-          AppPrefs().setExerciseCompleted(Nav.EXE_ZOOM_EXERCISE_SCREEN);
+          AppPrefs().setExerciseCompleted(Nav.exeZoomExerciseScreen);
         }
       });
 
@@ -87,12 +85,11 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
   }
 
   void onScaleState(PhotoViewScaleState scaleState) {
-    // print("onScaleState ${scaleState}");
   }
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_ZOOM_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeZoomExerciseScreen));
     bool isDone = successCount >= 5;
 
     if (successCount == resetCount) {
@@ -126,12 +123,6 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
       resultWidget = ConstrainedBox(
         constraints: const BoxConstraints(minWidth: double.infinity),
         child: FilledButton(
-          // style: ButtonStyle(
-          //   backgroundColor: MaterialStateProperty.all<Color>(
-          //     Colors.lightGreen,
-          //   ),
-          // ),
-          // color: Colors.lightGreen,
           onPressed: () {
             setState(() {
               resetCount++;
@@ -157,7 +148,6 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
                 child: SingleChildScrollView(
                   controller: _scrollController,
-                  // shrinkWrap: true,
                   child: Column(
                     mainAxisSize: MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -165,8 +155,6 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                       InfoCard((Vocabulary v) => v.exercise1Zoom_intro),
                       const HorizontalDivider(height: 10),
                       Text(T(ctx).exercise1Zoom_Instruction, style: Theme.of(ctx).textTheme.bodyLarge),
-                      // Text("\n"),
-                      // Text(T(ctx).exercise1Zoom_currentValues(currentScale, currentRotation), style: Theme.of(ctx).textTheme.bodyText1),
                       ResultCard(
                         visible: (successCount > 0),
                         success: isDone,
@@ -184,25 +172,6 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                         duration: const Duration(milliseconds: 700),
                         child: resultWidget,
                       ),
-
-                      // const HorizontalDivider(height: 10),
-
-                      // if (successCount != resetCount)
-                      //   FilledButton(
-                      //     style: ButtonStyle(
-                      //       backgroundColor: MaterialStateProperty.all<Color>(
-                      //         Colors.lightGreen,
-                      //       ),
-                      //     ),
-                      //     // color: Colors.lightGreen,
-                      //     onPressed: () {
-                      //       setState(() {
-                      //         resetCount++;
-                      //       });
-                      //       reset();
-                      //     },
-                      //     child: Text(T(ctx).exercise1Zoom_reset),
-                      //   ),
 
                       const HorizontalDivider(height: 10),
                       FilledButton.icon(
@@ -228,8 +197,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
                     scaleStateController: scaleStateController,
                     imageProvider: const AssetImage("assets/zoom.jpg"),
                     maxScale: PhotoViewComputedScale.covered * 15,
-                    // initialScale: PhotoViewComputedScale.contained * 0.1,
-                    initialScale: DEFAULT_SCALE,
+                    initialScale: defaultScale,
                     enableRotation: true,
                   ),
                 ),

@@ -13,7 +13,7 @@ class TapExerciseScreen extends StatefulWidget {
   const TapExerciseScreen({super.key});
 
   @override
-  _TapExerciseScreenState createState() => _TapExerciseScreenState();
+  State<TapExerciseScreen> createState() => _TapExerciseScreenState();
 }
 
 class _TapExerciseScreenState extends State<TapExerciseScreen> {
@@ -22,7 +22,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_TAP_EXERCISE_SCREEN));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeTapExerciseScreen));
     bool isStateDone = (tapCount >= 5);
     return Scaffold(
       appBar: AppBar(
@@ -54,7 +54,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                             tapCount++;
                           });
                           if (tapCount == 5) {
-                            AppPrefs().setExerciseCompleted(Nav.EXE_TAP_EXERCISE_SCREEN);
+                            AppPrefs().setExerciseCompleted(Nav.exeTapExerciseScreen);
                           }
                           lastError = null;
                         });
@@ -71,7 +71,6 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                       },
                       child: GestureTrainingBlock(label: T(context).exercise1Tap_BoxText),
                     ),
-                    // heightFactor: 0.8,
                   ),
                 ),
                 const HorizontalDivider(height: 10),
@@ -102,4 +101,3 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
     );
   }
 }
-

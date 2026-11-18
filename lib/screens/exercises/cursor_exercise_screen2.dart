@@ -13,7 +13,7 @@ class CursorExerciseScreen2 extends StatefulWidget {
   const CursorExerciseScreen2({super.key});
 
   @override
-  _CursorExerciseScreen2State createState() => _CursorExerciseScreen2State();
+  State<CursorExerciseScreen2> createState() => _CursorExerciseScreen2State();
 }
 
 class _CursorExerciseScreen2State extends State<CursorExerciseScreen2> {
@@ -29,7 +29,7 @@ class _CursorExerciseScreen2State extends State<CursorExerciseScreen2> {
         finishedTasks.add(i);
       }
       if (isStateDone()) {
-        AppPrefs().setExerciseCompleted(Nav.EXE_CURSOR_EXERCISE_SCREEN_2);
+        AppPrefs().setExerciseCompleted(Nav.exeCursorExerciseScreen2);
       }
     });
   }
@@ -38,7 +38,7 @@ class _CursorExerciseScreen2State extends State<CursorExerciseScreen2> {
 
   @override
   Widget build(BuildContext ctx) {
-    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_CURSOR_EXERCISE_SCREEN_2));
+    bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeCursorExerciseScreen2));
 
     return Scaffold(
       appBar: AppBar(title: Text(T(ctx).exercise11Heading2 + T(ctx).exerciseCompletedTitle(isCompleted))),
