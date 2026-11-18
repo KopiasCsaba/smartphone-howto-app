@@ -42,5 +42,15 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-./releases/*
+/releases/
+/tmp/
+/dist/
+.env
 /local.properties
+
+# Docker build: persisted debug keystore (back it up; never commit)
+/.android-debug/
+# Pub cache inside the repo (same location as the F-Droid recipe's PUB_CACHE)
+/.pub-cache/
+/coverage/
+.widget_preview/
