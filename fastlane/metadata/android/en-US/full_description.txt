@@ -1,0 +1,26 @@
+Smartphone How-To teaches the basics of using an Android phone or tablet through short, hands-on exercises. It is the free companion app of the Smartphone How-To video course (smartphonehowto.com), but the exercises work on their own too.
+
+Each exercise explains one idea in plain words, then asks you to try it a few times. The app checks what you did and tells you when you got it right (or when a tap was really a long-press).
+
+<b>Exercises</b>
+<ul>
+<li>Gestures: tap, double-tap, long-press, drag, zoom and rotate, scrolling</li>
+<li>The navigation drawer</li>
+<li>Menus</li>
+<li>Dialogs</li>
+<li>Application bars</li>
+<li>Tabs</li>
+<li>Buttons</li>
+<li>Feedback indicators (loading and progress)</li>
+<li>The keyboard: opening and closing it, typing, special keys, keyboard pages</li>
+<li>The cursor: placing it, selecting text, copy and paste</li>
+<li>Sharing: sending content to other apps and receiving it</li>
+</ul>
+
+<b>Also included</b>
+<ul>
+<li>Common icons: a reference of frequently used icons and what they mean</li>
+<li>Featured apps: the apps covered in the course, with links to F-Droid or Google Play</li>
+</ul>
+
+Completed exercises are remembered on the device. There are no ads, no accounts and no tracking.

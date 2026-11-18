@@ -1,0 +1,76 @@
+# Releasing
+
+Maintainer notes for publishing a new Smartphone How-To version. Everything here runs from the repo root.
+
+The host needs only `docker`, `make`, `git` and `keepassxc-cli` (KeePassXC 2.7 or newer). Flutter,
+the JDK and the Android SDK live in the build container; `zipalign`, `apksigner` and `keytool` also
+run only inside it, with the key material streamed in through stdin into a tmpfs.
+
+## One-time setup
+
+1. Copy `.env.example` to `.env` and set `KDBX` to the KeePassXC database that holds the release key.
+2. Signing key:
+   1. New key: `make keygen DNAME="CN=Your Name"` creates the key in KeePassXC and writes
+      `tools/release/signing-cert.sha256`.
+   2. Existing key: `make fingerprint` writes `tools/release/signing-cert.sha256` from it.
+3. Commit `tools/release/signing-cert.sha256` and put the same value in `AllowedAPKSigningKeys`
+   in `metadata/com.smartphonehowto.app.yml`. `make sign` refuses any APK whose signer doesn't match it.
+4. Back up the KeePassXC database. Losing the key means existing installs can never be updated.
+
+## Releasing a new version
+
+Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
+
+1. Start from a clean tree on the branch you release from.
+2. `pubspec.yaml`: set `version: 2.2.0+11`. The part after `+` is the Android versionCode; it must
+   always grow, or Android won't install the APK as an update.
+3. `CHANGELOG.md`: add a `## [2.2.0] - YYYY-MM-DD` section above the previous one (or replace
+   `Unreleased` with the date if the section already exists, as for 2.1.0).
+4. `fastlane/metadata/android/en-US/changelogs/11.txt` (named after the new versionCode): a short
+   "what's new" text for F-Droid, max 500 characters.
+5. `metadata/com.smartphonehowto.app.yml`: append an entry to `Builds:` (copy the previous one,
+   change versionName, versionCode and `commit: v2.2.0`) and update `CurrentVersion` /
+   `CurrentVersionCode`. Once the app is in fdroiddata, its bot does this automatically from new tags
+   (`UpdateCheckMode: Tags`, versions read from `pubspec.yaml`); this copy is the reference.
+6. Commit: `git commit -am "release: 2.2.0"` (add the new changelog file first).
+7. Tag that commit: `git tag -s v2.2.0 -m "Smartphone How-To 2.2.0"` (`-a` instead of `-s` without a
+   GPG key). The tag must be exactly `v<version>`.
+8. `make sign`. It builds the unsigned release APK and signs it into `dist/smartphonehowto-2.2.0.apk`.
+   It refuses to run if the tree is dirty, HEAD isn't at tag `v<version>`, the input APK is already
+   signed, or the signer certificate doesn't match the pinned one. `ALLOW_DIRTY=1 make sign` is for
+   local tests only: it writes a `-dirty` APK that must never be published.
+9. Push: `git push && git push origin v2.2.0`.
+10. On GitHub, create a release from tag `v2.2.0`, paste the changelog section, and upload
+    `dist/smartphonehowto-2.2.0.apk` under exactly that name. F-Droid's `Binaries:` line downloads it
+    from there and only publishes it if its own build of the same tag is identical.
+
+## Checking reproducibility
+
+F-Droid builds the tagged commit itself, copies the signature from the APK on GitHub onto its own
+unsigned build, and publishes only if that verifies. So the unsigned APK must come out bit-for-bit
+the same on every build.
+
+1. Locally: `make clean release`, save `build/app/outputs/flutter-apk/app-release.apk`, then
+   `make clean release` again and compare (`sha256sum`, or `diffoscope` for details). Both must match.
+2. F-Droid side (optional, before submitting): with a checkout of
+   [fdroiddata](https://gitlab.com/fdroid/fdroiddata) and fdroidserver, copy
+   `metadata/com.smartphonehowto.app.yml` into it and run
+   `fdroid build --verbose --test com.smartphonehowto.app:<versionCode>` (or `fdroid build` without
+   `--test` to include the signature check against `Binaries:`). The `make` container uses the same
+   paths as the F-Droid buildserver (`/home/vagrant/build/com.smartphonehowto.app`,
+   `/home/vagrant/build/srclib/flutter`), because Flutter release builds can embed absolute paths.
+
+## Updating Flutter
+
+1. Write the new version (a tag of github.com/flutter/flutter, e.g. `3.47.9`) into `.flutter-version`.
+   `make` and the F-Droid recipe both read it; the recipe uses the `flutter@stable` srclib and runs
+   `git -C $$flutter$$ checkout -f $(cat .flutter-version)`, so `metadata/` needs no change.
+2. `make pub-get`, commit the updated `pubspec.lock` (F-Droid runs `pub get --enforce-lockfile`).
+3. Build and check reproducibility as above.
+
+## Updating the build image
+
+To move to a newer image: take the digest of `ghcr.io/cirruslabs/android-sdk:<tag>`
+(`docker buildx imagetools inspect ghcr.io/cirruslabs/android-sdk:<tag>`) and update `IMAGE` in both
+`Makefile` and `tools/release/common.sh`. Check that `BUILD_TOOLS` in `tools/release/common.sh` still
+exists in it: `docker run --rm <image> ls /opt/android-sdk-linux/build-tools`.

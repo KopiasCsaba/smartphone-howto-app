@@ -1,0 +1,55 @@
+Categories:
+  - Science & Education
+License: GPL-3.0-or-later
+AuthorName: Kopiás Csaba
+WebSite: https://smartphonehowto.com
+SourceCode: https://github.com/KopiasCsaba/smartphonehowto-companion-app
+IssueTracker: https://github.com/KopiasCsaba/smartphonehowto-companion-app/issues
+Changelog: https://github.com/KopiasCsaba/smartphonehowto-companion-app/blob/HEAD/CHANGELOG.md
+Donate: https://github.com/sponsors/KopiasCsaba
+
+AutoName: Smartphone How-To
+
+RepoType: git
+Repo: https://github.com/KopiasCsaba/smartphonehowto-companion-app.git
+Binaries: https://github.com/KopiasCsaba/smartphonehowto-companion-app/releases/download/v%v/smartphonehowto-%v.apk
+
+# Flutter: the srclib is flutter@stable and the exact SDK version is checked out from the
+# repo's .flutter-version (same file `make` uses), so a Flutter bump needs no edit here
+# and the fdroiddata update bot keeps working. Paths match the Makefile container
+# (/home/vagrant/build/<appid>, /home/vagrant/build/srclib/flutter) for reproducibility.
+# `commit: v2.1.0` is a placeholder until the tag exists; replace with the tag's commit hash.
+Builds:
+  - versionName: 2.1.0
+    versionCode: 10
+    commit: v2.1.0
+    output: build/app/outputs/flutter-apk/app-release.apk
+    srclibs:
+      - flutter@stable
+    rm:
+      - ios
+      - linux
+      - macos
+      - web
+      - windows
+    prebuild:
+      - flutterVersion=$(cat .flutter-version)
+      - '[[ $flutterVersion ]]'
+      - git -C $$flutter$$ checkout -f $flutterVersion
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get --enforce-lockfile
+    scandelete:
+      - .pub-cache
+    build:
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter build apk --release
+
+# Fill from `make keygen` / `make fingerprint` (same value as tools/release/signing-cert.sha256).
+# AllowedAPKSigningKeys: <64 hex chars>
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+UpdateCheckData: pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
+CurrentVersion: 2.1.0
+CurrentVersionCode: 10
