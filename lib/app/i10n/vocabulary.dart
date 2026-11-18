@@ -59,7 +59,7 @@ abstract class Vocabulary {
 
   String get exerciseContentTitle => "Let's exercise!";
 
-  String get exerciseContent => "The following list of exercises will help you understand the fundamental concepts in Android's user interface. \n \n &nbsp;\n\n Follow along the Video Course to get even more explanations about the topics.";
+  String get exerciseContent => "The following list of exercises will help you understand the fundamental concepts in Android's user interface. \n \n &nbsp;\n\n Follow along with the video course to get even more explanations about the topics.";
 
   String get exerciseOpen => "Open exercise";
 
@@ -85,7 +85,7 @@ Therefore a tap is a single, short touch of the display!""";
   /// == Double-tap exercise
   String get exercise1DoubleTap => "1.2. Double-tap";
 
-  String get exercise1DoubleTap_intro => """This one is straightforward also, as its name implies this is two single taps right after each other.""";
+  String get exercise1DoubleTap_intro => """This one is also straightforward: as its name implies, it is two single taps right after each other.""";
 
   String get exercise1DoubleTap_Instruction => "Double-tap five times on the square below!";
 
@@ -126,11 +126,11 @@ Therefore a tap is a single, short touch of the display!""";
   /// == Zoom exercise
   String get exercise1Zoom => "1.5. Zoom & rotate";
 
-  String get exercise1Zoom_intro => """Do this with two fingers touching the display simultaneously while changing the distance between your fingers as well as the rotation of your fingers in respect to each other!""";
+  String get exercise1Zoom_intro => """Do this with two fingers touching the display simultaneously while changing the distance between your fingers as well as the rotation of your fingers with respect to each other!""";
 
   String get exercise1Zoom_Instruction => "Rotate the image to be horizontal, and scale it up! Restart when done. Do it five times!";
 
-  String exercise1Zoom_good(int n) => "You have scaled & zoomed $n times!";
+  String exercise1Zoom_good(int n) => "You have rotated & scaled $n times!";
 
   String get exercise1Zoom_scale => "Scale";
 
@@ -141,7 +141,7 @@ Therefore a tap is a single, short touch of the display!""";
   /// == Scrolling exercise
   String get exercise2Scrolling => "1.6. Scrolling";
 
-  String get exercise2Scrolling_intro => """When the content - like webpages or lists - is taller or wider than the available screen estate, there is no way to show the full content at once.""";
+  String get exercise2Scrolling_intro => """When the content - like webpages or lists - is taller or wider than the available screen real estate, there is no way to show the full content at once.""";
 
   String get exercise2Scrolling_instruction1 => "Scroll & tap on the 30th tile five times!";
 
@@ -158,7 +158,7 @@ Therefore a tap is a single, short touch of the display!""";
   /// == Navigation drawer exercise
   String get exercise3Heading => "2. Navigation drawer";
 
-  String get exercise3NavDraw => "2.1. Navigational drawer";
+  String get exercise3NavDraw => "2.1. Navigation drawer";
 
   String get exercise3NavDraw_intro => """The purpose of the app drawer is to let you switch between separate top-level parts of an application.
   
@@ -171,7 +171,7 @@ You can open the drawer by clicking on the three horizontal lines!
 
   String exercise3NavDraw_good1(int n) => "Very good! You did that $n times!";
 
-  String get exercise3NavDraw_drawerHeader => "Navigational Drawer";
+  String get exercise3NavDraw_drawerHeader => "Navigation Drawer";
 
   List<String> exercise3NavDraw_drawerItems = ["Home", "Settings", "Profile", "Photos"];
   List<List<Icon>> exercise3NavDraw_drawerIcons = [
@@ -189,7 +189,7 @@ You can open the drawer by clicking on the three horizontal lines!
 
   /// == The Menu
 
-  String get exercise4Heading => "3. The menu ";
+  String get exercise4Heading => "3. The menu";
 
   String get exercise4TheMenu => "3.1. The Menu";
 
@@ -241,11 +241,10 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String get exercise5_Dialog2Title => "Information dialog";
 
-  String get exercise5_Dialog2Content => """This dialog has one button, but try to close it without pushing that button! 
-  Do you see the darkened area around this dialog?
-  
-  Tap on it to close this dialog!
-  """;
+  String get exercise5_Dialog2Content => """This dialog has one button, but try to close it without pushing that button!
+Do you see the darkened area around this dialog?
+
+Tap on it to close this dialog!""";
 
   String get exercise5_Dialog2OkButton => "OK";
 
@@ -268,11 +267,10 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
   String get exercise6AppBars_Step2Heading => "The left side";
 
   String get exercise6AppBars_Step2Description => """The leftmost side of the app bar could have two functions:
-  1: If it is a back pointing arrow (<-), it will navigate back to the previous screen.
-  2: If it is "sandwich" (☰) then it will open the app drawer!
-  
-  Press the following buttons, and tap on the left side of the app bar in both cases!
-   """;
+1: If it is a back-pointing arrow (<-), it will navigate back to the previous screen.
+2: If it is a "sandwich" (☰), then it will open the app drawer!
+
+Press the following buttons, and tap on the left side of the app bar in both cases!""";
 
   String get exercise6AppBars_Step2Back => "Show the \"Navigate back\" (<-) version!";
 
@@ -286,20 +284,18 @@ You can often dismiss these by clicking on the darkened area, but sometimes, you
 
   String get exercise6AppBars_Step2Sandwich => "Show the \"App drawer\" (☰) version!";
 
-  String get exercise6AppBars_Step3Heading => "Inbetween";
+  String get exercise6AppBars_Step3Heading => "In between";
 
-  String get exercise6AppBars_Step3Description => """In the center of the app bar, you can see a title. This title is usually
-  the title of the current screen, or even the title of the app.
-  This helps you to always know where you are inside the application.
-  """;
+  String get exercise6AppBars_Step3Description => """In the center of the app bar, you can see a title. This title is usually the title of the current screen, or even the title of the app.
+This helps you to always know where you are inside the application.""";
 
   String get exercise6AppBars_Step3ButtonTitle => "Change the title!";
 
-  String get exercise6AppBars_Step4Heading => "On the right-side";
+  String get exercise6AppBars_Step4Heading => "On the right side";
 
   String get exercise6AppBars_Step4Description => """The right side may be empty. But it may contain icons or a menu.
-  
-  Press the following buttons, and tap on the right-side icons and menus! (No real action is going to be executed)""";
+
+Press the following buttons, and tap on the right-side icons and menus! (No real action is going to be executed)""";
 
   String get exercise6AppBars_Step4ButtonTitle1 => "Show me some icons!";
 
@@ -337,13 +333,13 @@ It works very quickly. Just tap on any of the titles ${bottom ? "at the bottom" 
 
   String get exercise8Tap_intro => """Buttons are part of almost everything digital. You can press them to execute some action, like switching to a different part of an app, sending in some comments, and so on.
 
-You probably already met them, but still, let's spend some time understanding how they can look like.
+You have probably already met them, but still, let's spend some time understanding what they can look like.
 
 """;
 
   String get exercise8Tap_Instruction => "Read the description of every button that you will see below and press every one of them!";
 
-  String get exercise8Tap_Intro2 => """Buttons can have a wide range of designs, but there are three main outlooks that they might have.
+  String get exercise8Tap_Intro2 => """Buttons can have a wide range of designs, but there are three main looks that they might have.
   
 The reason for all this is the question of emphasis. The design of a button reveals how important the executed function is.
   """;
@@ -354,7 +350,7 @@ The reason for all this is the question of emphasis. The design of a button reve
 
   String get exercise8Tap_Step2Text => "Text button";
 
-  String get exercise8Tap_Intro3 => "Buttons can be disabled. This means that for some reason, you can not press the button.";
+  String get exercise8Tap_Intro3 => "Buttons can be disabled. This means that for some reason, you cannot press the button.";
 
   String get exercise8Tap_Step3Contained => "Contained disabled button";
 
@@ -393,9 +389,9 @@ The previous examples provided enough information to guess how long the process 
 This was because they contained some steadily increasing animation and an informative label.  
 
 But sometimes, it is not possible to know how long a process will last.
-In this situation, these animations are "indefinite", and you only can hope that they will finish soon.
+In this situation, these animations are "indefinite", and you can only hope that they will finish soon.
 
-Here is a few examples of this!
+Here are a few examples of this!
 """;
 
   String get exercise9Feedback_Step3AppBar => "Indefinite app bar loading indicator";
@@ -414,7 +410,7 @@ Here is a few examples of this!
         "App bar indicator",
       ][n];
 
-  String exercise9Feedback_LoadingTextDefinite(int elements, int currentElement) => "Processing strawberries...\n— $elements / $currentElement —";
+  String exercise9Feedback_LoadingTextDefinite(int elements, int currentElement) => "Processing strawberries...\n— $currentElement / $elements —";
 
   String get exercise9Feedback_LoadingTextIndefinite => "Please wait while processing fruits...";
 
@@ -425,7 +421,7 @@ Here is a few examples of this!
   String get exercise9Feedback_Step4SnackBarIntro => """Snackbars are little, non-interruptive notifications.
 They appear near the bottom of the screen, above everything else.
 
-Snackbars usually contain low priority but useful information.
+Snackbars usually contain low-priority but useful information.
 """;
 
   String exercise9Feedback_Step4ShowSn(int n) => "Show Snackbar #$n";
@@ -483,15 +479,15 @@ Open the keyboard by tapping into the field, and type in: "**hello**"! """;
   String get exercise10p2step1_1_desiredText => "hello";
 
   String get exercise10p2step1_2_Instruction => """
-Type "**interdisciplinary**" to the field below! """;
+Type "**interdisciplinary**" into the field below! """;
 
   String get exercise10p2step1_2_desiredText => "interdisciplinary";
 
   String get exercise10p2step2_1_Intro => """# 2) Deleting
-Often times you might want to delete characters,
+Oftentimes you might want to delete characters,
 for example, when you made a typo!
 
-To delete back characters, you need to use the backspace button, which looks like this:
+To delete characters, you need to use the backspace button, which looks like this:
 
    ![](resource:assets/keyboard/longpress/output_delete_en.png#100x100)
   
@@ -521,17 +517,17 @@ If you need to type that character, **long-press** on that letter instead of jus
 
   String get exercise10p2step3_1_desiredText => ":-)";
 
-  String get exercise10p2step3_2_Instruction => """Type in "**1001*2002+30?**" to the field below! """;
+  String get exercise10p2step3_2_Instruction => """Type in "**1001*2002+30?**" into the field below! """;
 
   String get exercise10p2step3_2_desiredText => "1001*2002+30?";
 
-  String get exercise10p2step3_3_Instruction => """Type in "**123456**" to the field below! """;
+  String get exercise10p2step3_3_Instruction => """Type in "**123456**" into the field below! """;
 
   String get exercise10p2step3_3_desiredText => "123456";
 
   String get exercise10p2Step3_notAvailable => "I don't have those!";
 
-  String get exercise10p2step4_1_Intro => """# 3) Even more alternative characters
+  String get exercise10p2step4_1_Intro => """# 4) Even more alternative characters
 
 Sometimes there is more than one alternate character available!
 
@@ -566,7 +562,7 @@ or:
 
   String get exercise10p2step4_1_desiredText => "johndoe@example.com";
 
-  String get exercise10p2step4_2_Instruction => """Type in "**a/b/c**" to the field below! """;
+  String get exercise10p2step4_2_Instruction => """Type in "**a/b/c**" into the field below! """;
 
   String get exercise10p2step4_2_desiredText => "a/b/c";
 
@@ -577,7 +573,7 @@ or:
   String get exercise10p3step1_1_Intro => """# 1) Space
 The first special button we'll check out here now is the space bar!
   
-This is very simple. Usually, it is in the middle in the bottom row!
+This is very simple. Usually, it is in the middle of the bottom row!
 
 ![](resource:assets/keyboard/specials/output_spacebar_en.png)
 
@@ -585,7 +581,7 @@ With this, you can insert a space between words!
   
 """;
 
-  String get exercise10p3step1_1_Instruction => """Type "**what a wonderful world**" to the field below! """;
+  String get exercise10p3step1_1_Instruction => """Type "**what a wonderful world**" into the field below! """;
 
   String get exercise10p3step1_1_desiredText => "what a wonderful world";
 
@@ -600,7 +596,7 @@ See it in action here:
  
 """;
 
-  String get exercise10p3step2_1_Instruction => """Type "**Parrots are BEAUTIFUL!**" to the field below! """;
+  String get exercise10p3step2_1_Instruction => """Type "**Parrots are BEAUTIFUL!**" into the field below! """;
 
   String get exercise10p3step2_1_desiredText => "Parrots are BEAUTIFUL!";
 
@@ -611,12 +607,12 @@ See it in action here:
   String get exercise10p4Title => "Pages of the keyboard";
 
   String get exercise10p4step1_1_Intro => """# Pages
-Your keyboard contains quite a few more characters than that you have used already!
+Your keyboard contains quite a few more characters than you have used already!
 
 We are talking about the ones that did not fit on a single button,
 and not even in the alternative sections shown before.
 
-Where are the =, the ^ the { or } characters you might wonder!
+Where are the =, the ^, the { or } characters, you might wonder!
 Wonder no more, we are going to find them all!
 
 You can switch back and forth between these three pages with three buttons:
@@ -637,11 +633,11 @@ the **red** ones will lead you back!
 Let's exercise the use of the second page, the numbers & signs page!
   """;
 
-  String get exercise10p4step1_1_Instruction => """Type "**res_ons_ble**" (with the underscores) to the field below!""";
+  String get exercise10p4step1_1_Instruction => """Type "**res_ons_ble**" (with the underscores) into the field below!""";
 
   String get exercise10p4step1_1_desiredText => "res_ons_ble";
 
-  String get exercise10p4step1_2_Instruction => """Type "**10€*20€ is 200€!**" (with the use of the second page of the kbd.) to the field below!""";
+  String get exercise10p4step1_2_Instruction => """Type "**10€*20€ is 200€!**" (with the use of the second page of the kbd.) into the field below!""";
 
   String get exercise10p4step1_2_desiredText => "10€*20€ is 200€!";
 
@@ -657,15 +653,15 @@ Now let's see what's on the third page!
               ? "(Still it's not quite matching)"
               : "(There is a mismatch already!)";
 
-  String get exercise10p4step2_1_Instruction => """Type "**2*2=4**" to the field below!""";
+  String get exercise10p4step2_1_Instruction => """Type "**2*2=4**" into the field below!""";
 
   String get exercise10p4step2_1_desiredText => "2*2=4";
 
-  String get exercise10p4step2_2_Instruction => """Type "**20°C = 68°F**" to the field below!""";
+  String get exercise10p4step2_2_Instruction => """Type "**20°C = 68°F**" into the field below!""";
 
   String get exercise10p4step2_2_desiredText => "20°C = 68°F";
 
-  String get exercise10p4step2_3_Instruction => """Type "**I like apple π!**" to the field below!""";
+  String get exercise10p4step2_3_Instruction => """Type "**I like apple π!**" into the field below!""";
 
   String get exercise10p4step2_3_desiredText => "I like apple π!";
 
@@ -679,7 +675,7 @@ Now let's see what's on the third page!
 
   String get exercise11p1step1_1_Intro => """# Cursor position
   
-When you tap inside a text field, a small horizontal line will appear in it. That is the cursor.
+When you tap inside a text field, a small vertical line will appear in it. That is the cursor.
   
 The cursor signifies where your keyboard actions (insert or delete) will take place!
   
@@ -687,7 +683,7 @@ It will be placed wherever you tap inside a given text. If you want to put the c
 If it appeared on the wrong spot, tap again and again until you get it right!
   """;
 
-  String get exercise11p1step1_1_Instruction => "The following sentence has 4 missing characters! Insert them to the correct position!";
+  String get exercise11p1step1_1_Instruction => "The following sentence has 4 missing characters! Insert them in the correct positions!";
 
   String get exercise11p1step1_1_initialValue => "Te sky is bue! Te grass is gren!";
 
@@ -801,7 +797,7 @@ The universal sign for sharing on Android is this:
 When you see this icon, that means that you can share the related content!
   """;
 
-  String get exercise12p1step1_1_Instruction => "The following list contains different types of contents, let's share them all! Feel free to send them as text messages, email messages or IM messages to your friends & family!";
+  String get exercise12p1step1_1_Instruction => "The following list contains different types of content, let's share them all! Feel free to send them as text messages, email messages or IM messages to your friends & family!";
 
   String get exercise12SharingText => "Sharing text";
 
@@ -825,12 +821,12 @@ When you see this icon, that means that you can share the related content!
 
   String get exercise12ShareFile => "Share files";
 
-  String get exercise12PdfShareText => "This is a pdf file!";
+  String get exercise12PdfShareText => "This is a PDF file!";
 
   String get exercise12p2step1_1_Intro => """# Receiving shared content
   
 This lesson is the opposite of the previous one. Now this application is
-awaiting for you to share some content with it!
+waiting for you to share some content with it!
  
 When you share something, choose this application, and you'll be redirected here again!
 
@@ -859,7 +855,7 @@ Do this five times!
 
   String exercise12formatIncomingUnknownFile(String fileName, String type) => "* $type: $fileName";
 
-  String exercise12p2__Good(int tasksDone, int taskCount) => "You have shared content with this app $tasksDone times! ${taskCount - tasksDone > 0 ? "${taskCount - tasksDone} remains!" : ""}";
+  String exercise12p2__Good(int tasksDone, int taskCount) => "You have shared content with this app $tasksDone times! ${taskCount - tasksDone > 0 ? "${taskCount - tasksDone} more to go!" : ""}";
 
   String get exercise12p2_incomingData => "Incoming content";
 
@@ -885,7 +881,7 @@ Tap on the "Get it on..." badges to install them.""";
           "Google Maps",
           "Map & Navigation",
           {
-            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.google.android.apps.map",
+            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.google.android.apps.maps",
           },
         ),
         FeaturedAppDescription(
@@ -926,14 +922,14 @@ Tap on the "Get it on..." badges to install them.""";
         ),
         FeaturedAppDescription(
           "Skype",
-          "free IM & video calls",
+          "Free IM & video calls",
           {
             FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.skype.raider",
           },
         ),
         FeaturedAppDescription(
           "NewPipe",
-          "Lightweight YouTube frontend ",
+          "Lightweight YouTube frontend",
           {
             FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/org.schabi.newpipe/",
           },
@@ -956,7 +952,7 @@ Tap on the "Get it on..." badges to install them.""";
         ),
         FeaturedAppDescription(
           "Material flashlight",
-          "Easy to  use flash light",
+          "Easy-to-use flashlight",
           {
             FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/co.garmax.materialflashlight/",
             FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=co.garmax.materialflashlight",
@@ -1000,7 +996,7 @@ Tap on the "Get it on..." badges to install them.""";
         IconDescription("Refresh", "Reload or refresh. E.g. a webpage.", Icons.refresh),
         IconDescription("Checkmark", "Finish or apply something. Also it might mean that something is selected.", Icons.done),
         IconDescription("Download", "Download something. E.g. a file.", Icons.get_app),
-        IconDescription("Help", "Opens up the manual or let's you contact support.", Icons.help),
+        IconDescription("Help", "Opens up the manual or lets you contact support.", Icons.help),
         IconDescription("Settings", "Open the settings of the application or the system.", Icons.settings),
         IconDescription("Favourite", "Mark something as favourite. E.g. a contact of yours.", Icons.star_rate),
         IconDescription("Send", "Send or publish something. E.g. a text message or a post.", Icons.send),
@@ -1032,7 +1028,7 @@ Tap on the "Get it on..." badges to install them.""";
     return l;
   }
 
-  String get welcomeLicenseText => "All rights reserved. The names and logos of third party products and companies shown in the applicaton are the property of their respective owners and may also be trademarks.";
+  String get welcomeLicenseText => "Free software, licensed under the GNU GPL v3 or later. The names and logos of third-party products and companies shown in the application are the property of their respective owners and may also be trademarks.";
 
   String get welcomeLicenseWebsite => "https://smartphonehowto.com";
 }
