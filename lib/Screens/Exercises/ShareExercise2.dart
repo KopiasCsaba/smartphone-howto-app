@@ -72,8 +72,6 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
 
   @override
   Widget build(BuildContext ctx) {
-    Object? oArgs = ModalRoute.of(ctx)?.settings.arguments;
-    final ShareExerciseScreen2Arguments? args = oArgs != null ? oArgs as ShareExerciseScreen2Arguments : null;
 
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.EXE_SHARE_EXERCISE_SCREEN_2));
     List<SharedMediaFile> sharedFiles = (widget.args?.sharedFiles) ?? [];
@@ -95,7 +93,7 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                 /// ----------------------------
                 MarkdownBody(
                   data: T(ctx).exercise12p2step1_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
                 ),
                 const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise12p2_incomingData, style: Theme.of(ctx).textTheme.headlineMedium),
@@ -193,7 +191,7 @@ class FileRenderer extends StatelessWidget {
           print("type ${f.type} msg: ${f.message} path: ${f.path} mime: ${f.mimeType}");
 
           if (type.toLowerCase() == "text") {
-            return Text(T(context).exercise12formatIncomingUnknownFile(f.path ?? "", type));
+            return Text(T(context).exercise12formatIncomingUnknownFile(f.path, type));
           } else if (type.toLowerCase() == "image") {
             return Image.file(File(f.path));
           } else {

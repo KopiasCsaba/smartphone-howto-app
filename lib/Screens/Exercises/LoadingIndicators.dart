@@ -124,15 +124,13 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
 const double _kMyLinearProgressIndicatorHeight = 6.0;
 
 class MyLinearProgressIndicator extends LinearProgressIndicator implements PreferredSizeWidget {
-  MyLinearProgressIndicator({
+  const MyLinearProgressIndicator({
     super.key,
     super.value,
     super.backgroundColor,
     super.valueColor,
-  }) {
-    preferredSize = const Size(double.infinity, _kMyLinearProgressIndicatorHeight);
-  }
+  }) : preferredSize = const Size(double.infinity, _kMyLinearProgressIndicatorHeight);
 
   @override
-  late Size preferredSize;
+  final Size preferredSize;
 }

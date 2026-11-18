@@ -85,6 +85,12 @@ class _MyAppState extends State<MyApp> {
     checkShareState();
   }
 
+  @override
+  void dispose() {
+    _intentDataStreamSubscription.cancel();
+    super.dispose();
+  }
+
   void checkShareState() {
     // @TODO FIX THIS
     _intentDataStreamSubscription = ReceiveSharingIntent.instance.getMediaStream().listen((List<SharedMediaFile> value) {
@@ -187,7 +193,8 @@ class _MyAppState extends State<MyApp> {
         WidgetBuilder builder = (BuildContext context) {
           final MediaQueryData data = MediaQuery.of(context);
           return MediaQuery(
-            data: data.copyWith(textScaleFactor: data.textScaleFactor * 1.2),
+            // scale(1) == the system's linear text scale factor (what textScaleFactor used to return)
+            data: data.copyWith(textScaler: TextScaler.linear(data.textScaler.scale(1) * 1.2)),
             child: routes[rs.name]!(context),
           );
         };

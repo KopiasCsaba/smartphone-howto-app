@@ -63,7 +63,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                 /// ----------------------------
                 MarkdownBody(
                   data: T(ctx).exercise12p1step1_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
                 ),
                 const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise12SharingText, style: Theme.of(ctx).textTheme.headlineMedium),
@@ -83,7 +83,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                             child: TextButton(
                               child: const Icon(Icons.share),
                               onPressed: () {
-                                Share.share(T(ctx).exercise12Text);
+                                SharePlus.instance.share(ShareParams(text: T(ctx).exercise12Text));
                                 finishTask(0);
                               },
                             )))),
@@ -103,7 +103,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                             child: TextButton(
                               child: const Icon(Icons.share),
                               onPressed: () {
-                                Share.share(T(ctx).exercise12Text2);
+                                SharePlus.instance.share(ShareParams(text: T(ctx).exercise12Text2));
                                 finishTask(1);
                               },
                             )))),
@@ -123,7 +123,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                             child: TextButton(
                               child: const Icon(Icons.share),
                               onPressed: () {
-                                Share.share(T(ctx).exercise12Text3);
+                                SharePlus.instance.share(ShareParams(text: T(ctx).exercise12Text3));
                                 finishTask(4);
                               },
                             )))),
@@ -141,7 +141,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                         imageAssetPath: 'assets/menu/${['summer', 'winter', 'autumn', 'spring'][1]}.jpg',
                         action: TextButton(
                           style: ButtonStyle(
-                            foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.black),
+                            foregroundColor: WidgetStateProperty.resolveWith((state) => Colors.black),
                           ),
                           child: const Icon(Icons.share),
                           onPressed: () async {
@@ -185,7 +185,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                   title: const Text("shared_pdf_file.pdf"),
                   trailing: TextButton(
                     style: ButtonStyle(
-                      foregroundColor: MaterialStateProperty.resolveWith((state) => Colors.black),
+                      foregroundColor: WidgetStateProperty.resolveWith((state) => Colors.black),
                     ),
                     child: const Icon(Icons.share),
                     onPressed: () async {
@@ -208,7 +208,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                 // /// ----------------------------
                 // MarkdownBody(
                 //   data: T(ctx).exercise11p1step1_2_Instruction,
-                //   styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                //   styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
                 // ),
                 // HorizontalDivider(height: 20),
                 //
@@ -253,6 +253,6 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
     final buffer = imageBytes.buffer;
     await file.writeAsBytes(buffer.asUint8List(imageBytes.offsetInBytes, imageBytes.lengthInBytes));
 
-    Share.shareXFiles([XFile(file.path)], text: text);
+    SharePlus.instance.share(ShareParams(files: [XFile(file.path)], text: text));
   }
 }

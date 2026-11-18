@@ -57,7 +57,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p4step1_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
                 ),
                 const HorizontalDivider(height: 20),
 
@@ -70,7 +70,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p4step1_2_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
                 ),
                 const HorizontalDivider(height: 20),
 
@@ -88,7 +88,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p4step2_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
                 ),
                 const HorizontalDivider(height: 20),
 
@@ -101,7 +101,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p4step2_2_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
                 ),
                 const HorizontalDivider(height: 20),
 
@@ -114,7 +114,7 @@ class _KeyboardExerciseScreen4State extends State<KeyboardExerciseScreen4> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p4step2_3_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaleFactor: 1.2),
+                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
                 ),
                 const HorizontalDivider(height: 20),
 

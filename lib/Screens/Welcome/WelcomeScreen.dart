@@ -4,7 +4,6 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../App/Constants.dart';
 import '../../App/i10n/Vocabulary.dart';
-import '../../Components/RSSReader.dart';
 import '../../Components/SimplePopupMenuButton.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -45,7 +44,6 @@ class WelcomeScreen extends StatelessWidget {
               const Divider(height: 10, color: Colors.transparent),
               // Divider(height: 30, color: Colors.black),
               const Divider(height: 10, color: Colors.transparent),
-              const RSSReader(),
             ],
           ),
         ),
