@@ -25,11 +25,12 @@ fi
 KDBX_ENTRY="${KDBX_ENTRY:-smartphonehowto-release}"
 KDBX_ATTACHMENT="${KDBX_ATTACHMENT:-smartphonehowto-release.p12}"
 KEY_ALIAS="${KEY_ALIAS:-smartphonehowto}"
-# Keep in sync with Makefile IMAGE (digest-pinned); `make sign` etc. pass the Makefile value in.
-IMAGE="${IMAGE:-ghcr.io/cirruslabs/android-sdk:36@sha256:f9b3ea9ed2b5fc9522adae82c7b4622ab7aa54207ef532c8e615a347dca08f31}"
+# IMAGE is the local build image (Makefile `image` target: digest-pinned base + docker/Dockerfile,
+# SDK at /opt/android-sdk); the Makefile passes it and BUILD_TOOLS in, so run these via make.
+[ -n "${IMAGE:-}" ] || die "IMAGE is not set; run this through make (make sign / keygen / fingerprint)"
 REPO_ROOT="${REPO_ROOT:-$PWD}"
-# Must exist in IMAGE (check: docker run --rm "$IMAGE" ls /opt/android-sdk-linux/build-tools).
-BUILD_TOOLS="${BUILD_TOOLS:-/opt/android-sdk-linux/build-tools/36.0.0}"
+# Must exist in IMAGE (check: docker run --rm "$IMAGE" ls /opt/android-sdk/build-tools).
+BUILD_TOOLS="${BUILD_TOOLS:-/opt/android-sdk/build-tools/37.0.0}"
 
 command -v keepassxc-cli >/dev/null || die "keepassxc-cli not found (install KeePassXC 2.7 or newer)"
 keepassxc-cli --help </dev/null 2>&1 | grep -q "^attachment-export" \

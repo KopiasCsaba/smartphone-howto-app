@@ -28,7 +28,7 @@ BASE_IMAGE      ?= ghcr.io/cirruslabs/android-sdk:36@sha256:f9b3ea9ed2b5fc9522ad
 # NDK = Flutter's default (flutter.ndkVersion), CMake 3.22.1 + platform 35 for the jni plugin
 # (native libdartjni.so, pulled in by path_provider_android/shared_preferences_android).
 ANDROID_PACKAGES ?= platforms;android-37.0 build-tools;37.0.0 platforms;android-35 ndk;28.2.13676358 cmake;3.22.1
-BUILD_TOOLS     ?= /opt/android-sdk-linux/build-tools/37.0.0
+BUILD_TOOLS     ?= /opt/android-sdk/build-tools/37.0.0
 # Local image tag derived from its inputs, so changing any of them rebuilds it.
 IMAGE           ?= smartphonehowto-build:$(shell printf '%s|%s|%s' "$(BASE_IMAGE)" "$(ANDROID_PACKAGES)" "$$(cat '$(CURDIR)/docker/Dockerfile')" | sha256sum | cut -c1-12)
 FLUTTER_VERSION ?= $(shell cat "$(CURDIR)/.flutter-version")
