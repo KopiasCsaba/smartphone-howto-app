@@ -26,23 +26,8 @@
             </intent-filter>
 
 
-            <!-- receive_sharing_intent -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https"/>
-            </intent-filter>
-
-            <!-- Add this filter, if you want support opening files into your app-->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data
-                    android:mimeType="*/*"
-                    android:scheme="content" />
-            </intent-filter>
-
+            <!-- receive_sharing_intent: the share exercise only needs to receive SEND/SEND_MULTIPLE
+                 (no VIEW filters: the app must not offer to open web links or files). -->
             <!--Add this filter, if you want to support sharing text into your app-->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
