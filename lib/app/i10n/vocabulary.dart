@@ -923,13 +923,6 @@ Tap on the "Get it on..." badges to install them.""";
           },
         ),
         FeaturedAppDescription(
-          "Skype",
-          "Free IM & video calls",
-          {
-            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.skype.raider",
-          },
-        ),
-        FeaturedAppDescription(
           "NewPipe",
           "Lightweight YouTube frontend",
           {
