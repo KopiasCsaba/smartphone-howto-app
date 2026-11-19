@@ -11,7 +11,8 @@ class InfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Color.fromRGBO(249, 234, 210, 1),
+      // Warm beige in light mode; a dark warm tone in dark mode, where the text is light.
+      color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF3A2A17) : const Color(0xFFF9EAD2),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [

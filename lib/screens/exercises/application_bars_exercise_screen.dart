@@ -310,9 +310,8 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
       leading: GestureDetector(
         onTap: () {
           if (drawerEnabled) {
-            if (globalKey.currentContext != null) {
-              Scaffold.of(globalKey.currentContext!).openDrawer();
-            }
+            // Scaffold.of() on the Scaffold's own context looks for an enclosing Scaffold (none).
+            globalKey.currentState?.openDrawer();
           } else {
             ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(T(ctx).exercise6AppBars_Step2BackSnackbar)));
           }

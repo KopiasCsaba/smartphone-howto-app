@@ -133,6 +133,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                           persist: false,
                           action: SnackBarAction(
                             backgroundColor: Colors.orange,
+                            textColor: Colors.black,
                             label: T(ctx).exercise9Feedback_Step4Sn2Btn,
                             onPressed: () => ScaffoldMessenger.of(ctx).hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss),
                           ),
