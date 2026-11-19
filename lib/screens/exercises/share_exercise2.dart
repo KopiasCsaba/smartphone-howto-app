@@ -69,7 +69,9 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
   Widget build(BuildContext ctx) {
 
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeShareExerciseScreen2));
-    List<SharedMediaFile> sharedFiles = (widget.args?.sharedFiles) ?? [];
+    List<SharedMediaFile> allSharedFiles = (widget.args?.sharedFiles) ?? [];
+    bool unreadable = allSharedFiles.any(isUnreadableShare);
+    List<SharedMediaFile> sharedFiles = allSharedFiles.where((f) => !isUnreadableShare(f)).toList();
     String sharedText = widget.args?.sharedText ?? "";
     return Scaffold(
       appBar: AppBar(title: ExerciseTitle(T(ctx).exercise12Heading2, completed: isCompleted)),
@@ -93,6 +95,11 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                 const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise12p2_incomingData, style: Theme.of(ctx).textTheme.headlineMedium),
                 const Text(""),
+                if (unreadable)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 15.0),
+                    child: Text(T(ctx).exercise12p2_unreadable, key: const Key('shareUnreadable'), style: Theme.of(ctx).textTheme.titleMedium),
+                  ),
                 if (sharedFiles.isNotEmpty || sharedText.isNotEmpty)
                   Container(
                     decoration: const BoxDecoration(
@@ -106,21 +113,21 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.max,
                           children: <Widget>[
-                            if (sharedFiles.isNotEmpty) Text(T(ctx).exercise12p2_sharedFilesHeadline, style: Theme.of(ctx).textTheme.headlineSmall),
-                            if (sharedFiles.isNotEmpty) FileRenderer(widget.args?.sharedFiles),
-                            if (sharedText.isNotEmpty) Text(T(ctx).exercise12p2_sharedTextHeadline, style: Theme.of(ctx).textTheme.headlineSmall),
-                            if (sharedText.isNotEmpty) Text(sharedText, style: const TextStyle(fontSize: 15), textAlign: TextAlign.left)
+                            if (sharedFiles.isNotEmpty) Text(T(ctx).exercise12p2_sharedFilesHeadline, style: Theme.of(ctx).textTheme.headlineSmall!.copyWith(color: Colors.black)),
+                            if (sharedFiles.isNotEmpty) DefaultTextStyle.merge(style: const TextStyle(color: Colors.black), child: FileRenderer(sharedFiles)),
+                            if (sharedText.isNotEmpty) Text(T(ctx).exercise12p2_sharedTextHeadline, style: Theme.of(ctx).textTheme.headlineSmall!.copyWith(color: Colors.black)),
+                            if (sharedText.isNotEmpty) Text(sharedText, style: const TextStyle(fontSize: 15, color: Colors.black), textAlign: TextAlign.left)
                           ],
                         )),
                   ),
-                if (sharedFiles.isEmpty && sharedText.isEmpty)
+                if (sharedFiles.isEmpty && sharedText.isEmpty && !unreadable)
                   Padding(
                     padding: const EdgeInsets.all(15.0),
                     child: Container(
                       color: Colors.red,
                       child: Padding(
                         padding: const EdgeInsets.all(10.0),
-                        child: Text(T(ctx).exercise12p2_nothingShared, style: Theme.of(ctx).textTheme.titleLarge),
+                        child: Text(T(ctx).exercise12p2_nothingShared, style: Theme.of(ctx).textTheme.titleLarge!.copyWith(color: Colors.black)),
                       ),
                     ),
                   ),
@@ -132,9 +139,10 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                   content: (Vocabulary v) => v.exercise12p2__Good(AppPrefs().getShareCount(), taskCount),
                 ),
                 const HorizontalDivider(height: 20),
-                FilledButton(
+                FilledButton.icon(
                   onPressed: () => Navigator.of(ctx).popAndPushNamed(Nav.exercise),
-                  child: Text(T(ctx).generalBack),
+                  icon: const Icon(Icons.arrow_back),
+                  label: Text(T(ctx).generalBack),
                 ),
                 const HorizontalDivider(height: 20),
               ],
@@ -155,7 +163,9 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
 
     if (!(widget.args?.isEmpty() ?? true)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+        if (_scrollController.hasClients) {
+          _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+        }
       });
     }
   }
@@ -185,7 +195,10 @@ class FileRenderer extends StatelessWidget {
           if (type.toLowerCase() == "text") {
             return Text(T(context).exercise12formatIncomingUnknownFile(f.path, type));
           } else if (type.toLowerCase() == "image") {
-            return Image.file(File(f.path));
+            return Image.file(
+              File(f.path),
+              errorBuilder: (context, error, stackTrace) => Text(T(context).exercise12p2_unreadable, key: const Key('shareUnreadable')),
+            );
           } else {
             return Text(T(context).exercise12formatIncomingUnknownFile(f.path.split('/').last, type));
           }

@@ -47,7 +47,7 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => AppPrefs()),
+        ChangeNotifierProvider.value(value: AppPrefs()),
       ],
       child: const MyApp(),
     ),
@@ -57,8 +57,15 @@ Future<void> main() async {
 class NavigationService {
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-  Future<dynamic> navigateTo(String routeName, ShareExerciseScreen2Arguments args) {
-    return navigatorKey.currentState!.pushNamed(routeName, arguments: args);
+  /// Pushes the route once the navigator exists (a share can arrive before the first frame).
+  void navigateTo(String routeName, ShareExerciseScreen2Arguments args, {int attempts = 20}) {
+    final NavigatorState? navigator = navigatorKey.currentState;
+    if (navigator != null) {
+      navigator.pushNamed(routeName, arguments: args);
+    } else if (attempts > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => navigateTo(routeName, args, attempts: attempts - 1));
+      WidgetsBinding.instance.scheduleFrame();
+    }
   }
 }
 
@@ -71,7 +78,6 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   late StreamSubscription _intentDataStreamSubscription;
-  String initialRoute = Nav.main;
 
   @override
   void initState() {
@@ -104,12 +110,12 @@ class _MyAppState extends State<MyApp> {
   }
 
   void openShareScreen(ShareExerciseScreen2Arguments args) {
-    initialRoute = Nav.exeShareExerciseScreen2;
-    // Because it is called from the initState, we should not be doing that
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      navigationService.navigateTo(Nav.exeShareExerciseScreen2, args);
-    });
-    AppPrefs().incrementShareCount();
+    // Can be called while the app is still starting: navigate after the current frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) => navigationService.navigateTo(Nav.exeShareExerciseScreen2, args));
+    // A share the app couldn't read doesn't count towards the exercise.
+    if (!(args.sharedFiles?.every(isUnreadableShare) ?? false)) {
+      AppPrefs().incrementShareCount();
+    }
   }
 
   @override
@@ -122,7 +128,7 @@ class _MyAppState extends State<MyApp> {
       // photo_view) see this app's theme and localizations.
       // ignore: deprecated_member_use
       builder: (BuildContext context, Widget? child) => MaterialUiCompatibilityBridge(child: child!),
-      initialRoute: initialRoute,
+      initialRoute: Nav.main,
       onGenerateRoute: (RouteSettings rs) {
         var routes = {
           Nav.main: (BuildContext ctx) => const WelcomeScreen(),

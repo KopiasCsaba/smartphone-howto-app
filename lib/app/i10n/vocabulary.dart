@@ -855,6 +855,8 @@ Do this five times!
 
   String exercise12formatIncomingUnknownFile(String fileName, String type) => "* $type: $fileName";
 
+  String get exercise12p2_unreadable => "Sorry, this app could not open what you shared. Please try again, or share something else, for example a photo from your gallery.";
+
   String exercise12p2__Good(int tasksDone, int taskCount) => "You have shared content with this app $tasksDone times! ${taskCount - tasksDone > 0 ? "${taskCount - tasksDone} more to go!" : ""}";
 
   String get exercise12p2_incomingData => "Incoming content";
