@@ -8,6 +8,7 @@ import '../../components/common.dart';
 import '../../components/gesture_training_block.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
+import '../../components/exercise_title.dart';
 
 class TapExerciseScreen extends StatefulWidget {
   const TapExerciseScreen({super.key});
@@ -26,9 +27,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
     bool isStateDone = (tapCount >= 5);
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          T(ctx).exercise1Tap + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise1Tap, completed: isCompleted),
       ),
       body: Scrollbar(
         child: Padding(

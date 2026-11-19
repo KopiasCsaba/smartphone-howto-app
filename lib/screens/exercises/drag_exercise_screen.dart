@@ -7,6 +7,7 @@ import '../../bl/services/app_prefs.dart';
 import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
+import '../../components/exercise_title.dart';
 
 class DragExerciseScreen extends StatefulWidget {
   const DragExerciseScreen({super.key});
@@ -23,9 +24,7 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeDragExerciseScreen));
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          T(ctx).exercise1Drag + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise1Drag, completed: isCompleted),
       ),
       body: Scrollbar(
         child: Padding(

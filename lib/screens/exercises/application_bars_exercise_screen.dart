@@ -4,6 +4,7 @@ import '../../app/i10n/vocabulary.dart';
 import '../../bl/services/app_prefs.dart';
 import '../../components/common.dart';
 import '../../components/doneable_button.dart';
+import '../../components/exercise_title.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
 import 'package:provider/provider.dart';
@@ -327,8 +328,8 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
           child: drawerEnabled ? const Icon(Icons.menu) : const Icon(Icons.arrow_back),
         ),
       ),
-      backgroundColor: appbarGlowA.value,
-      title: Text(T(ctx).exercise6AppBars_Title[appbarTitle] + T(ctx).exerciseCompletedTitle(isCompleted)),
+      backgroundColor: appbarGlowAC.isAnimating ? appbarGlowA.value : null,
+      title: ExerciseTitle(T(ctx).exercise6AppBars_Title[appbarTitle], completed: isCompleted),
     );
   }
 }

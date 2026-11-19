@@ -6,6 +6,7 @@ import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
 import 'package:provider/provider.dart';
+import '../../components/exercise_title.dart';
 
 class TabsExerciseScreen extends StatefulWidget {
   const TabsExerciseScreen({super.key});
@@ -42,9 +43,7 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
     return Scaffold(
       appBar: AppBar(
         bottom: bottom ? null : getTabBar(ctx),
-        title: Text(
-          T(ctx).exercise7Heading + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise7Heading, completed: isCompleted),
       ),
       bottomNavigationBar: !bottom ? null : Container(color: Colors.orange, child: getTabBar(ctx)),
       body: TabBarView(

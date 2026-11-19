@@ -9,6 +9,7 @@ import '../../components/doneable_button.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
 import '../../screens/exercises/loading_indicators.dart';
+import '../../components/exercise_title.dart';
 
 class FeedbackExerciseScreen extends StatefulWidget {
   const FeedbackExerciseScreen({super.key});
@@ -41,9 +42,7 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          T(ctx).exercise9Heading + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise9Heading, completed: isCompleted),
       ),
       body: Builder(
         builder: (ctx) => Scrollbar(

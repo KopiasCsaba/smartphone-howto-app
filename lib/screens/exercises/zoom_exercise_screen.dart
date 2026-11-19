@@ -11,6 +11,7 @@ import '../../bl/services/app_prefs.dart';
 import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
+import '../../components/exercise_title.dart';
 
 class ZoomExerciseScreen extends StatefulWidget {
   const ZoomExerciseScreen({super.key});
@@ -136,9 +137,7 @@ class _ZoomExerciseScreenState extends State<ZoomExerciseScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          T(ctx).exercise1Zoom + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise1Zoom, completed: isCompleted),
       ),
       body: Column(
         children: [

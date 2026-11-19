@@ -8,6 +8,7 @@ import '../../components/info_card.dart';
 import '../../components/result_card.dart';
 import '../../components/verifiable_form_field.dart';
 import 'package:provider/provider.dart';
+import '../../components/exercise_title.dart';
 
 class CursorExerciseScreen1 extends StatefulWidget {
   const CursorExerciseScreen1({super.key});
@@ -41,7 +42,7 @@ class _CursorExerciseScreen1State extends State<CursorExerciseScreen1> {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeCursorExerciseScreen1));
 
     return Scaffold(
-      appBar: AppBar(title: Text(T(ctx).exercise11Heading1 + T(ctx).exerciseCompletedTitle(isCompleted))),
+      appBar: AppBar(title: ExerciseTitle(T(ctx).exercise11Heading1, completed: isCompleted)),
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),

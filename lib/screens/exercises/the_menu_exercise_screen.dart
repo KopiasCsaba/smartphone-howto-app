@@ -11,6 +11,7 @@ import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
 import '../../components/simple_popup_menu_button.dart';
+import '../../components/exercise_title.dart';
 
 class TheMenuExerciseScreen extends StatefulWidget {
   const TheMenuExerciseScreen({super.key});
@@ -54,9 +55,7 @@ class _TheMenuExerciseScreenState extends State<TheMenuExerciseScreen> {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeThemenuExerciseScreen));
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          T(ctx).exercise4TheMenu + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise4TheMenu, completed: isCompleted),
         actions: <Widget>[
           SimplePopupMenuButton(
             options: T(ctx).exercise4TheMenu_appLabels,

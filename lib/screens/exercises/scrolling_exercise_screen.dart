@@ -7,6 +7,7 @@ import '../../bl/services/app_prefs.dart';
 import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
+import '../../components/exercise_title.dart';
 
 class ScrollingExerciseScreen extends StatefulWidget {
   const ScrollingExerciseScreen({super.key});
@@ -27,9 +28,7 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
     bool isVertStateDone = (vertScrollCount >= 5);
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          T(ctx).exercise2Scrolling + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise2Scrolling, completed: isCompleted),
       ),
       body: SingleChildScrollView(
         child: Padding(

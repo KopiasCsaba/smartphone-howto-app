@@ -7,6 +7,7 @@ import '../../bl/services/app_prefs.dart';
 import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
+import '../../components/exercise_title.dart';
 
 class DialogsExerciseScreen extends StatefulWidget {
   const DialogsExerciseScreen({super.key});
@@ -24,9 +25,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          T(ctx).exercise5Heading + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise5Heading, completed: isCompleted),
       ),
       body: Builder(
         builder: (ctx) => Scrollbar(

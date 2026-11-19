@@ -7,6 +7,7 @@ import '../../bl/services/app_prefs.dart';
 import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
+import '../../components/exercise_title.dart';
 
 class ButtonsAndLinksExerciseScreen extends StatefulWidget {
   const ButtonsAndLinksExerciseScreen({super.key});
@@ -41,9 +42,7 @@ class _ButtonsAndLinksExerciseScreenState extends State<ButtonsAndLinksExerciseS
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          T(ctx).exercise8Heading + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise8Heading, completed: isCompleted),
       ),
       body: Scrollbar(
         child: Padding(

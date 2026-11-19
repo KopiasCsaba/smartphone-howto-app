@@ -9,6 +9,7 @@ import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
 import 'package:provider/provider.dart';
+import '../../components/exercise_title.dart';
 
 class KeyboardExerciseScreen1 extends StatefulWidget {
   const KeyboardExerciseScreen1({super.key});
@@ -65,7 +66,7 @@ class _KeyboardExerciseScreen1State extends State<KeyboardExerciseScreen1> {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeKeyboardExerciseScreen1));
 
     return Scaffold(
-      appBar: AppBar(title: Text(T(ctx).exercise10p1Title + T(ctx).exerciseCompletedTitle(isCompleted))),
+      appBar: AppBar(title: ExerciseTitle(T(ctx).exercise10p1Title, completed: isCompleted)),
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),

@@ -51,7 +51,7 @@ abstract class Vocabulary {
   String get openWebsite => "Sign Up";
 
   /// Exercise screen
-  String exerciseCompletedTitle(bool completed) => completed == true ? " (completed)" : "";
+  String get exerciseCompletedLabel => "completed";
 
   String get exerciseClearCompleted => "Clear completed exercises";
 

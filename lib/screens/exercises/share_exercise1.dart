@@ -15,6 +15,7 @@ import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
 import '../../components/simple_popup_menu_button.dart';
+import '../../components/exercise_title.dart';
 
 class ShareExerciseScreen1 extends StatefulWidget {
   const ShareExerciseScreen1({super.key});
@@ -48,7 +49,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeShareExerciseScreen1));
 
     return Scaffold(
-      appBar: AppBar(title: Text(T(ctx).exercise12Heading1 + T(ctx).exerciseCompletedTitle(isCompleted))),
+      appBar: AppBar(title: ExerciseTitle(T(ctx).exercise12Heading1, completed: isCompleted)),
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),

@@ -7,6 +7,7 @@ import '../../components/gesture_training_block.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
 import 'package:provider/provider.dart';
+import '../../components/exercise_title.dart';
 
 class LongPressExerciseScreen extends StatefulWidget {
   const LongPressExerciseScreen({super.key});
@@ -25,9 +26,7 @@ class _LongPressExerciseScreenState extends State<LongPressExerciseScreen> {
     bool isStateDone = (tapCount >= 5);
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          T(ctx).exercise1LongPress + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise1LongPress, completed: isCompleted),
       ),
       body: Scrollbar(
         child: Padding(

@@ -7,6 +7,7 @@ import '../../bl/services/app_prefs.dart';
 import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
+import '../../components/exercise_title.dart';
 
 class NavigationDrawerExerciseScreen extends StatefulWidget {
   const NavigationDrawerExerciseScreen({super.key});
@@ -41,9 +42,7 @@ class _NavigationDrawerExerciseScreenState extends State<NavigationDrawerExercis
         Navigator.pop(context);
       }),
       appBar: AppBar(
-        title: Text(
-          T(ctx).exercise3NavDraw + T(ctx).exerciseCompletedTitle(isCompleted),
-        ),
+        title: ExerciseTitle(T(ctx).exercise3NavDraw, completed: isCompleted),
       ),
       body: Scrollbar(
         child: Padding(

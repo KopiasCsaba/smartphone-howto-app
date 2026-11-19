@@ -11,6 +11,12 @@ import '../../bl/services/app_prefs.dart';
 import '../../components/common.dart';
 import '../../components/info_card.dart';
 import '../../components/result_card.dart';
+import '../../components/exercise_title.dart';
+
+/// Sent by MainActivity instead of a shared file the app has no permission to read.
+const String unreadableShareMarker = "smartphonehowto:unreadable-share";
+
+bool isUnreadableShare(SharedMediaFile f) => f.path == unreadableShareMarker;
 
 class ShareExerciseScreen2Arguments {
   List<SharedMediaFile>? sharedFiles;
@@ -66,7 +72,7 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
     List<SharedMediaFile> sharedFiles = (widget.args?.sharedFiles) ?? [];
     String sharedText = widget.args?.sharedText ?? "";
     return Scaffold(
-      appBar: AppBar(title: Text(T(ctx).exercise12Heading2 + T(ctx).exerciseCompletedTitle(isCompleted))),
+      appBar: AppBar(title: ExerciseTitle(T(ctx).exercise12Heading2, completed: isCompleted)),
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
