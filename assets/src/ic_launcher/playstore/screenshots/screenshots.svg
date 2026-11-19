@@ -140,7 +140,6 @@
      inkscape:groupmode="layer"
      id="layer1">
     <image
-       sodipodi:absref="bg.png"
        xlink:href="bg.png"
        width="140.48672"
        height="249.7292"
@@ -164,7 +163,6 @@
            style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Acme;-inkscape-font-specification:Acme;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none" /></flowRegion><flowPara
          id="flowPara1580"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Amaranth;-inkscape-font-specification:Amaranth;text-align:center;text-anchor:middle;fill:#ffffff;stroke:none;stroke-width:0.30195066;stroke-miterlimit:4;stroke-dasharray:none">Easy to use</flowPara></flowRoot>    <image
-       sodipodi:absref="bg.png"
        xlink:href="bg.png"
        width="140.48672"
        height="249.7292"
@@ -174,7 +172,6 @@
        x="195.85188"
        y="-452.28128" />
     <image
-       sodipodi:absref="bg.png"
        xlink:href="bg.png"
        width="140.48672"
        height="249.7292"
@@ -184,7 +181,6 @@
        x="390.88757"
        y="-452.28128" />
     <image
-       sodipodi:absref="bg.png"
        xlink:href="bg.png"
        width="140.48672"
        height="249.7292"
@@ -194,7 +190,6 @@
        x="587.43518"
        y="-452.28128" />
     <image
-       sodipodi:absref="bg.png"
        xlink:href="bg.png"
        width="140.48672"
        height="249.7292"
@@ -204,7 +199,6 @@
        x="776.42328"
        y="-452.28128" />
     <image
-       sodipodi:absref="bg.png"
        xlink:href="bg.png"
        width="140.48672"
        height="249.7292"
@@ -350,7 +344,6 @@
            width="554.28571"
            id="rect1052" /></flowRegion><flowPara
          id="flowPara1056">p6</flowPara></flowRoot>    <image
-       sodipodi:absref="phone/1.png"
        xlink:href="phone/1.png"
        width="93.539253"
        height="197.47177"
@@ -360,7 +353,6 @@
        x="30.337526"
        y="-388.53107" />
     <image
-       sodipodi:absref="phone/2.png"
        xlink:href="phone/2.png"
        width="93.539253"
        height="197.47177"
@@ -370,7 +362,6 @@
        x="219.32562"
        y="-388.49551" />
     <image
-       sodipodi:absref="phone/3.png"
        xlink:href="phone/3.png"
        width="93.539253"
        height="197.47177"
@@ -380,7 +371,6 @@
        x="414.3613"
        y="-388.49551" />
     <image
-       sodipodi:absref="phone/4.png"
        xlink:href="phone/4.png"
        width="93.539253"
        height="197.47177"
@@ -390,7 +380,6 @@
        x="610.90894"
        y="-388.49551" />
     <image
-       sodipodi:absref="phone/5.png"
        xlink:href="phone/5.png"
        width="93.539253"
        height="197.47177"
@@ -400,7 +389,6 @@
        x="799.89703"
        y="-388.49551" />
     <image
-       sodipodi:absref="phone/6.png"
        xlink:href="phone/6.png"
        width="93.539253"
        height="197.47177"

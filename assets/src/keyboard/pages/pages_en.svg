@@ -433,7 +433,6 @@
        inkscape:export-xdpi="89"
        inkscape:export-ydpi="89" />
     <image
-       sodipodi:absref="1.png"
        xlink:href="1.png"
        y="435.40729"
        x="-488.64911"
@@ -443,7 +442,6 @@
        height="177.27083"
        width="285.75" />
     <image
-       sodipodi:absref="3.png"
        xlink:href="3.png"
        y="1.6747094"
        x="-488.64911"
@@ -453,7 +451,6 @@
        height="177.27083"
        width="285.75" />
     <image
-       sodipodi:absref="2.png"
        xlink:href="2.png"
        y="218.67328"
        x="-488.64911"

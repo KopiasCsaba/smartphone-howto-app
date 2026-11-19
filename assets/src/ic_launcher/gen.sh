@@ -71,8 +71,8 @@ inkscape icon.svg --export-type png ../../../android/app/src/main/res/mipmap-ldp
 
 wait;
 
-# ../../../android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png PNG 144x144 144x144+0+0 8-bit sRGB 1031B 0.000u 0:00.000
-# ../../../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png PNG 192x192 192x192+0+0 8-bit sRGB 1443B 0.000u 0:00.000
-# ../../../android/app/src/main/res/mipmap-xhdpi/ic_launcher.png PNG 96x96 96x96+0+0 8-bit sRGB 721B 0.000u 0:00.000
-# ../../../android/app/src/main/res/mipmap-mdpi/ic_launcher.png PNG 48x48 48x48+0+0 8-bit sRGB 442B 0.000u 0:00.000
-# ../../../android/app/src/main/res/mipmap-hdpi/ic_launcher.png PNG 72x72 72x72+0+0 8-bit sRGB 544B 0.000u 0:00.000
+# android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png PNG 144x144 144x144+0+0 8-bit sRGB 1031B 0.000u 0:00.000
+# android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png PNG 192x192 192x192+0+0 8-bit sRGB 1443B 0.000u 0:00.000
+# android/app/src/main/res/mipmap-xhdpi/ic_launcher.png PNG 96x96 96x96+0+0 8-bit sRGB 721B 0.000u 0:00.000
+# android/app/src/main/res/mipmap-mdpi/ic_launcher.png PNG 48x48 48x48+0+0 8-bit sRGB 442B 0.000u 0:00.000
+# android/app/src/main/res/mipmap-hdpi/ic_launcher.png PNG 72x72 72x72+0+0 8-bit sRGB 544B 0.000u 0:00.000

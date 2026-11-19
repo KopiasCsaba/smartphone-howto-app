@@ -132,7 +132,6 @@
      inkscape:groupmode="layer"
      id="layer1">
     <image
-       sodipodi:absref="spec1.png"
        xlink:href="spec1.png"
        inkscape:export-ydpi="89"
        inkscape:export-xdpi="89"
@@ -147,7 +146,6 @@
        x="127.75595"
        y="-54.517857" />
     <image
-       sodipodi:absref="spec2.png"
        xlink:href="spec2.png"
        inkscape:export-ydpi="89"
        inkscape:export-xdpi="89"
@@ -162,7 +160,6 @@
        x="127.75595"
        y="-54.517857" />
     <image
-       sodipodi:absref="spec3.png"
        xlink:href="spec3.png"
        transform="matrix(0.66770672,0,0,0.66770672,-279.4463,-273.11583)"
        clip-path="url(#clipPath886)"
@@ -174,7 +171,6 @@
        x="127.75595"
        y="-54.517857" />
     <image
-       sodipodi:absref="spec4.png"
        xlink:href="spec4.png"
        transform="translate(-345.93041,-197.66288)"
        clip-path="url(#clipPath880)"
