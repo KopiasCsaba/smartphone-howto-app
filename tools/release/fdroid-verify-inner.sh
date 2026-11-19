@@ -44,7 +44,9 @@ s = http.server.ThreadingHTTPServer(('localhost', 8443), h)
 c = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); c.load_cert_chain('/tmp/cert.pem', '/tmp/key.pem')
 s.socket = c.wrap_socket(s.socket, server_side=True); s.serve_forever()
 EOF
-export REQUESTS_CA_BUNDLE=/tmp/cert.pem
+# requests uses only this bundle, so it must also hold the public CAs (sdkmanager downloads).
+cat /etc/ssl/certs/ca-certificates.crt /tmp/cert.pem > /tmp/ca-bundle.pem
+export REQUESTS_CA_BUNDLE=/tmp/ca-bundle.pem
 
 fdroid() {
     sudo --preserve-env --user vagrant env PATH="$fdroidserver:$PATH" \

@@ -38,7 +38,8 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$REPO_ROOT/$W":/w -w /w "$IMAGE" sh -
         --out "binary/smartphonehowto-$1.apk" /tmp/aligned.apk
     rm -f "binary/smartphonehowto-$1.apk.idsig"
     '"$BUILD_TOOLS"'/apksigner verify --print-certs "binary/smartphonehowto-$1.apk" \
-        | sed -n "s/^Signer #1 certificate SHA-256 digest: //p" > test-cert.sha256' sh "$VERSION"
+        | sed -nE "s/^(Signer #1|V[0-9.]+ Signer):? certificate SHA-256 digest: //p" | sort -u > test-cert.sha256
+    [ "$(wc -l < test-cert.sha256)" = 1 ]' sh "$VERSION"
 mv "$W/binary" "$W/test-cert.sha256" "$W/in/"
 echo "test key: $(cat "$W/in/test-cert.sha256")"
 

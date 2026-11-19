@@ -60,8 +60,10 @@ CERTS=$({ printf '%s\n' "$KS_PASS"; cat "$SECRET_DIR/ks.p12"; } | docker run --r
     || { rm -f "$OUT" "$OUT.idsig"; die "signing or signature verification failed"; }
 rm -f "$SECRET_DIR/ks.p12" "$OUT.idsig"
 
-[ "$(grep -oE '^Signer #[0-9]+' <<<"$CERTS" | sort -u | wc -l)" -eq 1 ] || { rm -f "$OUT"; die "expected exactly one signer in $OUT"; }
-GOT=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<<"$CERTS" | tr 'A-F' 'a-f')
+# apksigner prints "Signer #1 certificate ..." or, for v3-only output (build-tools 37, minSdk 24+),
+# "V3.0 Signer: certificate ...". Either way there must be exactly one signer certificate.
+GOT=$(sed -nE 's/^(Signer #[0-9]+|V[0-9.]+ Signer):? certificate SHA-256 digest: //p' <<<"$CERTS" | tr 'A-F' 'a-f' | sort -u)
+[ "$(grep -c . <<<"$GOT")" -eq 1 ] || { rm -f "$OUT"; die "expected exactly one signer certificate in $OUT"; }
 if [ "$GOT" != "$PINNED" ]; then
     rm -f "$OUT"
     die "signer certificate $GOT does not match the pinned $PINNED ($CERT_PIN_FILE); wrong key? (run 'make fingerprint' only if the key was replaced on purpose)"
