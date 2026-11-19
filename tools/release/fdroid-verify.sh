@@ -24,7 +24,7 @@ VERSION=$(sed -nE 's/^version:[[:space:]]*([^+]+)\+([0-9]+).*/\1/p' pubspec.yaml
 VERCODE=$(sed -nE 's/^version:[[:space:]]*([^+]+)\+([0-9]+).*/\2/p' pubspec.yaml)
 [ -f "$IN" ] || die "$IN missing; run make release"
 
-rm -rf "$W"; mkdir -p "$W/in/srclibs" "$W/in/binary" "$W/out"
+rm -rf "$W"; mkdir -p "$W/in/srclibs" "$W/binary" "$W/out"
 cp "$IN" "$W/ours-unsigned.apk"
 cp "metadata/$APPID.yml" "$W/in/metadata.yml"
 printf 'RepoType: git\nRepo: https://github.com/flutter/flutter.git\n' > "$W/in/srclibs/flutter.yml"
