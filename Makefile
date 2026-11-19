@@ -71,7 +71,7 @@ RUN = $(DOCKER_RUN) sh -c '"$$@"; rc=$$?; \
 FLUTTER = $(RUN) flutter --suppress-analytics
 
 .DEFAULT_GOAL := help
-.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release repro-check sign keygen fingerprint clean shell apk-path
+.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release repro-check fdroid-verify sign keygen fingerprint clean shell apk-path
 
 help: ## Show this help
 	@echo "Smartphone How-To — Docker Flutter/Android build (Flutter $(FLUTTER_VERSION))"
@@ -133,6 +133,9 @@ repro-check: flutter-sdk ## Build the release APK twice from scratch (in the con
 	  if [ "$$a" = "$$b" ]; then echo "==> REPRODUCIBLE"; else echo "==> DIFFERENT"; \
 	    mkdir -p /tmp/a /tmp/b; cd /tmp/a; unzip -qo /tmp/first.apk; cd /tmp/b; unzip -qo $(C_REPO)/$(RELEASE_APK); \
 	    diff -rq /tmp/a /tmp/b || true; exit 1; fi'
+
+fdroid-verify: release ## Build HEAD with F-Droid's tooling (buildserver image) and verify a test-signed `make release` APK against it (slow, needs network)
+	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" tools/release/fdroid-verify.sh
 
 sign: release ## Sign the release APK with the KeePassXC key into dist/ (needs clean tree at tag v<version>; ALLOW_DIRTY=1 for a test signing)
 	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" IN="$(RELEASE_APK)" tools/release/sign.sh
