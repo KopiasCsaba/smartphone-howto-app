@@ -62,7 +62,7 @@ the same on every build.
 
 ## Updating Flutter
 
-1. Write the new version (a tag of github.com/flutter/flutter, e.g. `3.47.9`) into `.flutter-version`.
+1. Write the new version (a tag of github.com/flutter/flutter, e.g. `3.50.0`) into `.flutter-version`.
    `make` and the F-Droid recipe both read it; the recipe uses the `flutter@stable` srclib and runs
    `git -C $$flutter$$ checkout -f $(cat .flutter-version)`, so `metadata/` needs no change.
 2. `make pub-get`, commit the updated `pubspec.lock` (F-Droid runs `pub get --enforce-lockfile`).
@@ -70,7 +70,19 @@ the same on every build.
 
 ## Updating the build image
 
-To move to a newer image: take the digest of `ghcr.io/cirruslabs/android-sdk:<tag>`
-(`docker buildx imagetools inspect ghcr.io/cirruslabs/android-sdk:<tag>`) and update `IMAGE` in both
-`Makefile` and `tools/release/common.sh`. Check that `BUILD_TOOLS` in `tools/release/common.sh` still
-exists in it: `docker run --rm <image> ls /opt/android-sdk-linux/build-tools`.
+The build image is built locally (`make image`, run automatically by every build target) from two
+inputs in the `Makefile`:
+
+1. `BASE_IMAGE`: `ghcr.io/cirruslabs/android-sdk:<tag>` pinned by digest. To bump it, take the new
+   digest (`docker buildx imagetools inspect ghcr.io/cirruslabs/android-sdk:<tag>`) and replace it.
+2. `ANDROID_PACKAGES`: SDK packages `docker/Dockerfile` installs on top (platform and build-tools of
+   the latest stable API level, the NDK Flutter uses by default, CMake for the jni plugin). The
+   Dockerfile also moves the SDK to `/opt/android-sdk`, the F-Droid buildserver's `ANDROID_HOME`,
+   because the NDK path ends up in the native libraries.
+
+The local tag (`smartphonehowto-build:<hash>`) is derived from `BASE_IMAGE`, `ANDROID_PACKAGES` and
+the Dockerfile, so changing any of them builds a new image. If the build-tools version changes,
+also update `BUILD_TOOLS` in the `Makefile` (the signing targets pass it to `tools/release/*.sh`;
+the default in `tools/release/common.sh` is only a fallback). Check it exists:
+`docker run --rm <image> ls /opt/android-sdk/build-tools`. Then run `make repro-check` and
+`make fdroid-verify`.

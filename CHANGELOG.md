@@ -24,7 +24,8 @@ First open-source release, and the first one intended for F-Droid.
 
 ## Earlier versions
 
-Versions 1.0.0 to 2.0.3 (2020–2024) were released as `com.androidfromzero.app`, originally
-under the name "Android From Zero". They have no detailed changelog.
+Versions 1.0.0 to 1.0.3 (2021) and 2.0.0 to 2.0.3 (2024, a rewrite) were released as
+`com.androidfromzero.app`, originally under the name "Android From Zero". They have no detailed
+changelog.
 
 [2.1.0]: ../../releases/tag/v2.1.0
