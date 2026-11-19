@@ -52,13 +52,28 @@ the same on every build.
 
 1. Locally: `make clean release`, save `build/app/outputs/flutter-apk/app-release.apk`, then
    `make clean release` again and compare (`sha256sum`, or `diffoscope` for details). Both must match.
-2. F-Droid side (optional, before submitting): with a checkout of
-   [fdroiddata](https://gitlab.com/fdroid/fdroiddata) and fdroidserver, copy
-   `metadata/com.smartphonehowto.app.yml` into it and run
-   `fdroid build --verbose --test com.smartphonehowto.app:<versionCode>` (or `fdroid build` without
-   `--test` to include the signature check against `Binaries:`). The `make` container uses the same
-   paths as the F-Droid buildserver (`/home/vagrant/build/com.smartphonehowto.app`,
-   `/home/vagrant/build/srclib/flutter`), because Flutter release builds can embed absolute paths.
+2. F-Droid side: `make fdroid-verify` (commit first; it builds `HEAD`). It runs
+   `tools/release/fdroid-verify.sh`, which:
+   1. signs the `make release` APK with a throwaway test key (never the release key);
+   2. in F-Droid's buildserver image (`registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie`,
+      pinned by digest, with a pinned fdroidserver commit) sets up the layout fdroiddata's CI uses
+      (`metadata/`, `srclibs/flutter.yml`, `/home/vagrant/build/...`), with the recipe pointed at
+      `HEAD`, the local repo, the test-signed APK as `Binaries:` (served over local https) and the
+      test key as `AllowedAPKSigningKeys`;
+   3. runs `fdroid fetchsrclibs` and `fdroid build --test --on-server --no-tarball`: F-Droid builds
+      the app, copies the signature from the test-signed APK onto its unsigned build and verifies
+      it, then checks the signer;
+   4. prints both unsigned sha256 sums and `VERIFIED` or `NOT VERIFIED`.
+
+   It needs network and is slow (the first run took about 2 hours, most of it the Flutter clone
+   and the NDK download). Output: `tmp/fdroid-verify/` (`fdroid-build.log`, both APKs). If it
+   fails, compare the APKs with `diffoscope`. Differences from production: no fdroid
+   bootstrap-buildserver gitconfig, and the source comes from the local clone instead of GitHub.
+
+The `make` container uses the same paths as the F-Droid buildserver
+(`/home/vagrant/build/com.smartphonehowto.app`, `/home/vagrant/build/srclib/flutter`,
+`/opt/android-sdk` with the NDK in `ndk/28.2.13676358`), because Flutter release builds and the
+native libraries embed absolute paths.
 
 ## Updating Flutter
 
