@@ -50,12 +50,14 @@ RELEASE_APK := build/app/outputs/flutter-apk/app-release.apk
 # The debug keystore lives in a git-ignored project folder ($(ANDROID_DIR)/), not a volume,
 # so every debug build is signed with the same key (adb install -r keeps working) and a
 # `docker volume prune` can't silently replace it. Back that folder up.
+# AGP finds it via ANDROID_USER_HOME: without it, it uses Java's user.home (/root as root, not
+# $HOME), outside the mount, and every container generates a new key.
 DOCKER_RUN = docker run --rm $(DOCKER_TTY) \
 	-v "$(REPO_ROOT)":$(C_REPO) \
 	-v $(FLUTTER_VOLUME):$(C_FLUTTER) \
 	-v $(GRADLE_VOLUME):$(C_HOME)/.gradle \
 	-v "$(REPO_ROOT)/$(ANDROID_DIR)":$(C_HOME)/.android \
-	-e HOME=$(C_HOME) \
+	-e HOME=$(C_HOME) -e ANDROID_USER_HOME=$(C_HOME)/.android \
 	-e GRADLE_USER_HOME=$(C_HOME)/.gradle \
 	-e PUB_CACHE=$(C_REPO)/.pub-cache \
 	-e FLUTTER_SUPPRESS_ANALYTICS=true -e TAR_OPTIONS=--no-same-owner \
