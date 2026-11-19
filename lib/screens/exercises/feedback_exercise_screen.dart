@@ -129,6 +129,8 @@ class _FeedbackExerciseScreenState extends State<FeedbackExerciseScreen> {
                         ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
                           content: Text(T(ctx).exercise9Feedback_Step4Sn2Text),
                           duration: const Duration(seconds: 20),
+                          // A SnackBar with an action would otherwise stay until dismissed.
+                          persist: false,
                           action: SnackBarAction(
                             backgroundColor: Colors.orange,
                             label: T(ctx).exercise9Feedback_Step4Sn2Btn,

@@ -105,12 +105,14 @@ class _LoadingIndicatorsState extends State<LoadingIndicators> {
 
     elements = (definite ? 10 : 5) + rng.nextInt(5);
     t = Timer.periodic(const Duration(milliseconds: 1000), (timer) {
+      if (currentElement >= elements) {
+        timer.cancel();
+        Navigator.pop(context);
+        return;
+      }
       setState(() {
         currentElement++;
       });
-      if (currentElement > elements) {
-        Navigator.pop(context);
-      }
     });
   }
 

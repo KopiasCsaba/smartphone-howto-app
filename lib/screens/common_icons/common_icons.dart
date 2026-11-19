@@ -30,7 +30,7 @@ class CommonIcons extends StatelessWidget {
                 itemCount: cis.length,
               ),
               const Divider(height: 20, color: Colors.transparent),
-              FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(T(context).generalBack)),
+              FilledButton.icon(onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.arrow_back), label: Text(T(context).generalBack)),
             ],
           ),
         ),

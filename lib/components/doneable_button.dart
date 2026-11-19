@@ -14,15 +14,11 @@ class DoneableButton extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          done
-              ? const Icon(
-                  Icons.check,
-                  color: Colors.black,
-                  size: 35,
-                )
-              : Container(),
-          child,
+          if (done) const Icon(Icons.check, size: 35),
+          // Long labels wrap instead of overflowing once the check mark is shown.
+          Flexible(child: child),
         ],
       ),
     );

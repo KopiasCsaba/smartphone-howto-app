@@ -55,6 +55,7 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                       }
                     }),
               ),
+              const HorizontalDivider(height: 10),
               ResultCard(
                 visible: horizScrollCount > 0,
                 success: isHorizStateDone,
@@ -78,6 +79,7 @@ class _ScrollingExerciseScreenState extends State<ScrollingExerciseScreen> {
                       }
                     }),
               ),
+              const HorizontalDivider(height: 10),
               ResultCard(
                 visible: vertScrollCount > 0,
                 success: isVertStateDone,

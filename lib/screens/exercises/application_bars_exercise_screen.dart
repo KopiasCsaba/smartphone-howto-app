@@ -83,30 +83,24 @@ class _ApplicationBarsExerciseScreenState extends State<ApplicationBarsExerciseS
 
   void startAppbarGlow() {
     TickerFuture tf = appbarGlowAC.repeat(reverse: true);
-    tf.timeout(const Duration(seconds: 3), onTimeout: () {
-      appbarGlowAC.forward(from: 0);
-      appbarGlowAC.stop(canceled: true);
-    });
+    // Back to the start colour, so nothing stays highlighted after the glow.
+    tf.timeout(const Duration(seconds: 3), onTimeout: () => appbarGlowAC.reset());
   }
 
   void startLeadingGlow() {
     leadingGlowAC.forward(from: 0);
     leadingGlowAC.stop(canceled: true);
     TickerFuture tf = leadingGlowAC.repeat(reverse: true);
-    tf.timeout(const Duration(seconds: 3), onTimeout: () {
-      leadingGlowAC.forward(from: 0);
-      leadingGlowAC.stop(canceled: true);
-    });
+    // Back to the start colour, so nothing stays highlighted after the glow.
+    tf.timeout(const Duration(seconds: 3), onTimeout: () => leadingGlowAC.reset());
   }
 
   void startTrailingGlow() {
     trailingGlowAC.forward(from: 0);
     trailingGlowAC.stop(canceled: true);
     TickerFuture tf = trailingGlowAC.repeat(reverse: true);
-    tf.timeout(const Duration(seconds: 3), onTimeout: () {
-      trailingGlowAC.forward(from: 0);
-      trailingGlowAC.stop(canceled: true);
-    });
+    // Back to the start colour, so nothing stays highlighted after the glow.
+    tf.timeout(const Duration(seconds: 3), onTimeout: () => trailingGlowAC.reset());
   }
 
   @override

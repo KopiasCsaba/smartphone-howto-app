@@ -39,6 +39,12 @@ abstract class Vocabulary {
 
   String get generalCompleted => "Completed";
 
+  /// "1 time", "2 times", ...
+  String times(int n) => plural(n, "time", "times");
+
+  /// "1 dialog", "2 dialogs", ...
+  String plural(int n, String one, String other) => "$n ${n == 1 ? one : other}";
+
   /// Welcome screen
   String get welcomeTitle => "Smartphone How-To";
 
@@ -76,7 +82,7 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise1Tap_BoxText => "Tap here!";
 
-  String exercise1Tap_good(int n) => "Very good!\nYou have tapped $n times!";
+  String exercise1Tap_good(int n) => "Very good!\nYou have tapped ${times(n)}!";
 
   String get exercise1Tap_TapWrongLongPress => "Oh, that was a long-press!";
 
@@ -91,22 +97,22 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise1DoubleTap_BoxText => "Double-tap here!";
 
-  String exercise1DoubleTap_good(int n) => "Very good!\nYou have double-tapped $n times!";
+  String exercise1DoubleTap_good(int n) => "Very good!\nYou have double-tapped ${times(n)}!";
 
   String get exercise1DoubleTap_TapWrongLongPress => "Oh, that was a long-press!";
 
   String get exercise1DoubleTap_TapWrongSingleTap => "Uh, that was a single tap!";
 
-  /// == Long tap exercise
+  /// == Long-press exercise
   String get exercise1LongPress => "1.3. Long-press";
 
   String get exercise1LongPress_intro => """This one means a single touch of the screen for a more extended period. The touch should be at least a second long! Remember that a single tap was just about the length of an eye's blink, but this one is at least a second long!""";
 
-  String get exercise1LongPress_Instruction => "Long tap five times on the square below!";
+  String get exercise1LongPress_Instruction => "Long-press five times on the square below!";
 
-  String get exercise1LongPress_BoxText => "Long tap here!";
+  String get exercise1LongPress_BoxText => "Long-press here!";
 
-  String exercise1LongPress_good(int n) => "Very good!\nYou have long-pressed $n times!";
+  String exercise1LongPress_good(int n) => "Very good!\nYou have long-pressed ${times(n)}!";
 
   String get exercise1LongPress_TapWrongTap => "Oh, that was a single tap!";
 
@@ -121,7 +127,7 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise1Drag_BoxText => "Drag this box!";
 
-  String exercise1Drag_good(int n) => "Very good!\nYou have dragged the box $n times!";
+  String exercise1Drag_good(int n) => "Very good!\nYou have dragged the box ${times(n)}!";
 
   /// == Zoom exercise
   String get exercise1Zoom => "1.5. Zoom & rotate";
@@ -130,7 +136,7 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise1Zoom_Instruction => "Rotate the image to be horizontal, and scale it up! Restart when done. Do it five times!";
 
-  String exercise1Zoom_good(int n) => "You have rotated & scaled $n times!";
+  String exercise1Zoom_good(int n) => "You have rotated & scaled ${times(n)}!";
 
   String get exercise1Zoom_scale => "Scale";
 
@@ -143,17 +149,17 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise2Scrolling_intro => """When the content - like webpages or lists - is taller or wider than the available screen real estate, there is no way to show the full content at once.""";
 
-  String get exercise2Scrolling_instruction1 => "Scroll & tap on the 30th tile five times!";
+  String get exercise2Scrolling_instruction1 => "Scroll to the 30th (last) tile and tap it! The list then jumps back to the start. Do it five times!";
 
   String get exercise2Scrolling_title1 => "Horizontal scrolling";
 
-  String get exercise2Scrolling_instruction2 => "Scroll & tap on the 30th tile five times, but this time scroll vertically!";
+  String get exercise2Scrolling_instruction2 => "Do the same again, but this time scroll vertically!";
 
   String get exercise2Scrolling_title2 => "Vertical scrolling";
 
-  String exercise2Scrolling_good1(int n) => "Very good! You have scrolled $n times!";
+  String exercise2Scrolling_good1(int n) => n >= 5 ? "Very good! You have scrolled ${times(n)}!" : "You reached the 30th tile ${times(n)}, ${5 - n} more to go!";
 
-  String exercise2Scrolling_good2(int n) => "Very good! You have scrolled $n times!";
+  String exercise2Scrolling_good2(int n) => exercise2Scrolling_good1(n);
 
   /// == Navigation drawer exercise
   String get exercise3Heading => "2. Navigation drawer";
@@ -169,7 +175,7 @@ You can open the drawer by clicking on the three horizontal lines!
 
   String get exercise3NavDraw_instruction1 => "Open the drawer and select an element five times!";
 
-  String exercise3NavDraw_good1(int n) => "Very good! You did that $n times!";
+  String exercise3NavDraw_good1(int n) => "Very good! You did that ${times(n)}!";
 
   String get exercise3NavDraw_drawerHeader => "Navigation Drawer";
 
@@ -216,7 +222,7 @@ These menus let you select from multiple options relating to the app or a part o
 
   String get exercise4TheMenu_appPopupTitle => "😊 Mood (this is tricky!)";
 
-  String getExercise4TheMenu_resultsTitle(int all, int selected) => "Results ($all/$selected)";
+  String getExercise4TheMenu_resultsTitle(int all, int selected) => "Results ($selected/$all)";
 
   String get exercise5Heading => "4. Dialogs";
 
@@ -250,7 +256,7 @@ Tap on it to close this dialog!""";
 
   String get exercise5_Dialog2OkButtonMessage => "Close this dialog by clicking outside of it!";
 
-  String exercise5_DialogGood(int n) => "You have opened and closed $n dialogs!";
+  String exercise5_DialogGood(int n) => "You have opened and closed ${plural(n, "dialog", "dialogs")}!";
 
   String get exercise6Heading => "5. Application bars";
 
@@ -325,7 +331,7 @@ It works very quickly. Just tap on any of the titles ${bottom ? "at the bottom" 
 
   String get exercise7Tabs_intro4 => """ Very good! """;
 
-  String exercise7Tabs_DialogGood(int n, bool stateDone) => "You have visited ${stateDone ? "all " : ""}$n tabs!";
+  String exercise7Tabs_DialogGood(int n, bool stateDone) => "You have visited ${stateDone ? "all " : ""}${plural(n, "tab", "tabs")}!";
 
   /// == BUTTONS
 
@@ -358,7 +364,7 @@ The reason for all this is the question of emphasis. The design of a button reve
 
   String get exercise8Tap_Step3Text => "Text disabled button";
 
-  String exercise8Tap_DialogGood(int n, bool stateDone) => "You have pushed ${stateDone ? "all " : ""}$n buttons!";
+  String exercise8Tap_DialogGood(int n, bool stateDone) => "You have pushed ${stateDone ? "all " : ""}${plural(n, "button", "buttons")}!";
 
   String get exercise9Heading => "8. Feedback indicators";
 
@@ -410,11 +416,11 @@ Here are a few examples of this!
         "App bar indicator",
       ][n];
 
-  String exercise9Feedback_LoadingTextDefinite(int elements, int currentElement) => "Processing strawberries...\n— $currentElement / $elements —";
+  String exercise9Feedback_LoadingTextDefinite(int elements, int currentElement) => "Processing strawberries...\n$currentElement of $elements done";
 
   String get exercise9Feedback_LoadingTextIndefinite => "Please wait while processing fruits...";
 
-  String exercise9Feedback_DialogGood(int n, bool stateDone) => "You have seen ${stateDone ? "all " : ""}$n indicators!";
+  String exercise9Feedback_DialogGood(int n, bool stateDone) => "You have seen ${stateDone ? "all " : ""}${plural(n, "indicator", "indicators")}!";
 
   String get exercise9Feedback_Step4SnackBarHeading => "Snackbars";
 
@@ -459,7 +465,7 @@ To **close** the keyboard, tap on the **back navigation button** on your device!
 
   String get exercise10_FieldName => """Message""";
 
-  String exercise10p1_Good(int open, int close) => "Keyboard opened $open times and closed $close times!";
+  String exercise10p1_Good(int open, int close) => "Keyboard opened ${times(open)} and closed ${times(close)}!";
 
   String get exercise10Heading2 => "9.2. Basic typing";
 
@@ -499,7 +505,7 @@ to keep deleting the characters!
 
   String get exercise10p2step2_1_desiredText => "";
 
-  String get exercise10p2step2_1_baseText => "Delete this sentence! Tap here ->";
+  String get exercise10p2step2_1_baseText => "Delete this whole sentence!";
 
   String get exercise10p2step3_1_Intro => """# 3) Alternative characters
 Many characters
@@ -849,15 +855,15 @@ Do this five times!
 
   String get exercise12p2_nothingShared => "Nothing is shared with this app yet.";
 
+  String get exercise12p2_unreadable => "Sorry, this app could not open what you shared. Please try again, or share something else, for example a photo from your gallery.";
+
   String get exercise12p2_sharedFilesHeadline => "Shared file(s)\n";
 
   String get exercise12p2_sharedTextHeadline => "Shared content\n";
 
   String exercise12formatIncomingUnknownFile(String fileName, String type) => "* $type: $fileName";
 
-  String get exercise12p2_unreadable => "Sorry, this app could not open what you shared. Please try again, or share something else, for example a photo from your gallery.";
-
-  String exercise12p2__Good(int tasksDone, int taskCount) => "You have shared content with this app $tasksDone times! ${taskCount - tasksDone > 0 ? "${taskCount - tasksDone} more to go!" : ""}";
+  String exercise12p2__Good(int tasksDone, int taskCount) => "You have shared content with this app ${times(tasksDone)}! ${taskCount - tasksDone > 0 ? "${taskCount - tasksDone} more to go!" : ""}";
 
   String get exercise12p2_incomingData => "Incoming content";
 

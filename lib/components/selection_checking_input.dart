@@ -5,12 +5,13 @@ import '../app/i10n/vocabulary.dart';
 class SelectionCheckingInput extends StatefulWidget {
   final String label;
   final String initialValue;
-  final int maxLines;
+  /// null (default) wraps the sentence, so no word is cut off at the field edge.
+  final int? maxLines;
   final String desiredSelection;
 
   final Function onDesiredInput;
 
-  const SelectionCheckingInput({super.key, required this.label, required this.initialValue, required this.desiredSelection, required this.onDesiredInput, this.maxLines = 1});
+  const SelectionCheckingInput({super.key, required this.label, required this.initialValue, required this.desiredSelection, required this.onDesiredInput, this.maxLines});
 
   @override
   State<SelectionCheckingInput> createState() => _SelectionCheckingInputState();

@@ -59,7 +59,11 @@ class WelcomeScreen extends StatelessWidget {
           context: ctx,
           applicationVersion: "${packageInfo.version}-${packageInfo.buildNumber}",
           applicationLegalese: T(ctx).welcomeLicenseText,
-          applicationIcon: SizedBox(width: 100, child: Image.asset('assets/app/ic_launcher.png')),
+          // Smaller, rounded icon: leaves the app name room to fit on one line.
+          applicationIcon: ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: SizedBox(width: 64, child: Image.asset('assets/app/ic_launcher.png')),
+          ),
           children: [
             TextButton(child: Text(T(ctx).welcomeLicenseWebsite), onPressed: () => launchUrlString("https://smartphonehowto.com")),
           ],

@@ -170,7 +170,16 @@ class _MyAppState extends State<MyApp> {
           return MediaQuery(
             // scale(1) == the system's linear text scale factor (what textScaleFactor used to return)
             data: data.copyWith(textScaler: TextScaler.linear(data.textScaler.scale(1) * 1.2)),
-            child: routes[rs.name]!(context),
+            // Keeps bottom buttons, bars and SnackBars clear of the gesture/navigation bar (the
+            // screens draw edge-to-edge); the strip behind the bar gets the page background.
+            child: ColoredBox(
+              color: Theme.of(context).colorScheme.surface,
+              child: SafeArea(
+                top: false,
+                // Each route gets its own messenger, so a SnackBar never follows the user to another screen.
+                child: ScaffoldMessenger(child: routes[rs.name]!(context)),
+              ),
+            ),
           );
         }
 
