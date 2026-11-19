@@ -141,11 +141,7 @@ class DoneableContent extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         done
-            ? const Icon(
-                Icons.check,
-                color: Colors.black,
-                size:30,
-              )
+            ? const Icon(Icons.check, size: 30)
             : Container(),
         child,
       ],

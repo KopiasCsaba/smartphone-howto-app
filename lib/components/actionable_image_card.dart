@@ -34,7 +34,8 @@ class ActionableImageCard extends StatelessWidget {
                       color: Colors.white,
                       borderRadius: BorderRadius.all(Radius.circular(7)),
                     ),
-                    child: action,
+                    // The action sits on white in both themes, so its icon stays dark.
+                    child: IconTheme(data: const IconThemeData(color: Colors.black87), child: action),
                   ),
                 ),
               ),

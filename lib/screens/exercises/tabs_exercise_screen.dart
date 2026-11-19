@@ -45,7 +45,12 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
         bottom: bottom ? null : getTabBar(ctx),
         title: ExerciseTitle(T(ctx).exercise7Heading, completed: isCompleted),
       ),
-      bottomNavigationBar: !bottom ? null : Container(color: Colors.orange, child: getTabBar(ctx)),
+      bottomNavigationBar: !bottom
+          ? null
+          : Material(
+              color: Theme.of(ctx).colorScheme.surfaceContainer,
+              child: getTabBar(ctx),
+            ),
       body: TabBarView(
         controller: tc,
         children: <Widget>[
@@ -78,9 +83,6 @@ class _TabsExerciseScreenState extends State<TabsExerciseScreen> with TickerProv
   TabBar getTabBar(BuildContext ctx) {
     return TabBar(
       controller: tc,
-      indicatorColor: Colors.black,
-      labelColor: Colors.black,
-      unselectedLabelColor: Colors.black54,
       indicatorSize: TabBarIndicatorSize.tab,
       indicatorWeight: 10,
       isScrollable: true,

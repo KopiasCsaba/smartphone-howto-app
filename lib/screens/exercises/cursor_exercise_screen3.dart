@@ -85,7 +85,7 @@ class CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
                   caseSensitive: false,
                 ),
                 const HorizontalDivider(height: 40),
-                const Divider(height: 20, thickness: 3, color: Colors.black),
+                Divider(height: 20, thickness: 3, color: Theme.of(ctx).colorScheme.onSurface),
                 const HorizontalDivider(height: 40),
 
                 /// ===================

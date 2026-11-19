@@ -124,6 +124,8 @@ class _MyAppState extends State<MyApp> {
       navigatorKey: navigationService.navigatorKey,
       onGenerateTitle: (context) => T(context).generalAppTitle,
       theme: themeData,
+      darkTheme: darkThemeData,
+      themeMode: ThemeMode.system,
       // Lets dependencies that still use package:flutter/material.dart (flutter_markdown_plus,
       // photo_view) see this app's theme and localizations.
       // ignore: deprecated_member_use

@@ -66,6 +66,7 @@ class CommonIconLE extends StatelessWidget {
                 child: Icon(
                   icon.icon,
                   size: 100,
+                  color: Colors.black87, // the tile is light blue in both themes
                 ),
               )),
           const SizedBox(height: 15),

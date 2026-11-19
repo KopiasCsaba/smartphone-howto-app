@@ -171,7 +171,8 @@ class _LongListState extends State<LongList> {
                   child: Center(
                       child: Text(
                     '# ${index + 1}',
-                    style: Theme.of(ctx).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold),
+                    // The tiles are light grey in both themes, so the label stays dark.
+                    style: Theme.of(ctx).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold, color: Colors.black87),
                   ))),
             ),
           ),

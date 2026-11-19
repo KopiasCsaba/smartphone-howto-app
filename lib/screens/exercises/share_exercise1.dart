@@ -179,15 +179,9 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                 const Text("\n"),
                 ListTile(
                   tileColor: isFinished(5) ? Colors.green : null,
-                  leading: const Icon(
-                    Icons.file_copy,
-                    color: Colors.black,
-                  ),
+                  leading: const Icon(Icons.file_copy),
                   title: const Text("shared_pdf_file.pdf"),
                   trailing: TextButton(
-                    style: ButtonStyle(
-                      foregroundColor: WidgetStateProperty.resolveWith((state) => Colors.black),
-                    ),
                     child: const Icon(Icons.share),
                     onPressed: () async {
                       await shareFile('assets/share/shared_pdf_file.pdf', T(ctx).exercise12PdfShareText);

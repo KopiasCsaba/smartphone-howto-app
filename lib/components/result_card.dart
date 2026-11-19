@@ -72,7 +72,8 @@ class _ResultCardState extends State<ResultCard> with SingleTickerProviderStateM
                 )),
         title: Text(
           T(ctx).key(widget.content),
-          style: Theme.of(ctx).textTheme.bodyLarge,
+          // The card is light green/blue in both themes, so the text stays dark.
+          style: Theme.of(ctx).textTheme.bodyLarge!.copyWith(color: Colors.black87),
           textAlign: TextAlign.center,
         ),
       ),

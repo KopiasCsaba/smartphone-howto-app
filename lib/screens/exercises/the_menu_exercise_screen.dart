@@ -163,11 +163,7 @@ class _AnimalListState extends State<AnimalList> {
   Widget build(BuildContext ctx) {
     return Scrollbar(
       child: ListView.separated(
-        separatorBuilder: (context, index) => const Divider(
-          height: 10,
-          thickness: 1,
-          color: Colors.black,
-        ),
+        separatorBuilder: (context, index) => const Divider(height: 10, thickness: 1),
         physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         scrollDirection: Axis.vertical,

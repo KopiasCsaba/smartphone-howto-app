@@ -343,7 +343,7 @@ Drawer getDrawer(BuildContext ctx, Function onElementSelect) =>
           for (int i = 1; i <= 8; i++) {
             elements.add(
               ListTile(
-                title: Text(T(ctx).exercise3NavDraw_drawerItem(i), style: const TextStyle(color: Colors.black)),
+                title: Text(T(ctx).exercise3NavDraw_drawerItem(i)),
                 onTap: () => onElementSelect(i),
               ),
             );
