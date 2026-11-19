@@ -38,12 +38,14 @@ F-Droid: coming soon.
 Or, in [Obtainium](https://github.com/ImranR98/Obtainium), add `https://github.com/KopiasCsaba/smartphonehowto-companion-app`.
 
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="135" alt="Welcome screen">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="135" alt="List of exercises">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="135" alt="Long-press exercise">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="135" alt="Keyboard exercise">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="135" alt="Selecting text">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="135" alt="Common icons">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_welcome.png" width="135" alt="Welcome screen">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_exercises.png" width="135" alt="List of exercises">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_long_press.png" width="135" alt="Long-press exercise">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_scrolling.png" width="135" alt="Scrolling exercise">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_typing.png" width="135" alt="Keyboard exercise">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_selecting_text.png" width="135" alt="Selecting text">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7_common_icons.png" width="135" alt="Common icons">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8_featured_apps.png" width="135" alt="Featured apps">
 </p>
 
 ## Privacy
