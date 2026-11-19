@@ -5,30 +5,113 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.OpenableColumns
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
 import java.io.File
+import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
 
+    private val io = Executors.newSingleThreadExecutor()
+    private val main = Handler(Looper.getMainLooper())
+    private var dartReady = false
+    private var copying = 0
+    private val pending = ArrayList<Intent>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        // receive_sharing_intent reads the shared URIs on the main thread while the activity
-        // starts and crashes the app when one can't be opened (e.g. no permission grant).
-        if (savedInstanceState == null) File(cacheDir, "shared").deleteRecursively()
-        intent?.let { intent = sanitizeShareIntent(it) }
+        // Copies of earlier shares; queued before any new copy on the same single thread.
+        if (savedInstanceState == null) io.execute { File(cacheDir, "shared").deleteRecursively() }
+        val launch = intent
+        when {
+            // Recreated (e.g. reopened from Recents after the process was killed) or relaunched
+            // from Recents: Android hands over the original share again, but it was already
+            // handled, so start normally instead.
+            launch != null && (savedInstanceState != null ||
+                launch.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) ->
+                intent = mainIntent(launch)
+            // The plugin reads the start intent while the activity starts; content shares are
+            // copied in the background first and delivered like a share to the running app.
+            launch != null && needsCopy(launch) -> {
+                intent = mainIntent(launch)
+                copyInBackground(launch)
+            }
+        }
         super.onCreate(savedInstanceState)
     }
 
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        // Dart calls "ready" once it listens to the plugin's share stream; earlier events are lost.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SHARE_CHANNEL).setMethodCallHandler { call, result ->
+            if (call.method == "ready") {
+                dartReady = true
+                flushPending()
+                result.success(null)
+            } else {
+                result.notImplemented()
+            }
+        }
+    }
+
     override fun onNewIntent(intent: Intent) {
-        val safe = sanitizeShareIntent(intent)
-        setIntent(safe)
-        super.onNewIntent(safe)
+        if (needsCopy(intent)) {
+            copyInBackground(intent)
+        } else {
+            setIntent(intent)
+            super.onNewIntent(intent)
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        io.shutdown()
+    }
+
+    private fun mainIntent(original: Intent) = Intent(Intent.ACTION_MAIN).apply {
+        addCategory(Intent.CATEGORY_LAUNCHER)
+        component = original.component
+    }
+
+    private fun needsCopy(intent: Intent): Boolean = when (intent.action) {
+        Intent.ACTION_SEND -> streamUri(intent)?.scheme == ContentResolver.SCHEME_CONTENT
+        Intent.ACTION_SEND_MULTIPLE -> streamUris(intent)?.any { it.scheme == ContentResolver.SCHEME_CONTENT } == true
+        else -> false
+    }
+
+    /** Copies the shared content off the main thread, then hands the result to the plugin. */
+    private fun copyInBackground(intent: Intent) {
+        copying++
+        io.execute {
+            val safe = sanitizeShareIntent(intent)
+            main.post {
+                copying--
+                pending.add(safe)
+                flushPending()
+            }
+        }
+    }
+
+    // Shares are delivered in order, only once Dart listens and no copy is still running.
+    private fun flushPending() {
+        if (!dartReady || copying > 0 || isFinishing || isDestroyed) return
+        pending.forEach { deliver(it) }
+        pending.clear()
+    }
+
+    private fun deliver(intent: Intent) {
+        setIntent(intent)
+        super.onNewIntent(intent)
     }
 
     /**
      * Replaces shared content URIs with private copies in the cache (the plugin's own path lookup
-     * returns paths of files the app may not read); drops the ones that can't be opened, and if
-     * none is left, hands over a marker text instead.
+     * returns paths of files the app may not read, and it reads them on the main thread); drops
+     * the ones that can't be opened, and if none is left, hands over a marker text instead.
+     * Runs on the background thread.
      */
     private fun sanitizeShareIntent(intent: Intent): Intent {
         try {
@@ -44,12 +127,6 @@ class MainActivity : FlutterActivity() {
                     if (local.isEmpty()) return unreadableIntent(intent)
                     if (local.size != uris.size) intent.removeExtra(Intent.EXTRA_MIME_TYPES)
                     intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(local))
-                }
-                Intent.ACTION_VIEW -> {
-                    val uri = intent.data ?: return intent
-                    if (intent.type == null) return intent
-                    val local = localCopy(uri) ?: return unreadableIntent(intent)
-                    intent.setDataAndType(local, intent.type)
                 }
             }
         } catch (e: Exception) {
@@ -68,14 +145,19 @@ class MainActivity : FlutterActivity() {
     /** A file:// copy of a content URI in the cache, the URI itself for other schemes, null if unreadable. */
     private fun localCopy(uri: Uri): Uri? {
         if (uri.scheme != ContentResolver.SCHEME_CONTENT) return uri
+        var target: File? = null
         return try {
-            val dir = File(cacheDir, "shared").apply { mkdirs() }
-            val name = File(displayName(uri) ?: "shared_${System.currentTimeMillis()}").name
-            val target = File(dir, "${System.currentTimeMillis()}_$name")
-            val input = contentResolver.openInputStream(uri) ?: return null
-            input.use { inp -> target.outputStream().use { inp.copyTo(it) } }
-            Uri.fromFile(target)
+            contentResolver.openInputStream(uri)?.use { input ->
+                val dir = File(cacheDir, "shared").apply { mkdirs() }
+                // createTempFile picks a unique name: two shared files may have the same display name.
+                val name = File(displayName(uri) ?: "file").name
+                target = File.createTempFile("shr", "_$name", dir).also { out ->
+                    out.outputStream().use { input.copyTo(it) }
+                }
+                Uri.fromFile(target)
+            }
         } catch (e: Exception) {
+            target?.delete()
             null
         }
     }
@@ -100,6 +182,8 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         // Keep in sync with unreadableShareMarker in lib/screens/exercises/share_exercise2.dart.
+        // Keep in sync with shareChannel in lib/main.dart.
+        const val SHARE_CHANNEL = "com.smartphonehowto.app/share"
         const val UNREADABLE_SHARE_MARKER = "smartphonehowto:unreadable-share"
     }
 }

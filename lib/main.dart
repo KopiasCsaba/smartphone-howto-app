@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
@@ -36,6 +37,9 @@ import 'screens/exercises/the_menu_exercise_screen.dart';
 import 'screens/exercises/zoom_exercise_screen.dart';
 import 'screens/featured_apps/featured_apps.dart';
 import 'screens/welcome/welcome_screen.dart';
+
+// Keep in sync with MainActivity.SHARE_CHANNEL.
+const shareChannel = MethodChannel('com.smartphonehowto.app/share');
 
 late NavigationService navigationService;
 
@@ -99,13 +103,16 @@ class _MyAppState extends State<MyApp> {
       }
       openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
     }, onError: (Object err) => debugPrint('getMediaStream error: $err'));
+    // MainActivity holds back shared files it copies in the background until Dart listens.
+    shareChannel.invokeMethod<void>('ready').catchError((Object _) {}, test: (e) => e is MissingPluginException);
 
     // Content shared with the app while it was closed
     ReceiveSharingIntent.instance.getInitialMedia().then((List<SharedMediaFile> value) {
-      if (value.isEmpty) {
-        return;
+      if (value.isNotEmpty) {
+        openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: List.of(value)));
       }
-      openShareScreen(ShareExerciseScreen2Arguments(sharedFiles: value));
+      // Handled once: don't hand the same share out again later.
+      ReceiveSharingIntent.instance.reset();
     });
   }
 
