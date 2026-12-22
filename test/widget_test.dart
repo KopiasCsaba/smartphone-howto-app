@@ -16,8 +16,8 @@ import 'package:smartphonehowto/app/i10n/vocabulary_en.dart';
 import 'package:smartphonehowto/app/theme.dart';
 import 'package:smartphonehowto/bl/services/app_prefs.dart';
 import 'package:smartphonehowto/components/exercise_title.dart';
-import 'package:smartphonehowto/components/sponsor_card.dart';
 import 'package:smartphonehowto/main.dart';
+import 'package:smartphonehowto/screens/welcome/welcome_screen.dart';
 import 'package:smartphonehowto/screens/exercises/share_exercise2.dart';
 
 Future<void> pumpApp(WidgetTester tester, {List<SharedMediaFile> initialMedia = const []}) async {
@@ -55,15 +55,13 @@ void main() {
     expect(legacyTheme.colorScheme.primary, themeData.colorScheme.primary);
   });
 
-  testWidgets('Welcome screen shows the sponsor card with its button', (WidgetTester tester) async {
+  testWidgets('Welcome screen shows the enroll button and no sponsor card', (WidgetTester tester) async {
     await pumpApp(tester);
 
-    await tester.scrollUntilVisible(find.byType(SponsorCard), 300, scrollable: find.byType(Scrollable).first);
-    expect(find.byType(SponsorCard), findsOneWidget);
-    expect(find.text('Enjoying Smartphone How-To?'), findsOneWidget);
-    final button = find.descendant(of: find.byType(SponsorCard), matching: find.byKey(const Key('sponsorButton')));
-    expect(button, findsOneWidget);
-    expect(find.descendant(of: button, matching: find.text('Sponsor')), findsOneWidget);
+    final button = find.byKey(const Key('enrollButton'));
+    await tester.scrollUntilVisible(button, 300, scrollable: find.byType(Scrollable).first);
+    expect(find.descendant(of: button, matching: find.text('Enroll in the course')), findsOneWidget);
+    expect(find.textContaining('Sponsor'), findsNothing);
 
     // Simulate a device without a browser: the launch fails and the fallback SnackBar shows.
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -72,7 +70,7 @@ void main() {
     );
     await tester.tap(button);
     await tester.pumpAndSettle();
-    expect(find.text('No browser found to open ${SponsorCard.sponsorUrl}'), findsOneWidget);
+    expect(find.text('No browser found to open ${WelcomeScreen.courseUrl}'), findsOneWidget);
   });
 
   testWidgets('An unreadable share opens the share exercise with a friendly message', (WidgetTester tester) async {

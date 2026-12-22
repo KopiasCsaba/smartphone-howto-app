@@ -5,7 +5,6 @@ import 'package:url_launcher/url_launcher_string.dart';
 import '../../app/constants.dart';
 import '../../app/i10n/vocabulary.dart';
 import '../../components/simple_popup_menu_button.dart';
-import '../../components/sponsor_card.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -38,14 +37,34 @@ class WelcomeScreen extends StatelessWidget {
               const Divider(height: 20, color: Colors.transparent),
               MainButton(title: T(context).featuredAppsButton, onPressed: () => Navigator.of(context).pushNamed(Nav.featuredApps)),
               const Divider(height: 100, color: Colors.transparent),
-              MainButton(title: T(context).openWebsite, onPressed: () => launchUrlString("https://smartphonehowto.com")),
-              const SponsorCard(),
+              MainButton(
+                key: const Key('enrollButton'),
+                title: T(context).openWebsite,
+                onPressed: () => openCourseWebsite(context),
+              ),
               const Divider(height: 10, color: Colors.transparent),
             ],
           ),
         ),
       ),
     );
+  }
+
+  static const String courseUrl = "https://smartphonehowto.com";
+
+  /// Opens the course website, with a SnackBar fallback on devices without a browser.
+  static Future<void> openCourseWebsite(BuildContext ctx) async {
+    bool opened;
+    try {
+      opened = await launchUrlString(courseUrl, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      opened = false;
+    }
+    if (!opened && ctx.mounted) {
+      ScaffoldMessenger.of(ctx).showSnackBar(
+        SnackBar(content: Text(T(ctx).noBrowser(courseUrl)), duration: const Duration(seconds: 4)),
+      );
+    }
   }
 
   Future<void> selectElement(BuildContext ctx, String key, String selectedItem) async {

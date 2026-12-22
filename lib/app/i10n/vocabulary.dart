@@ -54,7 +54,7 @@ abstract class Vocabulary {
 
   String get exerciseButton => "Exercise";
 
-  String get openWebsite => "Sign Up";
+  String get openWebsite => "Enroll in the course";
 
   /// Exercise screen
   String get exerciseCompletedLabel => "completed";
@@ -1033,14 +1033,7 @@ Tap on the "Get it on..." badges to install them.""";
 
   String get welcomeLicenseWebsite => "https://smartphonehowto.com";
 
-  /// Sponsor card (main screen)
-  String get sponsorTitle => "Enjoying Smartphone How-To?";
-
-  String get sponsorText => "Support its development on GitHub Sponsors.";
-
-  String get sponsorButton => "Sponsor";
-
-  String sponsorNoBrowser(String url) => "No browser found to open $url";
+  String noBrowser(String url) => "No browser found to open $url";
 }
 
 Vocabulary T(BuildContext ctx) {
