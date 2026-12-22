@@ -454,8 +454,9 @@ you tap into any text field!
 To **open** the keyboard, tap into the text field below!     
           
 
-To **close** the keyboard, tap on the **back navigation button** on your device!
-   ![](resource:assets/keyboard/open/kbdclose.gif#300x150)
+To **close** the keyboard, tap the **down arrow** under the keyboard,
+or go **back** with your device's back button or gesture!
+   ![](resource:assets/keyboard/open/kbdclose.gif#240x256)
    
    """;
 
