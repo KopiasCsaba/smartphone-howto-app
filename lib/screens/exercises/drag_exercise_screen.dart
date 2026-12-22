@@ -71,6 +71,9 @@ class _DragExerciseScreenState extends State<DragExerciseScreen> {
 class DraggableBox extends StatelessWidget {
   final Function onDragEnd;
 
+  /// Logical pixels the box must travel for a release to count as a drag.
+  static const double minDragDistance = 24;
+
   const DraggableBox(this.onDragEnd, {super.key});
 
   @override
@@ -94,8 +97,14 @@ class DraggableBox extends StatelessWidget {
     );
 
     return Draggable<String>(
-      onDragEnd: (_) {
-        onDragEnd();
+      onDragEnd: (details) {
+        // Draggable starts on pointer-down, so a plain tap or long-press also "ends a drag".
+        // Count it only if the box really moved.
+        final box = context.findRenderObject() as RenderBox?;
+        if (box == null) return;
+        if ((details.offset - box.localToGlobal(Offset.zero)).distance >= minDragDistance) {
+          onDragEnd();
+        }
       },
       feedback: child,
       childWhenDragging: child,

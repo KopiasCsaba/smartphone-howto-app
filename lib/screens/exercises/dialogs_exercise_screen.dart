@@ -18,6 +18,7 @@ class DialogsExerciseScreen extends StatefulWidget {
 
 class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
   int eventCount = 0;
+  final Set<int> closedDialogs = {};
 
   @override
   Widget build(BuildContext ctx) {
@@ -46,24 +47,27 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                       showDialog(
                           barrierDismissible: false,
                           context: ctx,
-                          builder: (ctx) => AlertDialog(
+                          // Dialog #1 teaches closing with its buttons: the back gesture is blocked too.
+                          builder: (ctx) => PopScope(
+                              canPop: false,
+                              child: AlertDialog(
                                 title: Text(T(ctx).exercise5_Dialog1Title),
                                 content: Text(T(ctx).exercise5_Dialog1Content),
                                 actions: [
                                   TextButton(
                                     onPressed: () {
-                                      dialogDismiss(ctx);
+                                      dialogDismiss(ctx, 1);
                                     },
                                     child: Text(T(ctx).exercise5_Dialog1OkCancel),
                                   ),
                                   TextButton(
                                     onPressed: () {
-                                      dialogDismiss(ctx);
+                                      dialogDismiss(ctx, 1);
                                     },
                                     child: Text(T(ctx).exercise5_Dialog1OkButton),
                                   ),
                                 ],
-                              ));
+                              )));
                     },
                   ),
                   const HorizontalDivider(height: 10),
@@ -75,7 +79,7 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                           context: ctx,
                           builder: (_) => PopScope(
                               onPopInvokedWithResult: (bool didPop, Object? result) {
-                                if (didPop) dialogDismiss(ctx, close: false);
+                                if (didPop) dialogDismiss(ctx, 2, close: false);
                               },
                               child: AlertDialog(
                                 title: Text(T(ctx).exercise5_Dialog2Title),
@@ -99,9 +103,9 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
                   const HorizontalDivider(height: 10),
                   ResultCard(
                     visible: (eventCount > 0),
-                    success: eventCount >= 2,
-                    complete: eventCount >= 2,
-                    content: (Vocabulary v) => v.exercise5_DialogGood(eventCount),
+                    success: closedDialogs.length == 2,
+                    complete: closedDialogs.length == 2,
+                    content: (Vocabulary v) => v.exercise5_DialogGood(closedDialogs.length),
                   ),
                   const HorizontalDivider(height: 30),
                   FilledButton.icon(
@@ -119,14 +123,17 @@ class _DialogsExerciseScreenState extends State<DialogsExerciseScreen> {
     );
   }
 
-  void dialogDismiss(BuildContext ctx, {bool close = true}) {
+  /// [dialog] is 1 or 2: the exercise is complete once both dialogs were opened and closed.
+  void dialogDismiss(BuildContext ctx, int dialog, {bool close = true}) {
     if (close) {
       Navigator.of(ctx).pop();
     }
+    final wasComplete = closedDialogs.length == 2;
     setState(() {
       eventCount++;
+      closedDialogs.add(dialog);
     });
-    if (eventCount == 2) {
+    if (!wasComplete && closedDialogs.length == 2) {
       AppPrefs().setExerciseCompleted(Nav.exeDialogsExerciseScreen);
     }
   }
