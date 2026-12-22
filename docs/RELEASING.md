@@ -8,14 +8,21 @@ run only inside it, with the key material streamed in through stdin into a tmpfs
 
 ## One-time setup
 
-1. Copy `.env.example` to `.env` and set `KDBX` to the KeePassXC database that holds the release key.
-2. Signing key:
-   1. New key: `make keygen DNAME="CN=Your Name"` creates the key in KeePassXC and writes
-      `tools/release/signing-cert.sha256`.
-   2. Existing key: `make fingerprint` writes `tools/release/signing-cert.sha256` from it.
-3. Commit `tools/release/signing-cert.sha256` and put the same value in `AllowedAPKSigningKeys`
-   in `metadata/com.smartphonehowto.app.yml`. `make sign` refuses any APK whose signer doesn't match it.
-4. Back up the KeePassXC database. Losing the key means existing installs can never be updated.
+1. Create or choose a KeePassXC database **outside the checkout**. If `.env` is absent, copy
+   `.env.example` to `.env`. Set `KDBX` to the database path. The file is gitignored and should
+   contain only paths and names. Enter the master password at the prompt, never in `.env`.
+2. Choose one signing setup:
+   1. New key: `make keygen DNAME="CN=Your Name"` creates the `smartphonehowto-release` entry if
+      missing, stores the PKCS#12 key as `smartphonehowto-release.p12` and uses the entry password
+      as the keystore password. The certificate name is public. Back up the database immediately.
+   2. Existing key: set the entry, attachment and alias in `.env` if different from the defaults,
+      then run `make fingerprint`. Do not generate a replacement for a published key.
+3. Both commands read back the attachment and pin the public certificate in
+   `tools/release/signing-cert.sha256` and `AllowedAPKSigningKeys` in `metadata/com.smartphonehowto.app.yml`.
+   Review and commit both files. The commands refuse to overwrite a different pin. `make sign`
+   checks that both pins and the actual APK signer agree.
+4. Optional local check: `ALLOW_DIRTY=1 make sign` uses the real key but always produces a
+   `-dirty.apk` test file. `make fdroid-verify` uses a throwaway key instead.
 
 ## Releasing a new version
 
@@ -43,6 +50,10 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
 10. On GitHub, create a release from tag `v2.2.0`, paste the changelog section, and upload
     `dist/smartphonehowto-2.2.0.apk` under exactly that name. F-Droid's `Binaries:` line downloads it
     from there and only publishes it if its own build of the same tag is identical.
+11. For the first F-Droid submission, copy `metadata/com.smartphonehowto.app.yml` into fdroiddata's
+    `metadata/` directory. In that copy replace the build's `commit: v2.1.0` with the full commit
+    ID from `git rev-parse 'v2.1.0^{commit}'` (adjust for the actual release tag). Keep the pinned
+    `AllowedAPKSigningKeys` and submit the metadata in a merge request to fdroiddata.
 
 ## Checking reproducibility
 
@@ -74,6 +85,13 @@ The `make` container uses the same paths as the F-Droid buildserver
 (`/home/vagrant/build/com.smartphonehowto.app`, `/home/vagrant/build/srclib/flutter`,
 `/opt/android-sdk` with the NDK in `ndk/28.2.13676358`), because Flutter release builds and the
 native libraries embed absolute paths.
+
+## Gradle dependency checksums
+
+`make verification-metadata` runs Gradle's SHA-256 checksum generation for the Android debug and
+release variants. On a fresh checkout, run `make debug` first so Flutter creates `android/gradlew`
+and `android/local.properties`. Review `android/gradle/verification-metadata.xml` before committing:
+these are dependency checksums, not the APK signing fingerprint. Use `make sign` for a release.
 
 ## Updating Flutter
 

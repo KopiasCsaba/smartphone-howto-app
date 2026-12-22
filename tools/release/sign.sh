@@ -21,16 +21,13 @@ problems=
 if [ -n "$tag_commit" ] && [ "$tag_commit" != "$(git rev-parse HEAD)" ]; then
     problems+=$'\n  - HEAD is not at tag v'"$VERSION"
 fi
-if [ -n "$problems" ]; then
-    if [ "${ALLOW_DIRTY:-}" = 1 ]; then
-        OUT=dist/smartphonehowto-$VERSION-dirty.apk
-        echo "!!!!!!!! WARNING: ALLOW_DIRTY=1, signing an unreleasable build; output: $OUT$problems" >&2
-        echo "!!!!!!!! DO NOT PUBLISH THIS APK" >&2
-    else
-        echo "error: refusing to sign a release:$problems" >&2
-        echo "Commit and tag (git tag -s v$VERSION), or set ALLOW_DIRTY=1 for a local test signing." >&2
-        exit 1
-    fi
+if [ "${ALLOW_DIRTY:-}" = 1 ]; then
+    OUT=dist/smartphonehowto-$VERSION-dirty.apk
+    echo "WARNING: ALLOW_DIRTY=1, signing a test build; do not publish $OUT$problems" >&2
+elif [ -n "$problems" ]; then
+    echo "error: refusing to sign a release:$problems" >&2
+    echo "Commit and tag (git tag -s v$VERSION), or set ALLOW_DIRTY=1 for a local test signing." >&2
+    exit 1
 fi
 
 [ -f "$IN" ] || { echo "error: $IN missing; run 'make release' first" >&2; exit 1; }
@@ -40,12 +37,18 @@ fi
 PINNED=$(tr -d ' \r\n' < "$CERT_PIN_FILE" | tr 'A-F' 'a-f')
 [[ "$PINNED" =~ ^[0-9a-f]{64}$ ]] || die "$CERT_PIN_FILE must hold a 64-char hex SHA-256 (run 'make fingerprint')"
 
+[ "$(grep '^AllowedAPKSigningKeys:' "$FDROID_METADATA")" = "AllowedAPKSigningKeys: $PINNED" ] \
+    || die "AllowedAPKSigningKeys in $FDROID_METADATA must match $CERT_PIN_FILE"
+
 mkdir -p dist
 kp attachment-export "$KDBX" "$KDBX_ENTRY" "$KDBX_ATTACHMENT" "$SECRET_DIR/ks.p12" >/dev/null
-# Keystore password on stdin ahead of the keystore (not env/argv: `docker inspect` would show it).
-# The container prints the signature check's cert info on stdout; its exit code (set -e) counts.
-CERTS=$({ printf '%s\n' "$KS_PASS"; cat "$SECRET_DIR/ks.p12"; } | docker run --rm -i -u "$(id -u):$(id -g)" \
-    -e KEY_ALIAS="$KEY_ALIAS" --tmpfs /keys -v "$REPO_ROOT":/work -w /work "$IMAGE" sh -ec '
+# Only replace a previous release after the new APK passes both signature and pin checks.
+stage=$(mktemp -d dist/.sign.XXXXXX)
+trap 'rm -rf "${SECRET_DIR:?}" "${stage:?}"' EXIT
+# Stream the password and key on stdin. Write as container root (the host user on rootless
+# daemons), then hand the output back to the owner of the staging folder on rootful Docker.
+CERTS=$({ printf '%s\n' "$KS_PASS"; cat "$SECRET_DIR/ks.p12"; } | docker run --rm -i --network none \
+    -e KEY_ALIAS="$KEY_ALIAS" --tmpfs /keys -v "$REPO_ROOT":/work:ro -v "$REPO_ROOT/$stage":/out -w /work "$IMAGE" sh -ec '
         IFS= read -r KS_PASS; export KS_PASS
         cat > /keys/ks.p12
         [ -s /keys/ks.p12 ] || { echo "error: empty keystore from KeePassXC" >&2; exit 1; }
@@ -56,20 +59,18 @@ CERTS=$({ printf '%s\n' "$KS_PASS"; cat "$SECRET_DIR/ks.p12"; } | docker run --r
         '"$BUILD_TOOLS"'/zipalign -f -p 4 "$1" /keys/aligned.apk >&2
         '"$BUILD_TOOLS"'/apksigner sign --alignment-preserved true --ks /keys/ks.p12 --ks-type PKCS12 --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KS_PASS --key-pass env:KS_PASS --out "$2" /keys/aligned.apk >&2
-        '"$BUILD_TOOLS"'/apksigner verify --print-certs "$2"' sh "$IN" "$OUT") \
-    || { rm -f "$OUT" "$OUT.idsig"; die "signing or signature verification failed"; }
-rm -f "$SECRET_DIR/ks.p12" "$OUT.idsig"
+        chown --reference=/out "$2"
+        '"$BUILD_TOOLS"'/apksigner verify --print-certs "$2"' sh "$IN" /out/signed.apk) \
+    || die "signing or signature verification failed"
 
 # apksigner prints "Signer #1 certificate ..." or, for v3-only output (build-tools 37, minSdk 24+),
 # "V3.0 Signer: certificate ...". Either way there must be exactly one signer certificate.
 GOT=$(sed -nE 's/^(Signer #[0-9]+|V[0-9.]+ Signer):? certificate SHA-256 digest: //p' <<<"$CERTS" | tr 'A-F' 'a-f' | sort -u)
-[ "$(grep -c . <<<"$GOT")" -eq 1 ] || { rm -f "$OUT"; die "expected exactly one signer certificate in $OUT"; }
-if [ "$GOT" != "$PINNED" ]; then
-    rm -f "$OUT"
-    die "signer certificate $GOT does not match the pinned $PINNED ($CERT_PIN_FILE); wrong key? (run 'make fingerprint' only if the key was replaced on purpose)"
-fi
+[ "$(grep -c . <<<"$GOT")" -eq 1 ] || die "expected exactly one signer certificate in $OUT"
+[ "$GOT" = "$PINNED" ] || die "signer certificate $GOT does not match the pinned $PINNED ($CERT_PIN_FILE); check the KeePassXC entry and alias"
+mv "$stage/signed.apk" "$OUT"
 grep -E 'DN|SHA-256' <<<"$CERTS"
 
 echo ""
-echo "==> Signed APK: $OUT"
-(cd dist && sha256sum "$(basename "$OUT")")
+sha256sum "$OUT"
+echo "==> Signed APK: $REPO_ROOT/$OUT"

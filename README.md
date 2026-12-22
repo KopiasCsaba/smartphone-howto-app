@@ -1,52 +1,104 @@
+<div align="center">
+
+<img src="assets/app/ic_launcher.png" width="112" alt="Smartphone How-To app icon">
+
 # Smartphone How-To
 
+**An offline, hands-on trainer that teaches the basics of using an Android smartphone,<br>one small exercise at a time.**
+
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
-![Android 7+](https://img.shields.io/badge/Android-7%2B-3ddc84?logo=android&logoColor=white)
+![Android 7+](https://img.shields.io/badge/Android-7.0%2B-3ddc84?logo=android&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)
+![No tracking](https://img.shields.io/badge/ads%20%C2%B7%20tracking%20%C2%B7%20accounts-none-success)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/KopiasCsaba)
 
-**Learn the basics of an Android smartphone by doing, one small exercise at a time.**
+[Download](#download) · [Features](#what-you-can-learn) · [How it works](#how-it-works) · [Engineering](#engineering-highlights) · [Building](#building-from-source)
 
-Smartphone How-To is the free companion app of the [Smartphone How-To](https://smartphonehowto.com)
-video course. Each exercise explains one idea in plain words (what a long-press is, how to
-select text, what the three dots in the corner do), then lets you try it a few times. The app
-checks what you did and tells you when you got it right, or that your tap was actually a
-long-press. It works without the course too: hand it to someone who is new to smartphones.
+<br>
+
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_welcome.png" width="160" alt="Welcome screen">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_exercises.png" width="160" alt="List of exercises">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_long_press.png" width="160" alt="Long-press exercise">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_selecting_text.png" width="160" alt="Selecting text">
+
+</div>
+
+---
+
+## Why it exists
+
+For many people, the hard part of a first smartphone isn't any one app. It's everything the apps
+assume you already know: the difference between a tap and a long-press, what the three dots in the
+corner do, how to move the cursor, how to select and copy text, where "Share" sends things. Nobody
+explains these, and practising them in a real app (where a wrong tap might send a message or
+delete a photo) can be scary.
+
+**Smartphone How-To is a safe place to practise.** Each exercise explains one idea in plain words,
+then asks you to try it a few times. The app watches what you actually did and responds: it tells
+you when you got it right, or that your tap was really a long-press. Nothing you do here can break
+anything.
+
+It is the free companion app of the [Smartphone How-To](https://smartphonehowto.com) video course,
+and it works fine without the course too.
+
+### Who it's for
+
+1. **People new to smartphones,** including older adults getting their first Android phone.
+2. **Family members and volunteers** who teach them and want something to hand over that gives
+   patient, immediate feedback.
+3. **Teachers and digital-inclusion programs** that need an ad-free, account-free tool that works
+   offline.
 
 ## What you can learn
 
-1. **Gestures:** tap, double-tap, long-press, drag, zoom and rotate, scrolling.
-2. **The navigation drawer.**
-3. **Menus.**
-4. **Dialogs.**
-5. **Application bars.**
-6. **Tabs.**
-7. **Buttons.**
-8. **Feedback indicators:** loading and progress.
-9. **The keyboard:** opening and closing it, typing, special keys, keyboard pages.
-10. **The cursor:** placing it, selecting text, copy and paste.
-11. **Sharing:** sending content to other apps and receiving it.
+| Area | Exercises |
+| --- | --- |
+| **Gestures** | Tap, double-tap, long-press, drag, zoom and rotate, scrolling |
+| **Screen elements** | Navigation drawer, menus, dialogs, application bars, tabs, buttons and links |
+| **Feedback** | Loading and progress indicators |
+| **Keyboard** | Opening and closing it, typing, special keys, keyboard pages |
+| **Cursor and text** | Placing the cursor, selecting text, copy and paste |
+| **Sharing** | Sending content to other apps, and receiving it from them |
 
-Plus a reference of **common icons** and the **featured apps** covered in the course.
+Also included: a reference of **common icons** and what they mean, and the **featured apps**
+covered in the course, with links to F-Droid or Google Play. Completed exercises are remembered on
+the device, so learners can see their progress.
+
+<details>
+<summary><b>More screenshots</b></summary>
+<br>
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_scrolling.png" width="160" alt="Scrolling exercise">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_typing.png" width="160" alt="Keyboard exercise">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7_common_icons.png" width="160" alt="Common icons">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8_featured_apps.png" width="160" alt="Featured apps">
+</p>
+</details>
+
+## How it works
+
+The exercises check what the learner actually did instead of asking them to tick "done":
+
+1. **Gestures are recognised.** A tap exercise also listens for double-taps and long-presses, so
+   it can explain *which* gesture happened when it wasn't the one asked for.
+2. **Text exercises check the result.** Selection exercises read the live text selection, and the
+   copy-and-paste exercises check the clipboard and the input field, so success means the learner
+   really selected, copied and pasted the right words.
+3. **Sharing is real.** The app sends content through Android's own share sheet, and it registers
+   as a share target that receives content from other apps, so learners practise the same flow
+   they will use with photos and documents.
+4. **Zoom is real.** The zoom exercise follows the pinch-zoom state of an actual image viewer.
 
 ## Download
 
-Get the latest APK from the [Releases](../../releases) page.
-F-Droid: coming soon.
+Get the latest APK from the [Releases](../../releases) page. F-Droid: coming soon.
 
-[<img src="docs/assets/badges/obtainium.png" height="60" alt="Get it on Obtainium">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/KopiasCsaba/smartphonehowto-companion-app)
+[<img src="docs/assets/badges/obtainium.png" height="60" alt="Get it on Obtainium">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/KopiasCsaba/smartphone-howto-app)
 
-Or, in [Obtainium](https://github.com/ImranR98/Obtainium), add `https://github.com/KopiasCsaba/smartphonehowto-companion-app`.
+Or, in [Obtainium](https://github.com/ImranR98/Obtainium), add
+`https://github.com/KopiasCsaba/smartphone-howto-app` to get updates automatically.
 
-<p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_welcome.png" width="135" alt="Welcome screen">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_exercises.png" width="135" alt="List of exercises">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_long_press.png" width="135" alt="Long-press exercise">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_scrolling.png" width="135" alt="Scrolling exercise">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_typing.png" width="135" alt="Keyboard exercise">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_selecting_text.png" width="135" alt="Selecting text">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7_common_icons.png" width="135" alt="Common icons">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8_featured_apps.png" width="135" alt="Featured apps">
-</p>
+Requires Android 7.0 or newer.
 
 ## Privacy
 
@@ -55,29 +107,64 @@ Or, in [Obtainium](https://github.com/ImranR98/Obtainium), add `https://github.c
    featured apps, the feedback page) open in your browser.
 3. Exercise progress is stored only on the device.
 
-## Building
+## Engineering highlights
 
-Requirements on the host: **docker, make and git only**. No local Flutter, Dart, JDK or Android
-SDK is used: every target (build, analyze, test, pub, clean, shell, reproducibility check) runs
-inside the pinned build container, and the container clones the Flutter SDK into a Docker volume
-itself on first use. Run `make` to see every target.
+1. **Cross-platform UI in Flutter,** with plain-language copy kept in a single vocabulary layer
+   ([`lib/app/i10n/`](lib/app/i10n)), ready for translation.
+2. **Zero-install toolchain.** Building needs only Docker, Make and Git. Flutter, the JDK and the
+   Android SDK live in a build container; the Flutter SDK version is pinned in
+   [`.flutter-version`](.flutter-version) and the base image by digest in the `Makefile`.
+3. **Reproducible builds.** `make repro-check` builds the release APK twice from scratch and
+   compares checksums, and `make fdroid-verify` builds the same commit with F-Droid's own tooling
+   and verifies the result against it.
+4. **Careful release signing.** The signing key lives in a KeePassXC database, never in the
+   repository or in `.env`. It is streamed into a tmpfs inside the container, and the signing
+   certificate fingerprint is pinned so that a release signed with the wrong key is refused.
+5. **Minimal permissions.** The unused internet and storage permissions were removed.
+6. **F-Droid ready:** Fastlane store metadata and an F-Droid build recipe
+   ([`metadata/`](metadata)) are kept in the repository.
+
+## Building from source
+
+Building requires **Docker, Make and Git**. Release signing also requires **keepassxc-cli 2.7+**.
+The container clones the Flutter SDK into a Docker volume on first use. Run `make` to see every
+target.
 
 ```sh
-make debug        # debug APK (signed with the persisted key in .android-debug/, back it up)
-make release      # unsigned release APK
-make analyze      # flutter analyze
-make test         # flutter test
-make repro-check  # build the release APK twice from scratch and compare sha256
+make debug             # debug APK (signed with the persisted key in .android-debug/, back it up)
+make release           # unsigned release APK
+make apk-path          # debug APK path, without building
+make release-apk-path  # unsigned release APK path, without building
+make sign              # build, sign with KeePassXC and print the verified APK path
+make fdroid-verify     # compare with F-Droid's build of HEAD using a throwaway key
+make analyze           # flutter analyze
+make test              # flutter test
+make repro-check       # build the release APK twice from scratch and compare sha256
 ```
 
-The Flutter SDK version is pinned in [`.flutter-version`](.flutter-version) and the build image by
-digest in the `Makefile`, so builds are repeatable. Publishing a version (bump, tag, sign, GitHub
-release, F-Droid) is described in [docs/RELEASING.md](docs/RELEASING.md).
+Publishing a version (bump, tag, sign, GitHub release, F-Droid) is described in
+[docs/RELEASING.md](docs/RELEASING.md).
+
+### Project layout
+
+```text
+lib/
+  app/          theme, constants, plain-language vocabulary (i10n)
+  bl/services/  on-device progress storage
+  components/   reusable exercise widgets (gesture, selection and clipboard checkers, result cards)
+  screens/      welcome, exercise list, the exercises, common icons, featured apps
+assets/         exercise images and animations
+docker/         build image
+tools/release/  signing and F-Droid verification scripts
+fastlane/       store listing text and screenshots
+metadata/       F-Droid build recipe
+```
 
 ## Contributing
 
-Found a bug, or an exercise that is confusing? [Open an issue](../../issues). See the
-[changelog](CHANGELOG.md) for what changed in each version.
+Found a bug, or an exercise that is confusing? [Open an issue](../../issues). Feedback from people
+who teach smartphone basics is especially welcome. See the [changelog](CHANGELOG.md) for what
+changed in each version.
 
 ## Support
 
@@ -86,4 +173,4 @@ If Smartphone How-To helped you or someone you know, you can support its develop
 
 ## License
 
-[GPL-3.0-or-later](LICENSE)
+Smartphone How-To is free software, released under the [GPL-3.0-or-later](LICENSE) license.

@@ -9,7 +9,9 @@
 set -euo pipefail
 : "${COMMIT:?}" "${FDROIDSERVER_COMMIT:?}" "${APPID:?}" "${VERCODE:?}"
 
-source /etc/profile.d/bsenv.sh   # ANDROID_HOME=/opt/android-sdk, home_vagrant=/home/vagrant
+# shellcheck source=/dev/null
+source /etc/profile.d/bsenv.sh   # Provided by the buildserver image.
+: "${home_vagrant:?}" "${fdroidserver:?}"
 cd "$home_vagrant"
 
 echo "==> fdroidserver $FDROIDSERVER_COMMIT and its dependencies (as fdroiddata CI does)"
@@ -29,7 +31,7 @@ cp /in/srclibs/flutter.yml srclibs/
 sed -e "s|^\(    commit:\).*|\1 $COMMIT|" \
     -e "s|^Repo:.*|Repo: /src|" \
     -e "s|^Binaries:.*|Binaries: https://localhost:8443/smartphonehowto-%v.apk|" \
-    -e "s|^# AllowedAPKSigningKeys:.*|AllowedAPKSigningKeys: $(cat /in/test-cert.sha256)|" \
+    -e "s|^\(# \)\?AllowedAPKSigningKeys:.*|AllowedAPKSigningKeys: $(cat /in/test-cert.sha256)|" \
     /in/metadata.yml > "metadata/$APPID.yml"
 grep -nE '^(Repo|Binaries|AllowedAPKSigningKeys):|^    commit:' "metadata/$APPID.yml"
 chown -R vagrant "$home_vagrant"

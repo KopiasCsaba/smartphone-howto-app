@@ -43,8 +43,10 @@ C_HOME      := /home/vagrant
 C_REPO      := $(C_HOME)/build/$(APP_ID)
 C_FLUTTER   := $(C_HOME)/build/srclib/flutter
 
-DEBUG_APK   := build/app/outputs/flutter-apk/app-debug.apk
-RELEASE_APK := build/app/outputs/flutter-apk/app-release.apk
+APK_DIR     := build/app/outputs/flutter-apk
+APP_VERSION := $(shell awk '/^version:/ {split($$2, v, "+"); print v[1]; exit}' pubspec.yaml)
+DEBUG_APK   := $(APK_DIR)/smartphonehowto-$(APP_VERSION)-debug.apk
+RELEASE_APK := $(APK_DIR)/app-release.apk
 
 # PUB_CACHE is <repo>/.pub-cache (git-ignored), exactly like the F-Droid recipe.
 # The debug keystore lives in a git-ignored project folder ($(ANDROID_DIR)/), not a volume,
@@ -73,24 +75,24 @@ RUN = $(DOCKER_RUN) sh -c '"$$@"; rc=$$?; \
 FLUTTER = $(RUN) flutter --suppress-analytics
 
 .DEFAULT_GOAL := help
-.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release repro-check fdroid-verify sign keygen fingerprint clean shell apk-path
+.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release repro-check fdroid-verify sign keygen fingerprint verification-metadata clean shell apk-path release-apk-path
 
 help: ## Show this help
 	@echo "Smartphone How-To — Docker Flutter/Android build (Flutter $(FLUTTER_VERSION))"
 	@echo ""
 	@echo "Targets:"
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
-		| awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
+		| awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-22s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 	@echo "Override vars: BASE_IMAGE, ANDROID_PACKAGES, BUILD_TOOLS, IMAGE, FLUTTER_VERSION (default:"
 	@echo "               .flutter-version), FLUTTER_VOLUME, GRADLE_VOLUME, ANDROID_DIR, REPO_ROOT"
-	@echo "Signing vars:  KDBX (set in .env, see .env.example), KDBX_ENTRY, KDBX_ATTACHMENT, KEY_ALIAS, DNAME, ALLOW_DIRTY"
+	@echo "Signing vars:  KDBX (set in .env, see .env.example), KDBX_ENTRY, KDBX_ATTACHMENT, KEY_ALIAS, DNAME, ALLOW_DIRTY, SECRET_TMP"
 
 $(ANDROID_DIR):
 	@mkdir -p $(ANDROID_DIR)
 
 image: ## Build the local build image (base + latest stable Android platform/build-tools) if missing
-	@docker image inspect $(IMAGE) >/dev/null 2>&1 || docker build -q \
+	@docker image inspect $(IMAGE) >/dev/null 2>&1 || docker build \
 		--build-arg BASE_IMAGE="$(BASE_IMAGE)" --build-arg ANDROID_PACKAGES="$(ANDROID_PACKAGES)" \
 		-t $(IMAGE) docker
 
@@ -117,6 +119,7 @@ test: flutter-sdk ## Run unit/widget tests (flutter test)
 
 debug: flutter-sdk ## Build the debug APK (signed with the persisted debug key)
 	$(FLUTTER) build apk --debug
+	@cp "$(APK_DIR)/app-debug.apk" "$(DEBUG_APK)"
 	@echo ""
 	@echo "==> Debug APK: $(REPO_ROOT)/$(DEBUG_APK)"
 
@@ -145,14 +148,23 @@ sign: release ## Sign the release APK with the KeePassXC key into dist/ (needs c
 keygen: image ## One-time: create the signing key inside the KeePassXC entry (DNAME="CN=Your Name")
 	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" tools/release/keygen.sh "$(DNAME)"
 
-fingerprint: image ## Read the existing signing key from KeePassXC and (re)write tools/release/signing-cert.sha256
+fingerprint: image ## Pin the existing KeePassXC key for both local signing and F-Droid
 	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" tools/release/fingerprint.sh
+
+verification-metadata: pub-get ## Regenerate Gradle SHA-256 dependency checksums after an initial Flutter build; review the diff
+	@test -x android/gradlew && test -f android/local.properties || \
+		{ echo 'Run make debug first to initialize the Flutter Android project.' >&2; exit 1; }
+	$(RUN) sh -ec 'cd android && ./gradlew --no-daemon --write-verification-metadata sha256 :app:assembleDebug :app:assembleRelease'
+	@echo "==> Review android/gradle/verification-metadata.xml before committing it."
 
 clean: flutter-sdk ## Remove build outputs (flutter clean)
 	$(FLUTTER) clean
 
 apk-path: ## Print the debug APK path (no build)
 	@echo "$(REPO_ROOT)/$(DEBUG_APK)"
+
+release-apk-path: ## Print the unsigned release APK path (no build)
+	@echo "$(REPO_ROOT)/$(RELEASE_APK)"
 
 shell: DOCKER_TTY := -it
 shell: flutter-sdk ## Open an interactive shell in the build container

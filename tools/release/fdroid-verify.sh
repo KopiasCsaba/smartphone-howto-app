@@ -30,7 +30,7 @@ cp "metadata/$APPID.yml" "$W/in/metadata.yml"
 printf 'RepoType: git\nRepo: https://github.com/flutter/flutter.git\n' > "$W/in/srclibs/flutter.yml"
 
 echo "==> signing our APK with a throwaway test key (never the release key)"
-docker run --rm -u "$(id -u):$(id -g)" -v "$REPO_ROOT/$W":/w -w /w "$IMAGE" sh -ec '
+docker run --rm --network none -v "$REPO_ROOT/$W":/w -w /w "$IMAGE" sh -ec '
     keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testtest -alias test \
         -keyalg RSA -keysize 2048 -validity 1 -dname CN=fdroid-verify-test >/dev/null 2>&1
     '"$BUILD_TOOLS"'/zipalign -f -p 4 ours-unsigned.apk /tmp/aligned.apk
@@ -39,7 +39,8 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$REPO_ROOT/$W":/w -w /w "$IMAGE" sh -
     rm -f "binary/smartphonehowto-$1.apk.idsig"
     '"$BUILD_TOOLS"'/apksigner verify --print-certs "binary/smartphonehowto-$1.apk" \
         | sed -nE "s/^(Signer #1|V[0-9.]+ Signer):? certificate SHA-256 digest: //p" | sort -u > test-cert.sha256
-    [ "$(wc -l < test-cert.sha256)" = 1 ]' sh "$VERSION"
+    [ "$(wc -l < test-cert.sha256)" = 1 ]
+    chown --reference=/w test-cert.sha256 "binary/smartphonehowto-$1.apk"' sh "$VERSION"
 mv "$W/binary" "$W/test-cert.sha256" "$W/in/"
 echo "test key: $(cat "$W/in/test-cert.sha256")"
 

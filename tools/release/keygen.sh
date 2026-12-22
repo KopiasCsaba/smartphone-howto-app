@@ -18,7 +18,7 @@ fi
 
 # Generate in a RAM-only tmpfs inside the container, hand the bytes out on stdout.
 # The keystore password arrives on stdin (not env/argv, so it is not visible in `docker inspect`).
-printf '%s\n' "$KS_PASS" | docker run --rm -i -u "$(id -u):$(id -g)" -e DNAME="$DNAME" -e KEY_ALIAS="$KEY_ALIAS" \
+printf '%s\n' "$KS_PASS" | docker run --rm -i --network none -e DNAME="$DNAME" -e KEY_ALIAS="$KEY_ALIAS" \
     --tmpfs /keys "$IMAGE" sh -ec '
         IFS= read -r KS_PASS; export KS_PASS
         keytool -genkeypair -storetype PKCS12 -keystore /keys/ks.p12 -alias "$KEY_ALIAS" \
@@ -30,10 +30,5 @@ printf '%s\n' "$KS_PASS" | docker run --rm -i -u "$(id -u):$(id -g)" -e DNAME="$
 kp attachment-import "$KDBX" "$KDBX_ENTRY" "$KDBX_ATTACHMENT" "$SECRET_DIR/ks.p12"
 echo "Stored '$KDBX_ATTACHMENT' in entry '$KDBX_ENTRY' of $KDBX."
 
-# Verify by reading the stored keystore back with the password, and pin its certificate.
-FP=$(ks_fingerprint "$SECRET_DIR/ks.p12")
-[[ "$FP" =~ ^[0-9a-f]{64}$ ]] || die "could not read the certificate fingerprint from the new keystore"
-printf '%s\n' "$FP" > "$CERT_PIN_FILE"
-echo "Certificate SHA-256: $FP"
-echo "Pinned in $CERT_PIN_FILE (commit it). For F-Droid metadata:  AllowedAPKSigningKeys: $FP"
 echo "Back up $KDBX now. Losing it means you can never update the app again."
+pin_signer

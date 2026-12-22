@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Shared settings for the signing scripts. Settings come from .env (gitignored, see .env.example);
 # a variable already set in the environment (e.g. `make sign KDBX=...`) wins over .env.
 die() { echo "error: $*" >&2; exit 1; }
@@ -18,7 +19,8 @@ fi
 if [ -f .env ]; then
     _keep=$(for v in KDBX KDBX_ENTRY KDBX_ATTACHMENT KEY_ALIAS; do
         if [ -n "${!v:-}" ]; then printf '%s=%q\n' "$v" "${!v}"; fi; done)
-    set -a; . ./.env; set +a
+    # shellcheck source=.env.example
+    . ./.env
     eval "$_keep"
 fi
 [ -n "${KDBX:-}" ] || die "KDBX is not set; copy .env.example to .env and set the database path"
@@ -33,12 +35,19 @@ REPO_ROOT="${REPO_ROOT:-$PWD}"
 BUILD_TOOLS="${BUILD_TOOLS:-/opt/android-sdk/build-tools/37.0.0}"
 
 command -v keepassxc-cli >/dev/null || die "keepassxc-cli not found (install KeePassXC 2.7 or newer)"
-keepassxc-cli --help </dev/null 2>&1 | grep -q "^attachment-export" \
+keepassxc-cli --help </dev/null 2>&1 | grep -Eq '^[[:space:]]*attachment-export([[:space:]]|$)' \
     || die "keepassxc-cli has no attachment commands; KeePassXC 2.7 or newer is needed (found $(keepassxc-cli --version))"
 [ -f "$KDBX" ] || die "database not found: $KDBX (create it in KeePassXC first, or fix KDBX in .env)"
 
+CERT_PIN_FILE=tools/release/signing-cert.sha256
+FDROID_METADATA=metadata/com.smartphonehowto.app.yml
+if [[ ${CREATE_ENTRY:-0} == 1 ]] && { [ -s "$CERT_PIN_FILE" ] || grep -q '^AllowedAPKSigningKeys:' "$FDROID_METADATA"; }; then
+    die "a release certificate is already pinned; use 'make fingerprint' to check the existing key"
+fi
+
 # Ask for the master password once; every keepassxc-cli call reads it from stdin.
-read -rsp "Master password for $KDBX: " DB_PASS; echo
+unset DB_PASS   # never export the master password to subprocesses
+IFS= read -rsp "Master password for $KDBX: " DB_PASS; echo
 kp() { local cmd=$1; shift; printf '%s\n' "$DB_PASS" | keepassxc-cli "$cmd" -q "$@"; }
 
 # Private scratch dir for key material, deleted on exit: RAM-backed /dev/shm by default.
@@ -46,14 +55,14 @@ kp() { local cmd=$1; shift; printf '%s\n' "$DB_PASS" | keepassxc-cli "$cmd" -q "
 # No silent fallback to the repo: without /dev/shm, set SECRET_TMP yourself to a RAM disk or
 # an encrypted volume (e.g. SECRET_TMP=/path/to/ramdisk make sign).
 if [ -z "${SECRET_TMP:-}" ]; then
-    [ -d /dev/shm ] && [ -w /dev/shm ] \
+    [[ -d /dev/shm && -w /dev/shm ]] \
         || die "/dev/shm is not available; set SECRET_TMP to a RAM disk or encrypted volume for the key material"
     SECRET_TMP=/dev/shm
 fi
-[ -d "$SECRET_TMP" ] && [ -w "$SECRET_TMP" ] || die "SECRET_TMP '$SECRET_TMP' is not a writable directory"
+[[ -d "$SECRET_TMP" && -w "$SECRET_TMP" ]] || die "SECRET_TMP '$SECRET_TMP' is not a writable directory"
 SECRET_DIR=$(mktemp -d "$SECRET_TMP/smartphonehowto-key.XXXXXX")
 chmod 700 "$SECRET_DIR"
-trap 'rm -rf "$SECRET_DIR"' EXIT
+trap 'rm -rf "${SECRET_DIR:?}"' EXIT
 
 # Read the keystore password from the entry. With CREATE_ENTRY=1 (keygen), a missing entry is
 # created first with a generated 40-character password.
@@ -77,7 +86,7 @@ rm -f "$ks_err"
 # usage: ks_fingerprint <keystore file>
 ks_fingerprint() {
     local out
-    out=$({ printf '%s\n' "$KS_PASS"; cat "$1"; } | docker run --rm -i -u "$(id -u):$(id -g)" \
+    out=$({ printf '%s\n' "$KS_PASS"; cat "$1"; } | docker run --rm -i --network none \
         -e KEY_ALIAS="$KEY_ALIAS" --tmpfs /keys "$IMAGE" sh -ec '
             IFS= read -r KS_PASS; export KS_PASS
             cat > /keys/ks.p12
@@ -86,4 +95,24 @@ ks_fingerprint() {
     printf '%s\n' "$out" | sed -n 's/^[[:space:]]*SHA256:[[:space:]]*//p' | head -n1 | tr -d ':' | tr 'A-F' 'a-f'
 }
 
-CERT_PIN_FILE=tools/release/signing-cert.sha256
+# Always read back the stored attachment, even immediately after key generation.
+pin_signer() {
+    local stored="$SECRET_DIR/stored.p12" fp
+    kp attachment-export "$KDBX" "$KDBX_ENTRY" "$KDBX_ATTACHMENT" "$stored" >/dev/null
+    [ -s "$stored" ] || die "empty keystore from KeePassXC"
+    fp=$(ks_fingerprint "$stored")
+    [[ "$fp" =~ ^[0-9a-f]{64}$ ]] || die "could not read the certificate fingerprint (wrong password or alias '$KEY_ALIAS'?)"
+
+    if [ -s "$CERT_PIN_FILE" ] && [ "$(tr -d ' \r\n' < "$CERT_PIN_FILE")" != "$fp" ]; then
+        die "KeePassXC certificate differs from $CERT_PIN_FILE; refusing to replace the release key pin"
+    fi
+    case $(grep -E '^(# )?AllowedAPKSigningKeys:' "$FDROID_METADATA") in
+        '# AllowedAPKSigningKeys: <64 hex chars>')
+            sed -i "s/^# AllowedAPKSigningKeys:.*/AllowedAPKSigningKeys: $fp/" "$FDROID_METADATA" ;;
+        "AllowedAPKSigningKeys: $fp") ;;
+        *) die "missing or conflicting AllowedAPKSigningKeys in $FDROID_METADATA" ;;
+    esac
+    printf '%s\n' "$fp" > "$CERT_PIN_FILE"
+    echo "Certificate SHA-256: $fp"
+    echo "Review and commit $CERT_PIN_FILE and $FDROID_METADATA."
+}

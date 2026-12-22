@@ -3,16 +3,16 @@ Categories:
 License: GPL-3.0-or-later
 AuthorName: Kopiás Csaba
 WebSite: https://smartphonehowto.com
-SourceCode: https://github.com/KopiasCsaba/smartphonehowto-companion-app
-IssueTracker: https://github.com/KopiasCsaba/smartphonehowto-companion-app/issues
-Changelog: https://github.com/KopiasCsaba/smartphonehowto-companion-app/blob/HEAD/CHANGELOG.md
+SourceCode: https://github.com/KopiasCsaba/smartphone-howto-app
+IssueTracker: https://github.com/KopiasCsaba/smartphone-howto-app/issues
+Changelog: https://github.com/KopiasCsaba/smartphone-howto-app/blob/HEAD/CHANGELOG.md
 Donate: https://github.com/sponsors/KopiasCsaba
 
 AutoName: Smartphone How-To
 
 RepoType: git
-Repo: https://github.com/KopiasCsaba/smartphonehowto-companion-app.git
-Binaries: https://github.com/KopiasCsaba/smartphonehowto-companion-app/releases/download/v%v/smartphonehowto-%v.apk
+Repo: https://github.com/KopiasCsaba/smartphone-howto-app.git
+Binaries: https://github.com/KopiasCsaba/smartphone-howto-app/releases/download/v%v/smartphonehowto-%v.apk
 
 # Flutter: the srclib is flutter@stable and the exact SDK version is checked out from the
 # repo's .flutter-version (same file `make` uses), so a Flutter bump needs no edit here

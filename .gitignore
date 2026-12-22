@@ -46,6 +46,10 @@ app.*.map.json
 /tmp/
 /dist/
 .env
+*.kdbx
+*.p12
+*.jks
+*.keystore
 /local.properties
 
 # Docker build: persisted debug keystore (back it up; never commit)
