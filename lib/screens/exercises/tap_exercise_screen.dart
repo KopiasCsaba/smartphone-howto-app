@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -20,6 +21,32 @@ class TapExerciseScreen extends StatefulWidget {
 class _TapExerciseScreenState extends State<TapExerciseScreen> {
   int tapCount = 0;
   TranslationKey? lastError;
+
+  /// When the last counted tap landed. A double-tap recognizer would delay every single tap by
+  /// [kDoubleTapTimeout] to rule out a second one, which makes the exercise feel sluggish.
+  /// Instead each tap counts at once, and a second tap inside that window retroactively turns
+  /// the pair into a double-tap.
+  DateTime? lastTapAt;
+
+  void onTap() {
+    if (tapCount >= 5) return;
+    final now = DateTime.now();
+    final isDoubleTap = lastTapAt != null && now.difference(lastTapAt!) < kDoubleTapTimeout;
+    setState(() {
+      if (isDoubleTap) {
+        tapCount--;
+        lastTapAt = null;
+        lastError = (Vocabulary v) => v.exercise1Tap_TapWrongDoubleTap;
+        return;
+      }
+      tapCount++;
+      lastTapAt = now;
+      lastError = null;
+      if (tapCount == 5) {
+        AppPrefs().setExerciseCompleted(Nav.exeTapExerciseScreen);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext ctx) {
@@ -47,22 +74,7 @@ class _TapExerciseScreenState extends State<TapExerciseScreen> {
                     widthFactor: 0.8,
                     heightFactor: 1,
                     child: InkWell(
-                      onTap: () {
-                        setState(() {
-                          setState(() {
-                            tapCount++;
-                          });
-                          if (tapCount == 5) {
-                            AppPrefs().setExerciseCompleted(Nav.exeTapExerciseScreen);
-                          }
-                          lastError = null;
-                        });
-                      },
-                      onDoubleTap: () {
-                        setState(() {
-                          lastError = (Vocabulary v) => v.exercise1Tap_TapWrongDoubleTap;
-                        });
-                      },
+                      onTap: onTap,
                       onLongPress: () {
                         setState(() {
                           lastError = (Vocabulary v) => v.exercise1Tap_TapWrongLongPress;
