@@ -4,9 +4,17 @@ All notable changes to Smartphone How-To are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [2.1.0] - Unreleased
+## [2.2.0] - 2026-12-22
 
-First open-source release, and the first one intended for F-Droid.
+First open-source release, and the first one intended for F-Droid. (2.1.0 was never published;
+its changes are part of this release.)
+
+### Added
+- Source code published under GPL-3.0-or-later.
+- Finished tasks in text fields are celebrated: a big checkmark pops in and stays as a faint
+  watermark, the field turns green, and the phone gives a short haptic tick.
+- "Enroll in the course" button on the welcome screen, linking to the video course.
+- A confirmation before "Clear completed exercises" removes all progress.
 
 ### Changed
 - Upgraded to the current Flutter SDK and Android toolchain.
@@ -16,11 +24,27 @@ First open-source release, and the first one intended for F-Droid.
 - Docker-based builds with a pinned Flutter SDK (`make`).
 - Requires Android 7.0 or newer (was 6.0), the minimum of the current Flutter SDK.
 
+- Keyboard open/close lesson: re-recorded animation and text for gesture navigation.
+- Clearer wording ("tap" instead of "click", "navigation drawer", keyboard pages) and consistent
+  screen titles.
+
+### Fixed
+- The tap exercise counts a tap immediately instead of after the double-tap delay.
+- The drag exercise no longer counts a plain tap or long-press as a drag.
+- The dialogs exercise requires both dialogs.
+- Typing exercises accept a keyboard suggestion's trailing space, don't flag a capital first
+  letter, and don't show an error while correctly deleting text.
+- Long sentences in editing exercises wrap instead of being cut off.
+- Completing a selection no longer reflows the text under the finger, and selection handles stay
+  clear of the back gesture.
+- Receiving shares: shared text is shown as text, file names are cleaned up, and the screen no
+  longer says nothing was shared after earlier shares.
+- Removed a dead Google Play link from the featured apps.
+- The feedback link shows a message on devices without a browser.
+
 ### Removed
 - The unused internet and storage permissions.
-
-### Added
-- Source code published under GPL-3.0-or-later.
+- The GitHub Sponsors card from the welcome screen.
 
 ## Earlier versions
 
@@ -28,4 +52,4 @@ Versions 1.0.0 to 1.0.3 (2021) and 2.0.0 to 2.0.3 (2024, a rewrite) were release
 `com.androidfromzero.app`, originally under the name "Android From Zero". They have no detailed
 changelog.
 
-[2.1.0]: ../../releases/tag/v2.1.0
+[2.2.0]: ../../releases/tag/v2.2.0

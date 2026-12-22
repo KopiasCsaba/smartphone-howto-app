@@ -1,0 +1,7 @@
+First open-source release, now on F-Droid.
+- Finished tasks are celebrated with a big checkmark
+- Fairer checks: taps count at once, drags need real movement, keyboard suggestions are accepted
+- Keyboard lessons updated for gesture navigation
+- Clearer texts and titles, confirmation before clearing progress
+- New app ID: installs alongside the older Google Play version
+- No ads, tracking or accounts

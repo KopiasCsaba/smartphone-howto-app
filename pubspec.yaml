@@ -3,7 +3,7 @@ description: "Smartphone How-To: an offline, hands-on trainer that teaches the b
 publish_to: 'none'
 
 # versionName+versionCode
-version: 2.1.0+10
+version: 2.2.0+11
 
 environment:
   sdk: '>=3.3.0 <4.0.0'

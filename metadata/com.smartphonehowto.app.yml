@@ -18,11 +18,11 @@ Binaries: https://github.com/KopiasCsaba/smartphone-howto-app/releases/download/
 # repo's .flutter-version (same file `make` uses), so a Flutter bump needs no edit here
 # and the fdroiddata update bot keeps working. Paths match the Makefile container
 # (/home/vagrant/build/<appid>, /home/vagrant/build/srclib/flutter) for reproducibility.
-# `commit: v2.1.0` is a placeholder until the tag exists; replace with the tag's commit hash.
+# `commit: v2.2.0` is a placeholder until the tag exists; replace with the tag's commit hash.
 Builds:
-  - versionName: 2.1.0
-    versionCode: 10
-    commit: v2.1.0
+  - versionName: 2.2.0
+    versionCode: 11
+    commit: v2.2.0
     output: build/app/outputs/flutter-apk/app-release.apk
     ndk: r28c
     srclibs:
@@ -46,5 +46,5 @@ Builds:
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 UpdateCheckData: pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
-CurrentVersion: 2.1.0
-CurrentVersionCode: 10
+CurrentVersion: 2.2.0
+CurrentVersionCode: 11

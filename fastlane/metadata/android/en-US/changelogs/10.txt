@@ -1,4 +1,0 @@
-First open-source release, now on F-Droid.
-- Upgraded to the current Flutter and Android versions
-- New app ID: installs alongside the older Google Play version
-- Code cleanup
