@@ -18,6 +18,11 @@ const String unreadableShareMarker = "smartphonehowto:unreadable-share";
 
 bool isUnreadableShare(SharedMediaFile f) => f.path == unreadableShareMarker;
 
+bool isTextShare(SharedMediaFile f) => f.type == SharedMediaType.text || f.type == SharedMediaType.url;
+
+/// The file name without its folder and the "shr<digits>_" prefix of the temporary copy.
+String displayFileName(String path) => path.split('/').last.replaceFirst(RegExp(r'^shr\d+_'), '');
+
 class ShareExerciseScreen2Arguments {
   List<SharedMediaFile>? sharedFiles;
   String? sharedText;
@@ -71,8 +76,13 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
     bool isCompleted = ctx.select((AppPrefs s) => s.isExerciseCompleted(Nav.exeShareExerciseScreen2));
     List<SharedMediaFile> allSharedFiles = (widget.args?.sharedFiles) ?? [];
     bool unreadable = allSharedFiles.any(isUnreadableShare);
-    List<SharedMediaFile> sharedFiles = allSharedFiles.where((f) => !isUnreadableShare(f)).toList();
-    String sharedText = widget.args?.sharedText ?? "";
+    List<SharedMediaFile> readable = allSharedFiles.where((f) => !isUnreadableShare(f)).toList();
+    // Shared text and links arrive as "files" whose path is the text itself: show them as text.
+    List<SharedMediaFile> sharedFiles = readable.where((f) => !isTextShare(f)).toList();
+    String sharedText = [
+      ...readable.where(isTextShare).map((f) => f.path),
+      if ((widget.args?.sharedText ?? "").isNotEmpty) widget.args!.sharedText!,
+    ].join("\n\n");
     return Scaffold(
       appBar: AppBar(title: ExerciseTitle(T(ctx).exercise12Heading2, completed: isCompleted)),
       body: Scrollbar(
@@ -120,7 +130,9 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                           ],
                         )),
                   ),
-                if (sharedFiles.isEmpty && sharedText.isEmpty && !unreadable)
+                if (sharedFiles.isEmpty && sharedText.isEmpty && !unreadable && AppPrefs().getShareCount() > 0)
+                  Text(T(ctx).exercise12p2_shareMore, style: Theme.of(ctx).textTheme.titleMedium),
+                if (sharedFiles.isEmpty && sharedText.isEmpty && !unreadable && AppPrefs().getShareCount() == 0)
                   Padding(
                     padding: const EdgeInsets.all(15.0),
                     child: Container(
@@ -192,15 +204,13 @@ class FileRenderer extends StatelessWidget {
         children: sharedFiles!.map((f) {
           String type = f.type.toString().replaceFirst("SharedMediaType.", "");
 
-          if (type.toLowerCase() == "text") {
-            return Text(T(context).exercise12formatIncomingUnknownFile(f.path, type));
-          } else if (type.toLowerCase() == "image") {
+          if (type.toLowerCase() == "image") {
             return Image.file(
               File(f.path),
               errorBuilder: (context, error, stackTrace) => Text(T(context).exercise12p2_unreadable, key: const Key('shareUnreadable')),
             );
           } else {
-            return Text(T(context).exercise12formatIncomingUnknownFile(f.path.split('/').last, type));
+            return Text(T(context).exercise12formatIncomingUnknownFile(displayFileName(f.path), type));
           }
         }).toList());
   }

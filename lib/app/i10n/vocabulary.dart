@@ -856,9 +856,11 @@ Do this five times!
 
   String get exercise12p2_nothingShared => "Nothing is shared with this app yet.";
 
+  String get exercise12p2_shareMore => "Share something from another app to see it here.";
+
   String get exercise12p2_unreadable => "Sorry, this app could not open what you shared. Please try again, or share something else, for example a photo from your gallery.";
 
-  String get exercise12p2_sharedFilesHeadline => "Shared file(s)\n";
+  String get exercise12p2_sharedFilesHeadline => "Shared files\n";
 
   String get exercise12p2_sharedTextHeadline => "Shared content\n";
 
