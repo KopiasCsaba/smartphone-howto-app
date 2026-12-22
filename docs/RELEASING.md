@@ -32,7 +32,7 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
 2. `pubspec.yaml`: set `version: 2.2.0+11`. The part after `+` is the Android versionCode; it must
    always grow, or Android won't install the APK as an update.
 3. `CHANGELOG.md`: add a `## [2.2.0] - YYYY-MM-DD` section above the previous one (or replace
-   `Unreleased` with the date if the section already exists, as for 2.1.0).
+   `Unreleased` with the date if the section already exists).
 4. `fastlane/metadata/android/en-US/changelogs/11.txt` (named after the new versionCode): a short
    "what's new" text for F-Droid, max 500 characters.
 5. `metadata/com.smartphonehowto.app.yml`: append an entry to `Builds:` (copy the previous one,
@@ -51,8 +51,8 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
     `dist/smartphonehowto-2.2.0.apk` under exactly that name. F-Droid's `Binaries:` line downloads it
     from there and only publishes it if its own build of the same tag is identical.
 11. For the first F-Droid submission, copy `metadata/com.smartphonehowto.app.yml` into fdroiddata's
-    `metadata/` directory. In that copy replace the build's `commit: v2.1.0` with the full commit
-    ID from `git rev-parse 'v2.1.0^{commit}'` (adjust for the actual release tag). Keep the pinned
+    `metadata/` directory. In that copy replace the build's `commit: v2.2.0` with the full commit
+    ID from `git rev-parse 'v2.2.0^{commit}'` (adjust for the actual release tag). Keep the pinned
     `AllowedAPKSigningKeys` and submit the metadata in a merge request to fdroiddata.
 
 ## Checking reproducibility
