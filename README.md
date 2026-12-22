@@ -12,7 +12,7 @@
 ![No tracking](https://img.shields.io/badge/ads%20%C2%B7%20tracking%20%C2%B7%20accounts-none-success)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/KopiasCsaba)
 
-[Download](#download) · [Features](#what-you-can-learn) · [How it works](#how-it-works) · [Engineering](#engineering-highlights) · [Building](#building-from-source)
+[The course](#the-video-course) · [Download](#download) · [Features](#what-you-can-learn) · [How it works](#how-it-works) · [Engineering](#engineering-highlights) · [Building](#building-from-source)
 
 <br>
 
@@ -38,13 +38,17 @@ then asks you to try it a few times. The app watches what you actually did and r
 you when you got it right, or that your tap was really a long-press. Nothing you do here can break
 anything.
 
-The app is free and the exercises stand on their own, so it is useful with or without the course.
+**It is at its best alongside the course.** The app is the hands-on half of the 8+ hour
+[Smartphone How-To video course](https://smartphonehowto.com): the videos explain each topic in
+depth, and the app lets you try it straight away and tells you whether you got it right. Watch a
+topic, then practise it here.
 
 ### Who it's for
 
 1. **People new to smartphones,** including older adults getting their first Android phone.
 2. **Family members and volunteers** who teach them and want something to hand over that gives
-   patient, immediate feedback.
+   patient, immediate feedback, with the video course as a ready-made set of lessons to
+   follow.
 3. **Teachers and digital-inclusion programs** that need an ad-free, account-free tool that works
    offline.
 
@@ -61,7 +65,8 @@ The app is free and the exercises stand on their own, so it is useful with or wi
 
 Also included: a reference of **common icons** and what they mean, and the **featured apps**
 covered in the course, with links to F-Droid or Google Play. Completed exercises are remembered on
-the device, so learners can see their progress.
+the device, so learners can see their progress. Every area is explained in more depth in the
+[video course](#the-video-course).
 
 <details>
 <summary><b>More screenshots</b></summary>
@@ -87,6 +92,15 @@ The exercises check what the learner actually did instead of asking them to tick
    as a share target that receives content from other apps, so learners practise the same flow
    they will use with photos and documents.
 4. **Zoom is real.** The zoom exercise follows the pinch-zoom state of an actual image viewer.
+
+## The video course
+
+The app gives you the practice. The [Smartphone How-To video course](https://smartphonehowto.com)
+gives you the explanations: more than 8 hours of videos on the topics the exercises cover, plus the
+featured apps. For anyone learning a smartphone from scratch, or helping someone who is, watching
+the course and doing the exercises alongside it is the complete experience.
+
+**[Sign up for the course at smartphonehowto.com →](https://smartphonehowto.com)**
 
 ## Download
 
@@ -167,7 +181,9 @@ changed in each version.
 
 ## Support
 
-If Smartphone How-To helped you or someone you know, you can support its development through
+If Smartphone How-To helped you or someone you know, the best way to support it is to
+[sign up for the video course](https://smartphonehowto.com) or recommend it to someone who is
+getting their first smartphone. You can also support development through
 [GitHub Sponsors](https://github.com/sponsors/KopiasCsaba).
 
 ## License
