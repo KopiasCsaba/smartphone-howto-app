@@ -4,7 +4,7 @@
 
 # Smartphone How-To
 
-**An offline, hands-on trainer that teaches the basics of using an Android smartphone,<br>one small exercise at a time.**
+**The hands-on companion app to the [Smartphone How-To](https://smartphonehowto.com) video course:<br>it teaches the basics of using an Android smartphone, one small exercise at a time.**
 
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 ![Android 7+](https://img.shields.io/badge/Android-7.0%2B-3ddc84?logo=android&logoColor=white)
@@ -16,10 +16,10 @@
 
 <br>
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_welcome.png" width="160" alt="Welcome screen">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_exercises.png" width="160" alt="List of exercises">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_long_press.png" width="160" alt="Long-press exercise">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_selecting_text.png" width="160" alt="Selecting text">
+<img src="docs/assets/appshots/1_welcome.png" width="200" alt="Welcome screen">
+<img src="docs/assets/appshots/2_exercises.png" width="200" alt="List of exercises">
+<img src="docs/assets/appshots/3_long_press.png" width="200" alt="Long-press exercise">
+<img src="docs/assets/appshots/6_selecting_text.png" width="200" alt="Selecting text">
 
 </div>
 
@@ -38,8 +38,7 @@ then asks you to try it a few times. The app watches what you actually did and r
 you when you got it right, or that your tap was really a long-press. Nothing you do here can break
 anything.
 
-It is the free companion app of the [Smartphone How-To](https://smartphonehowto.com) video course,
-and it works fine without the course too.
+The app is free and the exercises stand on their own, so it is useful with or without the course.
 
 ### Who it's for
 
@@ -68,10 +67,10 @@ the device, so learners can see their progress.
 <summary><b>More screenshots</b></summary>
 <br>
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_scrolling.png" width="160" alt="Scrolling exercise">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_typing.png" width="160" alt="Keyboard exercise">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7_common_icons.png" width="160" alt="Common icons">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8_featured_apps.png" width="160" alt="Featured apps">
+  <img src="docs/assets/appshots/4_scrolling.png" width="200" alt="Scrolling exercise">
+  <img src="docs/assets/appshots/5_typing.png" width="200" alt="Keyboard exercise">
+  <img src="docs/assets/appshots/7_common_icons.png" width="200" alt="Common icons">
+  <img src="docs/assets/appshots/8_featured_apps.png" width="200" alt="Featured apps">
 </p>
 </details>
 

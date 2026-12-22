@@ -75,7 +75,7 @@ RUN = $(DOCKER_RUN) sh -c '"$$@"; rc=$$?; \
 FLUTTER = $(RUN) flutter --suppress-analytics
 
 .DEFAULT_GOAL := help
-.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release repro-check fdroid-verify sign keygen fingerprint verification-metadata clean shell apk-path release-apk-path
+.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release repro-check fdroid-verify sign keygen fingerprint verification-metadata clean shell apk-path release-apk-path appshots
 
 help: ## Show this help
 	@echo "Smartphone How-To — Docker Flutter/Android build (Flutter $(FLUTTER_VERSION))"
@@ -159,6 +159,9 @@ verification-metadata: pub-get ## Regenerate Gradle SHA-256 dependency checksums
 
 clean: flutter-sdk ## Remove build outputs (flutter clean)
 	$(FLUTTER) clean
+
+appshots: ## Regenerate the framed README app shots (docs/assets/appshots) from the fastlane screenshots
+	tools/appshots/run.sh
 
 apk-path: ## Print the debug APK path (no build)
 	@echo "$(REPO_ROOT)/$(DEBUG_APK)"
