@@ -980,7 +980,6 @@ Tap on the "Get it on..." badges to install them.""";
           "Visual storage space usage inspector",
           {
             FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/com.google.android.diskusage/",
-            FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=com.google.android.diskusage",
           },
         ),
         FeaturedAppDescription(
