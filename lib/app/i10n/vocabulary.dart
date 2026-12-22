@@ -172,9 +172,9 @@ Therefore a tap is a single, short touch of the display!""";
 
   String get exercise3NavDraw => "2.1. Navigation drawer";
 
-  String get exercise3NavDraw_intro => """The purpose of the app drawer is to let you switch between separate top-level parts of an application.
+  String get exercise3NavDraw_intro => """The purpose of the navigation drawer is to let you switch between separate top-level parts of an application.
   
-You can open the drawer by clicking on the three horizontal lines!
+You can open the drawer by tapping on the three horizontal lines!
 
  ![](resource:assets/description/nav.png#140x140)
 """;
@@ -236,7 +236,7 @@ These menus let you select from multiple options relating to the app or a part o
 
 When a dialog opens, it blocks the interaction with everything else in the app, interrupting its usage.
 
-You can often dismiss these by clicking on the darkened area, but sometimes, you are required to press one of the options provided to you.
+You can often dismiss these by tapping on the darkened area, but sometimes, you are required to press one of the options provided to you.
 """;
 
   String get exercise5_Instruction => "Open the following dialogs, and read them!";
@@ -260,7 +260,7 @@ Tap on it to close this dialog!""";
 
   String get exercise5_Dialog2OkButton => "OK";
 
-  String get exercise5_Dialog2OkButtonMessage => "Close this dialog by clicking outside of it!";
+  String get exercise5_Dialog2OkButtonMessage => "Close this dialog by tapping outside of it!";
 
   String exercise5_DialogGood(int n) => "You have opened and closed ${plural(n, "dialog", "dialogs")}!";
 
@@ -280,7 +280,7 @@ Tap on it to close this dialog!""";
 
   String get exercise6AppBars_Step2Description => """The leftmost side of the app bar could have two functions:
 1: If it is a back-pointing arrow (<-), it will navigate back to the previous screen.
-2: If it is a "sandwich" (☰), then it will open the app drawer!
+2: If it is a "sandwich" (☰), then it will open the navigation drawer!
 
 Press the following buttons, and tap on the left side of the app bar in both cases!""";
 
@@ -294,7 +294,7 @@ Press the following buttons, and tap on the left side of the app bar in both cas
 
   String get exercise6AppBars_SnackbarForMenuAction => "This is an example menu element!";
 
-  String get exercise6AppBars_Step2Sandwich => "Show the \"App drawer\" (☰) version!";
+  String get exercise6AppBars_Step2Sandwich => "Show the \"Navigation drawer\" (☰) version!";
 
   String get exercise6AppBars_Step3Heading => "In between";
 
@@ -325,7 +325,7 @@ This element is similar to the actual paper-based posting tray. There are multip
 It works very quickly. Just tap on any of the titles ${bottom ? "at the bottom" : "at the top"} and the corresponding view will appear!
 """;
 
-  String exercise7Tabs_Instruction1(bool bottom) => "Click through all the tabs ${bottom ? "below" : "above"} and read the instructions in them to complete this exercise!";
+  String exercise7Tabs_Instruction1(bool bottom) => "Tap through all the tabs ${bottom ? "below" : "above"} and read the instructions in them to complete this exercise!";
 
   String get exercise7Tabs_Intro2 => "Now, the tab bar can be under or above the content that is changing.";
 
@@ -579,7 +579,7 @@ or:
 
   String get exercise10p2step4_2_desiredText => "a/b/c";
 
-  String exercise10p2_Good(int tasksDone, int taskCount) => tasksDone == taskCount ? "You have completed all $tasksDone tasks!" : "You have completed $tasksDone/$taskCount tasks!";
+  String exercise10p2_Good(int tasksDone, int taskCount) => tasksDone == taskCount ? "You have completed all the tasks!" : "You have completed $tasksDone/$taskCount tasks!";
 
   String get exercise10p3Title => exercise10Heading3;
 
@@ -630,9 +630,9 @@ Wonder no more, we are going to find them all!
 
 You can switch back and forth between these three pages with three buttons:
 
- * ?123
- * =\\<
- * ABC
+ * `?123`
+ * `=\\<`
+ * `ABC`
 
 
 
@@ -650,7 +650,7 @@ Let's exercise the use of the second page, the numbers & signs page!
 
   String get exercise10p4step1_1_desiredText => "res_ons_ble";
 
-  String get exercise10p4step1_2_Instruction => """Type "**10€*20€ is 200€!**" (with the use of the second page of the kbd.) into the field below!""";
+  String get exercise10p4step1_2_Instruction => """Type "**10€*20€ is 200€!**" into the field below! (You will find the € sign on the third page, behind the `=\\<` button.)""";
 
   String get exercise10p4step1_2_desiredText => "10€*20€ is 200€!";
 
@@ -702,7 +702,7 @@ If it appeared on the wrong spot, tap again and again until you get it right!
 
   String get exercise11p1step1_1_desiredText => "The sky is blue! The grass is green!";
 
-  String get exercise11p1step1_2_Instruction => "Delete the word \"**FOOBAR**\" from the following sentence! Leave just a single space after them!";
+  String get exercise11p1step1_2_Instruction => "Delete both \"**FOOBAR**\" words from the following sentence, leaving a single space between the remaining words!";
 
   String get exercise11p1step1_2_initialValue => "There is a FOOBAR table with a red FOOBAR cloth on it!";
 
@@ -764,7 +764,7 @@ You can copy the selected text into an "invisible pocket", and you can paste fro
 
  1. Select the section that you need:
 ![](resource:assets/keyboard/copypaste/copy.png#300x100)
- 1. Press the "**COPY**" button in the tooltip above the selection!
+ 1. Press the "**COPY**" button in the small menu above the selection!
  1. Long-press into the field where you want to paste
  1. Select "**PASTE**" from the appearing menu
 ![](resource:assets/keyboard/copypaste/paste.png#200x200)
@@ -830,7 +830,7 @@ When you see this icon, that means that you can share the related content!
 
   List<String> get exercise12shareLabels1 => ["~Delete~", "~Rename~", exercise12shareLabels1share];
 
-  String get exercise12ImgShare2Text => "Summer is marvelous";
+  String get exercise12ImgShare2Text => "Summer is marvelous!";
 
   String get exercise12ShareFile => "Share files";
 
@@ -1022,7 +1022,7 @@ Tap on the "Get it on..." badges to install them.""";
         IconDescription("Calendar", "Calendar.", Icons.calendar_today),
         IconDescription("Alarm", "An alarm is set, or the symbol for setting an alarm.", Icons.alarm),
         IconDescription("Airplane mode", "Indicates or enables the airplane mode, where all radio communications are turned off.", Icons.airplanemode_active),
-        IconDescription("Microphone", "Symbolizes a microphone, usually this is the mute button.", Icons.mic),
+        IconDescription("Microphone", "Symbolizes a microphone. Usually it starts voice input, for example to dictate text instead of typing it.", Icons.mic),
         IconDescription("Edit", "Enables you to edit the selected piece of content.", Icons.edit),
         IconDescription("Close", "Close the current view.", Icons.close),
       ];
