@@ -116,7 +116,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               const Divider(height: 30, color: Colors.transparent),
 
               FilledButton(
-                onPressed: () => AppPrefs().clearCompletedExercises(),
+                onPressed: () => confirmClearCompleted(ctx),
                 child: Text(T(ctx).exerciseClearCompleted),
               ),
               const Divider(height: 20, color: Colors.transparent),
@@ -125,6 +125,20 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> confirmClearCompleted(BuildContext ctx) async {
+    final confirmed = await showDialog<bool>(
+      context: ctx,
+      builder: (dCtx) => AlertDialog(
+        content: Text(T(dCtx).exerciseClearCompletedQuestion),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dCtx).pop(false), child: Text(T(dCtx).generalCancel)),
+          TextButton(onPressed: () => Navigator.of(dCtx).pop(true), child: Text(T(dCtx).exerciseClearCompletedConfirm)),
+        ],
+      ),
+    );
+    if (confirmed == true) AppPrefs().clearCompletedExercises();
   }
 }
 

@@ -52,17 +52,21 @@ class WelcomeScreen extends StatelessWidget {
 
   static const String courseUrl = "https://smartphonehowto.com";
 
-  /// Opens the course website, with a SnackBar fallback on devices without a browser.
-  static Future<void> openCourseWebsite(BuildContext ctx) async {
+  static const String feedbackUrl = "$courseUrl/#contact";
+
+  static Future<void> openCourseWebsite(BuildContext ctx) => openInBrowser(ctx, courseUrl);
+
+  /// Opens [url] in the browser, with a SnackBar fallback on devices without one.
+  static Future<void> openInBrowser(BuildContext ctx, String url) async {
     bool opened;
     try {
-      opened = await launchUrlString(courseUrl, mode: LaunchMode.externalApplication);
+      opened = await launchUrlString(url, mode: LaunchMode.externalApplication);
     } catch (_) {
       opened = false;
     }
     if (!opened && ctx.mounted) {
       ScaffoldMessenger.of(ctx).showSnackBar(
-        SnackBar(content: Text(T(ctx).noBrowser(courseUrl)), duration: const Duration(seconds: 4)),
+        SnackBar(content: Text(T(ctx).noBrowser(url)), duration: const Duration(seconds: 4)),
       );
     }
   }
@@ -89,7 +93,7 @@ class WelcomeScreen extends StatelessWidget {
         );
         break;
       case Vocabulary.welcomeMenuLabelFeedbackIndex:
-        launchUrlString("https://smartphonehowto.com/#contact");
+        openInBrowser(ctx, feedbackUrl);
         break;
     }
   }

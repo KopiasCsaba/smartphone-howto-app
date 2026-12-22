@@ -61,6 +61,12 @@ abstract class Vocabulary {
 
   String get exerciseClearCompleted => "Clear completed exercises";
 
+  String get exerciseClearCompletedQuestion => "Clear all completed exercises? Their checkmarks will be removed.";
+
+  String get exerciseClearCompletedConfirm => "Clear";
+
+  String get generalCancel => "Cancel";
+
   String get exerciseTitle => "Exercises";
 
   String get exerciseContentTitle => "Let's exercise!";
