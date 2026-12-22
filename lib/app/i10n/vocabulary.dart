@@ -657,7 +657,7 @@ Now let's see what's on the third page!
       : soFarSoGood == true
           ? "(So far so good!)"
           : useStillError
-              ? "(Still it's not quite matching)"
+              ? "(It's not quite matching yet)"
               : "(There is a mismatch already!)";
 
   String get exercise10p4step2_1_Instruction => """Type "**2*2=4**" into the field below!""";

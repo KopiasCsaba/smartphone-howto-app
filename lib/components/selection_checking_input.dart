@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app/i10n/vocabulary.dart';
+import 'checked_input_decoration.dart';
 
 class SelectionCheckingInput extends StatefulWidget {
   final String label;
@@ -35,7 +36,7 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
     if (myController.selection.start != -1 && myController.selection.end != -1) {
       w = myController.value.text.substring(myController.selection.start, myController.selection.end);
 
-      if (w == widget.desiredSelection) {
+      if (w == widget.desiredSelection && !completed) {
         setState(() {
           completed = true;
         });
@@ -59,29 +60,19 @@ class _SelectionCheckingInputState extends State<SelectionCheckingInput> {
     return Column(
       children: [
         ListTile(
-          selected: completed,
-          contentPadding: EdgeInsets.all(completed ? 4 : 0),
-          trailing: completed
-              ? const Icon(
-                  Icons.check,
-                  color: Colors.green,
-                  size: 30,
-                )
-              : null,
-          title: TextFormField(
-            readOnly: true,
-            controller: myController,
-            maxLines: widget.maxLines,
-            decoration: InputDecoration(
-              labelText: widget.label,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(25.0),
-                borderSide: const BorderSide(),
+          contentPadding: EdgeInsets.zero,
+          title: CompletionBackground(
+            completed: completed,
+            child: TextFormField(
+              readOnly: true,
+              controller: myController,
+              maxLines: widget.maxLines,
+              // The wide horizontal padding keeps the text, and so the selection handles, out of
+              // the system back-gesture zone at the screen edges (gesture navigation).
+              decoration: checkedInputDecoration(label: widget.label, completed: completed, horizontalPadding: 28),
+              style: const TextStyle(
+                fontFamily: "Poppins",
               ),
-            ),
-            style: const TextStyle(
-              fontFamily: "Poppins",
             ),
           ),
         ),
