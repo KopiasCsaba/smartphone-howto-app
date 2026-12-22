@@ -41,7 +41,7 @@ Builds:
       - $$flutter$$/bin/flutter build apk --release
 
 # Fill from `make keygen` / `make fingerprint` (same value as tools/release/signing-cert.sha256).
-# AllowedAPKSigningKeys: <64 hex chars>
+AllowedAPKSigningKeys: ed1e85fbbdbb6e16c98de5c80640e28d1790e6b4b51f710e9065ee9a481d1b51
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
