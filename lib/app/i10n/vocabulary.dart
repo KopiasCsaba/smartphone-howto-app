@@ -203,7 +203,7 @@ You can open the drawer by clicking on the three horizontal lines!
 
   String get exercise4Heading => "3. The menu";
 
-  String get exercise4TheMenu => "3.1. The Menu";
+  String get exercise4TheMenu => "3.1. The menu";
 
   String get exercise4TheMenu_intro => """When you see an icon with three vertical dots, that usually means that you can open a menu right there to do or change something!
 
@@ -448,7 +448,7 @@ Snackbars usually contain low-priority but useful information.
 
   String get exercise10Heading1 => "9.1. Opening and closing the keyboard";
 
-  String get exercise10p1Title => "Keyboard open/close";
+  String get exercise10p1Title => exercise10Heading1;
 
   String get exercise10p1_Intro => """The keyboard is the primary way of input on your device.  
 There is no select button or command to open it,
@@ -476,7 +476,7 @@ or go **back** with your device's back button or gesture!
 
   String get exercise10Heading2 => "9.2. Basic typing";
 
-  String get exercise10p2Title => "Keyboard basics";
+  String get exercise10p2Title => exercise10Heading2;
 
   String get exercise10p2step1_1_Intro => """# 1) Typing
 Now you know how to open the keyboard.
@@ -581,7 +581,7 @@ or:
 
   String exercise10p2_Good(int tasksDone, int taskCount) => tasksDone == taskCount ? "You have completed all $tasksDone tasks!" : "You have completed $tasksDone/$taskCount tasks!";
 
-  String get exercise10p3Title => "Special buttons on the keyboard";
+  String get exercise10p3Title => exercise10Heading3;
 
   String get exercise10p3step1_1_Intro => """# 1) Space
 The first special button we'll check out here now is the space bar!
@@ -617,7 +617,7 @@ See it in action here:
 
   String get exercise10Heading4 => "9.4. Pages of the keyboard";
 
-  String get exercise10p4Title => "Pages of the keyboard";
+  String get exercise10p4Title => exercise10Heading4;
 
   String get exercise10p4step1_1_Intro => """# Pages
 Your keyboard contains quite a few more characters than you have used already!
@@ -878,7 +878,7 @@ Do this five times!
 
   String get featuredAppsButton => "Study featured apps";
 
-  String get featuredAppsTitle => "Featured applications";
+  String get featuredAppsTitle => "Featured apps";
 
   String get featuredAppsContent => """These applications are featured in the course, each has a lesson on how to use them. 
   

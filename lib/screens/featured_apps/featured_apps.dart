@@ -13,7 +13,7 @@ class FeaturedApps extends StatelessWidget {
     fas.sort((a, b) => a.name.compareTo(b.name));
 
     return Scaffold(
-      appBar: AppBar(title: Text(T(context).featuredAppsButton)),
+      appBar: AppBar(title: Text(T(context).featuredAppsTitle)),
       body: Scrollbar(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
