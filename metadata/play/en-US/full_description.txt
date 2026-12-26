@@ -1,0 +1,32 @@
+Learn to use your Android phone with confidence, one small step at a time.
+
+Smartphone How-To is a practice app for complete beginners. Each exercise explains one basic skill in plain words, then asks you to try it yourself a few times. The app checks what you did and tells you when you got it right, or what happened instead, for example when a tap was really a long-press.
+
+It is made for seniors, first-time smartphone users and anyone who wants to feel at home on Android. Family members can install it on a parent's or grandparent's phone and let them practice at their own pace.
+
+<b>What you can practice</b>
+• Gestures: tap, double-tap, long-press, drag, zoom and rotate, scrolling
+• The navigation drawer and menus
+• Dialogs, app bars, tabs and buttons
+• Loading and progress indicators, so you know when to wait
+• The on-screen keyboard: opening and closing it, typing, special keys and keyboard pages
+• The text cursor: placing it, selecting text, copy and paste
+• Sharing: sending content to other apps and receiving it
+
+<b>Also included</b>
+• Common icons: a reference of frequently used icons and what they mean
+• Featured apps: the apps covered in the course, with links to Google Play or F-Droid
+
+<b>Learn at your own pace</b>
+• Short exercises, one idea at a time
+• Clear instructions in simple English
+• Completed exercises are remembered on your phone, so you can pick up where you left off
+
+<b>Private and offline</b>
+• No ads, no accounts, no sign-in
+• No tracking and no data collection
+• Works offline: the app needs no internet connection
+• Open source (GPL-3.0)
+
+<b>Companion to the video course</b>
+Smartphone How-To is the companion app of "Master Your Smartphone", a step-by-step video course for Android beginners. Watch a lesson, then practice the same skill in the app. The exercises also work on their own, without the course.

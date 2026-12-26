@@ -57,7 +57,7 @@ def rounded_mask(size, r):
     return m
 
 
-def compose(src, headline, subline):
+def compose(src, headline, subline, ink="white", sub_ink=(255, 255, 255, 235)):
     w, h = W * S, H * S
     canvas = gradient(w, h).convert("RGBA")
 
@@ -70,34 +70,40 @@ def compose(src, headline, subline):
 
     # text
     d = ImageDraw.Draw(canvas)
-    d.multiline_text((w / 2, 150 * S), headline, font=BOLD(96), fill="white",
+    d.multiline_text((w / 2, 150 * S), headline, font=BOLD(96), fill=ink,
                      anchor="ma", align="center", spacing=22 * S)
-    d.text((w / 2, 430 * S), subline, font=REG(46), fill=(255, 255, 255, 235), anchor="ma")
+    if subline:
+        d.text((w / 2, 430 * S), subline, font=REG(46), fill=sub_ink, anchor="ma")
 
-    # phone
-    shot = Image.open(src).convert("RGBA")
     sw = SCREEN_W * S
+    draw_phone(canvas, src, sw, ((w - sw) // 2 - BEZEL * S, PHONE_Y * S))
+    return canvas.convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
+
+
+def draw_phone(canvas, src, sw, pos, scale=1.0):
+    """Paste a framed phone showing screenshot `src` (screen width `sw`, supersampled px) at `pos`."""
+    shot = Image.open(src).convert("RGBA")
     sh = round(shot.height * sw / shot.width)
     shot = shot.resize((sw, sh), Image.Resampling.LANCZOS)
-    b, r = BEZEL * S, RADIUS * S
+    b, r = round(BEZEL * S * scale), round(RADIUS * S * scale)
     pw, ph = sw + 2 * b, sh + 2 * b
-    px, py = (w - pw) // 2, PHONE_Y * S
+    px, py = pos
 
-    shadow = Image.new("RGBA", (w, h))
-    ImageDraw.Draw(shadow).rounded_rectangle((px, py + 30 * S, px + pw, py + ph + 30 * S), r,
+    shadow = Image.new("RGBA", canvas.size)
+    off = round(30 * S * scale)
+    ImageDraw.Draw(shadow).rounded_rectangle((px, py + off, px + pw, py + ph + off), r,
                                              fill=(90, 30, 0, 120))
-    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(40 * S)))
+    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(round(40 * S * scale))))
 
     body = Image.new("RGBA", (pw, ph), "#18181b")
-    ImageDraw.Draw(body).rounded_rectangle((3 * S, 3 * S, pw - 3 * S, ph - 3 * S), r - 3 * S,
-                                           outline=(70, 70, 76, 255), width=3 * S)
+    edge = max(1, round(3 * S * scale))
+    ImageDraw.Draw(body).rounded_rectangle((edge, edge, pw - edge, ph - edge), r - edge,
+                                           outline=(70, 70, 76, 255), width=edge)
     body.paste(shot, (b, b), rounded_mask((sw, sh), r - b))
     # punch-hole camera
-    cx, cy, cr = pw // 2, b + 28 * S, 11 * S
+    cx, cy, cr = pw // 2, b + round(28 * S * scale), round(11 * S * scale)
     ImageDraw.Draw(body).ellipse((cx - cr, cy - cr, cx + cr, cy + cr), fill=(12, 12, 14, 255))
     canvas.paste(body, (px, py), rounded_mask((pw, ph), r))
-
-    return canvas.convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
 
 
 def main():
