@@ -1021,7 +1021,7 @@ Tap on the "Get it on..." badges to install them.""";
         IconDescription("Bluetooth", "Bluetooth.", Icons.bluetooth),
         IconDescription("Calendar", "Calendar.", Icons.calendar_today),
         IconDescription("Alarm", "An alarm is set, or the symbol for setting an alarm.", Icons.alarm),
-        IconDescription("Airplane mode", "Indicates or enables the airplane mode, where all radio communications are turned off.", Icons.airplanemode_active),
+        IconDescription("Airplane mode", "Indicates or enables airplane mode, which turns off mobile network connections. Wi-Fi and Bluetooth can be turned back on.", Icons.airplanemode_active),
         IconDescription("Microphone", "Symbolizes a microphone. Usually it starts voice input, for example to dictate text instead of typing it.", Icons.mic),
         IconDescription("Edit", "Enables you to edit the selected piece of content.", Icons.edit),
         IconDescription("Close", "Close the current view.", Icons.close),

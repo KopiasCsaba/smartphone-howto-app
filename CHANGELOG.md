@@ -4,6 +4,12 @@ All notable changes to Smartphone How-To are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [2.2.1] - 2026-12-27
+
+### Fixed
+- Common icons: the airplane mode description no longer claims that all radio communication
+  is turned off (Wi-Fi and Bluetooth can be turned back on).
+
 ## [2.2.0] - 2026-12-22
 
 First open-source release, and the first one intended for F-Droid. (2.1.0 was never published;

@@ -40,11 +40,31 @@ Builds:
       - export PUB_CACHE=$(pwd)/.pub-cache
       - $$flutter$$/bin/flutter build apk --release
 
+  - versionName: 2.2.1
+    versionCode: 12
+    commit: v2.2.1
+    output: build/app/outputs/flutter-apk/app-release.apk
+    ndk: r28c
+    srclibs:
+      - flutter@stable
+    prebuild:
+      - flutterVersion=$(cat .flutter-version)
+      - '[[ $flutterVersion ]]'
+      - git -C $$flutter$$ checkout -f $flutterVersion
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get --enforce-lockfile
+    scandelete:
+      - .pub-cache
+    build:
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter build apk --release
+
 # Fill from `make keygen` / `make fingerprint` (same value as tools/release/signing-cert.sha256).
 AllowedAPKSigningKeys: ed1e85fbbdbb6e16c98de5c80640e28d1790e6b4b51f710e9065ee9a481d1b51
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 UpdateCheckData: pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
-CurrentVersion: 2.2.0
-CurrentVersionCode: 11
+CurrentVersion: 2.2.1
+CurrentVersionCode: 12
