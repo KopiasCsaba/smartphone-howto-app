@@ -47,6 +47,7 @@ APK_DIR     := build/app/outputs/flutter-apk
 APP_VERSION := $(shell awk '/^version:/ {split($$2, v, "+"); print v[1]; exit}' pubspec.yaml)
 DEBUG_APK   := $(APK_DIR)/smartphonehowto-$(APP_VERSION)-debug.apk
 RELEASE_APK := $(APK_DIR)/app-release.apk
+RELEASE_AAB := build/app/outputs/bundle/release/app-release.aab
 
 # PUB_CACHE is <repo>/.pub-cache (git-ignored), exactly like the F-Droid recipe.
 # The debug keystore lives in a git-ignored project folder ($(ANDROID_DIR)/), not a volume,
@@ -75,7 +76,7 @@ RUN = $(DOCKER_RUN) sh -c '"$$@"; rc=$$?; \
 FLUTTER = $(RUN) flutter --suppress-analytics
 
 .DEFAULT_GOAL := help
-.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release repro-check fdroid-verify sign keygen fingerprint verification-metadata clean shell apk-path release-apk-path appshots
+.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release bundle repro-check fdroid-verify sign sign-bundle play-key keygen fingerprint verification-metadata clean shell apk-path release-apk-path appshots
 
 help: ## Show this help
 	@echo "Smartphone How-To — Docker Flutter/Android build (Flutter $(FLUTTER_VERSION))"
@@ -86,7 +87,8 @@ help: ## Show this help
 	@echo ""
 	@echo "Override vars: BASE_IMAGE, ANDROID_PACKAGES, BUILD_TOOLS, IMAGE, FLUTTER_VERSION (default:"
 	@echo "               .flutter-version), FLUTTER_VOLUME, GRADLE_VOLUME, ANDROID_DIR, REPO_ROOT"
-	@echo "Signing vars:  KDBX (set in .env, see .env.example), KDBX_ENTRY, KDBX_ATTACHMENT, KEY_ALIAS, DNAME, ALLOW_DIRTY, SECRET_TMP"
+	@echo "Signing vars:  KDBX (set in .env, see .env.example), KDBX_ENTRY, KDBX_ATTACHMENT, KEY_ALIAS, DNAME, ALLOW_DIRTY, SECRET_TMP,"
+	@echo "               PEPK_JAR, PLAY_ENC_KEY (play-key)"
 
 $(ANDROID_DIR):
 	@mkdir -p $(ANDROID_DIR)
@@ -128,6 +130,11 @@ release: flutter-sdk ## Build the unsigned universal release APK
 	@echo ""
 	@echo "==> Release APK (unsigned): $(REPO_ROOT)/$(RELEASE_APK)"
 
+bundle: flutter-sdk ## Build the unsigned release AAB (Google Play upload format)
+	$(FLUTTER) build appbundle --release
+	@echo ""
+	@echo "==> Release AAB (unsigned): $(REPO_ROOT)/$(RELEASE_AAB)"
+
 repro-check: flutter-sdk ## Build the release APK twice from scratch (in the container) and compare sha256
 	$(RUN) sh -c 'set -e; \
 	  rm -rf build; flutter --suppress-analytics build apk --release >/dev/null; \
@@ -145,6 +152,12 @@ fdroid-verify: release ## Build HEAD with F-Droid's tooling (buildserver image) 
 sign: release ## Sign the release APK with the KeePassXC key into dist/ (needs clean tree at tag v<version>; ALLOW_DIRTY=1 for a test signing)
 	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" IN="$(RELEASE_APK)" tools/release/sign.sh
 
+sign-bundle: bundle ## Sign the release AAB with the KeePassXC key into dist/ for Google Play (same checks as sign; ALLOW_DIRTY=1 for a test signing)
+	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" IN="$(RELEASE_AAB)" tools/release/sign-bundle.sh
+
+play-key: image ## One-time: export the signing key encrypted for Play App Signing (PEPK_JAR=tmp/pepk.jar PLAY_ENC_KEY=tmp/encryption_public_key.pem)
+	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" PEPK_JAR="$(PEPK_JAR)" PLAY_ENC_KEY="$(PLAY_ENC_KEY)" tools/release/play-key.sh
+
 keygen: image ## One-time: create the signing key inside the KeePassXC entry (DNAME="CN=Your Name")
 	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" tools/release/keygen.sh "$(DNAME)"
 
@@ -160,8 +173,9 @@ verification-metadata: pub-get ## Regenerate Gradle SHA-256 dependency checksums
 clean: flutter-sdk ## Remove build outputs (flutter clean)
 	$(FLUTTER) clean
 
-appshots: ## Regenerate the framed README app shots (docs/assets/appshots) from the fastlane screenshots
+appshots: ## Regenerate the framed app shots (docs/assets/appshots) and the Google Play graphics (metadata/play)
 	tools/appshots/run.sh
+	tools/appshots/.venv/bin/python tools/appshots/play_assets.py
 
 apk-path: ## Print the debug APK path (no build)
 	@echo "$(REPO_ROOT)/$(DEBUG_APK)"

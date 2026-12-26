@@ -55,6 +55,36 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
     ID from `git rev-parse 'v2.2.0^{commit}'` (adjust for the actual release tag). Keep the pinned
     `AllowedAPKSigningKeys` and submit the metadata in a merge request to fdroiddata.
 
+## Google Play
+
+Google Play accepts only App Bundles (AAB) for new apps and always signs the APKs it serves itself
+(Play App Signing). The app uses the **same** release key on Play as on GitHub and F-Droid, so
+installs from any channel can update each other. Play therefore holds a copy of this key (uploaded
+encrypted, once), and the same key is also the upload key.
+
+Store texts live in `metadata/play/en-US/` (`title.txt`, `short_description.txt`,
+`full_description.txt`), the feature graphic in `metadata/play/en-US/images/featureGraphic.png`;
+the phone screenshots are the framed app shots in `docs/assets/appshots/` (9:16, as Play requires).
+`make appshots` regenerates both image sets. The privacy policy URL is
+`https://smartphonehowto.com/privacy/#app`.
+
+One-time key upload:
+
+1. In Play Console, open Test and release > App integrity > App signing (or the signing step of the
+   first release), choose to use your own key, "Export and upload a key from Java keystore", and
+   download `pepk.jar` and the encryption public key into `tmp/`.
+2. `make play-key PEPK_JAR=tmp/pepk.jar PLAY_ENC_KEY=tmp/encryption_public_key.pem`. It checks the
+   KeePassXC key against the pinned certificate and writes `dist/play-signing-key.zip`, encrypted
+   for Google. Upload that file on the same page.
+
+Every release (after the steps above, at the release commit or a later one that only changes
+tooling, docs or metadata):
+
+1. `make sign-bundle` builds the AAB and signs it with the release key into
+   `dist/smartphonehowto-<version>.aab`, refusing unless the signer matches the pinned certificate.
+2. Upload the `.aab` in Play Console, release notes from
+   `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
+
 ## Checking reproducibility
 
 F-Droid builds the tagged commit itself, copies the signature from the APK on GitHub onto its own
