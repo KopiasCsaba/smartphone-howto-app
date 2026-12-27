@@ -61,7 +61,7 @@ echo "==> fdroid fetchsrclibs / build"
 rc=0
 for vc in $VERCODES; do
     echo "==> $APPID:$vc"
-    command -v sudo >/dev/null || apt-get install -qy --no-install-recommends sudo >/dev/null
+    hash -r; [ -x /usr/bin/sudo ] || apt-get install -qy --no-install-recommends sudo >/dev/null
     fdroid fetchsrclibs "$APPID:$vc" --verbose
     (unset CI; fdroid build --verbose --test --refresh-scanner --on-server --no-tarball "$APPID:$vc") || rc=$?
 done
