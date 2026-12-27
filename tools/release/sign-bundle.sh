@@ -65,7 +65,12 @@ CERTS=$({ printf '%s\n' "$KS_PASS"; cat "$SECRET_DIR/ks.p12"; } | docker run --r
         jarsigner -keystore /keys/ks.p12 -storetype PKCS12 -storepass:env KS_PASS -keypass:env KS_PASS \
             -digestalg SHA-256 -signedjar "$2" "$1" "$KEY_ALIAS" >&2
         chown --reference=/out "$2"
-        jarsigner -verify -strict "$2" >&2
+        # No -strict: it fails on any self-signed signer, and app signing certificates always are.
+        # The plain check still fails on broken digests; "jar verified" rules out an unsigned jar,
+        # and the signer itself is checked against the pin below.
+        jarsigner -verify "$2" > /tmp/verify.log 2>&1 || { cat /tmp/verify.log >&2; exit 1; }
+        cat /tmp/verify.log >&2
+        grep -q "^jar verified" /tmp/verify.log || { echo "error: $2 did not verify" >&2; exit 1; }
         keytool -printcert -jarfile "$2"' sh "$IN" /out/signed.aab) \
     || die "signing or signature verification failed"
 
