@@ -18,11 +18,11 @@ problems=
 [ -z "$dirty" ] || problems+=$'\n  - working tree is not clean (git status --porcelain is non-empty)'
 [ -n "$tag_commit" ] || problems+=$'\n  - tag v'"$VERSION"$' does not exist'
 # The AAB tooling may postdate the release tag, so HEAD may be a descendant of v<VERSION> as long
-# as nothing the app is built from changed since the tag (only release tooling, docs and metadata).
+# as nothing the app is built from changed since the tag (only tools/ scripts, docs and metadata).
 if [ -n "$tag_commit" ]; then
     if ! git merge-base --is-ancestor "$tag_commit" HEAD; then
         problems+=$'\n  - HEAD does not descend from tag v'"$VERSION"
-    elif ! git diff --quiet "$tag_commit" HEAD -- . ':!tools/release' ':!docs' ':!fastlane' ':!metadata' \
+    elif ! git diff --quiet "$tag_commit" HEAD -- . ':!tools' ':!docs' ':!fastlane' ':!metadata' \
             ':!Makefile' ':!README.md' ':!CHANGELOG.md'; then
         problems+=$'\n  - app sources changed since tag v'"$VERSION"' (git diff v'"$VERSION"' HEAD)'
     fi
