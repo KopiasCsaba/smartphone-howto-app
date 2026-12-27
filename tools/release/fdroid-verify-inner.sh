@@ -7,7 +7,7 @@
 #
 # Mounts: /src (repo, read-only), /in (metadata, srclibs, signed APK, cert fingerprint), /out.
 set -euo pipefail
-: "${COMMIT:?}" "${FDROIDSERVER_COMMIT:?}" "${APPID:?}" "${VERCODE:?}"
+: "${COMMIT:?}" "${FDROIDSERVER_COMMIT:?}" "${APPID:?}" "${VERCODES:?}"
 
 # shellcheck source=/dev/null
 source /etc/profile.d/bsenv.sh   # Provided by the buildserver image.
@@ -30,13 +30,13 @@ cp /in/srclibs/flutter.yml srclibs/
 # The recipe, pointed at the commit under test, the local repo and the local reference binary.
 sed -e "s|^\(    commit:\).*|\1 $COMMIT|" \
     -e "s|^Repo:.*|Repo: /src|" \
-    -e "s|^Binaries:.*|Binaries: https://localhost:8443/smartphonehowto-%v.apk|" \
+    -e "s|^\(    binary:\) https://.*/releases/download/v%v/|\1 https://localhost:8443/|" \
     -e "s|^\(# \)\?AllowedAPKSigningKeys:.*|AllowedAPKSigningKeys: $(cat /in/test-cert.sha256)|" \
     /in/metadata.yml > "metadata/$APPID.yml"
-grep -nE '^(Repo|Binaries|AllowedAPKSigningKeys):|^    commit:' "metadata/$APPID.yml"
+grep -nE '^(Repo|AllowedAPKSigningKeys):|^    (commit|binary):' "metadata/$APPID.yml"
 chown -R vagrant "$home_vagrant"
 
-echo "==> local https server for Binaries: (fdroid only downloads over https)"
+echo "==> local https server for the binary: URLs (fdroid only downloads over https)"
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost \
     -addext subjectAltName=DNS:localhost -keyout /tmp/key.pem -out /tmp/cert.pem 2>/dev/null
 python3 - <<'EOF' &
@@ -56,9 +56,10 @@ fdroid() {
         HOME="$home_vagrant" GRADLE_USER_HOME="$home_vagrant/.gradle" "$fdroidserver/fdroid" "$@"
 }
 echo "==> fdroid fetchsrclibs / build"
-fdroid fetchsrclibs "$APPID:$VERCODE" --verbose
+targets=(); for vc in $VERCODES; do targets+=("$APPID:$vc"); done
+fdroid fetchsrclibs "${targets[@]}" --verbose
 rc=0
-(unset CI; fdroid build --verbose --test --refresh-scanner --on-server --no-tarball "$APPID:$VERCODE") || rc=$?
+(unset CI; fdroid build --verbose --test --refresh-scanner --on-server --no-tarball "${targets[@]}") || rc=$?
 
 echo "==> results"
 cp -a tmp/. /out/ 2>/dev/null || true

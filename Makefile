@@ -47,6 +47,10 @@ APK_DIR     := build/app/outputs/flutter-apk
 APP_VERSION := $(shell awk '/^version:/ {split($$2, v, "+"); print v[1]; exit}' pubspec.yaml)
 DEBUG_APK   := $(APK_DIR)/smartphonehowto-$(APP_VERSION)-debug.apk
 RELEASE_APK := $(APK_DIR)/app-release.apk
+# Per-ABI release APKs, one Flutter build each, exactly as the F-Droid recipe builds them
+# (flutter target platform:Android ABI). Flutter gives each split versionCode N*1000 + base
+# (armeabi-v7a 1, arm64-v8a 2, x86_64 4).
+SPLIT_ABIS  := android-arm:armeabi-v7a android-arm64:arm64-v8a android-x64:x86_64
 RELEASE_AAB := build/app/outputs/bundle/release/app-release.aab
 
 # PUB_CACHE is <repo>/.pub-cache (git-ignored), exactly like the F-Droid recipe.
@@ -125,10 +129,14 @@ debug: flutter-sdk ## Build the debug APK (signed with the persisted debug key)
 	@echo ""
 	@echo "==> Debug APK: $(REPO_ROOT)/$(DEBUG_APK)"
 
-release: flutter-sdk ## Build the unsigned universal release APK
+release: flutter-sdk ## Build the unsigned release APKs: universal, plus one per ABI (armeabi-v7a, arm64-v8a, x86_64) for F-Droid
 	$(FLUTTER) build apk --release
+	@set -e; for p in $(SPLIT_ABIS); do \
+	  $(FLUTTER) build apk --release --split-per-abi --target-platform=$${p%%:*}; done
 	@echo ""
-	@echo "==> Release APK (unsigned): $(REPO_ROOT)/$(RELEASE_APK)"
+	@echo "==> Release APKs (unsigned):"
+	@echo "    $(REPO_ROOT)/$(RELEASE_APK)"
+	@for p in $(SPLIT_ABIS); do echo "    $(REPO_ROOT)/$(APK_DIR)/app-$${p#*:}-release.apk"; done
 
 bundle: flutter-sdk ## Build the unsigned release AAB (Google Play upload format)
 	$(FLUTTER) build appbundle --release
@@ -146,11 +154,11 @@ repro-check: flutter-sdk ## Build the release APK twice from scratch (in the con
 	    mkdir -p /tmp/a /tmp/b; cd /tmp/a; unzip -qo /tmp/first.apk; cd /tmp/b; unzip -qo $(C_REPO)/$(RELEASE_APK); \
 	    diff -rq /tmp/a /tmp/b || true; exit 1; fi'
 
-fdroid-verify: release ## Build HEAD with F-Droid's tooling (buildserver image) and verify a test-signed `make release` APK against it (slow, needs network)
-	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" tools/release/fdroid-verify.sh
+fdroid-verify: release ## Build HEAD with F-Droid's tooling (buildserver image) and verify the test-signed per-ABI `make release` APKs against it (slow, needs network)
+	SPLIT_ABIS="$(SPLIT_ABIS)" IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" tools/release/fdroid-verify.sh
 
-sign: release ## Sign the release APK with the KeePassXC key into dist/ (needs clean tree at tag v<version>; ALLOW_DIRTY=1 for a test signing)
-	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" IN="$(RELEASE_APK)" tools/release/sign.sh
+sign: release ## Sign the release APKs (universal + per-ABI) with the KeePassXC key into dist/ (needs clean tree at tag v<version>; ALLOW_DIRTY=1 for a test signing)
+	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" SPLIT_ABIS="$(SPLIT_ABIS)" tools/release/sign.sh
 
 sign-bundle: bundle ## Sign the release AAB with the KeePassXC key into dist/ for Google Play (same checks as sign; ALLOW_DIRTY=1 for a test signing)
 	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" IN="$(RELEASE_AAB)" tools/release/sign-bundle.sh
@@ -186,8 +194,9 @@ promo: ## Build the Google Play promo video (dist/promo-video.mp4) from the reco
 apk-path: ## Print the debug APK path (no build)
 	@echo "$(REPO_ROOT)/$(DEBUG_APK)"
 
-release-apk-path: ## Print the unsigned release APK path (no build)
+release-apk-path: ## Print the unsigned release APK paths, universal first (no build)
 	@echo "$(REPO_ROOT)/$(RELEASE_APK)"
+	@for p in $(SPLIT_ABIS); do echo "$(REPO_ROOT)/$(APK_DIR)/app-$${p#*:}-release.apk"; done
 
 shell: DOCKER_TTY := -it
 shell: flutter-sdk ## Open an interactive shell in the build container

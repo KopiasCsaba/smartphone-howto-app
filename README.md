@@ -105,6 +105,9 @@ the course and doing the exercises alongside it is the complete experience.
 ## Download
 
 Get the latest APK from the [Releases](../../releases) page. F-Droid: coming soon.
+`smartphonehowto-<version>.apk` runs on every phone; the smaller
+`smartphonehowto-<version>-arm64-v8a.apk` fits almost all current phones
+(`-armeabi-v7a` is for older 32-bit phones, `-x86_64` for emulators and Chromebooks).
 
 [<img src="docs/assets/badges/obtainium.png" height="60" alt="Get it on Obtainium">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/KopiasCsaba/smartphone-howto-app)
 
@@ -145,10 +148,10 @@ target.
 
 ```sh
 make debug             # debug APK (signed with the persisted key in .android-debug/, back it up)
-make release           # unsigned release APK
+make release           # unsigned release APKs (universal + one per ABI)
 make apk-path          # debug APK path, without building
-make release-apk-path  # unsigned release APK path, without building
-make sign              # build, sign with KeePassXC and print the verified APK path
+make release-apk-path  # unsigned release APK paths, without building
+make sign              # build, sign all release APKs with KeePassXC and print their paths
 make fdroid-verify     # compare with F-Droid's build of HEAD using a throwaway key
 make analyze           # flutter analyze
 make test              # flutter test

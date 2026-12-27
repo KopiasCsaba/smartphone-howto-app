@@ -12,18 +12,19 @@ AutoName: Smartphone How-To
 
 RepoType: git
 Repo: https://github.com/KopiasCsaba/smartphone-howto-app.git
-Binaries: https://github.com/KopiasCsaba/smartphone-howto-app/releases/download/v%v/smartphonehowto-%v.apk
-
 # Flutter: the srclib is flutter@stable and the exact SDK version is checked out from the
 # repo's .flutter-version (same file `make` uses), so a Flutter bump needs no edit here
 # and the fdroiddata update bot keeps working. Paths match the Makefile container
 # (/home/vagrant/build/<appid>, /home/vagrant/build/srclib/flutter) for reproducibility.
-# `commit: v2.2.0` is a placeholder until the tag exists; replace with the tag's commit hash.
+# One build per ABI (Flutter --split-per-abi: versionCode = N*1000 + pubspec versionCode with
+# armeabi-v7a 1, arm64-v8a 2, x86_64 4), each verified against its signed APK on the GitHub release.
+# `commit: v2.2.1` is the tag; the fdroiddata copy uses the tag's full commit hash.
 Builds:
-  - versionName: 2.2.0
-    versionCode: 11
-    commit: v2.2.0
-    output: build/app/outputs/flutter-apk/app-release.apk
+  - versionName: 2.2.1
+    versionCode: 1012
+    commit: v2.2.1
+    output: build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+    binary: https://github.com/KopiasCsaba/smartphone-howto-app/releases/download/v%v/smartphonehowto-%v-armeabi-v7a.apk
     ndk: r28c
     srclibs:
       - flutter@stable
@@ -38,12 +39,13 @@ Builds:
       - .pub-cache
     build:
       - export PUB_CACHE=$(pwd)/.pub-cache
-      - $$flutter$$/bin/flutter build apk --release
+      - $$flutter$$/bin/flutter build apk --release --split-per-abi --target-platform=android-arm
 
   - versionName: 2.2.1
-    versionCode: 12
+    versionCode: 2012
     commit: v2.2.1
-    output: build/app/outputs/flutter-apk/app-release.apk
+    output: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+    binary: https://github.com/KopiasCsaba/smartphone-howto-app/releases/download/v%v/smartphonehowto-%v-arm64-v8a.apk
     ndk: r28c
     srclibs:
       - flutter@stable
@@ -58,7 +60,28 @@ Builds:
       - .pub-cache
     build:
       - export PUB_CACHE=$(pwd)/.pub-cache
-      - $$flutter$$/bin/flutter build apk --release
+      - $$flutter$$/bin/flutter build apk --release --split-per-abi --target-platform=android-arm64
+
+  - versionName: 2.2.1
+    versionCode: 4012
+    commit: v2.2.1
+    output: build/app/outputs/flutter-apk/app-x86_64-release.apk
+    binary: https://github.com/KopiasCsaba/smartphone-howto-app/releases/download/v%v/smartphonehowto-%v-x86_64.apk
+    ndk: r28c
+    srclibs:
+      - flutter@stable
+    prebuild:
+      - flutterVersion=$(cat .flutter-version)
+      - '[[ $flutterVersion ]]'
+      - git -C $$flutter$$ checkout -f $flutterVersion
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get --enforce-lockfile
+    scandelete:
+      - .pub-cache
+    build:
+      - export PUB_CACHE=$(pwd)/.pub-cache
+      - $$flutter$$/bin/flutter build apk --release --split-per-abi --target-platform=android-x64
 
 # Fill from `make keygen` / `make fingerprint` (same value as tools/release/signing-cert.sha256).
 AllowedAPKSigningKeys: ed1e85fbbdbb6e16c98de5c80640e28d1790e6b4b51f710e9065ee9a481d1b51
@@ -66,5 +89,9 @@ AllowedAPKSigningKeys: ed1e85fbbdbb6e16c98de5c80640e28d1790e6b4b51f710e9065ee9a4
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 UpdateCheckData: pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
+VercodeOperation:
+  - 1000 + %c
+  - 2000 + %c
+  - 4000 + %c
 CurrentVersion: 2.2.1
-CurrentVersionCode: 12
+CurrentVersionCode: 4012

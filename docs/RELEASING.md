@@ -34,25 +34,31 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
 3. `CHANGELOG.md`: add a `## [2.2.0] - YYYY-MM-DD` section above the previous one (or replace
    `Unreleased` with the date if the section already exists).
 4. `fastlane/metadata/android/en-US/changelogs/11.txt` (named after the new versionCode): a short
-   "what's new" text for F-Droid, max 500 characters.
-5. `metadata/com.smartphonehowto.app.yml`: append an entry to `Builds:` (copy the previous one,
-   change versionName, versionCode and `commit: v2.2.0`) and update `CurrentVersion` /
-   `CurrentVersionCode`. Once the app is in fdroiddata, its bot does this automatically from new tags
+   "what's new" text for F-Droid, max 500 characters. F-Droid ships one APK per ABI and looks the
+   text up by each APK's versionCode, so put the same text in `1011.txt`, `2011.txt` and `4011.txt`
+   too (`11.txt` is for the universal APK).
+5. `metadata/com.smartphonehowto.app.yml`: replace the three `Builds:` entries (one per ABI) with
+   new ones: change versionName, the versionCodes (`1000 + 11`, `2000 + 11`, `4000 + 11`, the
+   values Flutter's `--split-per-abi` gives) and `commit: v2.2.0`, and update `CurrentVersion` /
+   `CurrentVersionCode` (the highest one, `4011`). Once the app is in fdroiddata, its bot does this automatically from new tags
    (`UpdateCheckMode: Tags`, versions read from `pubspec.yaml`); this copy is the reference.
 6. Commit: `git commit -am "release: 2.2.0"` (add the new changelog file first).
 7. Tag that commit: `git tag -s v2.2.0 -m "Smartphone How-To 2.2.0"` (`-a` instead of `-s` without a
    GPG key). The tag must be exactly `v<version>`.
-8. `make sign`. It builds the unsigned release APK and signs it into `dist/smartphonehowto-2.2.0.apk`.
-   It refuses to run if the tree is dirty, HEAD isn't at tag `v<version>` (or a later commit that
+8. `make sign`. It builds the unsigned release APKs (universal, plus one per ABI with exactly the
+   commands of the F-Droid recipe) and signs them into `dist/`: `smartphonehowto-2.2.0.apk` and
+   `smartphonehowto-2.2.0-armeabi-v7a.apk`, `-arm64-v8a.apk`, `-x86_64.apk`. The master password is
+   asked once. It refuses to run if the tree is dirty, HEAD isn't at tag `v<version>` (or a later commit that
    only changes release tooling, docs or store metadata), the input APK is already
    signed, or the signer certificate doesn't match the pinned one. `ALLOW_DIRTY=1 make sign` is for
-   local tests only: it writes a `-dirty` APK that must never be published.
+   local tests only: it writes `-dirty` APKs that must never be published.
 9. Push: `git push && git push origin v2.2.0`.
-10. On GitHub, create a release from tag `v2.2.0`, paste the changelog section, and upload
-    `dist/smartphonehowto-2.2.0.apk` under exactly that name. F-Droid's `Binaries:` line downloads it
-    from there and only publishes it if its own build of the same tag is identical.
+10. On GitHub, create a release from tag `v2.2.0`, paste the changelog section, and upload all four
+    `dist/smartphonehowto-2.2.0*.apk` files under exactly those names. Each F-Droid build's `binary:`
+    URL downloads its per-ABI APK from there, and F-Droid only publishes it if its own build of the
+    same tag is identical. The universal APK is for direct downloads (and Obtainium) only.
 11. For the first F-Droid submission, copy `metadata/com.smartphonehowto.app.yml` into fdroiddata's
-    `metadata/` directory. In that copy replace the build's `commit: v2.2.0` with the full commit
+    `metadata/` directory. In that copy replace each build's `commit: v2.2.0` with the full commit
     ID from `git rev-parse 'v2.2.0^{commit}'` (adjust for the actual release tag). Keep the pinned
     `AllowedAPKSigningKeys` and submit the metadata in a merge request to fdroiddata.
 
@@ -60,7 +66,10 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
 
 Google Play accepts only App Bundles (AAB) for new apps and always signs the APKs it serves itself
 (Play App Signing). The app uses the **same** release key on Play as on GitHub and F-Droid, so
-installs from any channel can update each other. Play therefore holds a copy of this key (uploaded
+installs from any channel can update each other. One exception: F-Droid's per-ABI APKs carry
+versionCode `N*1000 + base` (e.g. 2012), while Play and the universal GitHub APK carry the base
+(e.g. 12). So GitHub/Play → F-Droid updates work, but Play cannot update an F-Droid install
+(Android refuses a lower versionCode) unless the user uninstalls first. Play therefore holds a copy of this key (uploaded
 encrypted, once), and the same key is also the upload key.
 
 Store texts live in `metadata/play/en-US/` (`title.txt`, `short_description.txt`,
@@ -92,20 +101,21 @@ F-Droid builds the tagged commit itself, copies the signature from the APK on Gi
 unsigned build, and publishes only if that verifies. So the unsigned APK must come out bit-for-bit
 the same on every build.
 
-1. Locally: `make clean release`, save `build/app/outputs/flutter-apk/app-release.apk`, then
-   `make clean release` again and compare (`sha256sum`, or `diffoscope` for details). Both must match.
+1. Locally: `make repro-check` (universal APK), or for the per-ABI APKs: `make clean release`, save
+   `build/app/outputs/flutter-apk/app-*-release.apk`, then `make clean release` again and compare (`sha256sum`, or `diffoscope` for details). Both must match.
 2. F-Droid side: `make fdroid-verify` (commit first; it builds `HEAD`). It runs
    `tools/release/fdroid-verify.sh`, which:
-   1. signs the `make release` APK with a throwaway test key (never the release key);
+   1. signs the three per-ABI `make release` APKs with a throwaway test key (never the release key);
    2. in F-Droid's buildserver image (`registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie`,
       pinned by digest, with a pinned fdroidserver commit) sets up the layout fdroiddata's CI uses
       (`metadata/`, `srclibs/flutter.yml`, `/home/vagrant/build/...`), with the recipe pointed at
-      `HEAD`, the local repo, the test-signed APK as `Binaries:` (served over local https) and the
+      `HEAD`, the local repo, the test-signed APKs as the builds' `binary:` (served over local https) and the
       test key as `AllowedAPKSigningKeys`;
-   3. runs `fdroid fetchsrclibs` and `fdroid build --test --on-server --no-tarball`: F-Droid builds
-      the app, copies the signature from the test-signed APK onto its unsigned build and verifies
+   3. runs `fdroid fetchsrclibs` and `fdroid build --test --on-server --no-tarball` for all three
+      versionCodes: F-Droid builds each APK, copies the signature from the matching test-signed APK
+      onto its unsigned build and verifies
       it, then checks the signer;
-   4. prints both unsigned sha256 sums and `VERIFIED` or `NOT VERIFIED`.
+   4. prints both unsigned sha256 sums per ABI and `VERIFIED` (all three) or `NOT VERIFIED`.
 
    It needs network and is slow (the first run took about 2 hours, most of it the Flutter clone
    and the NDK download). Output: `tmp/fdroid-verify/` (`fdroid-build.log`, both APKs). If it
