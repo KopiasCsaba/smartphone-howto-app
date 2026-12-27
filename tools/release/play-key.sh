@@ -32,17 +32,20 @@ stage=$(mktemp -d dist/.pepk.XXXXXX)
 trap 'rm -rf "${SECRET_DIR:?}" "${stage:?}"' EXIT
 # PEPK reads the keystore password and the key password from the terminal (no flags for them), and
 # JDK keystores of type PKCS12 need no --keystore-type: the JDK default type is pkcs12 (JDK 9+) and
-# reads PKCS#12 files. `script` provides the pty PEPK may require; echo is turned off first so the
-# passwords (both equal KS_PASS, as in keygen) are never printed.
+# reads PKCS#12 files. PEPK takes passwords only as argv (visible in the process list) or from a
+# console (System.console(), which is null without a tty), so `script` gives it a pty and the
+# passwords (store, then key; both equal KS_PASS, as in keygen) are typed into it from the tmpfs.
+# PEPK reads them with echo off; the log is still filtered so they can never be printed.
 { printf '%s\n' "$KS_PASS"; cat "$SECRET_DIR/ks.p12"; } | docker run --rm -i --network none \
     -e KEY_ALIAS="$KEY_ALIAS" --tmpfs /keys -v "$REPO_ROOT":/work:ro -v "$REPO_ROOT/$stage":/out -w /work "$IMAGE" sh -ec '
         IFS= read -r KS_PASS
         cat > /keys/ks.p12
         [ -s /keys/ks.p12 ] || { echo "error: empty keystore from KeePassXC" >&2; exit 1; }
-        { printf "%s\n" "$KS_PASS"; printf "%s\n" "$KS_PASS"; } > /keys/pw
-        script -qec "stty -echo; java -jar \"$1\" --keystore=/keys/ks.p12 --alias=\"$KEY_ALIAS\" \
-            --output=/out/play-signing-key.zip --include-cert --rsa-aes-encryption \
-            --encryption-key-path=\"$2\" < /keys/pw" /dev/null >&2
+        printf "%s\n" "$KS_PASS" > /keys/pw
+        { sleep 3; cat /keys/pw; sleep 2; cat /keys/pw; sleep 5; } | script -qfec "java -jar \"$1\" \
+            --keystore=/keys/ks.p12 --alias=\"$KEY_ALIAS\" --output=/out/play-signing-key.zip \
+            --include-cert --rsa-aes-encryption --encryption-key-path=\"$2\"" /dev/null >/keys/log 2>&1 || true
+        grep -vF -- "$KS_PASS" /keys/log >&2 || true
         [ -s /out/play-signing-key.zip ] || { echo "error: PEPK produced no output" >&2; exit 1; }
         chown --reference=/out /out/play-signing-key.zip' sh "$PEPK_JAR" "$PLAY_ENC_KEY" \
     || die "PEPK export failed"
