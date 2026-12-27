@@ -62,7 +62,7 @@ rc=0
 for vc in $VERCODES; do
     echo "==> $APPID:$vc"
     hash -r; [ -x /usr/bin/sudo ] || apt-get install -qy --no-install-recommends sudo >/dev/null
-    fdroid fetchsrclibs "$APPID:$vc" --verbose
+    fdroid fetchsrclibs "$APPID:$vc" --verbose || { rc=1; continue; }
     (unset CI; fdroid build --verbose --test --refresh-scanner --on-server --no-tarball "$APPID:$vc") || rc=$?
 done
 
