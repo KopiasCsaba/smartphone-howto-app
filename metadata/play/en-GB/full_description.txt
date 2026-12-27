@@ -1,0 +1,31 @@
+Practise using your Android phone one step at a time: tap, scroll, type, copy and paste. For seniors and anyone new to smartphones. The exercises work offline, with no ads or sign-in.
+
+The exercises explain what to do, then let you try it yourself. For example, if you hold your finger down too long when you mean to tap, the app says "Oh, that was a long-press!"
+
+<b>Setting it up for a parent or grandparent?</b>
+Install it on their phone, put the icon on the home screen and do the first exercise together. A tick shows which exercises they've finished, so they can pick up where they left off. All exercises are free. The paid video course is optional.
+
+<b>What you can practise</b>
+• Touchscreen gestures: tap, double-tap, press and hold (long-press), drag, zoom and rotate with two fingers, scroll up, down and sideways
+• The on-screen keyboard: open and close it, type and delete text, including capital letters, numbers and symbols
+• The text cursor: place it, select text, copy and paste
+• Menus (including the side menu), pop-up windows, tabs and buttons
+• Loading and progress indicators, so you know when to wait
+• Sharing: send and receive text, photos and files using other apps
+
+<b>What does this symbol mean?</b>
+A guide to common Android icons, such as aeroplane mode, Wi-Fi, missed call, alarm, back and share. Icons can look a little different from phone to phone.
+
+<b>Private and offline</b>
+• No ads, no account, no sign-in
+• Collects no personal data and tracks nothing
+• Asks for no permissions
+• Works offline. Only the website and app store links need an internet connection.
+• Open source (GPL-3.0)
+
+<b>Optional video course</b>
+The paid video course is optional. In about 8 hours of lessons, one teacher shows you how to make calls, send texts, take photos, make video calls and make the text on your Android phone easier to read. The course is for Android phones, not iPhones. The "Enroll in the course" button opens our website (Master Your Smartphone) in your browser. The course is sold separately on Udemy under the title "Smartphone Basics for Seniors and Beginners, Step by Step".
+
+The Featured apps section links to Google Play or F-Droid for apps shown in the course.
+
+Android 7 or newer. Instructions are in English.

@@ -57,7 +57,7 @@ def rounded_mask(size, r):
     return m
 
 
-def compose(src, headline, subline, ink="white", sub_ink=(255, 255, 255, 235)):
+def compose(src, headline, subline, ink="white", sub_ink=(255, 255, 255, 235), sub_size=46):
     w, h = W * S, H * S
     canvas = gradient(w, h).convert("RGBA")
 
@@ -73,7 +73,7 @@ def compose(src, headline, subline, ink="white", sub_ink=(255, 255, 255, 235)):
     d.multiline_text((w / 2, 150 * S), headline, font=BOLD(96), fill=ink,
                      anchor="ma", align="center", spacing=22 * S)
     if subline:
-        d.text((w / 2, 430 * S), subline, font=REG(46), fill=sub_ink, anchor="ma")
+        d.text((w / 2, 430 * S), subline, font=REG(sub_size), fill=sub_ink, anchor="ma")
 
     sw = SCREEN_W * S
     draw_phone(canvas, src, sw, ((w - sw) // 2 - BEZEL * S, PHONE_Y * S))
