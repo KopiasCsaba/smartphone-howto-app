@@ -76,7 +76,7 @@ RUN = $(DOCKER_RUN) sh -c '"$$@"; rc=$$?; \
 FLUTTER = $(RUN) flutter --suppress-analytics
 
 .DEFAULT_GOAL := help
-.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release bundle repro-check fdroid-verify sign sign-bundle play-key keygen fingerprint verification-metadata clean shell apk-path release-apk-path appshots
+.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release bundle repro-check fdroid-verify sign sign-bundle play-key keygen fingerprint verification-metadata clean shell apk-path release-apk-path appshots promo-record promo
 
 help: ## Show this help
 	@echo "Smartphone How-To — Docker Flutter/Android build (Flutter $(FLUTTER_VERSION))"
@@ -176,6 +176,12 @@ clean: flutter-sdk ## Remove build outputs (flutter clean)
 appshots: ## Regenerate the framed app shots (docs/assets/appshots) and the Google Play graphics (metadata/play)
 	tools/appshots/run.sh
 	tools/appshots/.venv/bin/python tools/appshots/play_assets.py
+
+promo-record: ## Record the raw app clips for the promo video on the running emulator (tools/promo/raw)
+	tools/promo/record.sh
+
+promo: ## Build the Google Play promo video (dist/promo-video.mp4) from the recorded clips
+	tools/promo/build.sh
 
 apk-path: ## Print the debug APK path (no build)
 	@echo "$(REPO_ROOT)/$(DEBUG_APK)"
