@@ -28,8 +28,7 @@ SCR_W = 430
 SCR_H = round(SCR_W * 1920 / 864)
 BEZEL, RADIUS = 16, 58
 PH_W, PH_H = SCR_W + 2 * BEZEL, SCR_H + 2 * BEZEL
-PH_X, PH_Y = 1290, (H - PH_H) // 2
-TEXT_X = 150
+PH_X, PH_Y = (W - PH_W) // 2, (H - PH_H) // 2
 
 
 def font(style):
@@ -54,11 +53,6 @@ def ease_out(t):
 def ease_in_out(t):
     t = clamp(t)
     return 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
-
-
-def ease_back(t, s=1.7):
-    t = clamp(t) - 1
-    return t * t * ((s + 1) * t + s) + 1
 
 
 # ---------- static layers ----------
@@ -129,17 +123,8 @@ def clip_frame(name, idx):
     return Image.open(files[idx]).convert("RGB")
 
 
-def screen_image(frame, zoom, fy):
-    """Crop the frame around vertical focus fy (0..1) at the given zoom, sized to the phone screen."""
-    fw, fh = frame.size
-    cw, ch = fw / zoom, fh / zoom
-    cy = clamp(fy * fh - ch / 2, 0, fh - ch)
-    cx = (fw - cw) / 2
-    return frame.resize((SCR_W, SCR_H), Image.Resampling.LANCZOS, box=(cx, cy, cx + cw, cy + ch))
-
-
-def draw_phone(canvas, screen, dx=0, alpha=1.0):
-    x, y = PH_X + round(dx), PH_Y
+def draw_phone(canvas, screen, dx=0, alpha=1.0, dy=0):
+    x, y = PH_X + round(dx), PH_Y + round(dy)
     layer = Image.new("RGBA", (W, H))
     layer.alpha_composite(SHADOW, (max(0, x - 80), y - 80)) if x - 80 >= 0 else None
     body = BODY.copy()
@@ -172,44 +157,32 @@ def text_block(canvas, lines, x, y, t_in, t, t_out=None, anchor="la"):
     canvas.alpha_composite(layer)
 
 
-def accent(canvas, x, y, t_in, t, t_out=None):
-    a = ease_out((t - t_in) / 0.4)
-    if t_out is not None:
-        a *= 1 - ease_out((t - t_out) / 0.3)
-    if a <= 0:
-        return
-    d = ImageDraw.Draw(canvas)
-    d.rounded_rectangle((x, y, x + round(120 * a), y + 10), 5, fill=INK)
-
-
 # ---------- timeline ----------
-# Each scene reads first, then plays: the caption appears while the phone shows a frozen, dimmed
-# first frame (LEAD seconds); then the phone brightens and the clip plays at normal speed; the result
-# stays on screen at the end. One caption per scene, so there is only one thing to look at at a time.
-# segs: (clip, first_frame, last_frame, speed[, extra_hold_frames_on_last])
-# call: magnified card (time_in_scene, time_out, region box in 0..1 screen coordinates)
-LEAD = 1.5
-HOLD = 1.6
-L, HF = round(LEAD * 30), round(HOLD * 30)
-SCENES = [
-    dict(name="tap-wrong", segs=[("tap", 4, 4, 1.0, L - 1), ("tap", 4, 80, 1.0, HF)],
-         call=[(LEAD + 1.6, 99, (0.02, 0.77, 0.80, 0.815))],
-         caps=[(0.15, "Held too long?", "The app tells you what happened.")]),
-    dict(name="tap-right", segs=[("tap", 138, 138, 1.0, L - 1), ("tap", 138, 276, 1.0, HF)],
-         call=[(LEAD + 0.35, 99, (0.04, 0.775, 0.96, 0.872))],
-         caps=[(0.15, "Try again.", "It counts each good tap.")]),
-    dict(name="typing", segs=[("typing", 18, 18, 1.0, L - 1), ("typing", 18, 150, 1.0, HF)],
-         call=[(LEAD + 1.1, 99, (0.02, 0.535, 0.98, 0.625))],
-         caps=[(0.15, "Practice typing.", "On your phone's own keyboard.")]),
-    dict(name="select", segs=[("select", 8, 8, 1.0, L - 1), ("select", 8, 76, 1.0, HF + 15)],
-         call=[(LEAD + 2.3, 99, (0.02, 0.79, 0.98, 0.94))],
-         caps=[(0.15, "Select a word.", "Then copy and paste it.")]),
-    dict(name="icons", segs=[("icons", 16, 16, 1.0, L - 1), ("icons", 16, 190, 1.0, 20)],
-         caps=[(0.15, "What does this\nsymbol mean?", "Look it up in the icon guide.")]),
-]
+# Alternates full-screen hero titles with the phone on its own, so there is one thing to look at at a time:
+#   hero title (read)  ->  phone demo (watch, no text)  ->  next hero title ...
+# Phone scene segs: (clip, first_frame, last_frame, speed[, extra_hold_frames_on_last]); speed < 1 is slow motion.
+# call: magnified card of the result (time_in_scene, region box in 0..1 screen coordinates).
+HERO = 2.6
 INTRO = 3.0
 OUTRO = 5.5
-XFADE = 0.3
+LEAD = 18          # frames the phone rests on its first frame before the action starts
+SCENES = [
+    dict(title="Held too long?", sub="The app tells you what happened.",
+         segs=[("tap", 4, 4, 1.0, LEAD), ("tap", 4, 80, 1.0, 55)],
+         call=(2.25, (0.02, 0.77, 0.80, 0.815))),
+    dict(title="Try again.", sub="It counts each good tap.",
+         segs=[("tap", 138, 138, 1.0, LEAD), ("tap", 138, 228, 1.0), ("tap", 228, 240, 0.35),
+               ("tap", 240, 240, 1.0, 60)],                       # slow, then still: no frantic wiggle
+         call=(1.0, (0.04, 0.775, 0.96, 0.872))),
+    dict(title="Practice typing.", sub="On your phone's own keyboard.",
+         segs=[("typing", 18, 18, 1.0, LEAD), ("typing", 18, 150, 1.0, 45)],
+         call=(1.75, (0.02, 0.535, 0.98, 0.625))),
+    dict(title="Select a word.", sub="Then copy and paste it.",
+         segs=[("select", 8, 8, 1.0, LEAD), ("select", 8, 76, 1.0, 60)],
+         call=(2.95, (0.02, 0.79, 0.98, 0.94))),
+    dict(title="What does this\nsymbol mean?", sub="Look it up in the icon guide.",
+         segs=[("icons", 16, 16, 1.0, LEAD), ("icons", 16, 190, 1.0, 25)]),
+]
 
 
 def seg_frames(seg):
@@ -219,56 +192,42 @@ def seg_frames(seg):
     return [(clip, a + i * speed) for i in range(n)] + [(clip, b)] * hold
 
 
-for s in SCENES:
-    s["frames"] = [f for seg in s["segs"] for f in seg_frames(seg)]
-    s["dur"] = len(s["frames"]) / FPS
+for sc in SCENES:
+    sc["frames"] = [f for seg in sc["segs"] for f in seg_frames(seg)]
+    sc["dur"] = len(sc["frames"]) / FPS
+
+PARTS = [("intro", INTRO, None)]
+for sc in SCENES:
+    PARTS += [("hero", HERO, sc), ("phone", sc["dur"], sc)]
+PARTS.append(("outro", OUTRO, None))
 
 
-def zoom_at(keys, t):
-    if t <= keys[0][0]:
-        return keys[0][1:]
-    for (t0, z0, f0), (t1, z1, f1) in zip(keys, keys[1:]):
-        if t < t1:
-            k = ease_in_out((t - t0) / (t1 - t0))
-            return z0 + (z1 - z0) * k, f0 + (f1 - f0) * k
-    return keys[-1][1:]
-
-
-def scene_raw(s, t):
-    i = int(clamp(t * FPS, 0, len(s["frames"]) - 1))
-    clip, idx = s["frames"][i]
+def scene_raw(sc, t):
+    i = int(clamp(t * FPS, 0, len(sc["frames"]) - 1))
+    clip, idx = sc["frames"][i]
     return clip_frame(clip, round(idx))
 
 
-def scene_screen(s, t):
-    i = int(clamp(t * FPS, 0, len(s["frames"]) - 1))
-    clip, idx = s["frames"][i]
-    z, fy = zoom_at(s.get("zoom", [(0, 1.0, 0.5)]), t)
-    return screen_image(clip_frame(clip, round(idx)), z, fy)
+CARD_W = 660
 
 
-CARD_W = 640
-
-
-def callout(canvas, frame, box, t_in, t, t_out):
-    """Magnified card of a screen region, popping out of the phone."""
-    a = ease_out((t - t_in) / 0.35) * (1 - ease_out((t - t_out) / 0.25))
+def callout(canvas, frame, box, t_in, t, alpha):
+    """Magnified card of a screen region over the lower part of the phone; eases in gently."""
+    a = ease_out((t - t_in) / 0.6) * alpha
     if a <= 0:
         return
     fw, fh = frame.size
     x0, y0, x1, y1 = box
     region = frame.crop((round(x0 * fw), round(y0 * fh), round(x1 * fw), round(y1 * fh)))
-    cw = CARD_W
-    ch = round(region.height * cw / region.width)
-    k = 0.86 + 0.14 * ease_back((t - t_in) / 0.4)
-    cw, ch = max(2, round(cw * k)), max(2, round(ch * k))
+    k = 0.94 + 0.06 * ease_out((t - t_in) / 0.6)
+    cw = max(2, round(CARD_W * k))
+    ch = max(2, round(region.height * cw / region.width))
     img = region.resize((cw, ch), Image.Resampling.LANCZOS).convert("RGBA")
     pad = 8
     card = Image.new("RGBA", (cw + 2 * pad, ch + 2 * pad), (255, 255, 255, 255))
     card.paste(img, (pad, pad), rounded_mask((cw, ch), 18))
-    # position: centred on the region's place on the phone screen, shifted left over the phone edge
     cy = PH_Y + BEZEL + (y0 + y1) / 2 * SCR_H
-    cx = PH_X + PH_W / 2 - 150
+    cx = PH_X + PH_W / 2
     px, py = round(cx - card.width / 2), round(cy - card.height / 2)
     layer = Image.new("RGBA", (W, H))
     sh = Image.new("RGBA", (card.width + 120, card.height + 120))
@@ -280,65 +239,48 @@ def callout(canvas, frame, box, t_in, t, t_out):
     canvas.alpha_composite(layer)
 
 
-def brand(canvas, a):
-    if a <= 0:
-        return
-    layer = Image.new("RGBA", (W, H))
-    layer.alpha_composite(icon(64), (TEXT_X, 70))
-    ImageDraw.Draw(layer).text((TEXT_X + 84, 102), "Smartphone How-To", font=BOLD(34), fill=INK, anchor="lm")
-    layer.putalpha(layer.getchannel("A").point(lambda v: round(v * a)))
-    canvas.alpha_composite(layer)
-
-
-def render_intro(t):
-    c = background(t)
-    out = 1 - ease_out((t - (INTRO - 0.4)) / 0.4)
-    k = ease_back(t / 0.6)
-    size = max(1, round(260 * (0.6 + 0.4 * k)))
+def render_intro(t, tg):
+    c = background(tg)
+    out = 1 - ease_out((t - (INTRO - 0.45)) / 0.45)
+    k = ease_out(t / 0.7)
+    size = max(1, round(260 * (0.8 + 0.2 * k)))
     ic = icon(size)
-    if out < 1:
-        ic.putalpha(ic.getchannel("A").point(lambda v: round(v * out)))
+    ic.putalpha(ic.getchannel("A").point(lambda v: round(v * k * out)))
     c.alpha_composite(ic, (W // 2 - size // 2, 250 + (260 - size) // 2))
-    text_block(c, [("Smartphone How-To", BOLD(104), INK)], W // 2, 560, 0.3, t, INTRO - 0.4, anchor="ma")
-    text_block(c, [("Learn your phone by doing", REG(54), SUB)], W // 2, 700, 0.8, t, INTRO - 0.4, anchor="ma")
+    text_block(c, [("Smartphone How-To", BOLD(104), INK)], W // 2, 560, 0.3, t, INTRO - 0.45, anchor="ma")
+    text_block(c, [("Learn your phone by doing", REG(54), SUB)], W // 2, 700, 0.8, t, INTRO - 0.45, anchor="ma")
     return c
 
 
-def render_scene(si, t, t_global):
-    s = SCENES[si]
-    c = background(t_global)
-    brand(c, ease_out((t_global - INTRO + 0.2) / 0.5))
-    screen = scene_screen(s, t)
-    if t < XFADE and si > 0:                       # crossfade from the previous scene's last frame
-        prev = SCENES[si - 1]
-        screen = Image.blend(scene_screen(prev, prev["dur"] - 1 / FPS), screen, ease_in_out(t / XFADE))
-    dim = 1 - ease_in_out((t - LEAD + 0.15) / 0.35)
-    if dim > 0:
-        screen = Image.blend(screen, Image.new("RGB", screen.size, (24, 12, 4)), 0.42 * dim)
-    dx = 0
-    if si == 0:
-        dx = (1 - ease_out(t / 0.7)) * 700
-    if si == len(SCENES) - 1:
-        dx = ease_in_out((t - (s["dur"] - 0.5)) / 0.5) * 800
-    draw_phone(c, screen, dx)
-    if s.get("call"):
-        raw = scene_raw(s, t)
-        for tin, tout, box in s["call"]:
-            callout(c, raw, box, tin, t, min(tout, s["dur"] - 0.15))
-    caps = s["caps"]
-    for j, (tin, head, sub) in enumerate(caps):
-        tout = caps[j + 1][0] - 0.25 if j + 1 < len(caps) else s["dur"] - 0.12
-        lines = [(head, BOLD(92), INK)] + ([(sub, REG(46), SUB)] if sub else [])
-        accent(c, TEXT_X, 330, tin, t, tout)
-        text_block(c, lines, TEXT_X, 375, tin, t, tout)
+def render_hero(sc, t, tg):
+    c = background(tg)
+    lines = [(sc["title"], BOLD(128), INK), (sc["sub"], REG(60), SUB)]
+    y = 330 if "\n" in sc["title"] else 400
+    text_block(c, lines, W // 2, y, 0.1, t, HERO - 0.4, anchor="ma")
     return c
 
 
-def render_outro(t):
-    c = background(t + 100)
-    k = ease_back(t / 0.6)
-    size = max(1, round(200 * (0.6 + 0.4 * k)))
-    c.alpha_composite(icon(size), (W // 2 - size // 2, 170 + (200 - size) // 2))
+def render_phone(sc, t, tg):
+    c = background(tg)
+    a_in = ease_out(t / 0.5)
+    a_out = 1 - ease_in_out((t - (sc["dur"] - 0.4)) / 0.4)
+    alpha = a_in * a_out
+    raw = scene_raw(sc, t)
+    screen = raw.resize((SCR_W, SCR_H), Image.Resampling.LANCZOS)
+    draw_phone(c, screen, dy=(1 - a_in) * 120, alpha=alpha)
+    if sc.get("call"):
+        tin, box = sc["call"]
+        callout(c, raw, box, tin, t, a_out)
+    return c
+
+
+def render_outro(t, tg):
+    c = background(tg)
+    k = ease_out(t / 0.7)
+    size = max(1, round(200 * (0.8 + 0.2 * k)))
+    ic = icon(size)
+    ic.putalpha(ic.getchannel("A").point(lambda v: round(v * k)))
+    c.alpha_composite(ic, (W // 2 - size // 2, 170 + (200 - size) // 2))
     text_block(c, [("Smartphone How-To", BOLD(96), INK)], W // 2, 410, 0.2, t, anchor="ma")
     text_block(c, [("Practice the basics of your Android phone", REG(50), SUB)], W // 2, 535, 0.7, t, anchor="ma")
     text_block(c, [("No ads  ·  No account  ·  Works offline", BOLD(44), INK)], W // 2, 650, 1.4, t,
@@ -348,40 +290,34 @@ def render_outro(t):
     return c
 
 
+RENDER = {"intro": lambda sc, t, tg: render_intro(t, tg), "hero": render_hero, "phone": render_phone,
+          "outro": lambda sc, t, tg: render_outro(t, tg)}
+
+
+def frame_at(tg):
+    t = tg
+    for kind, dur, sc in PARTS:
+        if t < dur or kind == "outro":
+            return RENDER[kind](sc, t, tg)
+        t -= dur
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    n = 0
-    total = INTRO + sum(s["dur"] for s in SCENES) + OUTRO
-    for i in range(round(INTRO * FPS)):
-        render_intro(i / FPS).convert("RGB").save(OUT / f"{n:05d}.png", compress_level=1)
-        n += 1
-    t0 = INTRO
-    for si, s in enumerate(SCENES):
-        for i in range(len(s["frames"])):
-            render_scene(si, i / FPS, t0 + i / FPS).convert("RGB").save(OUT / f"{n:05d}.png", compress_level=1)
+    n, tg = 0, 0.0
+    for kind, dur, sc in PARTS:
+        frames = len(sc["frames"]) if kind == "phone" else round(dur * FPS)
+        for i in range(frames):
+            RENDER[kind](sc, i / FPS, tg + i / FPS).convert("RGB").save(OUT / f"{n:05d}.png", compress_level=1)
             n += 1
-        t0 += s["dur"]
-    for i in range(round(OUTRO * FPS)):
-        render_outro(i / FPS).convert("RGB").save(OUT / f"{n:05d}.png", compress_level=1)
-        n += 1
-    print(f"{n} frames, {n / FPS:.1f} s (planned {total:.1f} s)")
+        tg += frames / FPS
+    print(f"{n} frames, {n / FPS:.1f} s")
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 3:                       # preview: render.py FRAMES OUT t1 t2 ... (global seconds)
         OUT.mkdir(parents=True, exist_ok=True)
         for ts in map(float, sys.argv[3:]):
-            if ts < INTRO:
-                im = render_intro(ts)
-            else:
-                t, im = ts - INTRO, None
-                for si, s in enumerate(SCENES):
-                    if t < s["dur"]:
-                        im = render_scene(si, t, ts)
-                        break
-                    t -= s["dur"]
-                if im is None:
-                    im = render_outro(t)
-            im.convert("RGB").save(OUT / f"preview_{ts:05.2f}.png")
+            frame_at(ts).convert("RGB").save(OUT / f"preview_{ts:05.2f}.png")
         sys.exit()
     main()
