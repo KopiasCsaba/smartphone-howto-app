@@ -183,37 +183,33 @@ def accent(canvas, x, y, t_in, t, t_out=None):
 
 
 # ---------- timeline ----------
-# Each scene: clip segments [(clip, first_frame, last_frame, speed)], zoom keys, captions.
-# Captions: (time_in_scene, headline, subline)
+# Each scene reads first, then plays: the caption appears while the phone shows a frozen, dimmed
+# first frame (LEAD seconds); then the phone brightens and the clip plays at normal speed; the result
+# stays on screen at the end. One caption per scene, so there is only one thing to look at at a time.
+# segs: (clip, first_frame, last_frame, speed[, extra_hold_frames_on_last])
+# call: magnified card (time_in_scene, time_out, region box in 0..1 screen coordinates)
+LEAD = 1.5
+HOLD = 1.6
+L, HF = round(LEAD * 30), round(HOLD * 30)
 SCENES = [
-    dict(name="tap", segs=[("tap", 4, 80, 1.0), ("tap", 138, 276, 1.35)],
-         zoom=[(0, 1.0, 0.5)],
-         call=[(1.65, 2.5, (0.02, 0.77, 0.80, 0.815)), (2.95, 9, (0.04, 0.775, 0.96, 0.872))],
-         caps=[(0.15, "Meant to tap,\nbut held too long?", ""),
-               (1.75, "The app\nnotices.", "And tells you what happened."),
-               (3.0, "Try again.", "It counts every good tap.")]),
-    dict(name="longpress", segs=[("longpress", 236, 306, 1.0)],
-         zoom=[(0, 1.0, 0.5)],
-         call=[(0.25, 9, (0.04, 0.80, 0.96, 0.93))],
-         caps=[(0.02, "Press and hold,\ntoo.", "Gestures, one at a time.")]),
-    dict(name="typing", segs=[("typing", 18, 150, 1.0)],
-         zoom=[(0, 1.0, 0.5)],
-         call=[(1.2, 9, (0.02, 0.535, 0.98, 0.625))],
-         caps=[(0.02, "Practice\ntyping.", "On your own phone's keyboard.")]),
-    dict(name="select", segs=[("select", 8, 76, 1.0), ("select", 76, 76, 1.0, 45)],
-         zoom=[(0, 1.0, 0.5)],
-         call=[(2.3, 9, (0.02, 0.79, 0.98, 0.94))],
-         caps=[(0.02, "Select, copy\nand paste.", "Step by step.")]),
-    dict(name="icons", segs=[("icons", 16, 214, 1.6)],
-         zoom=[(0, 1.0, 0.5)],
-         caps=[(0.02, "What does this\nsymbol mean?", "A guide to common icons.")]),
-    dict(name="list", segs=[("list", 20, 118, 1.0)],
-         zoom=[(0, 1.0, 0.5)],
-         caps=[(0.02, "Short exercises,\nstep by step.", "No ads. No account. Works offline.")]),
+    dict(name="tap-wrong", segs=[("tap", 4, 4, 1.0, L - 1), ("tap", 4, 80, 1.0, HF)],
+         call=[(LEAD + 1.6, 99, (0.02, 0.77, 0.80, 0.815))],
+         caps=[(0.15, "Held too long?", "The app tells you what happened.")]),
+    dict(name="tap-right", segs=[("tap", 138, 138, 1.0, L - 1), ("tap", 138, 276, 1.0, HF)],
+         call=[(LEAD + 0.35, 99, (0.04, 0.775, 0.96, 0.872))],
+         caps=[(0.15, "Try again.", "It counts each good tap.")]),
+    dict(name="typing", segs=[("typing", 18, 18, 1.0, L - 1), ("typing", 18, 150, 1.0, HF)],
+         call=[(LEAD + 1.1, 99, (0.02, 0.535, 0.98, 0.625))],
+         caps=[(0.15, "Practice typing.", "On your phone's own keyboard.")]),
+    dict(name="select", segs=[("select", 8, 8, 1.0, L - 1), ("select", 8, 76, 1.0, HF + 15)],
+         call=[(LEAD + 2.3, 99, (0.02, 0.79, 0.98, 0.94))],
+         caps=[(0.15, "Select a word.", "Then copy and paste it.")]),
+    dict(name="icons", segs=[("icons", 16, 16, 1.0, L - 1), ("icons", 16, 190, 1.0, 20)],
+         caps=[(0.15, "What does this\nsymbol mean?", "Look it up in the icon guide.")]),
 ]
-INTRO = 2.4
-OUTRO = 4.2
-XFADE = 0.22
+INTRO = 3.0
+OUTRO = 5.5
+XFADE = 0.3
 
 
 def seg_frames(seg):
@@ -247,7 +243,7 @@ def scene_raw(s, t):
 def scene_screen(s, t):
     i = int(clamp(t * FPS, 0, len(s["frames"]) - 1))
     clip, idx = s["frames"][i]
-    z, fy = zoom_at(s["zoom"], t)
+    z, fy = zoom_at(s.get("zoom", [(0, 1.0, 0.5)]), t)
     return screen_image(clip_frame(clip, round(idx)), z, fy)
 
 
@@ -303,8 +299,8 @@ def render_intro(t):
     if out < 1:
         ic.putalpha(ic.getchannel("A").point(lambda v: round(v * out)))
     c.alpha_composite(ic, (W // 2 - size // 2, 250 + (260 - size) // 2))
-    text_block(c, [("Smartphone How-To", BOLD(104), INK)], W // 2, 560, 0.25, t, INTRO - 0.4, anchor="ma")
-    text_block(c, [("Learn your phone by doing", REG(54), SUB)], W // 2, 700, 0.5, t, INTRO - 0.4, anchor="ma")
+    text_block(c, [("Smartphone How-To", BOLD(104), INK)], W // 2, 560, 0.3, t, INTRO - 0.4, anchor="ma")
+    text_block(c, [("Learn your phone by doing", REG(54), SUB)], W // 2, 700, 0.8, t, INTRO - 0.4, anchor="ma")
     return c
 
 
@@ -316,11 +312,14 @@ def render_scene(si, t, t_global):
     if t < XFADE and si > 0:                       # crossfade from the previous scene's last frame
         prev = SCENES[si - 1]
         screen = Image.blend(scene_screen(prev, prev["dur"] - 1 / FPS), screen, ease_in_out(t / XFADE))
+    dim = 1 - ease_in_out((t - LEAD + 0.15) / 0.35)
+    if dim > 0:
+        screen = Image.blend(screen, Image.new("RGB", screen.size, (24, 12, 4)), 0.42 * dim)
     dx = 0
     if si == 0:
-        dx = (1 - ease_out(t / 0.55)) * 700
+        dx = (1 - ease_out(t / 0.7)) * 700
     if si == len(SCENES) - 1:
-        dx = ease_in_out((t - (s["dur"] - 0.45)) / 0.45) * 800
+        dx = ease_in_out((t - (s["dur"] - 0.5)) / 0.5) * 800
     draw_phone(c, screen, dx)
     if s.get("call"):
         raw = scene_raw(s, t)
@@ -340,11 +339,11 @@ def render_outro(t):
     k = ease_back(t / 0.6)
     size = max(1, round(200 * (0.6 + 0.4 * k)))
     c.alpha_composite(icon(size), (W // 2 - size // 2, 170 + (200 - size) // 2))
-    text_block(c, [("Smartphone How-To", BOLD(96), INK)], W // 2, 410, 0.15, t, anchor="ma")
-    text_block(c, [("Practice the basics of your Android phone", REG(50), SUB)], W // 2, 535, 0.35, t, anchor="ma")
-    text_block(c, [("No ads  ·  No account  ·  Works offline", BOLD(44), INK)], W // 2, 650, 0.6, t,
+    text_block(c, [("Smartphone How-To", BOLD(96), INK)], W // 2, 410, 0.2, t, anchor="ma")
+    text_block(c, [("Practice the basics of your Android phone", REG(50), SUB)], W // 2, 535, 0.7, t, anchor="ma")
+    text_block(c, [("No ads  ·  No account  ·  Works offline", BOLD(44), INK)], W // 2, 650, 1.4, t,
                anchor="ma")
-    text_block(c, [("Optional video course at smartphonehowto.com", REG(38), SUB)], W // 2, 830, 1.0, t,
+    text_block(c, [("Optional video course at smartphonehowto.com", REG(38), SUB)], W // 2, 830, 2.3, t,
                anchor="ma")
     return c
 
