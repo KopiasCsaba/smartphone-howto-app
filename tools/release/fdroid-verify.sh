@@ -11,7 +11,7 @@ die() { echo "error: $*" >&2; exit 1; }
 : "${IMAGE:?run via make fdroid-verify}" "${BUILD_TOOLS:?}"
 REPO_ROOT="${REPO_ROOT:-$PWD}"
 # fdroidserver's buildserver image and fdroidserver itself, pinned (bump deliberately).
-FDROID_IMAGE="${FDROID_IMAGE:-registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie@sha256:1ea8bef1820bff06c2974e31b4fc4c79c364cd24231b86e71fa4b926797e0dac}"
+FDROID_IMAGE="${FDROID_IMAGE:-registry.gitlab.com/fdroid/fdroidserver:buildserver-trixie@sha256:dee12d536b891127ee984a699ce6542486f652b740f9f8ed56a9fa5b9c8a2bf2}"
 FDROIDSERVER_COMMIT="${FDROIDSERVER_COMMIT:-fc2c86473e66a44fc641f403c338a8b2cccfad88}"
 APPID=com.smartphonehowto.app
 APK_DIR=build/app/outputs/flutter-apk
