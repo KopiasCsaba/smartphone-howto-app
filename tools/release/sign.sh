@@ -18,8 +18,15 @@ tag_commit=$(git rev-parse -q --verify "refs/tags/v$VERSION^{commit}" || true)
 problems=
 [ -z "$dirty" ] || problems+=$'\n  - working tree is not clean (git status --porcelain is non-empty)'
 [ -n "$tag_commit" ] || problems+=$'\n  - tag v'"$VERSION"$' does not exist'
-if [ -n "$tag_commit" ] && [ "$tag_commit" != "$(git rev-parse HEAD)" ]; then
-    problems+=$'\n  - HEAD is not at tag v'"$VERSION"
+# HEAD may be a descendant of v<VERSION> as long as nothing the app is built from changed since the
+# tag (only release tooling, docs and metadata), so the APK is the same as F-Droid's build of the tag.
+if [ -n "$tag_commit" ]; then
+    if ! git merge-base --is-ancestor "$tag_commit" HEAD; then
+        problems+=$'\n  - HEAD does not descend from tag v'"$VERSION"
+    elif ! git diff --quiet "$tag_commit" HEAD -- . ':!tools/release' ':!docs' ':!fastlane' ':!metadata' \
+            ':!Makefile' ':!README.md' ':!CHANGELOG.md'; then
+        problems+=$'\n  - app sources changed since tag v'"$VERSION"' (git diff v'"$VERSION"' HEAD)'
+    fi
 fi
 if [ "${ALLOW_DIRTY:-}" = 1 ]; then
     OUT=dist/smartphonehowto-$VERSION-dirty.apk

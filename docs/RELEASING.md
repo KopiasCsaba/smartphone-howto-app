@@ -43,7 +43,8 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
 7. Tag that commit: `git tag -s v2.2.0 -m "Smartphone How-To 2.2.0"` (`-a` instead of `-s` without a
    GPG key). The tag must be exactly `v<version>`.
 8. `make sign`. It builds the unsigned release APK and signs it into `dist/smartphonehowto-2.2.0.apk`.
-   It refuses to run if the tree is dirty, HEAD isn't at tag `v<version>`, the input APK is already
+   It refuses to run if the tree is dirty, HEAD isn't at tag `v<version>` (or a later commit that
+   only changes release tooling, docs or store metadata), the input APK is already
    signed, or the signer certificate doesn't match the pinned one. `ALLOW_DIRTY=1 make sign` is for
    local tests only: it writes a `-dirty` APK that must never be published.
 9. Push: `git push && git push origin v2.2.0`.
