@@ -56,10 +56,15 @@ fdroid() {
         HOME="$home_vagrant" GRADLE_USER_HOME="$home_vagrant/.gradle" "$fdroidserver/fdroid" "$@"
 }
 echo "==> fdroid fetchsrclibs / build"
-targets=(); for vc in $VERCODES; do targets+=("$APPID:$vc"); done
-fdroid fetchsrclibs "${targets[@]}" --verbose
+# One build per run, as fdroiddata CI does: each `fdroid build --on-server` locks root and
+# uninstalls sudo when it is done, so sudo is reinstalled before the next one.
 rc=0
-(unset CI; fdroid build --verbose --test --refresh-scanner --on-server --no-tarball "${targets[@]}") || rc=$?
+for vc in $VERCODES; do
+    echo "==> $APPID:$vc"
+    command -v sudo >/dev/null || apt-get install -qy --no-install-recommends sudo >/dev/null
+    fdroid fetchsrclibs "$APPID:$vc" --verbose
+    (unset CI; fdroid build --verbose --test --refresh-scanner --on-server --no-tarball "$APPID:$vc") || rc=$?
+done
 
 echo "==> results"
 cp -a tmp/. /out/ 2>/dev/null || true
