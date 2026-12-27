@@ -1,6 +1,7 @@
 AntiFeatures:
   NonFreeAdd:
-    en-US: Recommends installing proprietary apps (Google Maps, Gmail, YouTube, Messenger, Viber) from Google Play.
+    en-US: The featured apps list recommends some proprietary apps (Google Maps, Gmail,
+      YouTube, Messenger, Viber) and links to them on Google Play.
 Categories:
   - Science & Education
 License: GPL-3.0-or-later
