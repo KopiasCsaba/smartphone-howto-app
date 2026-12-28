@@ -45,13 +45,19 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
 6. Commit: `git commit -am "release: 2.2.0"` (add the new changelog file first).
 7. Tag that commit: `git tag -s v2.2.0 -m "Smartphone How-To 2.2.0"` (`-a` instead of `-s` without a
    GPG key). The tag must be exactly `v<version>`.
-8. `make sign`. It builds the unsigned release APKs (universal, plus one per ABI with exactly the
-   commands of the F-Droid recipe) and signs them into `dist/`: `smartphonehowto-2.2.0.apk` and
-   `smartphonehowto-2.2.0-armeabi-v7a.apk`, `-arm64-v8a.apk`, `-x86_64.apk`. The master password is
-   asked once. It refuses to run if the tree is dirty, HEAD isn't at tag `v<version>` (or a later commit that
-   only changes release tooling, docs or store metadata), the input APK is already
-   signed, or the signer certificate doesn't match the pinned one. `ALLOW_DIRTY=1 make sign` is for
-   local tests only: it writes `-dirty` APKs that must never be published.
+8. `make sign`. It builds every production file unsigned (the universal APK, one APK per ABI with
+   exactly the commands of the F-Droid recipe, and the AAB) and signs them all into `dist/` after
+   one master password prompt:
+   1. `smartphonehowto-2.2.0.apk`: universal, for the website and the GitHub release;
+   2. `smartphonehowto-2.2.0-armeabi-v7a.apk`, `-arm64-v8a.apk`, `-x86_64.apk`: for F-Droid (GitHub
+      release assets);
+   3. `smartphonehowto-2.2.0.aab`: for Google Play.
+
+   It refuses to run if the tree is dirty, HEAD isn't at tag `v<version>` (or a later commit that
+   only changes `tools/`, docs or store metadata), an input is already signed, or a signer
+   certificate doesn't match the pinned one. Nothing in `dist/` is replaced unless all five pass.
+   `ALLOW_DIRTY=1 make sign` is for local tests only: it writes `-dirty` files that must never be
+   published.
 9. Push: `git push && git push origin v2.2.0`.
 10. On GitHub, create a release from tag `v2.2.0`, paste the changelog section, and upload all four
     `dist/smartphonehowto-2.2.0*.apk` files under exactly those names. Each F-Droid build's `binary:`
@@ -90,8 +96,7 @@ One-time key upload:
 Every release (after the steps above, at the release commit or a later one that only changes
 tooling, docs or metadata):
 
-1. `make sign-bundle` builds the AAB and signs it with the release key into
-   `dist/smartphonehowto-<version>.aab`, refusing unless the signer matches the pinned certificate.
+1. `make sign` (release step 8) also writes the signed AAB, `dist/smartphonehowto-<version>.aab`.
 2. Upload the `.aab` in Play Console, release notes from
    `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Sign the Flutter release APKs (universal, plus one per ABI for F-Droid) with the key stored in
-# KeePassXC. The key never lands in the repo: it is exported to a private RAM-backed temp dir,
+# Sign every production binary with the key stored in KeePassXC, after one password prompt:
+# the universal APK (website, GitHub), one APK per ABI (F-Droid) and the AAB (Google Play, signed
+# with jarsigner as Play requires). The key never lands in the repo: it is exported to a private RAM-backed temp dir,
 # streamed into the container's tmpfs, then deleted.
 # Refuses to run on a dirty tree or off the v<VERSION> tag, and checks the signer certificate
 # against tools/release/signing-cert.sha256. ALLOW_DIRTY=1 bypasses the git checks for a local
@@ -45,8 +46,9 @@ INS=("$APK_DIR/app-release.apk"); OUTS=("dist/smartphonehowto-$VERSION$SUFFIX.ap
 for p in $SPLIT_ABIS; do
     INS+=("$APK_DIR/app-${p#*:}-release.apk"); OUTS+=("dist/smartphonehowto-$VERSION-${p#*:}$SUFFIX.apk")
 done
-for f in "${INS[@]}"; do
-    [ -f "$f" ] || { echo "error: $f missing; run 'make release' first" >&2; exit 1; }
+AAB_IN=build/app/outputs/bundle/release/app-release.aab; AAB_OUT=dist/smartphonehowto-$VERSION$SUFFIX.aab
+for f in "${INS[@]}" "$AAB_IN"; do
+    [ -f "$f" ] || { echo "error: $f missing; run 'make sign' (it builds them first)" >&2; exit 1; }
 done
 . tools/release/common.sh
 
@@ -90,8 +92,40 @@ for i in "${!INS[@]}"; do
     [ "$GOT" = "$PINNED" ] || die "signer certificate $GOT does not match the pinned $PINNED ($CERT_PIN_FILE); check the KeePassXC entry and alias"
     grep -E 'DN|SHA-256' <<<"$CERTS"
 done
+
+echo "==> $AAB_IN -> $AAB_OUT"
+CERTS=$({ printf '%s\n' "$KS_PASS"; cat "$SECRET_DIR/ks.p12"; } | docker run --rm -i --network none \
+    -e KEY_ALIAS="$KEY_ALIAS" --tmpfs /keys -v "$REPO_ROOT":/work:ro -v "$REPO_ROOT/$stage":/out -w /work "$IMAGE" sh -ec '
+        IFS= read -r KS_PASS; export KS_PASS
+        cat > /keys/ks.p12
+        [ -s /keys/ks.p12 ] || { echo "error: empty keystore from KeePassXC" >&2; exit 1; }
+        # Play re-signs the bundle; refuse input that already carries a (debug) signature.
+        if unzip -Z1 "$1" | grep -Eqi "^META-INF/[^/]+\.(SF|RSA|DSA|EC)$"; then
+            echo "error: $1 is already signed; make bundle must produce an unsigned AAB" >&2; exit 1
+        fi
+        jarsigner -keystore /keys/ks.p12 -storetype PKCS12 -storepass:env KS_PASS -keypass:env KS_PASS \
+            -digestalg SHA-256 -signedjar "$2" "$1" "$KEY_ALIAS" >&2
+        chown --reference=/out "$2"
+        # No -strict: it fails on any self-signed signer, and app signing certificates always are.
+        # The plain check still fails on broken digests; "jar verified" rules out an unsigned jar,
+        # and the signer itself is checked against the pin below.
+        jarsigner -verify "$2" > /tmp/verify.log 2>&1 || { cat /tmp/verify.log >&2; exit 1; }
+        grep -q "^jar verified" /tmp/verify.log || { cat /tmp/verify.log >&2; echo "error: $2 did not verify" >&2; exit 1; }
+        keytool -printcert -jarfile "$2"' sh "$AAB_IN" /out/signed.aab) \
+    || die "AAB signing or signature verification failed"
+# keytool prints "Signer #1:" blocks with "Certificate fingerprints:" and "SHA256: AA:BB:...".
+GOT=$(sed -nE 's/^[[:space:]]*SHA256:[[:space:]]*//p' <<<"$CERTS" | tr -d ':' | tr 'A-F' 'a-f' | sort -u)
+[ "$(grep -c . <<<"$GOT")" -eq 1 ] || die "expected exactly one signer certificate in $AAB_OUT"
+[ "$GOT" = "$PINNED" ] || die "AAB signer certificate $GOT does not match the pinned $PINNED ($CERT_PIN_FILE)"
+grep -E 'Owner|SHA256' <<<"$CERTS"
+
+# Everything signed and checked: only now replace earlier outputs.
 for i in "${!INS[@]}"; do mv "$stage/$i.apk" "${OUTS[$i]}"; done
+mv "$stage/signed.aab" "$AAB_OUT"
 
 echo ""
-sha256sum "${OUTS[@]}"
-echo "==> Signed APKs in $REPO_ROOT/dist/ (upload all of them to the GitHub release v$VERSION under these names)"
+sha256sum "${OUTS[@]}" "$AAB_OUT"
+echo "==> Signed, in $REPO_ROOT/dist/:"
+echo "    website / GitHub:  ${OUTS[0]}"
+echo "    F-Droid (GitHub release assets, exactly these names): ${OUTS[*]:1}"
+echo "    Google Play:       $AAB_OUT"

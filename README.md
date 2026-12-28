@@ -151,7 +151,7 @@ make debug             # debug APK (signed with the persisted key in .android-de
 make release           # unsigned release APKs (universal + one per ABI)
 make apk-path          # debug APK path, without building
 make release-apk-path  # unsigned release APK paths, without building
-make sign              # build, sign all release APKs with KeePassXC and print their paths
+make sign              # build and sign all production files (website APK, F-Droid APKs, Play AAB)
 make fdroid-verify     # compare with F-Droid's build of HEAD using a throwaway key
 make analyze           # flutter analyze
 make test              # flutter test

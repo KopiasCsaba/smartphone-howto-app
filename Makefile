@@ -80,7 +80,7 @@ RUN = $(DOCKER_RUN) sh -c '"$$@"; rc=$$?; \
 FLUTTER = $(RUN) flutter --suppress-analytics
 
 .DEFAULT_GOAL := help
-.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release bundle repro-check fdroid-verify sign sign-bundle play-key keygen fingerprint verification-metadata clean shell apk-path release-apk-path appshots promo-record promo
+.PHONY: help image flutter-sdk pub-get pub-upgrade analyze test debug release bundle repro-check fdroid-verify sign play-key keygen fingerprint verification-metadata clean shell apk-path release-apk-path appshots promo-record promo
 
 help: ## Show this help
 	@echo "Smartphone How-To — Docker Flutter/Android build (Flutter $(FLUTTER_VERSION))"
@@ -157,11 +157,8 @@ repro-check: flutter-sdk ## Build the release APK twice from scratch (in the con
 fdroid-verify: release ## Build HEAD with F-Droid's tooling (buildserver image) and verify the test-signed per-ABI `make release` APKs against it (slow, needs network)
 	SPLIT_ABIS="$(SPLIT_ABIS)" IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" tools/release/fdroid-verify.sh
 
-sign: release ## Sign the release APKs (universal + per-ABI) with the KeePassXC key into dist/ (needs clean tree at tag v<version>; ALLOW_DIRTY=1 for a test signing)
+sign: release bundle ## Build and sign all production files into dist/, one KeePassXC prompt: universal APK (website), per-ABI APKs (F-Droid), AAB (Play). Needs a clean tree at tag v<version>; ALLOW_DIRTY=1 for a test signing
 	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" SPLIT_ABIS="$(SPLIT_ABIS)" tools/release/sign.sh
-
-sign-bundle: bundle ## Sign the release AAB with the KeePassXC key into dist/ for Google Play (same checks as sign; ALLOW_DIRTY=1 for a test signing)
-	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" IN="$(RELEASE_AAB)" tools/release/sign-bundle.sh
 
 play-key: image ## One-time: export the signing key encrypted for Play App Signing (PEPK_JAR=tmp/pepk.jar PLAY_ENC_KEY=tmp/encryption_public_key.pem)
 	IMAGE="$(IMAGE)" BUILD_TOOLS="$(BUILD_TOOLS)" REPO_ROOT="$(REPO_ROOT)" PEPK_JAR="$(PEPK_JAR)" PLAY_ENC_KEY="$(PLAY_ENC_KEY)" tools/release/play-key.sh
