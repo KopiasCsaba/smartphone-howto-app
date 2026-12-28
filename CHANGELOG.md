@@ -4,6 +4,13 @@ All notable changes to Smartphone How-To are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [2.2.2] - 2026-12-28
+
+### Changed
+- Releases now also include one smaller APK per processor type (armeabi-v7a, arm64-v8a,
+  x86_64, about 25 MB instead of 62 MB), which is what F-Droid ships. The universal APK
+  is still available. The app itself is unchanged.
+
 ## [2.2.1] - 2026-12-27
 
 ### Fixed

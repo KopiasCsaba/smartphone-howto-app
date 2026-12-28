@@ -1,0 +1,1 @@
+Smaller downloads: one APK per processor type. The app itself is unchanged.

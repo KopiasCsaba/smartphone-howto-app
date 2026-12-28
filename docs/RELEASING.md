@@ -59,7 +59,10 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
    `ALLOW_DIRTY=1 make sign` is for local tests only: it writes `-dirty` files that must never be
    published.
 9. Push: `git push && git push origin v2.2.0`.
-10. On GitHub, create a release from tag `v2.2.0`, paste the changelog section, and upload all four
+10. On GitHub, create a release from tag `v2.2.0` **as a draft**, paste the changelog section, and
+    upload the files below; publish only after all are uploaded. Releases of this repository are
+    immutable: once published, assets can't be added or replaced, so a forgotten file means a new
+    version. Upload all four
     `dist/smartphonehowto-2.2.0*.apk` files under exactly those names. Each F-Droid build's `binary:`
     URL downloads its per-ABI APK from there, and F-Droid only publishes it if its own build of the
     same tag is identical. The universal APK is for direct downloads (and Obtainium) only.
