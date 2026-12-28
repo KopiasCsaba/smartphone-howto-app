@@ -104,7 +104,8 @@ the course and doing the exercises alongside it is the complete experience.
 
 ## Download
 
-Get the latest APK from the [Releases](../../releases) page. F-Droid: coming soon.
+Get the latest APK from the [Releases](../../releases) page. F-Droid: submitted and under review
+([merge request !64694](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/64694)).
 `smartphonehowto-<version>.apk` runs on every phone; the smaller
 `smartphonehowto-<version>-arm64-v8a.apk` fits almost all current phones
 (`-armeabi-v7a` is for older 32-bit phones, `-x86_64` for emulators and Chromebooks).
