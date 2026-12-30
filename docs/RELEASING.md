@@ -58,7 +58,9 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
    certificate doesn't match the pinned one. Nothing in `dist/` is replaced unless all five pass.
    `ALLOW_DIRTY=1 make sign` is for local tests only: it writes `-dirty` files that must never be
    published.
-9. Push: `git push && git push origin v2.2.0`.
+9. Push the commits **and the tag**: `git push && git push origin v2.2.0`. `git push` alone
+   doesn't send tags. Without the tag, the GitHub release can't be created from it, F-Droid's
+   build of `commit:` fails, and the fdroiddata bot (`UpdateCheckMode: Tags`) never sees the version.
 10. On GitHub, create a release from tag `v2.2.0` **as a draft**, paste the changelog section, and
     upload the files below; publish only after all are uploaded. Releases of this repository are
     immutable: once published, assets can't be added or replaced, so a forgotten file means a new
