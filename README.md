@@ -194,11 +194,4 @@ getting their first smartphone. You can also support development through
 
 Smartphone How-To is free software, released under the [GPL-3.0-or-later](LICENSE) license.
 
-Photos from [Pixabay](https://pixabay.com). All three were published there before 9 January 2019, so under
-section 4 of the [Pixabay terms](https://pixabay.com/service/terms/) they are
-[CC0](https://creativecommons.org/publicdomain/zero/1.0/) (public domain). They are credited in the app too
-(About › View licenses):
-
-- `assets/menu/summer.jpg`: [Larisa-K](https://pixabay.com/users/larisa-k-1107275/), [photo 276014](https://pixabay.com/photos/flowers-meadow-sunlight-summer-276014/)
-- `assets/menu/winter.jpg`: [JillWellington](https://pixabay.com/users/jillwellington-334088/), [photo 624440](https://pixabay.com/photos/valentines-day-heart-cup-coffee-624440/)
-- `assets/tabs/cabinet_en.jpg`: [Counselling](https://pixabay.com/users/counselling-440107/), [photo 1920437](https://pixabay.com/photos/hanging-files-file-cabinet-order-1920437/) (cropped, with labels added)
+The photos in `assets/menu/` and `assets/tabs/` are [CC0](https://creativecommons.org/publicdomain/zero/1.0/) from [Pixabay](https://pixabay.com); authors and sources are listed in the app under About › View licenses ([`lib/screens/licenses/licenses_screen.dart`](lib/screens/licenses/licenses_screen.dart)).
