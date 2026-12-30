@@ -48,8 +48,8 @@ APP_VERSION := $(shell awk '/^version:/ {split($$2, v, "+"); print v[1]; exit}' 
 DEBUG_APK   := $(APK_DIR)/smartphonehowto-$(APP_VERSION)-debug.apk
 RELEASE_APK := $(APK_DIR)/app-release.apk
 # Per-ABI release APKs, one Flutter build each, exactly as the F-Droid recipe builds them
-# (flutter target platform:Android ABI). Flutter gives each split versionCode N*1000 + base
-# (armeabi-v7a 1, arm64-v8a 2, x86_64 4).
+# (flutter target platform:Android ABI). android/app/build.gradle.kts gives each split
+# versionCode base * 10 + N (armeabi-v7a 1, arm64-v8a 2, x86_64 3).
 SPLIT_ABIS  := android-arm:armeabi-v7a android-arm64:arm64-v8a android-x64:x86_64
 RELEASE_AAB := build/app/outputs/bundle/release/app-release.aab
 

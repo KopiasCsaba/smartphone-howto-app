@@ -1,3 +1,5 @@
+import com.android.build.api.variant.FilterConfiguration
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -38,6 +40,21 @@ android {
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
+    }
+}
+
+// Per-ABI APKs (flutter build apk --split-per-abi, F-Droid): versionCode = base * 10 + ABI,
+// so a newer version always outranks every ABI of an older one. Replaces Flutter's
+// ABI * 1000 + base (this onVariants block runs after Flutter's). Outputs without an ABI
+// filter (the universal APK, the AAB for Google Play) keep the base versionCode.
+val abiCodes = mapOf("armeabi-v7a" to 1, "arm64-v8a" to 2, "x86_64" to 3)
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.outputs.forEach { output ->
+            val abi = output.filters.find { it.filterType == FilterConfiguration.FilterType.ABI }?.identifier
+            val abiCode = abiCodes[abi] ?: return@forEach
+            output.versionCode.set(flutter.versionCode * 10 + abiCode)
+        }
     }
 }
 

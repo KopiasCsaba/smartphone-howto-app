@@ -4,6 +4,15 @@ All notable changes to Smartphone How-To are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [2.2.3] - 2026-12-30
+
+### Changed
+- The per-processor APKs now use versionCode `base * 10 + ABI` (armeabi-v7a 1, arm64-v8a 2,
+  x86_64 3) instead of Flutter's `ABI * 1000 + base`, as F-Droid requires. The universal APK
+  and Google Play are unchanged. If you installed a 2.2.2 per-processor APK from GitHub
+  (versionCode 1013, 2013 or 4013), uninstall it once before installing 2.2.3. The app itself
+  is unchanged.
+
 ## [2.2.2] - 2026-12-28
 
 ### Changed

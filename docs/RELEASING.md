@@ -35,12 +35,12 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
    `Unreleased` with the date if the section already exists).
 4. `fastlane/metadata/android/en-US/changelogs/11.txt` (named after the new versionCode): a short
    "what's new" text for F-Droid, max 500 characters. F-Droid ships one APK per ABI and looks the
-   text up by each APK's versionCode, so put the same text in `1011.txt`, `2011.txt` and `4011.txt`
+   text up by each APK's versionCode, so put the same text in `111.txt`, `112.txt` and `113.txt`
    too (`11.txt` is for the universal APK).
 5. `metadata/com.smartphonehowto.app.yml`: replace the three `Builds:` entries (one per ABI) with
-   new ones: change versionName, the versionCodes (`1000 + 11`, `2000 + 11`, `4000 + 11`, the
-   values Flutter's `--split-per-abi` gives) and `commit: v2.2.0`, and update `CurrentVersion` /
-   `CurrentVersionCode` (the highest one, `4011`). Once the app is in fdroiddata, its bot does this automatically from new tags
+   new ones: change versionName, the versionCodes (`10 * 11 + 1`, `+ 2`, `+ 3`, the
+   values `android/app/build.gradle.kts` gives the `--split-per-abi` APKs) and `commit: v2.2.0`, and update `CurrentVersion` /
+   `CurrentVersionCode` (the highest one, `113`). Once the app is in fdroiddata, its bot does this automatically from new tags
    (`UpdateCheckMode: Tags`, versions read from `pubspec.yaml`); this copy is the reference.
 6. Commit: `git commit -am "release: 2.2.0"` (add the new changelog file first).
 7. Tag that commit: `git tag -s v2.2.0 -m "Smartphone How-To 2.2.0"` (`-a` instead of `-s` without a
@@ -76,7 +76,7 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
 Google Play accepts only App Bundles (AAB) for new apps and always signs the APKs it serves itself
 (Play App Signing). The app uses the **same** release key on Play as on GitHub and F-Droid, so
 installs from any channel can update each other. One exception: F-Droid's per-ABI APKs carry
-versionCode `N*1000 + base` (e.g. 2012), while Play and the universal GitHub APK carry the base
+versionCode `base * 10 + N` (e.g. 122), while Play and the universal GitHub APK carry the base
 (e.g. 12). So GitHub/Play → F-Droid updates work, but Play cannot update an F-Droid install
 (Android refuses a lower versionCode) unless the user uninstalls first. Play therefore holds a copy of this key (uploaded
 encrypted, once), and the same key is also the upload key.

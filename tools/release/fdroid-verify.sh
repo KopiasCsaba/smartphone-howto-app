@@ -49,9 +49,9 @@ docker run --rm --network none -v "$REPO_ROOT/$W":/w -w /w "$IMAGE" sh -ec '
 mv "$W/binary" "$W/test-cert.sha256" "$W/in/"
 echo "test key: $(cat "$W/in/test-cert.sha256")"
 
-# Flutter --split-per-abi versionCodes (see metadata/$APPID.yml).
-declare -A ABI_N=([armeabi-v7a]=1 [arm64-v8a]=2 [x86_64]=4)
-VERCODES=$(for abi in $ABIS; do printf '%s ' $(( ABI_N[$abi] * 1000 + VERCODE )); done)
+# Per-ABI versionCodes: base * 10 + ABI (android/app/build.gradle.kts, metadata/$APPID.yml).
+declare -A ABI_N=([armeabi-v7a]=1 [arm64-v8a]=2 [x86_64]=3)
+VERCODES=$(for abi in $ABIS; do printf '%s ' $(( VERCODE * 10 + ABI_N[$abi] )); done)
 echo "==> F-Droid builds of $COMMIT ($APPID: $VERCODES) in $FDROID_IMAGE"
 set +e
 docker run --rm \
@@ -66,7 +66,7 @@ set -e
 echo ""
 ok=1
 for abi in $ABIS; do
-    vc=$(( ABI_N[$abi] * 1000 + VERCODE ))
+    vc=$(( VERCODE * 10 + ABI_N[$abi] ))
     FD="$W/out/${APPID}_${vc}.apk"
     echo "$abi ($vc) ours (make release):    $(sha256sum < "$W/ours-unsigned-$abi.apk" | cut -d' ' -f1)"
     echo "$abi ($vc) F-Droid (fdroid build): $( [ -f "$FD" ] && sha256sum < "$FD" | cut -d' ' -f1 || echo missing)"
