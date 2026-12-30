@@ -64,7 +64,7 @@ class _ShareExerciseScreen1State extends State<ShareExerciseScreen1> {
                 /// ----------------------------
                 MarkdownBody(
                   data: T(ctx).exercise12p1step1_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise12SharingText, style: Theme.of(ctx).textTheme.headlineMedium),

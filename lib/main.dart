@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -47,6 +48,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   navigationService = NavigationService();
+  registerPhotoLicenses();
   await AppPrefs().init();
   runApp(
     MultiProvider(
@@ -58,6 +60,23 @@ Future<void> main() async {
   );
 }
 
+/// The stock photos in the app, one entry each on the Licenses screen (About > View licenses).
+void registerPhotoLicenses() {
+  const photos = [
+    ('assets/menu/summer.jpg', 'Larisa-K', 'https://pixabay.com/users/larisa-k-1107275/', 'https://pixabay.com/photos/flowers-meadow-sunlight-summer-276014/'),
+    ('assets/menu/winter.jpg', 'JillWellington', 'https://pixabay.com/users/jillwellington-334088/', 'https://pixabay.com/photos/valentines-day-heart-cup-coffee-624440/'),
+    ('assets/tabs/cabinet_en.jpg', 'Counselling', 'https://pixabay.com/users/counselling-440107/', 'https://pixabay.com/photos/hanging-files-file-cabinet-order-1920437/'),
+  ];
+  LicenseRegistry.addLicense(() => Stream.fromIterable([
+        for (final (asset, author, profile, source) in photos)
+          LicenseEntryWithLineBreaks(
+            ['Photo: $asset'],
+            'Photo by $author ($profile) on Pixabay: $source\n\n'
+            'Used under the Pixabay Content License: https://pixabay.com/service/license-summary/',
+          ),
+      ]));
+}
+
 class NavigationService {
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -65,7 +84,8 @@ class NavigationService {
   void navigateTo(String routeName, ShareExerciseScreen2Arguments args, {int attempts = 20}) {
     final NavigatorState? navigator = navigatorKey.currentState;
     if (navigator != null) {
-      navigator.pushNamed(routeName, arguments: args);
+      // A new share replaces the share page on top instead of stacking another one, so Back leaves it.
+      navigator.pushNamedAndRemoveUntil(routeName, (Route<dynamic> r) => r.settings.name != routeName, arguments: args);
     } else if (attempts > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) => navigateTo(routeName, args, attempts: attempts - 1));
       WidgetsBinding.instance.scheduleFrame();
@@ -176,7 +196,7 @@ class _MyAppState extends State<MyApp> {
           final MediaQueryData data = MediaQuery.of(context);
           return MediaQuery(
             // scale(1) == the system's linear text scale factor (what textScaleFactor used to return)
-            data: data.copyWith(textScaler: TextScaler.linear(data.textScaler.scale(1) * 1.2)),
+            data: data.copyWith(textScaler: TextScaler.linear(data.textScaler.scale(1) * routeTextScale)),
             // Keeps bottom buttons, bars and SnackBars clear of the gesture/navigation bar (the
             // screens draw edge-to-edge); the strip behind the bar gets the page background.
             child: ColoredBox(

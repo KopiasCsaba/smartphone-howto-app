@@ -55,7 +55,7 @@ class _CursorExerciseScreen2State extends State<CursorExerciseScreen2> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise11p2step1_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
                 SelectionCheckingInput(
@@ -71,7 +71,7 @@ class _CursorExerciseScreen2State extends State<CursorExerciseScreen2> {
 
                 MarkdownBody(
                   data: T(ctx).exercise11p2step1_2_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
                 SelectionCheckingInput(
@@ -87,7 +87,7 @@ class _CursorExerciseScreen2State extends State<CursorExerciseScreen2> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise11p2step2_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
                 SelectionCheckingInput(
@@ -102,7 +102,7 @@ class _CursorExerciseScreen2State extends State<CursorExerciseScreen2> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise11p2step2_2_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
                 SelectionCheckingInput(

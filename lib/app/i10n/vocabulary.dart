@@ -919,7 +919,6 @@ Tap on the "Get it on..." badges to install them.""";
           "Telegram",
           "Instant messaging & video calls",
           {
-            FeaturedAppLinkType.fDroid: "https://f-droid.org/packages/org.telegram.messenger/",
             FeaturedAppLinkType.googlePlay: "https://play.google.com/store/apps/details?id=org.telegram.messenger",
           },
         ),

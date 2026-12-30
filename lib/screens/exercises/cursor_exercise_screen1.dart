@@ -57,7 +57,7 @@ class _CursorExerciseScreen1State extends State<CursorExerciseScreen1> {
                 /// ----------------------------
                 MarkdownBody(
                   data: T(ctx).exercise11p1step1_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
 
@@ -74,7 +74,7 @@ class _CursorExerciseScreen1State extends State<CursorExerciseScreen1> {
                 /// ----------------------------
                 MarkdownBody(
                   data: T(ctx).exercise11p1step1_2_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
 

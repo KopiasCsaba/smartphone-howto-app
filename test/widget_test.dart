@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 // The legacy library is imported on purpose: it checks that the compatibility bridge hands the
@@ -5,6 +6,7 @@ import 'dart:math';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as legacy;
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +14,7 @@ import 'package:provider/provider.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smartphonehowto/app/i10n/app_localizations_delegate.dart';
+import 'package:smartphonehowto/app/i10n/vocabulary.dart';
 import 'package:smartphonehowto/app/i10n/vocabulary_en.dart';
 import 'package:smartphonehowto/app/theme.dart';
 import 'package:smartphonehowto/bl/services/app_prefs.dart';
@@ -20,9 +23,9 @@ import 'package:smartphonehowto/main.dart';
 import 'package:smartphonehowto/screens/welcome/welcome_screen.dart';
 import 'package:smartphonehowto/screens/exercises/share_exercise2.dart';
 
-Future<void> pumpApp(WidgetTester tester, {List<SharedMediaFile> initialMedia = const []}) async {
+Future<void> pumpApp(WidgetTester tester, {List<SharedMediaFile> initialMedia = const [], Stream<List<SharedMediaFile>> mediaStream = const Stream.empty()}) async {
   SharedPreferences.setMockInitialValues({});
-  ReceiveSharingIntent.setMockValues(initialMedia: initialMedia, mediaStream: const Stream.empty());
+  ReceiveSharingIntent.setMockValues(initialMedia: initialMedia, mediaStream: mediaStream);
   navigationService = NavigationService();
   await AppPrefs().init();
 
@@ -80,6 +83,45 @@ void main() {
     expect(find.byKey(const Key('shareUnreadable')), findsOneWidget);
     expect(find.textContaining(unreadableShareMarker), findsNothing);
     expect(AppPrefs().getShareCount(), 0);
+  });
+
+  testWidgets('Shares received while the app is open replace the share page instead of stacking', (WidgetTester tester) async {
+    final shares = StreamController<List<SharedMediaFile>>();
+    await pumpApp(tester, mediaStream: shares.stream);
+
+    for (final text in ['first', 'second', 'third']) {
+      shares.add([SharedMediaFile(path: text, type: SharedMediaType.text)]);
+      // The listener only registers a post-frame callback: draw a frame so it runs.
+      await tester.pump();
+      tester.binding.scheduleFrame();
+      await tester.pumpAndSettle();
+    }
+    expect(find.byType(ShareExerciseScreen2, skipOffstage: false), findsOneWidget);
+    expect(find.text('third'), findsOneWidget);
+
+    // Back leads straight out of the share page.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(ShareExerciseScreen2, skipOffstage: false), findsNothing);
+    expect(AppPrefs().getShareCount(), 3);
+    await shares.close();
+  });
+
+  test('The Licenses screen credits each stock photo', () async {
+    registerPhotoLicenses();
+    final entries = await LicenseRegistry.licenses.toList();
+    for (final asset in ['assets/menu/summer.jpg', 'assets/menu/winter.jpg', 'assets/tabs/cabinet_en.jpg']) {
+      final entry = entries.firstWhere((e) => e.packages.contains('Photo: $asset'));
+      final text = entry.paragraphs.map((p) => p.text).join('\n');
+      expect(text, contains('Pixabay Content License'));
+      expect(text, contains('https://pixabay.com/photos/'));
+    }
+  });
+
+  test('Telegram has no dead F-Droid link', () {
+    final telegram = VocabularyEn().featuredApps.firstWhere((a) => a.name == 'Telegram');
+    expect(telegram.links.containsKey(FeaturedAppLinkType.fDroid), isFalse);
+    expect(telegram.links[FeaturedAppLinkType.googlePlay], contains('org.telegram.messenger'));
   });
 
   testWidgets('A completed exercise shows a check icon instead of a longer title', (WidgetTester tester) async {

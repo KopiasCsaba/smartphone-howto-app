@@ -89,7 +89,10 @@ class _VerifierFormFieldState extends State<VerifierFormField> {
           Align(
             alignment: Alignment.centerRight,
             child: TextButton.icon(
-              onPressed: () => c.text = widget.initialValue ?? "",
+              onPressed: () => setState(() {
+                c.text = widget.initialValue ?? "";
+                soFarSoGood = null;
+              }),
               icon: const Icon(Icons.refresh),
               label: Text(T(ctx).generalRetry),
             ),

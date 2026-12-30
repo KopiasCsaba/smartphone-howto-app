@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 
 import '../app/i10n/vocabulary.dart';
+import 'common.dart';
 
 class InfoCard extends StatelessWidget {
   final TranslationKey content;
@@ -23,7 +24,7 @@ class InfoCard extends StatelessWidget {
                 WidgetSpan(
                     child: MarkdownBody(
                   data: T(context).key(content).trim(),
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.4)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(context, 1.4)),
                 )),
               ]),
             ),

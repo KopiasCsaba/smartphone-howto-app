@@ -63,7 +63,7 @@ class CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise11p3step1_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
                 ClipboardCheckingInput(
@@ -75,7 +75,7 @@ class CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise11p3step1_1_Instruction2,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,
@@ -91,7 +91,7 @@ class CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
                 /// ===================
                 MarkdownBody(
                   data: T(ctx).exercise11p3step2_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
                 ClipboardCheckingInput(
@@ -103,7 +103,7 @@ class CursorExerciseScreen3State extends State<CursorExerciseScreen3> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise11p3step2_1_Instruction2,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 VerifierFormField(
                   label: T(ctx).exercise10_FieldName,

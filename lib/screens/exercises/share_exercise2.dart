@@ -18,7 +18,10 @@ const String unreadableShareMarker = "smartphonehowto:unreadable-share";
 
 bool isUnreadableShare(SharedMediaFile f) => f.path == unreadableShareMarker;
 
-bool isTextShare(SharedMediaFile f) => f.type == SharedMediaType.text || f.type == SharedMediaType.url;
+/// Shared text and links carry the text itself as their path; a shared text file (type text too)
+/// carries the path of its copy on the device.
+bool isTextShare(SharedMediaFile f) =>
+    (f.type == SharedMediaType.text || f.type == SharedMediaType.url) && !(f.path.startsWith('/') && File(f.path).existsSync());
 
 /// The file name without its folder and the "shr<digits>_" prefix of the temporary copy.
 String displayFileName(String path) => path.split('/').last.replaceFirst(RegExp(r'^shr\d+_'), '');
@@ -100,7 +103,7 @@ class _ShareExerciseScreen2State extends State<ShareExerciseScreen2> {
                 /// ----------------------------
                 MarkdownBody(
                   data: T(ctx).exercise12p2step1_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
                 Text(T(ctx).exercise12p2_incomingData, style: Theme.of(ctx).textTheme.headlineMedium),

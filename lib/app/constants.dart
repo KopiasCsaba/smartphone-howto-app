@@ -1,3 +1,6 @@
+/// Every route scales text by this factor on top of the system font size (see main.dart).
+const double routeTextScale = 1.2;
+
 class Nav {
   static const String main = "/";
   static const String exercise = "/exc/";

@@ -54,7 +54,7 @@ class _KeyboardExerciseScreen3State extends State<KeyboardExerciseScreen3> {
                 const HorizontalDivider(height: 20),
                 MarkdownBody(
                   data: T(ctx).exercise10p3step1_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
 
@@ -71,7 +71,7 @@ class _KeyboardExerciseScreen3State extends State<KeyboardExerciseScreen3> {
                 const HorizontalDivider(height: 10),
                 MarkdownBody(
                   data: T(ctx).exercise10p3step2_1_Instruction,
-                  styleSheet: MarkdownStyleSheet(textScaler: const TextScaler.linear(1.2)),
+                  styleSheet: MarkdownStyleSheet(textScaler: markdownTextScaler(ctx, 1.2)),
                 ),
                 const HorizontalDivider(height: 20),
 
