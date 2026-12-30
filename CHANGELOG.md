@@ -7,8 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [2.2.4] - 2026-12-30
 
 ### Added
-- The Licenses screen (About › View licenses) and the README credit the three Pixabay photos
-  used in the exercises, with their authors and the Pixabay Content License.
+- About › View licenses opens a Licenses screen that credits the three Pixabay photos used in
+  the exercises first (CC0, with links to the authors and sources), with the software licenses
+  one tap further. The README credits them too.
 
 ### Fixed
 - The explanation cards and instructions now follow the system font size, like the titles do.

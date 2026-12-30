@@ -6,10 +6,10 @@ import 'dart:math';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as legacy;
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,6 +20,7 @@ import 'package:smartphonehowto/app/theme.dart';
 import 'package:smartphonehowto/bl/services/app_prefs.dart';
 import 'package:smartphonehowto/components/exercise_title.dart';
 import 'package:smartphonehowto/main.dart';
+import 'package:smartphonehowto/screens/licenses/licenses_screen.dart';
 import 'package:smartphonehowto/screens/welcome/welcome_screen.dart';
 import 'package:smartphonehowto/screens/exercises/share_exercise2.dart';
 
@@ -107,15 +108,34 @@ void main() {
     await shares.close();
   });
 
-  test('The Licenses screen credits each stock photo', () async {
-    registerPhotoLicenses();
-    final entries = await LicenseRegistry.licenses.toList();
-    for (final asset in ['assets/menu/summer.jpg', 'assets/menu/winter.jpg', 'assets/tabs/cabinet_en.jpg']) {
-      final entry = entries.firstWhere((e) => e.packages.contains('Photo: $asset'));
-      final text = entry.paragraphs.map((p) => p.text).join('\n');
-      expect(text, contains('Pixabay Content License'));
-      expect(text, contains('https://pixabay.com/photos/'));
+  testWidgets('About > View licenses lists the photo credits first, with links', (WidgetTester tester) async {
+    PackageInfo.setMockInitialValues(appName: 'x', packageName: 'x', version: '9.9.9', buildNumber: '99', buildSignature: '');
+    await pumpApp(tester);
+
+    await tester.tap(find.byTooltip('Show menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('About').last);
+    await tester.pumpAndSettle();
+    expect(find.text('9.9.9-99'), findsOneWidget);
+    await tester.tap(find.text('View licenses'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LicensesScreen), findsOneWidget);
+    final links = tester.widgetList<LinkText>(find.byType(LinkText, skipOffstage: false)).map((l) => l.url).toList();
+    for (final photo in photoCredits) {
+      expect(links, containsAll([photo.authorUrl, photo.sourceUrl]));
     }
+    expect(links, contains(cc0Url));
+    expect(photoCredits.map((p) => p.asset), ['assets/menu/summer.jpg', 'assets/menu/winter.jpg', 'assets/tabs/cabinet_en.jpg']);
+    // Photos come before the software licenses.
+    final software = find.byKey(const Key('softwareLicenses'), skipOffstage: false);
+    expect(tester.getTopLeft(find.text('Photos')).dy, lessThan(tester.getTopLeft(software).dy));
+
+    await tester.ensureVisible(software);
+    await tester.pumpAndSettle();
+    await tester.tap(software);
+    await tester.pumpAndSettle();
+    expect(find.byType(LicensePage), findsOneWidget);
   });
 
   test('Telegram has no dead F-Droid link', () {

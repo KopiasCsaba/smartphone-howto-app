@@ -1040,6 +1040,24 @@ Tap on the "Get it on..." badges to install them.""";
 
   String get welcomeLicenseWebsite => "https://smartphonehowto.com";
 
+  String get licensesTitle => "Licenses";
+
+  String get licensesPhotosHeading => "Photos";
+
+  String get licensesPhotosIntro => "The photos below come from Pixabay. They were published there before 9 January 2019, so under section 4 of the Pixabay terms they are in the public domain (CC0). Credit is not required, but we are glad to give it.";
+
+  String get licensesCc0 => "CC0 1.0 public domain dedication";
+
+  String get licensesPixabayTerms => "Pixabay terms, section 4";
+
+  String licensesPhotoBy(String author) => "Photo by $author";
+
+  String get licensesPhotoSource => "Source on Pixabay";
+
+  String get licensesSoftwareHeading => "Software";
+
+  String get licensesSoftwareButton => "Open-source licenses";
+
   String noBrowser(String url) => "No browser found to open $url";
 }
 

@@ -6,6 +6,7 @@ class Nav {
   static const String exercise = "/exc/";
   static const String featuredApps = "/featured_apps/";
   static const String commonIcons = "/common_icons/";
+  static const String licenses = "/licenses/";
   static const String exeTapExerciseScreen = "/exc/TapExerciseScreen";
   static const String exeDoubleTapExerciseScreen = "/exc/DoubleTapExerciseScreen";
   static const String exeLongPressExerciseScreen = "/exc/LongPressExerciseScreen";

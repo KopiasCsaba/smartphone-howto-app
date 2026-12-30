@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 import '../../app/constants.dart';
 import '../../app/i10n/vocabulary.dart';
 import '../../components/simple_popup_menu_button.dart';
+import '../licenses/licenses_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -78,18 +79,55 @@ class WelcomeScreen extends StatelessWidget {
         PackageInfo packageInfo = await PackageInfo.fromPlatform();
         if (!ctx.mounted) return;
 
-        showAboutDialog(
+        final String version = "${packageInfo.version}-${packageInfo.buildNumber}";
+        // Smaller, rounded icon: leaves the app name room to fit on one line.
+        final Widget icon = ClipRRect(
+          borderRadius: BorderRadius.circular(14),
+          child: SizedBox(width: 64, child: Image.asset('assets/app/ic_launcher.png')),
+        );
+        // Like showAboutDialog, but "View licenses" opens the app's own Licenses screen, which
+        // lists the photo credits (with links) before the software licenses.
+        showDialog<void>(
           context: ctx,
-          applicationVersion: "${packageInfo.version}-${packageInfo.buildNumber}",
-          applicationLegalese: T(ctx).welcomeLicenseText,
-          // Smaller, rounded icon: leaves the app name room to fit on one line.
-          applicationIcon: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: SizedBox(width: 64, child: Image.asset('assets/app/ic_launcher.png')),
-          ),
-          children: [
-            TextButton(child: Text(T(ctx).welcomeLicenseWebsite), onPressed: () => launchUrlString("https://smartphonehowto.com")),
-          ],
+          builder: (BuildContext dctx) {
+            final MaterialLocalizations l = MaterialLocalizations.of(dctx);
+            return AlertDialog(
+              scrollable: true,
+              content: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      icon,
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                          child: ListBody(children: [
+                            Text(T(dctx).generalAppTitle, style: Theme.of(dctx).textTheme.headlineSmall),
+                            Text(version, style: Theme.of(dctx).textTheme.bodyMedium),
+                            const SizedBox(height: 18),
+                            Text(T(dctx).welcomeLicenseText, style: Theme.of(dctx).textTheme.bodySmall),
+                          ]),
+                        ),
+                      ),
+                    ],
+                  ),
+                  TextButton(child: Text(T(dctx).welcomeLicenseWebsite), onPressed: () => launchUrlString("https://smartphonehowto.com")),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(dctx).pop();
+                    Navigator.of(ctx).pushNamed(Nav.licenses, arguments: LicensesScreenArguments(version, icon));
+                  },
+                  child: Text(l.viewLicensesButtonLabel),
+                ),
+                TextButton(onPressed: () => Navigator.of(dctx).pop(), child: Text(l.closeButtonLabel)),
+              ],
+            );
+          },
         );
         break;
       case Vocabulary.welcomeMenuLabelFeedbackIndex:

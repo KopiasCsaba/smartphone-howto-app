@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -37,6 +36,7 @@ import 'screens/exercises/tap_exercise_screen.dart';
 import 'screens/exercises/the_menu_exercise_screen.dart';
 import 'screens/exercises/zoom_exercise_screen.dart';
 import 'screens/featured_apps/featured_apps.dart';
+import 'screens/licenses/licenses_screen.dart';
 import 'screens/welcome/welcome_screen.dart';
 
 // Keep in sync with MainActivity.SHARE_CHANNEL.
@@ -48,7 +48,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   navigationService = NavigationService();
-  registerPhotoLicenses();
   await AppPrefs().init();
   runApp(
     MultiProvider(
@@ -58,23 +57,6 @@ Future<void> main() async {
       child: const MyApp(),
     ),
   );
-}
-
-/// The stock photos in the app, one entry each on the Licenses screen (About > View licenses).
-void registerPhotoLicenses() {
-  const photos = [
-    ('assets/menu/summer.jpg', 'Larisa-K', 'https://pixabay.com/users/larisa-k-1107275/', 'https://pixabay.com/photos/flowers-meadow-sunlight-summer-276014/'),
-    ('assets/menu/winter.jpg', 'JillWellington', 'https://pixabay.com/users/jillwellington-334088/', 'https://pixabay.com/photos/valentines-day-heart-cup-coffee-624440/'),
-    ('assets/tabs/cabinet_en.jpg', 'Counselling', 'https://pixabay.com/users/counselling-440107/', 'https://pixabay.com/photos/hanging-files-file-cabinet-order-1920437/'),
-  ];
-  LicenseRegistry.addLicense(() => Stream.fromIterable([
-        for (final (asset, author, profile, source) in photos)
-          LicenseEntryWithLineBreaks(
-            ['Photo: $asset'],
-            'Photo by $author ($profile) on Pixabay: $source\n\n'
-            'Used under the Pixabay Content License: https://pixabay.com/service/license-summary/',
-          ),
-      ]));
 }
 
 class NavigationService {
@@ -164,6 +146,7 @@ class _MyAppState extends State<MyApp> {
           Nav.exercise: (BuildContext ctx) => const ExerciseScreen(),
           Nav.featuredApps: (BuildContext ctx) => const FeaturedApps(),
           Nav.commonIcons: (BuildContext ctx) => const CommonIcons(),
+          Nav.licenses: (BuildContext ctx) => LicensesScreen(rs.arguments as LicensesScreenArguments),
           Nav.exeTapExerciseScreen: (BuildContext ctx) => const TapExerciseScreen(),
           Nav.exeLongPressExerciseScreen: (BuildContext ctx) => const LongPressExerciseScreen(),
           Nav.exeDoubleTapExerciseScreen: (BuildContext ctx) => const DoubleTapExerciseScreen(),
