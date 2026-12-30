@@ -4,6 +4,20 @@ All notable changes to Smartphone How-To are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [2.2.4] - 2026-12-30
+
+### Added
+- The Licenses screen (About › View licenses) and the README credit the three Pixabay photos
+  used in the exercises, with their authors and the Pixabay Content License.
+
+### Fixed
+- The explanation cards and instructions now follow the system font size, like the titles do.
+- A shared text file shows its file name under "Shared files" instead of an internal path.
+- A share received while the app is open replaces the share page instead of adding another one,
+  so Back leaves it at once.
+- Tapping Retry in an edit field hides the hint and the Retry button again.
+- Telegram no longer shows a broken F-Droid link.
+
 ## [2.2.3] - 2026-12-30
 
 ### Changed

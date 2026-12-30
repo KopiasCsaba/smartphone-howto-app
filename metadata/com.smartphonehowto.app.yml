@@ -22,11 +22,11 @@ Repo: https://github.com/KopiasCsaba/smartphone-howto-app.git
 # (/home/vagrant/build/<appid>, /home/vagrant/build/srclib/flutter) for reproducibility.
 # One build per ABI (--split-per-abi; android/app/build.gradle.kts sets versionCode =
 # pubspec versionCode * 10 + ABI with armeabi-v7a 1, arm64-v8a 2, x86_64 3), each verified against its signed APK on the GitHub release.
-# `commit: v2.2.3` is the tag; the fdroiddata copy uses the tag's full commit hash.
+# `commit: v2.2.4` is the tag; the fdroiddata copy uses the tag's full commit hash.
 Builds:
-  - versionName: 2.2.3
-    versionCode: 141
-    commit: v2.2.3
+  - versionName: 2.2.4
+    versionCode: 151
+    commit: v2.2.4
     output: build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
     binary: https://github.com/KopiasCsaba/smartphone-howto-app/releases/download/v%v/smartphonehowto-%v-armeabi-v7a.apk
     srclibs:
@@ -45,9 +45,9 @@ Builds:
       - $$flutter$$/bin/flutter build apk --release --split-per-abi --target-platform=android-arm
     ndk: r28c
 
-  - versionName: 2.2.3
-    versionCode: 142
-    commit: v2.2.3
+  - versionName: 2.2.4
+    versionCode: 152
+    commit: v2.2.4
     output: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
     binary: https://github.com/KopiasCsaba/smartphone-howto-app/releases/download/v%v/smartphonehowto-%v-arm64-v8a.apk
     srclibs:
@@ -66,9 +66,9 @@ Builds:
       - $$flutter$$/bin/flutter build apk --release --split-per-abi --target-platform=android-arm64
     ndk: r28c
 
-  - versionName: 2.2.3
-    versionCode: 143
-    commit: v2.2.3
+  - versionName: 2.2.4
+    versionCode: 153
+    commit: v2.2.4
     output: build/app/outputs/flutter-apk/app-x86_64-release.apk
     binary: https://github.com/KopiasCsaba/smartphone-howto-app/releases/download/v%v/smartphonehowto-%v-x86_64.apk
     srclibs:
@@ -97,5 +97,5 @@ VercodeOperation:
   - 10 * %c + 2
   - 10 * %c + 3
 UpdateCheckData: pubspec.yaml|version:\s.+\+(\d+)|.|version:\s(.+)\+
-CurrentVersion: 2.2.3
-CurrentVersionCode: 143
+CurrentVersion: 2.2.4
+CurrentVersionCode: 153

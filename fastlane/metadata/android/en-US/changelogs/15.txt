@@ -1,0 +1,1 @@
+Larger text in the explanations when the system font is larger. A shared text file shows its name, and shares no longer pile up pages. Retry in the edit fields hides itself again. Photo credits on the Licenses screen. Removed Telegram's broken F-Droid link.
