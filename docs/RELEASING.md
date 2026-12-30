@@ -43,8 +43,8 @@ Example: 2.1.0 (versionCode 10) → 2.2.0 (versionCode 11).
    `CurrentVersionCode` (the highest one, `113`). Once the app is in fdroiddata, its bot does this automatically from new tags
    (`UpdateCheckMode: Tags`, versions read from `pubspec.yaml`); this copy is the reference.
 6. Commit: `git commit -am "release: 2.2.0"` (add the new changelog file first).
-7. Tag that commit: `git tag -s v2.2.0 -m "Smartphone How-To 2.2.0"` (`-a` instead of `-s` without a
-   GPG key). The tag must be exactly `v<version>`.
+7. Tag that commit: `git tag -a v2.2.0 -m "Smartphone How-To 2.2.0"` (annotated, not
+   GPG-signed). The tag must be exactly `v<version>`.
 8. `make sign`. It builds every production file unsigned (the universal APK, one APK per ABI with
    exactly the commands of the F-Droid recipe, and the AAB) and signs them all into `dist/` after
    one master password prompt:

@@ -36,7 +36,7 @@ if [ "${ALLOW_DIRTY:-}" = 1 ]; then
     echo "WARNING: ALLOW_DIRTY=1, signing a test build; do not publish the -dirty APKs$problems" >&2
 elif [ -n "$problems" ]; then
     echo "error: refusing to sign a release:$problems" >&2
-    echo "Commit and tag (git tag -s v$VERSION), or set ALLOW_DIRTY=1 for a local test signing." >&2
+    echo "Commit and tag (git tag -a v$VERSION), or set ALLOW_DIRTY=1 for a local test signing." >&2
     exit 1
 fi
 
